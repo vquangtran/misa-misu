@@ -21,6 +21,8 @@ export const extraAsks = kidId => Object.entries(S.paid || {}).filter(([id, x]) 
 export const EXTRA_MAX = 200000;
 export const extraVnd = v => Math.max(0, Math.min(EXTRA_MAX, Math.round(Number(v) || 0)));
 const extraLine = x => `<b class="num plus">+${money(extraVnd(x.money))}</b> mỗi lần · ${esc(daysLabel(x.days))}`;
+// Những lần con báo đã làm một việc tự do, đang chờ bố duyệt.
+export const jobList = kidId => pendingList(kidId).filter(l => l.free);
 export const funOf = kidId => choresList().filter(c => isFun(c) && (c.kids || []).includes(kidId));
 // Một dòng tả việc thích làm: số phút, buổi, ngày.
 const funLine = x => [Number(x.minutes) ? `${Number(x.minutes)} phút` : '', slotName(choreSlot(x)).toLowerCase(), daysLabel(x.days)].filter(Boolean).join(' · ');
@@ -35,6 +37,7 @@ export function funDiff(x) {
 }
 // Thành tích con đã báo, đang chờ bố duyệt. Nằm trong sổ tài khoản với amount = 0 (chưa tính vào số dư, cả với máy chưa cập nhật app),
 // số tiền sẽ cộng ghi ở ask. Duyệt: amount = ask, bỏ pending. Không duyệt: xoá.
+// Việc tự do con báo đã làm (không có trong lịch, ví dụ rửa xe giúp bố) cũng nằm ở đây, có thêm free: true; ask là số tiền con xin, bố đổi được khi duyệt.
 export const pendingList = kidId => Object.entries(S.ledger).filter(([, l]) => l.pending && S.kids[l.kid] && (!kidId || l.kid === kidId)).map(([id, l]) => ({ id, ...l })).sort((a, b) => String(a.at).localeCompare(String(b.at)));
 
 
@@ -184,10 +187,10 @@ function buyCard(kidId) {
 // Đứng trước là thẻ Hãy thêm thời gian (buyCard): những lần con tự mua thời gian mà bố mẹ chưa bấm Đã thêm.
 export function pendingCard(kidId, withFun) {
   const list = pendingList(kidId), asks = withFun ? funAsks(kidId) : [], ex = withFun ? extraAsks(kidId) : []; if (!list.length && !asks.length && !ex.length) return buyCard(kidId);
-  return buyCard(kidId) + `<section class="slot tn3">${secHead(list.length ? '🏅' : ex.length ? '💪' : '🎈', 'Chờ bố duyệt', { cnt: list.length + asks.length + ex.length })}<div class="slot-list list">${list.map(l => {
+  return buyCard(kidId) + `<section class="slot tn3">${secHead(list.some(l => !l.free) ? '🏅' : list.length || ex.length ? '💪' : '🎈', 'Chờ bố duyệt', { cnt: list.length + asks.length + ex.length })}<div class="slot-list list">${list.map(l => {
     const dt = new Date(l.at);
-    return `<div class="item pend"><span class="ico">${esc(l.icon || '🏅')}</span><div class="txt"><div class="t">${esc(l.note || 'Thành tích')}</div><div class="s">${esc(kidName(l.kid))} báo ${WDN(dt.getDay())} ${dm(dt)} · <b class="num plus">+${money(l.ask)}</b></div></div>
-      <div class="acts"><button class="linkbtn undo" data-act="merit-no" data-id="${l.id}">Không</button><button class="btn primary sm" data-act="merit-ok" data-id="${l.id}">Duyệt</button></div></div>`;
+    return `<div class="item pend"><span class="ico">${esc(l.icon || (l.free ? '💪' : '🏅'))}</span><div class="txt"><div class="t">${esc(l.note || 'Thành tích')}</div><div class="s">${esc(kidName(l.kid))} báo ${l.free ? 'đã làm ' : ''}${WDN(dt.getDay())} ${dm(dt)} · <b class="num plus">+${money(l.ask)}</b></div></div>
+      <div class="acts"><button class="linkbtn undo" data-act="merit-no" data-id="${l.id}">Không</button><button class="btn primary sm" data-act="${l.free ? 'job-review' : 'merit-ok'}" data-id="${l.id}">Duyệt</button></div></div>`;
   }).join('')}${asks.map(x => {
     const c = x.chore ? S.chores[x.chore] : null, who = esc(kidName(x.kid)), diff = c ? funDiff(x) : [];
     const shared = c && (c.kids || []).filter(y => S.kids[y]).length > 1;
@@ -229,14 +232,18 @@ export function funForm(kidId, choreId, askId) {
   <div class="foot">${x ? `<button class="btn danger left" data-act="fun-cancel" data-id="${x.id}">Huỷ yêu cầu</button>` : ''}<button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="fun-ask" data-kid="${kidId}" data-id="${c ? c.id : ''}" data-ask="${x ? x.id : ''}">Gửi bố duyệt</button></div>`);
   if (!c && !x) $('#fname').focus();
 }
-// Việc làm thêm trên màn của con: những việc con xin thêm đang chờ bố duyệt (bấm để sửa), và nút + để xin thêm.
-// Việc đã duyệt nằm ở nhóm Việc làm thêm trong các buổi như mọi việc làm thêm khác.
+// Việc làm thêm trên màn của con, hai cách để có thêm tiền:
+//   - báo đã làm một việc tự do (không có trong lịch): chờ bố duyệt thì mới cộng tiền, con huỷ được khi chưa duyệt;
+//   - xin thêm một việc làm thêm vào lịch (bấm để sửa yêu cầu). Việc đã duyệt nằm ở nhóm Việc làm thêm trong các buổi như mọi việc làm thêm khác.
 export function extraSection(k) {
-  const rows = extraAsks(k.id).map(x => `<div class="item pend"><span class="ico">${esc(x.icon || '💪')}</span><div class="txt"><div class="t">${esc(x.name)}</div><div class="s">⏳ Chờ bố duyệt · ${extraLine(x)}</div></div>
-      <div class="acts"><button class="edit" data-act="extra-form" data-kid="${k.id}" data-ask="${x.id}" aria-label="Sửa: ${esc(x.name)}">${CHEV}</button></div></div>`);
+  const jobs = jobList(k.id).map(l => `<div class="item pend"><span class="ico">${esc(l.icon || '💪')}</span><div class="txt"><div class="t">${esc(l.note)}</div><div class="s">⏳ Chờ bố duyệt · con đã làm ${dm(new Date(l.at))}</div></div>
+      <div class="acts col"><span class="delta num wait">+${money(l.ask)}</span><button class="linkbtn undo" data-act="merit-cancel" data-id="${l.id}">Huỷ</button></div></div>`);
+  const rows = jobs.concat(extraAsks(k.id).map(x => `<div class="item pend"><span class="ico">${esc(x.icon || '💪')}</span><div class="txt"><div class="t">${esc(x.name)}</div><div class="s">⏳ Chờ bố duyệt · ${extraLine(x)}</div></div>
+      <div class="acts"><button class="edit" data-act="extra-form" data-kid="${k.id}" data-ask="${x.id}" aria-label="Sửa: ${esc(x.name)}">${CHEV}</button></div></div>`));
   return `<section class="slot tn4">${secHead('💪', 'Việc làm thêm con xin', { cnt: rows.length || '' })}
     ${rows.length ? `<div class="slot-list list">${rows.join('')}</div>` : ''}
-    <button class="slot-blank" data-act="extra-form" data-kid="${k.id}"><span>Con muốn làm thêm việc gì để có thêm tiền? Bấm để xin bố thêm</span>${PLUS}</button></section>`;
+    <button class="slot-blank" data-act="job-form" data-kid="${k.id}"><span>Con vừa làm giúp một việc không có trong lịch? Bấm để báo bố</span>${PLUS}</button>
+    <button class="slot-blank" data-act="extra-form" data-kid="${k.id}"><span>Con muốn có thêm việc làm thêm trong lịch? Bấm để xin bố thêm</span>${PLUS}</button></section>`;
 }
 // Con xin thêm một việc làm thêm (tên, tiền mỗi lần con muốn được, ngày), hoặc sửa lại yêu cầu đang chờ (askId). Gửi xong phải chờ bố duyệt.
 export function extraForm(kidId, askId) {
@@ -264,6 +271,26 @@ export function extraReview(id) {
     ${frow('Lặp lại', pillSel('edays', sets, dk), { id: 'edays' })}
   </div>
   <div class="foot"><button class="btn danger left" data-act="extra-no" data-id="${x.id}">Không duyệt</button><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="extra-ok" data-id="${x.id}">Duyệt</button></div>`);
+}
+// Con báo đã làm một việc tự do (không có trong lịch): tên việc, tiền con muốn được. Bố duyệt thì mới cộng tiền.
+export function jobForm(kidId) {
+  if (!S.kids[kidId]) return;
+  openModal(`<h2>Con đã làm việc gì?</h2>
+  <p class="muted small lead">Việc con vừa làm giúp mà không có trong lịch. Bố xem và duyệt thì tiền mới vào tài khoản của con. Việc đã có trong lịch thì con đóng dấu ở đó, không cần báo.</p>
+  ${titleCard('jname', '', 'Ví dụ: Rửa xe giúp bố')}
+  <div class="fg">${frow('Tiền con muốn được', pillNum('jmoney', 5000, { step: 1000, attr: `min="0" max="${EXTRA_MAX}" step="1000"`, ph: '0' }), { id: 'jmoney', sub: 'Bố có thể đổi khi duyệt' })}</div>
+  <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="job-ask" data-kid="${kidId}">Gửi bố duyệt</button></div>`);
+  $('#jname').focus();
+}
+// Máy bố mẹ: xem lại việc con báo đã làm trước khi duyệt; bố sửa được tên và số tiền.
+export function jobReview(id) {
+  const l = S.ledger[id]; if (!l?.pending || !l.free || !S.kids[l.kid]) return;
+  const who = esc(kidName(l.kid)), dt = new Date(l.at);
+  openModal(`<h2>Duyệt việc con đã làm</h2>
+  <p class="muted small lead">${who} báo đã làm việc này ${WDN(dt.getDay())} ${dm(dt)}. Duyệt thì cộng tiền vào tài khoản của ${who}, chỉ lần này.</p>
+  ${titleCard('jname', l.note, 'Tên việc')}
+  <div class="fg">${frow('Số tiền', pillNum('jmoney', extraVnd(l.ask) || '', { step: 1000, attr: `min="0" max="${EXTRA_MAX}" step="1000"`, ph: '0' }), { id: 'jmoney', sub: `${who} xin ${money(extraVnd(l.ask))}` })}</div>
+  <div class="foot"><button class="btn danger left" data-act="merit-no" data-id="${id}">Không duyệt</button><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="job-ok" data-id="${id}">Duyệt</button></div>`);
 }
 // Con báo thành tích: chọn một mục có sẵn, ghi thêm môn nếu muốn, rồi gửi bố duyệt.
 export function meritSheet(kidId) {

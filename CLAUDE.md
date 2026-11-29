@@ -16,7 +16,7 @@ Năm tab của bố mẹ, mỗi tab trả lời một câu hỏi:
 | Quy định (`#quy-dinh`, link cũ `#bang-gia`) | Nhà mình có việc gì, thưởng phạt thế nào? | Nơi duy nhất thêm, sửa, xoá việc nhà (bốn loại) và mục giá (thành tích, phạt, phí sử dụng, phiếu thưởng). Menu ⋯: in bảng giá, phiếu thưởng, kế hoạch tuần. |
 | Gia đình (`#gia-dinh`) | Cài đặt của cả nhà | Các con, các con ở đâu, Chia sẻ và máy của con (link mời người nhà, mã PIN, link riêng cho máy của từng con), Sao lưu. |
 
-- Máy của con (nhà có mã PIN) và Chế độ cho bé dùng chung một màn với ba tab: Hôm nay, Học tập (ba tab như bố mẹ, chỉ xem, không có trang sổ, nhận xét học sinh và học phí, nhớ tab riêng; con tự thêm bài của mình, tick bài và việc ôn thi), Tài khoản (chỉ xem; mục Thưởng phạt cho con biết thành tích, lỗi bị phạt, phiếu thưởng bao nhiêu tiền; riêng mục Mua thời gian con tự mua thời gian chơi game, điện thoại, xem TV bằng tiền của mình: chọn số phút muốn mua, mỗi mục tối đa 1 giờ mỗi ngày; bố mẹ thêm thời gian trên máy rồi bấm Đã thêm thì màn của con hiện Bố đã thêm). Báo thành tích có ở cả tab Hôm nay và tab Tài khoản của con. Cuối tab Hôm nay con xin thêm việc làm thêm (tên, tiền mỗi lần, ngày) và việc thích làm; bố duyệt từng việc ở thẻ Chờ bố duyệt đầu màn Hôm nay của bố mẹ.
+- Máy của con (nhà có mã PIN) và Chế độ cho bé dùng chung một màn với ba tab: Hôm nay, Học tập (ba tab như bố mẹ, chỉ xem, không có trang sổ, nhận xét học sinh và học phí, nhớ tab riêng; con tự thêm bài của mình, tick bài và việc ôn thi), Tài khoản (chỉ xem; mục Thưởng phạt cho con biết thành tích, lỗi bị phạt, phiếu thưởng bao nhiêu tiền; riêng mục Mua thời gian con tự mua thời gian chơi game, điện thoại, xem TV bằng tiền của mình: chọn số phút muốn mua, mỗi mục tối đa 1 giờ mỗi ngày; bố mẹ thêm thời gian trên máy rồi bấm Đã thêm thì màn của con hiện Bố đã thêm). Báo thành tích có ở cả tab Hôm nay và tab Tài khoản của con. Cuối tab Hôm nay, mục Việc làm thêm con xin: con báo từng lần đã làm một việc tự do không có trong lịch (khoản chờ duyệt trong sổ tài khoản có `free`), hoặc xin thêm việc làm thêm vào lịch (tên, tiền mỗi lần, ngày); mục Việc con thích làm để xin việc thích làm. Bố duyệt từng mục ở thẻ Chờ bố duyệt đầu màn Hôm nay của bố mẹ (bố đổi được số tiền khi duyệt).
 - Màn của cô (`?lop=<mã lớp>`): ba tab Buổi học, Bài tập, Báo cáo (menu ⋯: In báo cáo, Nhập từ file Excel); chỉ đọc và ghi được sổ của lớp đó.
 
 ## Quy tắc đặt chỗ
@@ -48,7 +48,7 @@ Dùng đúng các tên này trên mọi màn, form, thông báo và bản in.
 | Điểm tốt, được khen (mục giá `kind: 'merit'`) | Thành tích | |
 | Trang việc nhà và mục giá | Quy định | Bảng giá (chỉ là tên tờ in "In bảng giá") |
 | Sổ của cô dạy thêm | Sổ học của cô; mỗi sổ tên "Nhật ký học" kèm môn | |
-| Người duyệt thành tích, việc thích làm và việc làm thêm con xin, và thêm thời gian con mua | Bố: "Chờ bố duyệt", "Bố đã duyệt", "Chờ bố thêm thời gian", "Bố đã thêm" | bố mẹ duyệt, mẹ duyệt (máy ở chế độ bố mẹ vẫn gọi là máy bố mẹ) |
+| Người duyệt thành tích, việc tự do con báo đã làm, việc thích làm và việc làm thêm con xin, và thêm thời gian con mua | Bố: "Chờ bố duyệt", "Bố đã duyệt", "Chờ bố thêm thời gian", "Bố đã thêm" | bố mẹ duyệt, mẹ duyệt (máy ở chế độ bố mẹ vẫn gọi là máy bố mẹ) |
 | Kỳ thi, bài kiểm tra có ngày (mốc `kind: 'exam'`, `kids` có đúng một con, có thêm `subj`, `content`, `plan`) | Lịch thi; mỗi môn là một Môn thi, có Nội dung ôn tập và Kế hoạch ôn tập (mỗi dòng là một việc ôn) | mốc kiểm tra |
 
 Trong mã, bốn loại việc nằm ở `CHORE_KINDS` (`week`, `each`, `extra`, `fun`), `choreKindOf(c)` cho biết một việc thuộc loại nào.
@@ -68,7 +68,7 @@ Mỗi màn một module ES trong `js/`, không có bước build (GitHub Pages p
 | `js/hom-nay.js` | Màn Hôm nay (các buổi, `dayPlan`), thêm việc nhanh, xem cả tuần, in kế hoạch tuần, đóng dấu việc (`markChore`) |
 | `js/hoc-tap.js` | Màn Học tập: Trên lớp (bài tập, thời khoá biểu, mốc năm học), Học thêm, Thi (lịch thi, nội dung và kế hoạch ôn tập, việc ôn tới ngày `studySoon`); form thời khoá biểu, buổi học thêm, bài tập, mốc, lịch thi |
 | `js/so-hoc.js` | Sổ học của cô: thẻ sổ ở tab Học thêm (`classesSection`), trang sổ, học phí, bài cô giao (`classTasks`), tự trừ tiền Thiếu BTVN, màn của cô (`drawTeacher`), file đính kèm, nhập Excel |
-| `js/tai-khoan.js` | Màn Tài khoản, chờ duyệt, việc thích làm và việc làm thêm con xin (`funAsks`, `extraAsks`), mục tiêu tiết kiệm |
+| `js/tai-khoan.js` | Màn Tài khoản, chờ duyệt, việc thích làm, việc làm thêm con xin và việc tự do con báo (`funAsks`, `extraAsks`, `jobList`), mục tiêu tiết kiệm |
 | `js/quy-dinh.js` | Màn Quy định, bảng mẫu (`SAMPLE_CHORES`, `SAMPLE_PRICES`…), cập nhật theo bảng mẫu, form việc nhà (`CHORE_KINDS`) và mục giá |
 | `js/gia-dinh.js` | Màn Gia đình: các con (form, ảnh, hình đại diện), các con ở đâu, mã PIN, máy của con, sao lưu, lịch mã hoá |
 | `js/man-con.js` | Màn của con (`drawKidMode`): máy của con và Chế độ cho bé |

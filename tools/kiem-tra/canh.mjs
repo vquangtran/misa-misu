@@ -673,6 +673,19 @@ export const CANH = [
       await c.click('#km .item ' + act('extra-form'), { nth: 2 });
       await c.click('#modal ' + act('extra-cancel'));
       await c.click('#modal ' + act('extra-cancel'), { label: 'bấm lần nữa để huỷ' });
+      // Con báo đã làm một việc tự do (không có trong lịch): chờ bố duyệt, chưa cộng tiền; huỷ một lần báo.
+      await c.click('#km ' + act('job-form', { kid: 'k-su' }));
+      await c.click('#modal ' + act('job-ask'), { label: 'chưa ghi tên việc: nhắc con' });
+      await c.fill({ '#jname': 'Rửa xe giúp bố', '#jmoney': '15000' });
+      await c.click('#modal ' + act('job-ask'));
+      await c.click('#km ' + act('job-form', { kid: 'k-su' }));
+      await c.fill({ '#jname': 'Nhặt lá ngoài sân', '#jmoney': '5000' });
+      await c.click('#modal ' + act('job-ask'));
+      await c.click('#km ' + act('job-form', { kid: 'k-su' }));
+      await c.fill({ '#jname': 'Xách đồ giúp bà', '#jmoney': '4000' });
+      await c.click('#modal ' + act('job-ask'));
+      await c.click('#km .slot.tn4 ' + act('merit-cancel'), { nth: 2 });
+      await c.click('#km .slot.tn4 ' + act('merit-cancel'), { nth: 2, label: 'bấm lần nữa để huỷ' });
       await c.eval(() => { const id = Object.keys(JSON.parse(localStorage.getItem('be-cham-ngoan-v1')).paid).find(x => x.startsWith('xin-') && !x.startsWith('xin-a')); const b = document.createElement('button'); b.dataset.act = 'extra-review'; b.dataset.id = id; document.body.appendChild(b); b.click(); b.remove(); });
       await c.snap('thử bấm Duyệt trên máy của con');
       await c.click('#km ' + act('role-parent'));
@@ -682,6 +695,12 @@ export const CANH = [
       await c.fill({ '#emoney': '6000' });
       await c.click('#modal ' + act('extra-ok'), { label: 'Duyệt với 6.000đ mỗi lần' });
       await c.click(act('extra-no'), { nth: 0 });
+      await c.click(act('job-review'), { nth: 0 });
+      await c.fill({ '#jmoney': '10000' });
+      await c.click('#modal ' + act('job-ok'), { label: 'Duyệt Rửa xe giúp bố với 10.000đ' });
+      await c.click(act('job-review'), { nth: 0 });
+      await c.click('#modal ' + act('merit-no'), { label: 'Không duyệt Nhặt lá ngoài sân' });
+      await c.hash('#tai-khoan');
       await c.hash('#quy-dinh');
     },
   },

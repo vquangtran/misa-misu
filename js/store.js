@@ -13,7 +13,8 @@
 //                             [choreId + '~s']: các mục con đã tick (mặt nạ bit), [choreId + '~r']: { what, pages } con đã đọc gì, bao nhiêu trang } }
 //   ledger   sổ tài khoản   { kid, amount (đồng), kind: bonus|penalty|fee|spend|reward, note, icon, at, skip: ngày được miễn việc, wipe: thứ Hai của tuần bị phạt mất tiền thưởng,
 //                             khoản fee: rid = mã mục phí, mins = số phút mua; by: mã của con nếu con tự mua thời gian ở tab Tài khoản của con, added: lúc bố mẹ bấm Đã thêm (đã thêm thời gian trên máy cho con),
-//                             pending: true = thành tích con báo đang chờ bố duyệt (amount = 0, số tiền sẽ cộng ở ask); duyệt xong thì amount = ask, có okAt }
+//                             pending: true = thành tích con báo đang chờ bố duyệt (amount = 0, số tiền sẽ cộng ở ask); duyệt xong thì amount = ask, có okAt;
+//                             free: true = việc tự do con báo đã làm (không có trong lịch), chờ duyệt như thành tích, bố đổi được số tiền khi duyệt }
 //   paid     (cũ, không dùng nữa) tiền tiêu vặt đã trả theo tuần
 //            Riêng id "caidat" là cài đặt của gia đình: { pin: mã PIN bố mẹ đã băm, merit: 1 = đã thêm sẵn các mục thành tích, hw: 1 = đã thêm sẵn hai việc BTVN và mục phạt Thiếu BTVN, bottle: 1 = đã gắn "(mai đi học)" cho mục con tráng bình nước,
 //                             nodone: 1 = đã bỏ mục con "Việc ngày hôm nay đã hoàn thành" }. Có PIN thì mỗi máy phải chọn là máy của bố mẹ hay của một con.

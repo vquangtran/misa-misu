@@ -11,7 +11,7 @@ import { HW_PENALTY, meritList } from './quy-dinh.js';
 // ---------- thành tích, tin mới, bảng phạt, tài khoản của con ----------
 // Thành tích học tập trên màn của con: những mục con đã báo đang chờ duyệt, và nút + để báo mục mới.
 function meritSection(k) {
-  const pend = pendingList(k.id);
+  const pend = pendingList(k.id).filter(l => !l.free);
   return meritList().length ? `<section class="slot tn3">${secHead('🏅', 'Thành tích học tập', { cnt: pend.length || '' })}
     ${pend.length ? `<div class="slot-list list">${pend.map(l => `<div class="item pend"><span class="ico">${esc(l.icon || '🏅')}</span><div class="txt"><div class="t">${esc(l.note || 'Thành tích')}</div><div class="s">⏳ Chờ bố duyệt · ${dm(new Date(l.at))}</div></div>
       <div class="acts col"><span class="delta num wait">+${money(l.ask)}</span><button class="linkbtn undo" data-act="merit-cancel" data-id="${l.id}">Huỷ</button></div></div>`).join('')}</div>` : ''}
