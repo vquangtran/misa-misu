@@ -14,7 +14,7 @@ const PRICE_ICONS = {
   gift: ['🎁', '🎟️', '🍿', '🌙', '🧹', '🥞', '👫', '🍰', '🎬', '🎮', '🍦', '🧋', '🍕', '🧁', '📖', '🎡', '🛝', '🚲', '🏊'],
   penalty: ['😤', '🐢', '🤐', '🙉', '📢', '⚠️', '🙅', '🥊', '📵'],
   fee: ['📱', '📺', '🎮', '💻', '🎧'],
-  merit: ['👏', '⭐', '💯', '🥈', '🏆', '🏅', '🥇', '🎖️', '📝', '📖', '🎤', '🎨', '⚽'],
+  merit: ['👏', '⭐', '🌟', '🥈', '🏆', '🏅', '🥇', '🎖️', '📝', '📖', '🎤', '🎨', '⚽'],
 };
 // Các loại mục giá trong trang Quy định (nhóm "rewards"): thành tích học tập, ở trường và ở lớp học thêm (con tự báo, bố duyệt), phạt, phí sử dụng theo giờ, phiếu thưởng.
 export const PRICE_KINDS = [['merit', 'Thành tích', '🏅'], ['penalty', 'Phạt', '⚠️'], ['fee', 'Phí sử dụng', '📱'], ['gift', 'Phiếu thưởng', '🎁']];
@@ -91,7 +91,7 @@ const SAMPLE_PRICES = [
 export const SAMPLE_MERITS = [
   { name: 'Được cô khen', icon: '👏', price: 5000 },
   { name: 'Được 9', icon: '⭐', price: 10000 },
-  { name: 'Được 10', icon: '💯', price: 20000 },
+  { name: 'Được 10', icon: '🌟', price: 20000 },
   { name: 'Thi được 9', icon: '🥈', price: 25000 },
   { name: 'Thi được 10', icon: '🏆', price: 50000 },
 ];

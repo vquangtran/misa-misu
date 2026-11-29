@@ -158,6 +158,8 @@ const I = {
   balloon: `<path d="M24 37c-3.5 3 3.5 4.5 0 9" fill="none" stroke="#A9B3C3" stroke-width="1.8" stroke-linecap="round"/><path d="M24 32.5l3.5 5.5h-7z" fill="#C8243F" stroke="#C8243F" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="24" cy="18.5" rx="14" ry="16" fill="@R"/><ellipse cx="24" cy="18.5" rx="14" ry="16" fill="@edge"/><ellipse cx="17.5" cy="11" rx="3" ry="5.5" transform="rotate(28 17.5 11)" ${H}/>`,
   fire: `<path d="M25 2.5c1.5 8 12 12.5 12 24.5a13 13 0 0 1-26 0c0-5.5 2-9 4.5-11.5.8 3 2 4.8 4 5.8C19 13.5 21 7 25 2.5z" fill="@o"/><path d="M25 2.5c1.5 8 12 12.5 12 24.5a13 13 0 0 1-26 0c0-5.5 2-9 4.5-11.5.8 3 2 4.8 4 5.8C19 13.5 21 7 25 2.5z" fill="#E0304C" opacity=".28"/><path d="M24.5 21c1 4.5 6 6.5 6 11.8a6.5 6.5 0 0 1-13 0c0-3 1.2-4.8 2.5-6 .5 1.5 1.3 2.4 2.5 2.8 0-3.6.5-6 2-8.6z" fill="@Y"/>`,
   star: `${star(24, 24.5, 1.8)}<ellipse cx="20.6" cy="16" rx="1.5" ry="3.8" transform="rotate(26 20.6 16)" ${H}/>`,
+  // Ngôi sao lấp lánh: thành tích Được 10 (Được 9 là ngôi sao thường).
+  glowstar: `${star(22, 27, 1.55)}<ellipse cx="19.1" cy="19.7" rx="1.3" ry="3.3" transform="rotate(26 19.1 19.7)" ${H}/>${spark(39.5, 9.5, 7, '@o')}${spark(41.5, 28, 4)}${spark(8, 8, 4.5)}`,
   repeat: `<path d="M9 22v-2.5a7.5 7.5 0 0 1 7.5-7.5H35" fill="none" stroke="#1C92E8" stroke-width="4.8" stroke-linecap="round"/><path d="M30 5l7 7-7 7" fill="none" stroke="#1C92E8" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 26v2.5a7.5 7.5 0 0 1-7.5 7.5H13" fill="none" stroke="#27B25A" stroke-width="4.8" stroke-linecap="round"/><path d="M18 29l-7 7 7 7" fill="none" stroke="#27B25A" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>`,
   home: `<rect x="31.5" y="6" width="6" height="12" rx="2" fill="#C8243F"/><rect x="8" y="21" width="32" height="23" rx="4" fill="@c"/><path d="M24 6 5 23h38z" fill="@r" stroke="@r" stroke-width="4" stroke-linejoin="round"/><path d="M12 19.5 22.5 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".45"/><rect x="19.5" y="30" width="9" height="14" rx="2.5" fill="@b"/><circle cx="26" cy="37.5" r="1.1" fill="#fff"/><rect x="11" y="28.5" width="6" height="6" rx="1.6" fill="#8CDAFF"/><rect x="31" y="28.5" width="6" height="6" rx="1.6" fill="#8CDAFF"/>`,
   bank: `<rect x="3.5" y="37" width="41" height="7" rx="3" fill="@b"/><rect x="8" y="21" width="6" height="16" rx="1.5" fill="@w"/><rect x="17" y="21" width="6" height="16" rx="1.5" fill="@w"/><rect x="26" y="21" width="6" height="16" rx="1.5" fill="@w"/><rect x="35" y="21" width="6" height="16" rx="1.5" fill="@w"/><rect x="5.5" y="16.5" width="37" height="5" rx="2" fill="#59C0F8"/><path d="M24 4.5 43 16.5H5z" fill="@b" stroke="@b" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="12" r="3" fill="@Y"/>`,
@@ -195,7 +197,7 @@ const MAP = {
   basketball: '🏀', dance: '💃', karate: '🥋', chess: '♟', japan: '🗾', abc: '🔤', calculator: '➗',
   taxi: '🚕', car: '🚗', bus: '🚌', walk: '🚶', sunrise: '🌅', sun: '☀', clock: '🕒',
   scooter: '🛴', palette: '🎨', plane: '✈',
-  mappin: '📍', lock: '🔒', lockkey: '🔐', muscle: '💪', check: '✅', balloon: '🎈', fire: '🔥', star: '⭐', repeat: '🔁', home: '🏠', bank: '🏦',
+  mappin: '📍', lock: '🔒', lockkey: '🔐', muscle: '💪', check: '✅', balloon: '🎈', fire: '🔥', star: '⭐', glowstar: '🌟', repeat: '🔁', home: '🏠', bank: '🏦',
   sparkles: '✨', birthday: '🎂', bento: '🍱', flask: '🧪', cash: '💸', printer: '🖨', camera: '📷', moneybag: '💰', smile: '🙂',
   download: '⬇', upload: '⬆', shuffle: '🔀',
 };

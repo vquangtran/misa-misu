@@ -8,7 +8,7 @@
 // giữ nguyên. Bước nào dùng hằng số riêng ở nha-minh.js (SAMPLE_CLASSES, SU_TV_HW_FROM, SA_TV_HW_FROM…) thì xem còn chỗ nào dùng không.
 //   - Giữ: merit, hw (nhà mới cũng được thêm sẵn 5 mục thành tích, hai việc BTVN và mục phạt Thiếu BTVN).
 //   - Bỏ được: autoFill; các cờ bottle, nodone, read, screen, vac, game, so, book, hwfromSa, hwfrom, dur2, trang1745, trangHome,
-//     homeAll, sportOut, dur, water, water5k, readlog, nghi2411, thi1con, phi30, tbc2511 (chỉ sửa dữ liệu của nhà mình; nhà mới có việc uống nước trong bảng mẫu).
+//     homeAll, sportOut, dur, water, water5k, readlog, nghi2411, thi1con, phi30, tbc2511, sao10 (chỉ sửa dữ liệu của nhà mình; nhà mới có việc uống nước trong bảng mẫu).
 //   - Đổi tên nơi ở cũ (Nhà mẹ, Nhà bố) không có cờ, chạy mỗi lần mở app: bỏ được khi không còn nạp bản sao lưu cũ (lúc hiện,
 //     placeName vẫn đổi tên cũ sang tên mới).
 //   - Sổ học: suAutoImport, suFixes, suTeachFix (sổ Tiếng Việt của Su) và planAuto (kế hoạch Toán của Su, sổ Tiếng Việt của Sa)
@@ -59,6 +59,7 @@ const classSamples = () => kidsList().flatMap(k => SAMPLE_CLASSES.map((sp, i) =>
 //   nghi2411: mốc Nghỉ học 24/11/2026 cho cả nhà, nghỉ cả học thêm (NGHI_2411 ở nha-minh.js).
 //   phi30: phí sử dụng đổi từ giá mỗi giờ sang giá mỗi 30 phút; Điện thoại, Xem TV, Chơi game là 25.000đ mỗi 30 phút, mục phí khác chia đôi.
 //   tbc2511: bài của Su theo tin cô chủ nhiệm nhắn 25/11/2026 (TBC_2511 ở nha-minh.js).
+//   sao10: thành tích Được 10 đổi biểu tượng 💯 (dễ đọc thành một trăm) sang ngôi sao lấp lánh 🌟, cả mục ở Quy định và các lần đã báo trong sổ tài khoản.
 //   thi1con: lịch thi (mốc kind exam) ghi chung cả nhà hoặc cho nhiều con được tách ra, mỗi con một bản.
 //   Các cờ còn lại ghi ngay ở từng đoạn bên dưới.
 let addsChecked = false;
@@ -261,6 +262,11 @@ export function autoAdds() {
       if (add.length) toast(`Đã ghi ${add.length} bài cô chủ nhiệm nhắn 25/11 cho ${su.name} (Học tập › Bài tập).`);
     }
     flags.tbc2511 = 1;
+  }
+  if (!set.sao10) {
+    for (const r of pricesList('merit')) if (r.icon === '💯') put('rewards', r.id, { ...S.rewards[r.id], icon: '🌟' });
+    for (const [id, l] of Object.entries(S.ledger)) if (l && l.icon === '💯') put('ledger', id, { ...l, icon: '🌟' });
+    flags.sao10 = 1;
   }
   if (Object.keys(flags).length) put('paid', SETTINGS_ID, { ...set, ...flags });
 }
