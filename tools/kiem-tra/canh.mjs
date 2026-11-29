@@ -648,6 +648,44 @@ export const CANH = [
     },
   },
 
+  // Con xin thêm việc làm thêm trên máy của con (tên, tiền mỗi lần, ngày), sửa, huỷ; máy của con không tự duyệt được.
+  // Bố mở khoá bằng PIN: duyệt một việc (đổi tiền mỗi lần) thành Việc làm thêm của Su, không duyệt việc kia.
+  {
+    ten: 'viec-con-xin',
+    sua: (ls, { pinHash, PIN }) => { const d = data(ls); d.paid.caidat = { ...d.paid.caidat, pin: pinHash(PIN) }; ls[MAIN] = JSON.stringify(d); ls['be-cham-ngoan-role'] = JSON.stringify({ local: 'k-su' }); return ls; },
+    async chay(c) {
+      await c.go('/');
+      await c.click('#km .slot-blank' + act('extra-form', { kid: 'k-su' }));
+      await c.fill({ '#ename': 'Rửa xe đạp' });
+      await c.fill({ '#emoney': '' });
+      await c.click('#modal ' + act('extra-ask'), { label: 'chưa ghi tiền: nhắc con' });
+      await c.fill({ '#emoney': '8000' });
+      await c.click('#modal ' + act('extra-ask'));
+      await c.click('#km .slot-blank' + act('extra-form', { kid: 'k-su' }));
+      await c.fill({ '#ename': 'Gấp quần áo', '#emoney': '3000' });
+      await c.click('#modal ' + act('extra-ask'));
+      await c.click('#km .slot-blank' + act('extra-form', { kid: 'k-su' }));
+      await c.fill({ '#ename': 'Tưới cây', '#emoney': '2000' });
+      await c.click('#modal ' + act('extra-ask'));
+      await c.click('#km .item ' + act('extra-form'), { nth: 0, label: 'mở lại yêu cầu đang chờ' });
+      await c.fill({ '#emoney': '10000' });
+      await c.click('#modal ' + act('extra-ask'), { label: 'sửa tiền rồi gửi lại' });
+      await c.click('#km .item ' + act('extra-form'), { nth: 2 });
+      await c.click('#modal ' + act('extra-cancel'));
+      await c.click('#modal ' + act('extra-cancel'), { label: 'bấm lần nữa để huỷ' });
+      await c.eval(() => { const id = Object.keys(JSON.parse(localStorage.getItem('be-cham-ngoan-v1')).paid).find(x => x.startsWith('xin-') && !x.startsWith('xin-a')); const b = document.createElement('button'); b.dataset.act = 'extra-review'; b.dataset.id = id; document.body.appendChild(b); b.click(); b.remove(); });
+      await c.snap('thử bấm Duyệt trên máy của con');
+      await c.click('#km ' + act('role-parent'));
+      await c.fill({ '#pin': '1234' });
+      await c.click('#modal ' + act('pin-ok'));
+      await c.click(act('extra-review'), { nth: 0 });
+      await c.fill({ '#emoney': '6000' });
+      await c.click('#modal ' + act('extra-ok'), { label: 'Duyệt với 6.000đ mỗi lần' });
+      await c.click(act('extra-no'), { nth: 0 });
+      await c.hash('#quy-dinh');
+    },
+  },
+
   // Nhà có mã PIN mà máy này chưa chọn là của ai: hỏi một lần, chọn Sa.
   {
     ten: 'may-chua-chon',

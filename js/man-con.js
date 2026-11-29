@@ -5,7 +5,7 @@ import { againVnd, balance, dayBonusAt, dayBonuses, dayFull, deviceRole, FEE_DAY
 import { ava, barCount, loading, moneyChip, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
 import { eventLines, learnPage, openTasks, studyRow, studySoon, taskRow, tasksSoon } from './hoc-tap.js';
 import { choreMeta, dayPlan, markRow, needLine, stepOff, schoolNow, SEC_LABEL, skipNote, slotCount, slotMissed, slotOpenDefault, slotSecs, subHead } from './hom-nay.js';
-import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, funSection, goalProgress, goalsCard, histSection, pendingList } from './tai-khoan.js';
+import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, goalProgress, goalsCard, histSection, pendingList } from './tai-khoan.js';
 import { HW_PENALTY, meritList } from './quy-dinh.js';
 
 // ---------- thành tích, tin mới, bảng phạt, tài khoản của con ----------
@@ -116,7 +116,7 @@ export function drawKidMode() {
     + (study.length ? `<section class="slot s-task">${secHead('📖', 'Ôn thi', { cnt: study.length })}<div class="big-list">${study.map(x => studyRow(x, 'big')).join('')}</div></section>` : '')
     + (sc ? `<section class="slot tn4">${secHead(sc.bag ? '🎒' : '🏫', esc(sc.title))}<div class="slot-list pad"><div class="sj-list">${subjChips(sc.subjects)}</div></div></section>` : '');
   const after = eventLines(k, 'km-event') + goal;
-  const merit = meritSection(k) + funSection(k);
+  const merit = meritSection(k) + extraSection(k) + funSection(k);
   const bigChore = (x, g) => {
     const c = x.c, on = isDone(t, k.id, c.id), steps = stepsShow(c, k.id, t), mask = stepMask(t, k.id, c.id);
     const sub = `<span class="s">${choreMeta(c, k.id, t, true)}</span>`;
