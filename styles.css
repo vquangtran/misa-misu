@@ -1127,3 +1127,9 @@ textarea.input.ft-input.ft-long{resize:none;overflow:hidden;min-height:0;margin:
 .plan-row .plan-d{flex:none;width:132px;padding-left:8px;padding-right:4px}
 .plan-row .plan-t{flex:1;min-width:0}
 .plan-row .iconbtn{width:32px;height:32px}
+
+/* Màn của con: dải 7 ngày để xem lại ngày cũ, việc ngày cũ đang chờ bố duyệt */
+.km-wk{margin:10px -6px 0}
+.wd .wd-s.wait{color:var(--accent)}
+.big-item.pend{background:var(--accent-soft);border-color:transparent}
+.km-late{margin:0 4px 12px}

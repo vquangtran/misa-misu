@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 import { $, addDays, CHEV, confetti, dateTxt, daysTo, dm, dueLabel, durTxt, esc, hm, key, money, monthTxt, newFamilyCode, norm, parse, toast, today,
   toMin, uid, WDN, weekStart } from './chung.js';
 import { SAMPLE_YEAR } from './nha-minh.js';
-import { againVnd, balance, choresList, choreSlot, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_MIN, isDaily, isDone, isFun,
+import { againVnd, balance, choresList, choreSlot, choreVnd, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_MIN, isDaily, isDone, isFun,
   isWeekly, keepFamilyInUrl, kidName, kidsList, offLabel, penaltyTimes, pinHash, placeName, priceKind, pricesList, priceVnd, put, render, S, setDone,
   setFamily, setRole, SETTINGS_ID, skipOn, SLOTS, stepMask, stepsAll, stepsOf, TEACH, tkbOf, TODAY_KID, UI, WEEK_BONUS, weekBonusOf, weekGain } from './du-lieu.js';
 import { avInner, photoOf } from './giao-dien.js';
@@ -15,8 +15,8 @@ import { ATT, attAdd, attClear, attDraw, attTake, bankForm, bookName, CHK, class
   cleanSteps, CLS, CLS_GONE, clsDel, clsPatch, clsPut, delFiles, feeOf, fileOpen, growTitle, hwDueAfter, hwForm, hwList, hwRowInput, hwView, linkList,
   nextClassDay, offOf, okDate, okId, paidOf, printAsk, printSo, sessDayTitle, sessDefaults, sessForm, sessView, soImportGo, soImportPick, soOf,
   soStats, subAdd, subMay } from './so-hoc.js';
-import { drawSheet, funNeedForm, markChore, printSheet, QA, QA_PAY, qaChips, qaData, qaReps, qaWho, quickAdd, readForm, todayMenu } from './hom-nay.js';
-import { balForm, buyCost, buyDone, buyForm, buyLeft, buyMins, extraAsks, extraForm, extraReview, extraVnd, jobForm, jobReview, funAsks, funDiff, funForm, funOf, goalForm, goalsOf, meritForm, meritSheet, skipForm } from './tai-khoan.js';
+import { dayPlan, drawSheet, funNeedForm, markChore, printSheet, QA, QA_PAY, qaChips, qaData, qaReps, qaWho, quickAdd, readForm, todayMenu } from './hom-nay.js';
+import { balForm, buyCost, buyDone, buyForm, buyLeft, buyMins, extraAsks, extraForm, extraReview, extraVnd, jobForm, jobReview, KM_BACK, lateAsks, lateId, funAsks, funDiff, funForm, funOf, goalForm, goalsOf, meritForm, meritSheet, skipForm } from './tai-khoan.js';
 import { addSamples, CHORE_KIND_SUB, CHORE_KINDS, choreForm, guessIcon, kindHelp, meritList, PRICE_FEE, PRICE_HELP, PRICE_KINDS, priceForm,
   printCoupons, printPrices, TABLE_VER, tableUpdate, tableUpdateForm, tableUpdateRun, weeklyCandidates } from './quy-dinh.js';
 import { decryptSeed, exportBackup, hashPin, importBackup, importData, kidForm, kidLink, photoEdit, photoLoad, photoRender, pinForm, roleKidForm,
@@ -51,7 +51,7 @@ function pageAdd() {
 // Việc máy của con được làm: đánh dấu việc, bài tập của chính mình, gập mở các buổi, xin thêm hoặc xin sửa việc thích làm, xin thêm việc làm thêm (bố duyệt), và xin vào phần bố mẹ.
 // Thêm các nút chỉ để xem ở mục Học tập: đổi tab, chọn thứ, mở nhóm đã qua; và tick việc ôn thi của mình.
 const KID_ACTS = new Set(['close', 'tick', 'step', 'read-save', 'slot-toggle', 'task-done', 'task-step', 'role-kid', 'role-kid-ok', 'role-parent', 'pin-ok',
-  'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-ok']);
+  'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-ok']);
 // Việc màn của cô được làm: chỉ những gì thuộc sổ học.
 const TEACH_ACTS = new Set(['close', 't-tab', 't-menu', 'sess-form', 'sess-view', 'sess-toggle', 'none', 'so-plan-more', 'so-off', 'sess-save', 'hw-row-add', 'so-import', 'so-import-go', 'sess-del', 'hw-form', 'hw-save', 'hw-del', 'hw-due', 'file-open', 'sub-dl', 'att-del', 'so-print', 'sec-toggle', 'num-step', 'bank-form', 'bank-save']);
 function kidMay(a, b) {
@@ -81,6 +81,9 @@ function kidMay(a, b) {
   if (a === 'extra-cancel') return extraAsks(r).some(x => x.id === b.dataset.id);
   // Việc tự do con báo đã làm: con chỉ báo cho chính mình; huỷ bằng merit-cancel như thành tích.
   if (a === 'job-form' || a === 'job-ask') return b.dataset.kid === r;
+  // Ngày cũ: con chỉ xin đóng dấu việc của mình và chỉ huỷ yêu cầu của mình. Duyệt là việc của bố mẹ.
+  if (a === 'late-ask') return b.dataset.kid === r;
+  if (a === 'late-cancel') return lateAsks(r).some(x => x.id === b.dataset.id);
   return true;
 }
 
@@ -539,7 +542,7 @@ document.addEventListener('click', e => {
   if (a === 'who-fill') { const i = $('#' + b.dataset.t); if (i) i.value = b.dataset.v; return; }
   if (a === 'lesson-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('lessons', id); return toast('Đã xoá buổi học thêm.'); }
   if (a === 'km-open') { closeModal(); const ks = kidsList(); UI.km = { on: true, kid: ks.length === 1 ? ks[0].id : null }; UI.kmTab = 'today'; return render(); }
-  if (a === 'km-kid') { UI.km.kid = b.dataset.kid || null; UI.kmTab = 'today'; return render(); }
+  if (a === 'km-kid') { UI.km.kid = b.dataset.kid || null; UI.kmTab = 'today'; UI.kmDate = null; return render(); }
   if (a === 'sheet-open') { UI.sheet = true; return render(); }
   if (a === 'print') return printSheet();
   if (a === 'kid-form') return kidForm(id);
@@ -871,6 +874,34 @@ document.addEventListener('click', e => {
     del('paid', id);
     return toast(`Đã duyệt: thêm việc làm thêm “${name}” cho ${who}, +${money(vnd)} mỗi lần.`, () => { del('chores', cid); back(); });
   }
+  // Màn của con: xem lại một ngày trong KM_BACK ngày trước (hôm nay thì về màn hôm nay). Bấm từ tab Tài khoản thì sang tab Hôm nay.
+  if (a === 'km-day') { const dk = b.dataset.d || '', t = today(); UI.kmDate = dk < key(t) && dk >= key(addDays(t, -KM_BACK)) ? dk : null; UI.kmTab = 'today'; $('#km').scrollTop = 0; return render(); }
+  // Ngày cũ con quên đóng dấu: con xin, bố duyệt thì mới đóng dấu (markChore cho ngày đó). Việc ghi đã đọc gì thì hỏi trước rồi mới gửi.
+  if (a === 'late-ask') {
+    const kid = b.dataset.kid, cid = b.dataset.chore, dk = b.dataset.d || '', c = S.chores[cid], t = today();
+    if (!S.kids[kid] || !c || isFun(c) || dk >= key(t) || dk < key(addDays(t, -KM_BACK))) return closeModal();
+    const d = parse(dk); if (isDone(d, kid, cid) || !dayPlan(kid, d).some(g => g.items.some(x => x.type === 'chore' && x.c.id === cid))) return closeModal();
+    let read = null;
+    if (c.readLog) {
+      if (!b.dataset.go) return readForm(d, kid, cid, true);
+      const what = $('#rwhat').value.trim().slice(0, 60), pages = Math.round(Number($('#rpages').value) || 0);
+      if (!what) { $('#rwhat').focus(); return toast('Ghi tên sách, truyện hay báo con đã đọc nhé.'); }
+      if (pages < 1) { $('#rpages').focus(); return toast('Ghi số trang con đã đọc nhé.'); }
+      read = { what, pages: Math.min(pages, 999) };
+    }
+    closeModal(); put('paid', lateId(dk, kid, cid), { xin: 'tick', kid, chore: cid, d: dk, at: new Date().toISOString(), ...(read ? { read } : {}) });
+    return toast(`Đã gửi. Bố duyệt thì “${c.name}” ngày ${dm(d)} mới được tính.`);
+  }
+  if (a === 'late-cancel') { const x = S.paid[id]; if (x?.xin !== 'tick' || !armed(b, 'Bấm lần nữa để huỷ')) return; del('paid', id); return toast('Đã huỷ yêu cầu.'); }
+  if (a === 'late-ok' || a === 'late-no') {
+    const x = lateAsks().find(y => y.id === id); if (!x) return;
+    const { id: _, ...raw } = x, who = kidName(x.kid), c = S.chores[x.chore], d = parse(x.d), again = () => { put('paid', id, raw); toast('Đã hoàn tác, mục này lại chờ duyệt.'); };
+    if (a === 'late-no') { del('paid', id); return toast(`Không duyệt “${c.name}” ngày ${dm(d)} của ${who}.`, again); }
+    // Đóng dấu như bố đóng dấu ở màn Hôm nay cho ngày đó; markChore cũng xoá yêu cầu này.
+    if (x.read) setDone(x.d, x.kid, x.chore + '~r', x.read);
+    markChore(d, x.kid, x.chore, true);
+    return toast(`Đã duyệt: đóng dấu “${c.name}” ngày ${dm(d)} cho ${who}${isWeekly(c) ? '' : ` (+${money(choreVnd(c))})`}.`, () => { markChore(d, x.kid, x.chore, false); again(); });
+  }
   // Việc tự do con báo đã làm: một khoản chờ duyệt trong sổ tài khoản như thành tích (amount 0, ask, pending), có thêm free.
   // Bố duyệt qua form (đổi được tên, số tiền); Không và con huỷ dùng merit-no, merit-cancel.
   if (a === 'job-form') return jobForm(b.dataset.kid);
@@ -912,7 +943,7 @@ document.addEventListener('change', e => {
   if (e.target.name === 'akind') { UI.acctKind = e.target.value; render(); }
   if (e.target.name === 'planw') { UI.planNext = e.target.value === '1'; drawSheet(); }
   if (e.target.id === 'day-pick' && e.target.value) { UI.date = parse(e.target.value); render(); }
-  if (e.target.name === 'kmtab') { UI.kmTab = e.target.value; UI.histAll = false; $('#km').scrollTop = 0; render(); }
+  if (e.target.name === 'kmtab') { UI.kmTab = e.target.value; UI.kmDate = null; UI.histAll = false; $('#km').scrollTop = 0; render(); }
   if (e.target.name === 'truong') { if ($('#km').hidden) UI.truong = e.target.value; else UI.kmTruong = e.target.value; UI.tkbDay = null; render(); }
   if (e.target.id === 'ckind') {
     const kind = e.target.value;

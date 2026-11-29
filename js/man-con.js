@@ -1,11 +1,11 @@
 // Màn của con: máy của con (nhà có mã PIN) và Chế độ cho bé dùng chung màn này, với ba tab Hôm nay, Học tập, Tài khoản.
-import { $, addDays, CHEV, dm, DOWN, durTxt, esc, key, money, norm, nowMin, PLUS, PREV, signed, STAR, today, WD, weekStart } from './chung.js';
-import { againVnd, balance, dayBonusAt, dayBonuses, dayFull, deviceRole, FEE_DAY_MAX, FEE_MIN, FEE_UNIT, isBirthday, isDaily, isDone, isFun, kidsList,
+import { $, addDays, CHEV, dm, DOWN, durTxt, esc, key, money, norm, nowMin, parse, PLUS, PREV, signed, STAR, today, WD, WDS, weekStart } from './chung.js';
+import { againVnd, balance, dayBonusAt, dayBonuses, dayFull, deviceRole, FEE_DAY_MAX, FEE_MIN, FEE_UNIT, isBirthday, isDaily, isDone, isFun, kidSince, kidsList,
   ledgerVnd, mustFor, placeLow, pricesList, priceVnd, S, setRO, shortPlace, slotAt, stayNow, stepMask, stepsShow, streakOf, UI, weekBonusOf, weekStats } from './du-lieu.js';
 import { ava, barCount, loading, moneyChip, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
 import { eventLines, learnPage, openTasks, studyRow, studySoon, taskRow, tasksSoon } from './hoc-tap.js';
 import { choreMeta, dayPlan, markRow, needLine, stepOff, schoolNow, SEC_LABEL, skipNote, slotCount, slotMissed, slotOpenDefault, slotSecs, subHead } from './hom-nay.js';
-import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, goalProgress, goalsCard, histSection, pendingList } from './tai-khoan.js';
+import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, goalProgress, goalsCard, histSection, KM_BACK, lateAsks, lateGain, pendingList } from './tai-khoan.js';
 import { HW_PENALTY, meritList } from './quy-dinh.js';
 
 // ---------- thành tích, tin mới, bảng phạt, tài khoản của con ----------
@@ -62,7 +62,40 @@ function kidBuy(k) {
 }
 // Tab Tài khoản của con: đang có bao nhiêu, mua thời gian (con tự mua), thưởng phạt, mục tiêu tiết kiệm và toàn bộ lịch sử cộng trừ (kể cả các lần bị phạt).
 function kidAcct(k) {
-  return `<div class="day-head"><h1>Tài khoản</h1></div>${acctStats(k)}<div class="slots">${kidBuy(k)}${kidRules()}${meritSection(k)}${goalsCard(k.id)}${histSection(k.id)}</div>`;
+  const back = `<section class="slot">${secHead('📅', 'Xem lại ngày cũ')}${kmStrip(k)}<p class="foot-note" style="margin:6px 6px 0">Bấm vào một ngày để xem con đã làm những việc gì. Việc đã làm mà quên đóng dấu thì xin bố duyệt.</p></section>`;
+  return `<div class="day-head"><h1>Tài khoản</h1></div>${acctStats(k)}<div class="slots">${kidBuy(k)}${kidRules()}${meritSection(k)}${goalsCard(k.id)}${back}${histSection(k.id)}</div>`;
+}
+
+// ---------- xem lại ngày cũ ----------
+// Dải KM_BACK ngày trước và hôm nay trên màn của con (tab Hôm nay, và mục Xem lại ngày cũ ở tab Tài khoản): ✓ đủ việc, ✕ còn thiếu,
+// chấm cam là ngày có việc đang chờ bố duyệt. Bấm một ngày để xem ngày đó ở tab Hôm nay (UI.kmDate).
+function kmStrip(k, sel) {
+  const t = today(), since = kidSince(k.id), lates = lateAsks(k.id);
+  return `<div class="wk km-wk" role="group" aria-label="Xem lại các ngày trước">${Array.from({ length: KM_BACK + 1 }, (_, i) => addDays(t, i - KM_BACK)).map(d => {
+    const l = d < since ? [] : mustFor(k.id, d), n = l.filter(c => isDone(d, k.id, c.id)).length, isT = key(d) === key(t), on = !!sel && key(d) === key(sel);
+    const pct = l.length ? Math.round(n / l.length * 100) : 0, st = !l.length ? 'rest' : n >= l.length ? 'ok' : isT ? 'now' : 'miss', wait = lates.some(x => x.d === key(d));
+    const lbl = { ok: 'đủ việc', miss: 'còn thiếu việc', rest: 'không có việc', now: `xong ${pct}%` }[st] + (wait ? ', có việc chờ bố duyệt' : '');
+    return `<button class="wd ${st} ${isT ? 'today' : ''} ${on ? 'on' : ''}" data-act="km-day" data-d="${key(d)}" aria-label="${isT ? 'Hôm nay' : `${WD[d.getDay()]} ${dm(d)}`}: ${lbl}" ${on ? 'aria-current="date"' : ''}>
+      <span>${isT ? 'Nay' : WDS[d.getDay()]}</span><b class="num">${d.getDate()}</b><i class="wd-s ${wait ? 'wait' : ''}" ${st === 'now' ? `style="--p:${pct}%"` : ''}>${wait ? '●' : { ok: '✓', miss: '✕' }[st] || ''}</i></button>`;
+  }).join('')}</div>`;
+}
+// Một ngày đã qua trên màn của con: các việc của ngày đó theo buổi. Việc đã đóng dấu thì chỉ xem; việc chưa đóng dấu thì bấm để xin bố duyệt
+// (bấm lại để huỷ yêu cầu). Con không bỏ dấu được việc của ngày đã qua.
+function kmPast(k, d) {
+  const t = today(), list = mustFor(k.id, d), n = list.filter(c => isDone(d, k.id, c.id)).length, asks = lateAsks(k.id).filter(x => x.d === key(d));
+  const groups = dayPlan(k.id, d).map(g => ({ ...g, items: g.items.filter(x => x.type === 'chore' && !isFun(x.c)) })).filter(g => g.items.length);
+  const miss = groups.some(g => g.items.some(x => !isDone(d, k.id, x.c.id)));
+  const row = c => {
+    const ico = `<span class="ico">${esc(c.icon || '✅')}</span>`, meta = choreMeta(c, k.id, d, false), ask = asks.find(x => x.chore === c.id);
+    if (isDone(d, k.id, c.id)) return `<div class="big-item done">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">Đã đóng dấu${meta ? ` · ${meta}` : ''}</span></span><span class="stamp on">${STAR}</span></div>`;
+    if (ask) return `<button class="big-item pend" data-act="late-cancel" data-id="${ask.id}">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">⏳ Chờ bố duyệt · ${lateGain(c)} · bấm để huỷ</span></span><span class="stamp">${STAR}</span></button>`;
+    return `<button class="big-item" data-act="late-ask" data-kid="${k.id}" data-chore="${c.id}" data-d="${key(d)}">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">${meta}</span></span><span class="stamp">${STAR}</span></button>`;
+  };
+  return `${kmStrip(k, d)}<div class="day-head"><h1>${WD[d.getDay()]}, ${d.getDate()} tháng ${d.getMonth() + 1}</h1><div class="day-side"><button class="linkbtn" data-act="km-day" data-d="${key(t)}">Về hôm nay</button></div></div>
+  ${list.length ? `<section class="kid-sum km-sum"><div class="kid-sum-row"><b class="kid-sum-t">${n >= list.length ? 'Ngày này con xong hết việc 🎉' : `Ngày này con xong ${n}/${list.length} việc`}</b><span class="lv num ${n >= list.length ? 'full' : ''}">${n}/${list.length}</span></div>${barCount(n, list.length)}</section>` : ''}
+  ${miss ? '<p class="note km-late">Việc con đã làm mà quên đóng dấu thì bấm vào việc đó để xin bố duyệt. Bố duyệt thì việc mới được tính, kèm tiền và thưởng ngày đủ việc.</p>' : ''}
+  <div class="slots">${groups.length ? groups.map(g => `<section class="slot s-${g.extra ? 'them' : g.id || 'any'}"><div class="slot-h"><span class="slot-pill">${g.icon}<span>${g.label}</span></span></div><div class="big-list">${g.items.map(x => row(x.c)).join('')}</div></section>`).join('')
+    : '<div class="card empty"><div class="big">🎈</div><h2>Ngày này con không có việc nhà nào.</h2></div>'}</div>`;
 }
 
 // ---------- màn của con: ba tab ----------
@@ -103,6 +136,9 @@ export function drawKidMode() {
     try { el.innerHTML = `<div class="wrap">${top}${tab === 'learn' ? learnPage([k], false) : kidAcct(k)}</div>`; } finally { setRO(false); [UI.learn, UI.truong] = parent; }
     return;
   }
+  // Đang xem lại một ngày đã qua (bấm vào dải ngày).
+  const pd = UI.kmDate && UI.kmDate < key(t) && UI.kmDate >= key(addDays(t, -KM_BACK)) ? parse(UI.kmDate) : null;
+  if (pd) { el.innerHTML = `<div class="wrap">${top}${kmPast(k, pd)}</div>`; return; }
   const list = mustFor(k.id, t), n = list.filter(c => isDone(t, k.id, c.id)).length, plan = dayPlan(k.id, t), cur = slotAt(nowMin());
   const sc = schoolNow(k, t, true);
   const kst = stayNow(t.getDay());
@@ -146,6 +182,7 @@ export function drawKidMode() {
   el.innerHTML = `<div class="wrap">${top}
   <div class="km-hero" style="--tint:${tintOf(k)}">${ava(k)}<div class="km-hi"><div class="km-date">${WD[t.getDay()]}, ${t.getDate()} tháng ${t.getMonth() + 1}</div><div class="km-bubble">${bubble}</div>
     <div class="km-chips"><span class="km-chip num ${balance(k.id) < 0 ? 'minus' : ''}">💰 ${money(balance(k.id))}</span>${stk ? `<span class="km-chip num">🔥 ${stk} ngày</span>` : ''}${kst ? `<span class="km-chip ${kst.next ? 'moved' : ''}">📍 ${esc(shortPlace(kst.here))}${kst.next ? ` · tối về ${esc(placeLow(kst.next))}` : ''}</span>` : ''}</div></div></div>
+  ${kmStrip(k, t)}
   ${list.length ? `<section class="kid-sum km-sum"><div class="kid-sum-row"><b class="kid-sum-t">${left ? `Hôm nay còn ${left} việc` : 'Xong hết việc hôm nay 🎉'}</b><span class="lv num ${left ? '' : 'full'}">${n}/${list.length}</span></div>
     ${barCount(n, list.length)}${weekLine}</section>` : ''}
   ${kmNews(k, t)}${skipNote(k, t)}

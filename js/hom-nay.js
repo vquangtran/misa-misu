@@ -1,7 +1,7 @@
 // Màn Hôm nay: các buổi trong ngày của từng con, đóng dấu việc, thêm việc nhanh, xem cả tuần, in kế hoạch tuần.
 import { $, addDays, CHEV, confetti, DAILY, dateTxt, daysLabel, daysTo, dm, dmy, DOTS, DOWN, esc, hm, key, money, NEXT, nowMin, parse, PLUS, PREV,
   printHtml, STAR, toast, today, toMin, WD, WDN, WDS, weekStart } from './chung.js';
-import { ageOf, choresFor, choresList, choreSlot, choresOff, choreVnd, claimers, claimVal, clearMemo, dayBonusAt, dayBonusIn, dayBonusOf, deviceRole,
+import { ageOf, choresFor, del, choresList, choreSlot, choresOff, choreVnd, claimers, claimVal, clearMemo, dayBonusAt, dayBonusIn, dayBonusOf, deviceRole,
   doneVal, doneVnd, earned, eventTitle, isBirthday, isDaily, isDone, isExtra, isFun, isMust, isWeekly, kidName, kidSince, kidsList, lastReadLog,
   lessonsAt, lessonsOffOn, lessonsOn, mustFor, nextSchool, offWhy, onDay, perWeekOf, placeLow, placeName, prepBreak, prepFor, readLogOf, reqIn, RO, S,
   schoolOn, setDone, skipEntry, skipOn, slotAt, SLOTS, stayInfo, stayLine, stepMask, stepsAll, stepsOf, stepsShow, streakOf, takenBy, tkbOf, todayKid,
@@ -10,7 +10,7 @@ import { ava, barCount, kidTabs, lessonIcon, mini, moneyChip, moreBtn, noKids, p
 import { frow, menuRow, menuSheet, openModal, pillNum } from './form.js';
 import { dayAgenda, eventLines, placeTxt, studyOn, studyRow, studySoon, taskRow, tasksList, tasksSoon } from './hoc-tap.js';
 import { classesOf, classTitle, CLS, feeOf, paidOf, sessList, soFees, soMissing, soOf, soStats } from './so-hoc.js';
-import { coins, coinUnit, goalProgress, pendingCard } from './tai-khoan.js';
+import { coins, coinUnit, goalProgress, lateId, pendingCard } from './tai-khoan.js';
 import { SAMPLE_CHORES } from './quy-dinh.js';
 import { kidForm } from './gia-dinh.js';
 
@@ -422,18 +422,21 @@ export function markChore(d, kid, cid, on) {
     setDone(key(d), x, cid, on ? (ch.claim ? claimVal(ch, doers.length) : doneVal(ch)) : 0);
     if ((ch.steps || []).length) setDone(key(d), x, cid + '~s', on ? stepsAll(stepsOf(ch, x, d)) : 0);
     if (!on && readLogOf(d, x, cid)) setDone(key(d), x, cid + '~r', 0);
+    // Con đã xin đóng dấu việc này cho ngày d (ngày cũ, chờ bố duyệt): đóng dấu rồi thì bỏ yêu cầu, để sau này bỏ dấu thì yêu cầu không hiện lại.
+    if (on && S.paid?.[lateId(key(d), x, cid)]) del('paid', lateId(key(d), x, cid));
   }
   if (msg) toast(msg);
 }
 // Việc đọc sách (readLog): bấm xong thì hỏi đã đọc gì, bao nhiêu trang; bấm Xong (read-save ở thao-tac.js) mới đánh dấu việc.
 // Tên sách điền sẵn theo lần ghi trước, vì con hay đọc tiếp một cuốn.
-export function readForm(d, kid, cid) {
+// late: con xin đóng dấu ngày cũ, ghi đã đọc gì rồi gửi bố duyệt (late-ask).
+export function readForm(d, kid, cid, late) {
   const ch = S.chores[cid]; if (!ch) return;
   const last = lastReadLog(kid, cid), con = UI.km?.on || deviceRole() !== 'parent' ? 'Con' : esc(kidName(kid));
-  openModal(`<h2>${esc(ch.icon || '📚')} ${esc(ch.name)}</h2><p class="muted small lead">${con} đọc gì, bao nhiêu trang? Ghi xong bấm Xong thì việc mới được tính.</p>
+  openModal(`<h2>${esc(ch.icon || '📚')} ${esc(ch.name)}</h2><p class="muted small lead">${late ? `Ngày ${dm(d)} con đọc gì, bao nhiêu trang? Ghi xong thì gửi bố duyệt.` : `${con} đọc gì, bao nhiêu trang? Ghi xong bấm Xong thì việc mới được tính.`}</p>
   <div class="fg">${frow('Đọc gì', `<input id="rwhat" class="input" maxlength="60" value="${esc(last?.what || '')}" placeholder="Ví dụ: Dế Mèn phiêu lưu ký, báo Nhi Đồng" autocomplete="off">`, { id: 'rwhat', cls: 'col', sub: 'Tên sách, truyện hay báo' })}
     ${frow('Bao nhiêu trang', pillNum('rpages', '', { step: 1, unit: 'trang', attr: 'min="1" max="999" step="1"', ph: '0' }), { id: 'rpages' })}</div>
-  <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="read-save" data-kid="${esc(kid)}" data-chore="${esc(cid)}" data-d="${key(d)}">Xong</button></div>`);
+  <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="${late ? 'late-ask' : 'read-save'}" data-kid="${esc(kid)}" data-chore="${esc(cid)}" data-d="${key(d)}" ${late ? 'data-go="1"' : ''}>${late ? 'Gửi bố duyệt' : 'Xong'}</button></div>`);
 }
 // Màn chúc mừng khi con làm xong hết việc phải làm hôm nay.
 function celebrate(kidId, got) {

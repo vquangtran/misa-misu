@@ -30,6 +30,7 @@
 //   Cài đặt `caidat` có thêm so: 1 = đã tạo sẵn sổ học cho các cô của nhà; book: 1 = đã đổi tên sổ Tiếng Việt của Su; dur: 1 = đã ghi thời lượng theo thứ cho sổ đó.
 //   Việc thích làm con xin thêm, xin sửa (chờ bố duyệt) cũng nằm trong nhóm `paid`, id "xin-<mã>": { xin: 'fun', kid, chore (mã việc xin sửa; không có = xin thêm), name, icon, minutes, slot, days, at }.
 //   Việc làm thêm con xin thêm (chờ bố duyệt) cũng vậy: { xin: 'extra', kid, name, icon, money (đồng mỗi lần con muốn được), days, at }; duyệt xong thành chores kind 'extra' của riêng con đó.
+//   Việc ngày cũ con quên đóng dấu, xin bố duyệt: id "xin-t-<ngày>-<mã con>-<mã việc>", { xin: 'tick', kid, chore, d: "YYYY-MM-DD", at, read: { what, pages } }; duyệt xong là đóng dấu việc đó cho ngày d.
 //   Nội dung sổ (buổi học, bài cô giao, file đính kèm) nằm ở một nhánh riêng cho từng lớp, xem classStore ở cuối file.
 
 export const COLS = ['kids', 'chores', 'rewards', 'done', 'ledger', 'paid', 'timetables', 'lessons', 'stays', 'events', 'tasks', 'goals'];

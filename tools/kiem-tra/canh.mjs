@@ -705,6 +705,42 @@ export const CANH = [
     },
   },
 
+  // Con xem lại ngày cũ trên máy của con (dải 7 ngày ở tab Hôm nay và ở tab Tài khoản), xin đóng dấu việc quên đóng dấu, huỷ một yêu cầu;
+  // việc ghi đã đọc gì thì hỏi trước. Máy của con không tự duyệt được. Bố mở khoá: duyệt một việc, không duyệt một việc, tự đóng dấu một việc đang chờ.
+  {
+    ten: 'ngay-cu',
+    sua: (ls, { pinHash, PIN }) => { const d = data(ls); d.paid.caidat = { ...d.paid.caidat, pin: pinHash(PIN) }; const su = d.done['2026-11-22']['k-su']; delete su['mau-doc-sach-30-phut']; delete su['mau-doc-sach-30-phut~r']; ls[MAIN] = JSON.stringify(d); ls['be-cham-ngoan-role'] = JSON.stringify({ local: 'k-su' }); return ls; },
+    async chay(c) {
+      await c.go('/');
+      await c.click('#km ' + act('km-day', { d: '2026-11-22' }));
+      await c.click('#km ' + act('late-ask'), { nth: 0 });
+      await c.click('#km ' + act('late-ask'), { nth: 0 });
+      await c.click('#km ' + act('late-ask'), { nth: 0 });
+      await c.click('#km ' + act('late-ask', { chore: 'mau-doc-sach-30-phut' }), { label: 'Đọc sách: hỏi đã đọc gì' });
+      await c.fill({ '#rwhat': 'Truyện cổ tích', '#rpages': '15' });
+      await c.click('#modal ' + act('late-ask'), { label: 'gửi bố duyệt kèm đã đọc gì' });
+      await c.click('#km ' + act('late-cancel'), { nth: 2 });
+      await c.click('#km ' + act('late-cancel'), { nth: 2, label: 'bấm lần nữa để huỷ' });
+      await c.click('#km ' + act('km-day', { d: '2026-11-20' }));
+      await c.click('#km ' + act('late-ask'), { nth: 0 });
+      await c.check('#km input[name="kmtab"][value="acct"]');
+      await c.click('#km ' + act('km-day', { d: '2026-11-21' }), { label: 'bấm ngày ở tab Tài khoản: sang tab Hôm nay' });
+      await c.click('#km ' + act('km-day', { d: '2026-11-23' }), { label: 'Về hôm nay' });
+      await c.eval(() => { const id = Object.keys(JSON.parse(localStorage.getItem('be-cham-ngoan-v1')).paid).find(x => x.startsWith('xin-t-')); const b = document.createElement('button'); b.dataset.act = 'late-ok'; b.dataset.id = id; document.body.appendChild(b); b.click(); b.remove(); });
+      await c.snap('thử bấm Duyệt trên máy của con');
+      await c.click('#km ' + act('role-parent'));
+      await c.fill({ '#pin': '1234' });
+      await c.click('#modal ' + act('pin-ok'));
+      await c.click(act('late-ok'), { nth: 0 });
+      await c.click(act('late-no'), { nth: 0 });
+      await c.click(act('day', { n: '-7' }));
+      await c.click(act('day-set', { d: '2026-11-22' }));
+      await c.click('#app ' + act('tick', { kid: 'k-su', chore: 'mau-sap-xep-giay-dep' }), { label: 'bố tự đóng dấu một việc đang chờ duyệt: bỏ yêu cầu' });
+      await c.click('#app ' + act('tick', { kid: 'k-su', chore: 'mau-sap-xep-giay-dep' }), { label: 'bỏ dấu: yêu cầu không hiện lại' });
+      await c.click(act('late-ok'), { nth: 0, label: 'duyệt Đọc sách: ghi luôn đã đọc gì' });
+    },
+  },
+
   // Nhà có mã PIN mà máy này chưa chọn là của ai: hỏi một lần, chọn Sa.
   {
     ten: 'may-chua-chon',

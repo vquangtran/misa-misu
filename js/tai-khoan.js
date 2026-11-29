@@ -1,7 +1,7 @@
 // Màn Tài khoản: số dư, ghi cho con (phạt, thưởng thêm, chi tiêu), chờ duyệt thành tích, việc thích làm và việc làm thêm con xin, lịch sử, mục tiêu tiết kiệm.
 import { $, addDays, CHEV, DAILY, daysLabel, dm, durTxt, esc, key, money, norm, nowMin, pad, parse, PLUS, signed, toast, today, WDN, weekStart } from './chung.js';
 import { againVnd, balance, choresList, choreSlot, choreVnd, dayBonuses, dayBonusIn, dayBonusOf, doneVnd, earned, FEE_DAY_MAX, FEE_MIN, feeMinsOn,
-  isDaily, isExtra, isFun, kidName, kidsList, ledgerVnd, memoize, penaltyTimes, penaltyVnd, priceKind, pricesList, priceVnd, readLogOf, RO, S, slotAt,
+  isDaily, isDone, isExtra, isFun, isWeekly, kidName, kidsList, ledgerVnd, memoize, penaltyTimes, penaltyVnd, priceKind, pricesList, priceVnd, readLogOf, RO, S, slotAt,
   slotName, SLOTS, streakOf, todayKid, UI, weekBonuses, weekBonusOf, weekStats } from './du-lieu.js';
 import { addBtn, bar, barCount, blankAdd, kidTabs, mini, moreBtn, noKids, pillBar, plusBtn, secHead, secIsOpen } from './giao-dien.js';
 import { DAY_SETS, formFoot, frow, kidRow, openModal, pillNum, pillSel, titleCard } from './form.js';
@@ -23,6 +23,16 @@ export const extraVnd = v => Math.max(0, Math.min(EXTRA_MAX, Math.round(Number(v
 const extraLine = x => `<b class="num plus">+${money(extraVnd(x.money))}</b> mỗi lần · ${esc(daysLabel(x.days))}`;
 // Những lần con báo đã làm một việc tự do, đang chờ bố duyệt.
 export const jobList = kidId => pendingList(kidId).filter(l => l.free);
+// Con xin đóng dấu việc của một ngày đã qua (quên đóng dấu hôm đó). Nằm trong nhóm `paid`, id "xin-t-<ngày>-<mã con>-<mã việc>":
+//   { xin: 'tick', kid, chore, d: "YYYY-MM-DD", at, read: { what, pages } (việc ghi đã đọc gì) }.
+// Chưa duyệt thì việc chưa được tính. Bố duyệt thì đóng dấu việc đó cho ngày d như bố đóng dấu ở màn Hôm nay (tiền, thưởng ngày đủ việc tự tính lại).
+// Con xem lại và xin được KM_BACK ngày trước; việc đã được đóng dấu (bố tự đóng dấu) thì yêu cầu không còn hiện.
+export const KM_BACK = 6;
+export const lateId = (dk, kid, cid) => `xin-t-${dk}-${kid}-${cid}`;
+export const lateAsks = kidId => Object.entries(S.paid || {}).filter(([id, x]) => id.startsWith('xin-') && x && x.xin === 'tick' && S.kids[x.kid] && S.chores[x.chore] && (!kidId || x.kid === kidId)
+  && /^\d{4}-\d{2}-\d{2}$/.test(x.d || '') && !isDone(parse(x.d), x.kid, x.chore)).map(([id, x]) => ({ id, ...x })).sort((a, b) => String(a.d).localeCompare(String(b.d)) || String(a.at).localeCompare(String(b.at)));
+// Tiền của việc nếu được đóng dấu: "+5.000đ", hoặc "việc phải làm" (không cộng tiền từng lần).
+export const lateGain = c => isWeekly(c) ? 'việc phải làm' : `<b class="num plus">+${money(choreVnd(c))}</b>`;
 export const funOf = kidId => choresList().filter(c => isFun(c) && (c.kids || []).includes(kidId));
 // Một dòng tả việc thích làm: số phút, buổi, ngày.
 const funLine = x => [Number(x.minutes) ? `${Number(x.minutes)} phút` : '', slotName(choreSlot(x)).toLowerCase(), daysLabel(x.days)].filter(Boolean).join(' · ');
@@ -183,11 +193,16 @@ function buyCard(kidId) {
 }
 
 // Thành tích con báo, chờ bố duyệt. Chưa duyệt thì chưa tính vào số dư.
-// withFun: kèm việc thích làm con xin thêm, xin sửa và việc làm thêm con xin thêm (màn Hôm nay); màn Tài khoản chỉ có thành tích chờ cộng tiền.
+// withFun: kèm việc thích làm con xin thêm, xin sửa, việc làm thêm con xin thêm và việc ngày cũ con xin đóng dấu (màn Hôm nay); màn Tài khoản chỉ có thành tích chờ cộng tiền.
 // Đứng trước là thẻ Hãy thêm thời gian (buyCard): những lần con tự mua thời gian mà bố mẹ chưa bấm Đã thêm.
 export function pendingCard(kidId, withFun) {
-  const list = pendingList(kidId), asks = withFun ? funAsks(kidId) : [], ex = withFun ? extraAsks(kidId) : []; if (!list.length && !asks.length && !ex.length) return buyCard(kidId);
-  return buyCard(kidId) + `<section class="slot tn3">${secHead(list.some(l => !l.free) ? '🏅' : list.length || ex.length ? '💪' : '🎈', 'Chờ bố duyệt', { cnt: list.length + asks.length + ex.length })}<div class="slot-list list">${list.map(l => {
+  const list = pendingList(kidId), asks = withFun ? funAsks(kidId) : [], ex = withFun ? extraAsks(kidId) : [], lates = withFun ? lateAsks(kidId) : [];
+  if (!list.length && !asks.length && !ex.length && !lates.length) return buyCard(kidId);
+  return buyCard(kidId) + `<section class="slot tn3">${secHead(list.some(l => !l.free) ? '🏅' : list.length || ex.length ? '💪' : lates.length ? '⭐' : '🎈', 'Chờ bố duyệt', { cnt: list.length + asks.length + ex.length + lates.length })}<div class="slot-list list">${lates.map(x => {
+    const c = S.chores[x.chore], d = parse(x.d), r = x.read ? ` · đã đọc ${esc(x.read.what)}${Number(x.read.pages) ? `, ${Number(x.read.pages)} trang` : ''}` : '';
+    return `<div class="item pend"><span class="ico">${esc(c.icon || '✅')}</span><div class="txt"><div class="t">${esc(c.name)}</div><div class="s">${esc(kidName(x.kid))} quên đóng dấu ${WDN(d.getDay())} ${dm(d)} · ${lateGain(c)}${r}</div></div>
+      <div class="acts"><button class="linkbtn undo" data-act="late-no" data-id="${x.id}">Không</button><button class="btn primary sm" data-act="late-ok" data-id="${x.id}">Duyệt</button></div></div>`;
+  }).join('')}${list.map(l => {
     const dt = new Date(l.at);
     return `<div class="item pend"><span class="ico">${esc(l.icon || (l.free ? '💪' : '🏅'))}</span><div class="txt"><div class="t">${esc(l.note || 'Thành tích')}</div><div class="s">${esc(kidName(l.kid))} báo ${l.free ? 'đã làm ' : ''}${WDN(dt.getDay())} ${dm(dt)} · <b class="num plus">+${money(l.ask)}</b></div></div>
       <div class="acts"><button class="linkbtn undo" data-act="merit-no" data-id="${l.id}">Không</button><button class="btn primary sm" data-act="${l.free ? 'job-review' : 'merit-ok'}" data-id="${l.id}">Duyệt</button></div></div>`;

@@ -17,7 +17,7 @@ const STAR_VND = 5000;
 
 // ---------- trạng thái ----------
 export let S = Object.fromEntries(COLS.map(c => [c, {}]));
-export const UI = { view: 'hom-nay', date: today(), acctKid: null, acctKind: 'penalty', histAll: false, slotOpen: {}, learn: 'tren-lop', truong: 'bai', todayMode: 'day', todayKid: null, secOpen: {}, gridWs: null, planNext: false, tkbKid: null, tkbDay: null, km: { on: false, kid: null }, sheet: false };
+export const UI = { view: 'hom-nay', date: today(), acctKid: null, acctKind: 'penalty', histAll: false, slotOpen: {}, learn: 'tren-lop', truong: 'bai', todayMode: 'day', todayKid: null, secOpen: {}, gridWs: null, planNext: false, tkbKid: null, tkbDay: null, km: { on: false, kid: null }, kmDate: null, sheet: false };
 export let store = null, loaded = false, stale = false, family = null;
 // Module khác không gán lại được biến của module này: đổi S, store, loaded, stale, family (mã gia đình), RO bằng các hàm dưới đây.
 export const setData = v => { S = v; }, setStore = v => { store = v; }, setLoaded = v => { loaded = v; }, setStale = v => { stale = v; }, setFamilyCode = v => { family = v; };
