@@ -91,7 +91,7 @@ Lớp dưới không import lớp trên: `chung`, `nha-minh` ← `du-lieu` ← `
 
 ## Ý tưởng chưa làm
 
-`docs/y-tuong/`: tính năng đã nghĩ kỹ nhưng chưa đưa vào app (để dành cho app mới), mỗi tính năng một thư mục có mô tả và ảnh chụp. App hiện tại không dùng gì trong đó. Hiện có: Bản tin sáng cho bố mẹ và cho con (`docs/y-tuong/ban-tin/`; bản chạy được ở nhánh `claude/dazzling-einstein-ekzeos`).
+`docs/y-tuong/`: tính năng đã nghĩ kỹ nhưng chưa đưa vào app (để dành cho app mới), mỗi tính năng một thư mục có mô tả và ảnh chụp. App hiện tại không dùng gì trong đó. Hiện có: Bản tin sáng cho bố mẹ và cho con (`docs/y-tuong/ban-tin/`; bản chạy được ở nhánh `claude/dazzling-einstein-ekzeos`); Thử thách đọc sách (`docs/y-tuong/thu-thach-doc-sach/`, có danh sách sách lớp 4–9 ở `sach.json`).
 
 ## Kiểm tra
 
