@@ -58,6 +58,45 @@ export const CANH = [
     },
   },
 
+  // Bản tin của con (viewKidTin trong ban-tin.js): máy của con mở app lần đầu trong ngày, trước 12:00, thì tự mở. Bấm nút nào trong bản tin
+  // cũng đóng bản tin rồi sang đúng chỗ; hôm đó không tự mở lại. Mở lại bằng nút Bản tin ở đầu tab Hôm nay của con.
+  // Hôm qua Su làm thêm Hút bụi, được bố duyệt thành tích, để có Tin vui.
+  {
+    ten: 'ban-tin-con',
+    gio: '2026-11-24T07:15:00+07:00',
+    sua: (ls, { pinHash, PIN }) => { const d = data(ls); d.paid.caidat = { ...d.paid.caidat, pin: pinHash(PIN) };
+      ((d.done['2026-11-23'] ||= {})['k-su'] ||= {})['mau-hut-bui'] = 10000;
+      d.ledger['l-ok'] = { kid: 'k-su', kind: 'bonus', note: 'Được cô khen', icon: '👏', amount: 5000, at: '2026-11-23T12:00:00.000Z', okAt: '2026-11-23T13:00:00.000Z' };
+      ls[MAIN] = JSON.stringify(d); ls['be-cham-ngoan-role'] = JSON.stringify({ local: 'k-su' }); return ls; },
+    async chay(c) {
+      await c.go('/', 'máy của Su mở app buổi sáng: tự mở bản tin của con');
+      await c.click('.km-tin ' + act('km-day'), { label: 'bấm Hôm qua: xem lại ngày hôm qua' });
+      await c.reload('tải lại: hôm nay đã xem bản tin, không tự mở nữa');
+      await c.click('#km ' + act('km-tin'));
+      await c.click('.km-tin ' + act('km-acct'), { label: 'bấm Tiền của con: sang tab Tài khoản' });
+      await c.check('#km input[name="kmtab"][value="today"]');
+      await c.click('#km ' + act('km-tin'));
+      await c.click('.km-tin ' + act('tkb-go', { tab: 'thi' }), { label: 'bấm lịch thi: sang tab Học tập › Thi' });
+      await c.check('#km input[name="kmtab"][value="today"]');
+      await c.click('#km ' + act('km-tin'));
+      await c.click('.km-tin .tin-go', { label: 'Bắt đầu ngày mới' });
+    },
+  },
+  // Chế độ cho bé trên máy bố mẹ: bản tin của con không tự mở (máy bố mẹ đã có bản tin sáng của bố mẹ), con bấm nút Bản tin để xem.
+  {
+    ten: 'ban-tin-be',
+    gio: '2026-11-24T07:15:00+07:00',
+    async chay(c) {
+      await c.go('/', 'máy bố mẹ buổi sáng: bản tin sáng của bố mẹ');
+      await c.click(act('today-mode', { v: 'day' }), { nth: 0 });
+      await c.click(act('today-menu'));
+      await c.click('#modal ' + act('km-open'));
+      await c.click(act('km-kid', { kid: 'k-sa' }));
+      await c.click('#km ' + act('km-tin'), { label: 'Sa bấm Bản tin' });
+      await c.click('.km-tin ' + act('km-tin-close'), { label: 'quay lại Hôm nay' });
+    },
+  },
+
   // Màn Hôm nay của bố mẹ: chọn con, các buổi, menu ⋯, thêm nhanh, đóng dấu, mục con, form việc, duyệt, cả tuần.
   {
     ten: 'hom-nay',

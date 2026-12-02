@@ -1173,3 +1173,15 @@ textarea.input.ft-input.ft-long{resize:none;overflow:hidden;min-height:0;margin:
 .tin-praise-h{font-family:var(--display);font-size:17px;font-weight:700}
 .tin-praise p{margin:0;font-size:15px}
 .btn.tin-go{align-self:stretch}
+/* Bản tin của con (viewKidTin): cùng kiểu chữ to của màn con. */
+.tin-fire{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:var(--star-soft)}
+.tin-fire>b{flex:none;font-family:var(--display);font-size:30px;font-weight:700;line-height:1;color:var(--star-ink);white-space:nowrap}
+.tin-fire>span{font-size:15px;line-height:1.4}
+.tin-fire>span>b{font-family:var(--display);font-size:18px}
+.big-item.tin-money-k{flex-direction:column;align-items:stretch;gap:12px}
+.tin-goal-k{display:flex;flex-direction:column;gap:6px}
+.tin-goal-k .t{font-size:16px;font-weight:500}
+.tin-goal-k .s{font-size:13px;color:var(--muted)}
+.big-item .s .bar{margin-top:6px}
+.km-chip.tin-open{border:0;color:var(--accent);cursor:pointer}
+.km-tin .btn.tin-go{margin-top:6px;min-height:54px}
