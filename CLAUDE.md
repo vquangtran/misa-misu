@@ -89,6 +89,10 @@ Lớp dưới không import lớp trên: `chung`, `nha-minh` ← `du-lieu` ← `
 - Đặt tên lớp CSS mới thì tìm trước trong `styles.css` cho khỏi trùng: ví dụ `.today` đã là ô hôm nay của dải 7 ngày và thanh chọn thứ.
 - Chữ trên giao diện: tiếng Việt có dấu, câu ngắn, gọi đúng tên ở bảng trên. Đổi tính năng thì sửa luôn README.md và, nếu đổi chỗ hay đổi tên, sửa file này.
 
+## Ý tưởng chưa làm
+
+`docs/y-tuong/`: tính năng đã nghĩ kỹ nhưng chưa đưa vào app (để dành cho app mới), mỗi tính năng một thư mục có mô tả và ảnh chụp. App hiện tại không dùng gì trong đó. Hiện có: Bản tin sáng cho bố mẹ và cho con (`docs/y-tuong/ban-tin/`; bản chạy được ở nhánh `claude/dazzling-einstein-ekzeos`).
+
 ## Kiểm tra
 
 `tools/kiem-tra/` mở app trong Chromium (Playwright có sẵn) với dữ liệu thử Su, Sa, đi qua mọi màn ở khổ 390×844 và 1280×860, ghi innerHTML của `#app`, `#km`, `#modal` và localStorage sau từng bước, rồi so hai lần chạy. Nó tự chặn `js/config.js` (trả về `null`) và mọi request ra ngoài, cố định giờ, múi giờ và số ngẫu nhiên. Các cảnh `firebase-…` chạy đường Firebase của app với Firestore giả trong trang (`firebase-gia.mjs`), không gửi gì ra ngoài. Trước khi sửa, chạy để làm mốc; sửa xong chạy lại và so:
