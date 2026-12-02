@@ -26,6 +26,38 @@ export const CANH = [
     },
   },
 
+  // Bản tin sáng (ban-tin.js): máy bố mẹ mở app lần đầu trong ngày, trước 12:00, thì tự mở bản tin. Bấm một dòng thì sang đúng chỗ
+  // và hôm đó không tự mở lại; xem lại ở menu ⋯ của Hôm nay. Hôm qua Su đọc sách và làm thêm Hút bụi, để có Một lời khen sáng nay.
+  {
+    ten: 'ban-tin',
+    gio: '2026-11-24T07:15:00+07:00',
+    sua: sua(d => { const y = d.done['2026-11-23'] ||= {}, su = y['k-su'] ||= {};
+      su['mau-doc-sach-30-phut'] = 10000; su['mau-doc-sach-30-phut~r'] = { what: 'Dế Mèn phiêu lưu ký', pages: 32 }; su['mau-hut-bui'] = 10000; }),
+    async chay(c) {
+      await c.go('/', 'mở app buổi sáng: tự mở bản tin');
+      await c.click(act('tin-kid'), { nth: 0, label: 'bấm việc chờ duyệt đầu tiên: sang Hôm nay của con đó' });
+      await c.reload('tải lại: hôm nay đã xem bản tin, không tự mở nữa');
+      await c.click(act('today-menu'));
+      await c.click('#modal ' + act('today-mode', { v: 'tin' }));
+      await c.click('.tin-kid' + act('tin-kid', { kid: 'k-sa' }));
+      await c.click(act('today-menu'));
+      await c.click('#modal ' + act('today-mode', { v: 'tin' }));
+      await c.click(act('acct-go'), { nth: 0, label: 'bấm mục tiêu tiết kiệm: sang Tài khoản' });
+      await c.hash('#hom-nay');
+      await c.click(act('today-menu'));
+      await c.click('#modal ' + act('today-mode', { v: 'tin' }));
+      await c.click('.tin-part ' + act('tkb-go', { tab: 'thi' }), { label: 'bấm lịch thi: sang tab Thi' });
+      await c.hash('#hom-nay');
+      await c.click(act('today-menu'));
+      await c.click('#modal ' + act('today-mode', { v: 'tin' }));
+      await c.click('.tin-part ' + act('cls-open'), { nth: 0, label: 'bấm sổ học: mở trang sổ' });
+      await c.click(act('so-back'));
+      await c.click(act('today-menu'));
+      await c.click('#modal ' + act('today-mode', { v: 'tin' }));
+      await c.click('.tin-go', { label: 'Xem hôm nay' });
+    },
+  },
+
   // Màn Hôm nay của bố mẹ: chọn con, các buổi, menu ⋯, thêm nhanh, đóng dấu, mục con, form việc, duyệt, cả tuần.
   {
     ten: 'hom-nay',

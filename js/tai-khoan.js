@@ -361,7 +361,7 @@ function weeklyRate(kidId) {
     return Math.round(s / n);
   });
 }
-function earnPlan(kidId, need) {
+export function earnPlan(kidId, need) {
   if (need <= 0) return 'Đủ tiền rồi! 🎉';
   const rate = weeklyRate(kidId), parts = [];
   if (rate > 0) { const w = Math.ceil(need / rate); parts.push(`khoảng ${w} tuần nữa nếu mỗi tuần kiếm ${money(rate)} như gần đây`); }

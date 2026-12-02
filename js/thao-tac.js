@@ -21,6 +21,7 @@ import { addSamples, CHORE_KIND_SUB, CHORE_KINDS, choreForm, guessIcon, kindHelp
   printCoupons, printPrices, TABLE_VER, tableUpdate, tableUpdateForm, tableUpdateRun, weeklyCandidates } from './quy-dinh.js';
 import { decryptSeed, exportBackup, hashPin, importBackup, importData, kidForm, kidLink, photoEdit, photoLoad, photoRender, pinForm, roleKidForm,
   seedForm, setPhotoEdit, setSeedChecked, setSeedMem, stayForm } from './gia-dinh.js';
+import { tinSeen } from './ban-tin.js';
 
 // ---------- nút + của các màn ----------
 // Nút + ở góc phải của mỗi màn: thêm thứ thuộc về màn đó. Chỉ có một thứ thì mở thẳng form, nhiều thứ thì hỏi.
@@ -559,7 +560,10 @@ document.addEventListener('click', e => {
   if (a === 'price-menu') return menuSheet('Quy định', [menuRow('data-act="prices-print"', '🖨️', 'In bảng giá', 'Một tờ để dán tủ lạnh'), menuRow('data-act="coupons-print"', '🎟️', 'In phiếu thưởng', 'Tờ phiếu cắt rời', !pricesList('gift').length),
     menuRow('data-act="sheet-open"', '🗓️', 'In kế hoạch tuần', 'Mỗi con một trang A4 dán bàn học', !kidsList().length)]);
   if (a === 'today-menu') return todayMenu();
-  if (a === 'today-mode') { closeModal(); UI.todayMode = b.dataset.v === 'week' ? 'week' : 'day'; render(); return window.scrollTo(0, 0); }
+  // Bản tin sáng (ban-tin.js) là một cách xem của màn Hôm nay như Xem cả tuần. Rời bản tin thì hôm nay không tự mở lại nữa.
+  if (a === 'today-mode') { closeModal(); if (UI.todayMode === 'tin') tinSeen(); UI.todayMode = ['week', 'tin'].includes(b.dataset.v) ? b.dataset.v : 'day'; render(); return window.scrollTo(0, 0); }
+  // Bấm một con hay một việc chờ duyệt trong bản tin: sang màn Hôm nay của con đó.
+  if (a === 'tin-kid') { tinSeen(); UI.todayMode = 'day'; UI.date = today(); UI.todayKid = UI.acctKid = b.dataset.kid; try { localStorage.setItem(TODAY_KID, UI.todayKid); } catch (err) {} render(); return window.scrollTo(0, 0); }
   if (a === 'slot-toggle') { UI.slotOpen[b.dataset.slot] = b.getAttribute('aria-expanded') !== 'true'; return render(); }
   if (a === 'quick-add') return quickAdd(b.dataset.slot);
   if (a === 'qa-cycle') {
