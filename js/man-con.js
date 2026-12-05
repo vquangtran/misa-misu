@@ -5,7 +5,7 @@ import { againVnd, balance, dayBonusAt, dayBonuses, dayFull, deviceRole, FEE_DAY
 import { ava, barCount, loading, moneyChip, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
 import { eventLines, learnPage, openTasks, studyRow, studySoon, taskRow, tasksSoon } from './hoc-tap.js';
 import { choreMeta, dayPlan, markRow, needLine, stepOff, schoolNow, SEC_LABEL, skipNote, slotCount, slotMissed, slotOpenDefault, slotSecs, subHead } from './hom-nay.js';
-import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, goalProgress, goalsCard, histSection, KM_BACK, lateAsks, lateGain, pendingList } from './tai-khoan.js';
+import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, goalProgress, goalsCard, histSection, KM_BACK, lateAsks, lateGain, moneyNote, pendingList } from './tai-khoan.js';
 import { HW_PENALTY, meritList } from './quy-dinh.js';
 
 // ---------- thành tích, tin mới, bảng phạt, tài khoản của con ----------
@@ -63,7 +63,7 @@ function kidBuy(k) {
 // Tab Tài khoản của con: đang có bao nhiêu, mua thời gian (con tự mua), thưởng phạt, mục tiêu tiết kiệm và toàn bộ lịch sử cộng trừ (kể cả các lần bị phạt).
 function kidAcct(k) {
   const back = `<section class="slot">${secHead('📅', 'Xem lại ngày cũ')}${kmStrip(k)}<p class="foot-note" style="margin:6px 6px 0">Bấm vào một ngày để xem con đã làm những việc gì. Việc đã làm mà quên đóng dấu thì xin bố duyệt.</p></section>`;
-  return `<div class="day-head"><h1>Tài khoản</h1></div>${acctStats(k)}<div class="slots">${kidBuy(k)}${kidRules()}${meritSection(k)}${goalsCard(k.id)}${back}${histSection(k.id)}</div>`;
+  return `<div class="day-head"><h1>Tài khoản</h1></div>${acctStats(k)}<div class="slots">${kidBuy(k)}${kidRules()}${meritSection(k)}${goalsCard(k.id)}${back}${histSection(k.id)}${moneyNote()}</div>`;
 }
 
 // ---------- xem lại ngày cũ ----------

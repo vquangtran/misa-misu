@@ -127,8 +127,13 @@ export function viewAccount() {
   }
   h += `</div></section>`;
 
-  return h + goalsCard(ak) + histSection(ak) + `</div>`;
+  return h + goalsCard(ak) + histSection(ak) + moneyNote() + `</div>`;
 }
+// Tiền trong tài khoản là tiền thật của con: bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số đang có, con được tiêu.
+// App chỉ ghi sổ: không giữ tiền, không nạp, không chuyển tiền, không kết nối ngân hàng. Ghi chú này ở cuối tab Tài khoản của bố mẹ và của con.
+export const moneyNote = () => `<p class="foot-note" style="margin:0 6px">${RO
+  ? 'Đây là tiền thật của con. Bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số con đang có, con được tiêu. App chỉ ghi sổ, không giữ tiền.'
+  : 'Tiền trong tài khoản là tiền thật của con: bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số đang có, con được tiêu. App chỉ ghi sổ, không giữ tiền, không chuyển tiền, không kết nối ngân hàng. Số dư lệch với tài khoản ngân hàng của con thì dùng Khớp số dư ở nút ⋯.'}</p>`;
 // Lịch sử tài khoản của một con. Chỉ xem (máy của con) thì không có nút Huỷ.
 export function histSection(kidId) {
   const rows = statement(kidId), shown = rows.slice(0, UI.histAll ? 300 : 30);
