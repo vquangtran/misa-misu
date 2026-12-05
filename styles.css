@@ -1133,3 +1133,55 @@ textarea.input.ft-input.ft-long{resize:none;overflow:hidden;min-height:0;margin:
 .wd .wd-s.wait{color:var(--accent)}
 .big-item.pend{background:var(--accent-soft);border-color:transparent}
 .km-late{margin:0 4px 12px}
+
+/* ----- Bản tin sáng (js/ban-tin.js): một cách xem của màn Hôm nay. Điện thoại một cột; máy tính rộng hai cột:
+   cần bố làm, các con, lời khen bên trái; lịch hôm nay, bài và lịch thi, sổ học, tiền, mục tiêu bên phải. ----- */
+:root{--tin-k0:var(--good-fill);--tin-k1:color-mix(in srgb,var(--good-fill) 42%,var(--surface));--tin-k2:var(--star);--tin-k3:var(--accent)}
+.tin-cols{display:flex;flex-direction:column;gap:24px}
+.tin-col-a,.tin-col-b{display:contents}
+@media (min-width:1200px){
+  .tin-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .tin-col-a,.tin-col-b{display:flex;flex-direction:column;gap:24px;min-width:0}
+}
+.tin-side{flex:none;font-family:var(--display);font-size:15px;font-weight:600;white-space:nowrap}
+.tin-side.plus{color:var(--good)}.tin-side.minus{color:var(--bad)}
+.item.nav>.badge{flex:none}
+.item.nav .s .bar{margin:6px 0 4px}
+.tin-kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.tin-kid{display:flex;flex-direction:column;gap:10px;width:100%;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);text-align:left;font:inherit}
+.tin-kid:active{opacity:.6}
+.tin-kid-h{display:flex;align-items:center;gap:10px;min-width:0}
+.tin-kid-h b{font-family:var(--display);font-size:20px;font-weight:700;line-height:1.2}
+.tin-kid-h .chev{margin-left:auto;width:12px;height:12px;stroke:var(--chev);flex:none}
+.tin-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.tin-wk .wd{padding:4px 0}
+.tin-wk .wd b{font-size:16px}
+.tin-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tin-nums>span{display:flex;flex-direction:column;min-width:0}
+.tin-nums b{font-family:var(--display);font-size:17px;font-weight:700;white-space:nowrap}
+.tin-note{font-size:13px;line-height:1.45}
+.item.tin-ev{min-height:48px}
+.tin-time{flex:none;width:58px;font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap}
+.tin-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:110px}
+.tin-col{display:flex;flex-direction:column-reverse;justify-content:flex-start;height:100%;gap:2px}
+.tin-col i{display:block;min-height:3px;border-radius:5px}
+.tin-bl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:4px;font-size:12px;color:var(--muted);text-align:center}
+.tin-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px;font-size:14px}
+.tin-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.tin-chart>p{margin:0}
+.tin-praise{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:var(--r);background:var(--star-soft)}
+.tin-praise-h{font-family:var(--display);font-size:17px;font-weight:700}
+.tin-praise p{margin:0;font-size:15px}
+.btn.tin-go{align-self:stretch}
+/* Bản tin của con (viewKidTin): cùng kiểu chữ to của màn con. */
+.tin-fire{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:var(--star-soft)}
+.tin-fire>b{flex:none;font-family:var(--display);font-size:30px;font-weight:700;line-height:1;color:var(--star-ink);white-space:nowrap}
+.tin-fire>span{font-size:15px;line-height:1.4}
+.tin-fire>span>b{font-family:var(--display);font-size:18px}
+.big-item.tin-money-k{flex-direction:column;align-items:stretch;gap:12px}
+.tin-goal-k{display:flex;flex-direction:column;gap:6px}
+.tin-goal-k .t{font-size:16px;font-weight:500}
+.tin-goal-k .s{font-size:13px;color:var(--muted)}
+.big-item .s .bar{margin-top:6px}
+.km-chip.tin-open{border:0;color:var(--accent);cursor:pointer}
+.km-tin .btn.tin-go{margin-top:6px;min-height:54px}
