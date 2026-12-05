@@ -21,6 +21,7 @@ import { addSamples, CHORE_KIND_SUB, CHORE_KINDS, choreForm, guessIcon, kindHelp
   printCoupons, printPrices, TABLE_VER, tableUpdate, tableUpdateForm, tableUpdateRun, weeklyCandidates } from './quy-dinh.js';
 import { decryptSeed, exportBackup, hashPin, importBackup, importData, kidForm, kidLink, photoEdit, photoLoad, photoRender, pinForm, roleKidForm,
   seedForm, setPhotoEdit, setSeedChecked, setSeedMem, stayForm } from './gia-dinh.js';
+import { kidTinSeen, tinSeen } from './ban-tin.js';
 
 // ---------- nút + của các màn ----------
 // Nút + ở góc phải của mỗi màn: thêm thứ thuộc về màn đó. Chỉ có một thứ thì mở thẳng form, nhiều thứ thì hỏi.
@@ -51,7 +52,7 @@ function pageAdd() {
 // Việc máy của con được làm: đánh dấu việc, bài tập của chính mình, gập mở các buổi, xin thêm hoặc xin sửa việc thích làm, xin thêm việc làm thêm (bố duyệt), và xin vào phần bố mẹ.
 // Thêm các nút chỉ để xem ở mục Học tập: đổi tab, chọn thứ, mở nhóm đã qua; và tick việc ôn thi của mình.
 const KID_ACTS = new Set(['close', 'tick', 'step', 'read-save', 'slot-toggle', 'task-done', 'task-step', 'role-kid', 'role-kid-ok', 'role-parent', 'pin-ok',
-  'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-ok']);
+  'km-tin', 'km-tin-close', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-ok']);
 // Việc màn của cô được làm: chỉ những gì thuộc sổ học.
 const TEACH_ACTS = new Set(['close', 't-tab', 't-menu', 'sess-form', 'sess-view', 'sess-toggle', 'none', 'so-plan-more', 'so-off', 'sess-save', 'hw-row-add', 'so-import', 'so-import-go', 'sess-del', 'hw-form', 'hw-save', 'hw-del', 'hw-due', 'file-open', 'sub-dl', 'att-del', 'so-print', 'sec-toggle', 'num-step', 'bank-form', 'bank-save']);
 function kidMay(a, b) {
@@ -100,6 +101,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act, id = b.dataset.id;
   if (TEACH ? !TEACH_ACTS.has(a) : !kidMay(a, b)) return;
+  // Bản tin của con (ban-tin.js): bấm nút nào trong bản tin cũng đóng bản tin (hôm đó không tự mở nữa) rồi làm việc của nút đó.
+  if (UI.kmTin && b.closest('.km-tin')) { UI.kmTin = false; const kk = deviceRole() !== 'parent' ? deviceRole() : UI.km.kid; if (kk) kidTinSeen(kk); UI.kmDate = null; $('#km').scrollTop = 0; if (a === 'km-tin-close') return render(); }
+  if (a === 'km-tin') { UI.kmTin = true; UI.kmDate = null; $('#km').scrollTop = 0; return render(); }
   if (a === 'close') return closeModal();
   if (a === 'role-parent') return pinForm('unlock');
   if (a === 'pin-set') return pinForm('set');
@@ -542,7 +546,7 @@ document.addEventListener('click', e => {
   if (a === 'who-fill') { const i = $('#' + b.dataset.t); if (i) i.value = b.dataset.v; return; }
   if (a === 'lesson-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('lessons', id); return toast('Đã xoá buổi học thêm.'); }
   if (a === 'km-open') { closeModal(); const ks = kidsList(); UI.km = { on: true, kid: ks.length === 1 ? ks[0].id : null }; UI.kmTab = 'today'; return render(); }
-  if (a === 'km-kid') { UI.km.kid = b.dataset.kid || null; UI.kmTab = 'today'; UI.kmDate = null; return render(); }
+  if (a === 'km-kid') { UI.kmTin = false; UI.km.kid = b.dataset.kid || null; UI.kmTab = 'today'; UI.kmDate = null; return render(); }
   if (a === 'sheet-open') { UI.sheet = true; return render(); }
   if (a === 'print') return printSheet();
   if (a === 'kid-form') return kidForm(id);
@@ -559,7 +563,10 @@ document.addEventListener('click', e => {
   if (a === 'price-menu') return menuSheet('Quy định', [menuRow('data-act="prices-print"', '🖨️', 'In bảng giá', 'Một tờ để dán tủ lạnh'), menuRow('data-act="coupons-print"', '🎟️', 'In phiếu thưởng', 'Tờ phiếu cắt rời', !pricesList('gift').length),
     menuRow('data-act="sheet-open"', '🗓️', 'In kế hoạch tuần', 'Mỗi con một trang A4 dán bàn học', !kidsList().length)]);
   if (a === 'today-menu') return todayMenu();
-  if (a === 'today-mode') { closeModal(); UI.todayMode = b.dataset.v === 'week' ? 'week' : 'day'; render(); return window.scrollTo(0, 0); }
+  // Bản tin sáng (ban-tin.js) là một cách xem của màn Hôm nay như Xem cả tuần. Rời bản tin thì hôm nay không tự mở lại nữa.
+  if (a === 'today-mode') { closeModal(); if (UI.todayMode === 'tin') tinSeen(); UI.todayMode = ['week', 'tin'].includes(b.dataset.v) ? b.dataset.v : 'day'; render(); return window.scrollTo(0, 0); }
+  // Bấm một con hay một việc chờ duyệt trong bản tin: sang màn Hôm nay của con đó.
+  if (a === 'tin-kid') { tinSeen(); UI.todayMode = 'day'; UI.date = today(); UI.todayKid = UI.acctKid = b.dataset.kid; try { localStorage.setItem(TODAY_KID, UI.todayKid); } catch (err) {} render(); return window.scrollTo(0, 0); }
   if (a === 'slot-toggle') { UI.slotOpen[b.dataset.slot] = b.getAttribute('aria-expanded') !== 'true'; return render(); }
   if (a === 'quick-add') return quickAdd(b.dataset.slot);
   if (a === 'qa-cycle') {

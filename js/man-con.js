@@ -7,6 +7,7 @@ import { eventLines, learnPage, openTasks, studyRow, studySoon, taskRow, tasksSo
 import { choreMeta, dayPlan, markRow, needLine, stepOff, schoolNow, SEC_LABEL, skipNote, slotCount, slotMissed, slotOpenDefault, slotSecs, subHead } from './hom-nay.js';
 import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, goalProgress, goalsCard, histSection, KM_BACK, lateAsks, lateGain, pendingList } from './tai-khoan.js';
 import { HW_PENALTY, meritList } from './quy-dinh.js';
+import { kidTinDue, viewKidTin } from './ban-tin.js';
 
 // ---------- thành tích, tin mới, bảng phạt, tài khoản của con ----------
 // Thành tích học tập trên màn của con: những mục con đã báo đang chờ duyệt, và nút + để báo mục mới.
@@ -130,6 +131,13 @@ export function drawKidMode() {
   const top = `<div class="km-top">${kids.length > 1 && !lock ? `<button class="linkbtn back" data-act="km-kid" data-kid="">${PREV}Đổi bạn</button>` : '<span></span>'}${hold}</div>
   <div class="seg modes km-tabs" role="tablist" aria-label="Chọn màn">${[['today', '☀️ Hôm nay'], ['learn', '📚 Học tập'], ['acct', '💰 Tài khoản']].map(([v, l]) => `<label><input type="radio" name="kmtab" value="${v}" ${v === tab ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
   el.classList.toggle('plain', tab !== 'today');
+  // Bản tin của con (ban-tin.js): máy của con mở app lần đầu trong ngày, trước 12:00, thì tự mở (chỉ xét một lần mỗi lần mở app).
+  // Chế độ cho bé trên máy bố mẹ thì con bấm nút Bản tin ở đầu tab Hôm nay.
+  if (lock && UI.kmTinAuto !== false) { UI.kmTinAuto = false; if (tab === 'today' && kidTinDue(k.id)) UI.kmTin = true; }
+  if (UI.kmTin && tab === 'today') {
+    el.innerHTML = `<div class="wrap km-tin"><div class="km-top"><button class="linkbtn back" data-act="km-tin-close">${PREV}Hôm nay</button>${hold}</div>${viewKidTin(k)}</div>`;
+    return;
+  }
   if (tab !== 'today') {
     // Tab Học tập của con nhớ tab riêng (UI.kmLearn), mở ở Trên lớp › Bài tập, không theo tab bố mẹ xem lần cuối trên cùng máy.
     const parent = [UI.learn, UI.truong]; setRO(true); UI.learn = UI.kmLearn || 'tren-lop'; UI.truong = UI.kmTruong || 'bai';
@@ -181,7 +189,7 @@ export function drawKidMode() {
   // Đầu màn gọn trong một thẻ: hình của con, lời chào, rồi tiền đang có, chuỗi ngày và con đang ở đâu.
   el.innerHTML = `<div class="wrap">${top}
   <div class="km-hero" style="--tint:${tintOf(k)}">${ava(k)}<div class="km-hi"><div class="km-date">${WD[t.getDay()]}, ${t.getDate()} tháng ${t.getMonth() + 1}</div><div class="km-bubble">${bubble}</div>
-    <div class="km-chips"><span class="km-chip num ${balance(k.id) < 0 ? 'minus' : ''}">💰 ${money(balance(k.id))}</span>${stk ? `<span class="km-chip num">🔥 ${stk} ngày</span>` : ''}${kst ? `<span class="km-chip ${kst.next ? 'moved' : ''}">📍 ${esc(shortPlace(kst.here))}${kst.next ? ` · tối về ${esc(placeLow(kst.next))}` : ''}</span>` : ''}</div></div></div>
+    <div class="km-chips"><span class="km-chip num ${balance(k.id) < 0 ? 'minus' : ''}">💰 ${money(balance(k.id))}</span>${stk ? `<span class="km-chip num">🔥 ${stk} ngày</span>` : ''}${kst ? `<span class="km-chip ${kst.next ? 'moved' : ''}">📍 ${esc(shortPlace(kst.here))}${kst.next ? ` · tối về ${esc(placeLow(kst.next))}` : ''}</span>` : ''}<button class="km-chip tin-open" data-act="km-tin">🌅 Bản tin</button></div></div></div>
   ${kmStrip(k, t)}
   ${list.length ? `<section class="kid-sum km-sum"><div class="kid-sum-row"><b class="kid-sum-t">${left ? `Hôm nay còn ${left} việc` : 'Xong hết việc hôm nay 🎉'}</b><span class="lv num ${left ? '' : 'full'}">${n}/${list.length}</span></div>
     ${barCount(n, list.length)}${weekLine}</section>` : ''}
