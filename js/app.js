@@ -15,6 +15,7 @@ import { viewPrices } from './quy-dinh.js';
 import { autoSeed, viewFamily } from './gia-dinh.js';
 import { drawKidMode } from './man-con.js';
 import { autoAdds, autoFill } from './mot-lan.js';
+import { tinDue, tinSeen, viewBanTin } from './ban-tin.js';
 import './thao-tac.js';
 
 // ---------- vẽ khung và các màn ----------
@@ -31,13 +32,15 @@ const NAV = [
 const NAV_ALIAS = { 'bang-gia': 'quy-dinh', 'phan-thuong': 'quy-dinh', 'tien-tieu-vat': 'tai-khoan' };
 function draw() {
   if (TEACH) return drawTeacher();
+  // Máy bố mẹ mở app lần đầu trong ngày, trước 12:00, vào màn Hôm nay: mở bản tin sáng (ban-tin.js). Chỉ xét một lần, khi dữ liệu đã có.
+  if (UI.tinAuto && loaded && deviceRole() === 'parent') { UI.tinAuto = false; if (UI.view === 'hom-nay' && !UI.km.on && tinDue()) UI.todayMode = 'tin'; }
   const navHtml = cls => NAV.map(n => `<a href="#${n.id}" class="${cls} ${UI.view === n.id ? 'on' : ''}" ${UI.view === n.id ? 'aria-current="page"' : ''}>${iconSvg(n.ic)}<span>${n.label}</span></a>`).join('');
   $('#rail').innerHTML = brand() + navHtml('');
   $('#tabs').innerHTML = navHtml('tab');
-  const body = !loaded ? loading() : deviceRole() !== 'parent' ? '' : ({ 'hom-nay': viewToday, 'lich-hoc': viewSchedule, 'tai-khoan': viewAccount, 'quy-dinh': viewPrices, 'gia-dinh': viewFamily }[UI.view] || viewToday)();
+  const body = !loaded ? loading() : deviceRole() !== 'parent' ? '' : ({ 'hom-nay': UI.todayMode === 'tin' ? viewBanTin : viewToday, 'lich-hoc': viewSchedule, 'tai-khoan': viewAccount, 'quy-dinh': viewPrices, 'gia-dinh': viewFamily }[UI.view] || viewToday)();
   // Máy của con (hoặc máy chưa chọn là của ai): không vẽ phần của bố mẹ bên dưới.
   $('#app').innerHTML = deviceRole() === 'parent' ? topbar() + body : '';
-  $('#app').classList.toggle('wide', loaded && deviceRole() === 'parent' && UI.view === 'hom-nay' && UI.todayMode !== 'week' && !!UI.todayTwo);
+  $('#app').classList.toggle('wide', loaded && deviceRole() === 'parent' && UI.view === 'hom-nay' && (UI.todayMode === 'tin' || (UI.todayMode !== 'week' && !!UI.todayTwo)));
   drawKidMode();
   if (UI.sheet) drawSheet();
   const tb = $('#app .tabbar .on') || $('#km .tabbar .on'); if (tb) tb.parentElement.scrollLeft = Math.max(0, tb.offsetLeft - 60);
@@ -59,7 +62,8 @@ function parseHash() {
   let so = null; if (view === 'lich-hoc' && sub === 'so' && arg) try { so = decodeURIComponent(arg); } catch (e) {}
   return { view, so };
 }
-function route() { const r = parseHash(); UI.view = r.view; UI.so = r.so; if (!r.so) UI.soBack = null; if (UI.view !== 'lich-hoc') UI.tkbDay = null; render(); window.scrollTo(0, 0); }
+// Đang xem bản tin sáng mà sang tab khác (bấm một dòng trong bản tin, hay thanh điều hướng): coi như đã xem, quay lại Hôm nay là màn thường.
+function route() { UI.tinAuto = false; if (UI.todayMode === 'tin') { UI.todayMode = 'day'; tinSeen(); } const r = parseHash(); UI.view = r.view; UI.so = r.so; if (!r.so) UI.soBack = null; if (UI.view !== 'lich-hoc') UI.tkbDay = null; render(); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', route);
 window.addEventListener('online', render);
 window.addEventListener('offline', render);
@@ -144,7 +148,7 @@ const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform 
 if (!IOS) document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'manifest', href: 'manifest.webmanifest' }));
 autoIcons(); // emoji có hình trong js/icons.js được thay bằng hình vẽ 3D ở mọi chỗ app vẽ ra
 setDraw(draw);
-{ const r = parseHash(); UI.view = r.view; UI.so = r.so; }
+{ const r = parseHash(); UI.view = r.view; UI.so = r.so; UI.tinAuto = ['', 'hom-nay'].includes(location.hash.slice(1)); }
 // Link riêng của cô (…?lop=<mã lớp>): máy này chỉ mở sổ học của lớp đó, không mở phần của gia đình.
 // Máy nhớ mã lớp để biểu tượng trên màn hình chính (mở không kèm ?lop=) vẫn vào đúng sổ, trừ khi máy này cũng là máy của nhà.
 const QS = new URLSearchParams(location.search), qLop = cleanCode(QS.get('lop')), okLop = v => /^[a-z0-9]{5}(-[a-z0-9]{5}){3}$/.test(v || '');

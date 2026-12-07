@@ -1,13 +1,8 @@
-# Bản tin sáng (ý tưởng cho app mới)
+# Bản tin sáng
 
 Mỗi sáng bố mẹ có một trang tóm tắt cả nhà, mỗi con có một trang của riêng mình. Lấy cảm hứng từ kiểu "Good Morning Card": một trang thay cho việc mở từng màn.
 
-App hiện tại **chưa** có tính năng này. Bản chạy được (mã và bước kiểm tra) nằm trên nhánh `claude/dazzling-einstein-ekzeos`, hai commit:
-
-- `4a5287c` Bản tin sáng cho bố mẹ
-- `746b19a` Bản tin của con
-
-Mã ở `js/ban-tin.js` của nhánh đó. Tài liệu này tả tính năng không phụ thuộc mã, để app mới viết lại theo cách của nó.
+App hiện tại **đã có** tính năng này (mã ở `js/ban-tin.js`, cách dùng ở README.md của repo). Tài liệu này tả tính năng không phụ thuộc mã, để app mới viết lại theo cách của nó. Phần còn là ý tưởng, chưa làm, nằm ở mục *Để dành cho app mới* bên dưới.
 
 | Bố mẹ, điện thoại | Bố mẹ, máy tính | Con, điện thoại |
 | --- | --- | --- |
@@ -74,6 +69,6 @@ Cuối trang: nút **Bắt đầu ngày mới**.
 - **Thời tiết** là thứ duy nhất cần nguồn ngoài; bản hiện tại bỏ qua.
 - Bản mẫu thiết kế ban đầu (số liệu ví dụ): https://claude.ai/artifact/V36FSJffgGSSohij1Rsymz (riêng tư, chỉ chủ tài khoản mở được).
 
-## Kiểm tra (bản trên nhánh)
+## Kiểm tra
 
-Ba cảnh trong `tools/kiem-tra/canh.mjs` của nhánh: `ban-tin` (máy bố mẹ buổi sáng), `ban-tin-con` (máy của con buổi sáng), `ban-tin-be` (Chế độ cho bé). Đều chạy lúc 7:15 sáng Thứ Ba 24/11/2026; các cảnh khác chạy 18:30 nên bản tin không tự mở.
+Ba cảnh trong `tools/kiem-tra/canh.mjs`: `ban-tin` (máy bố mẹ buổi sáng), `ban-tin-con` (máy của con buổi sáng), `ban-tin-be` (Chế độ cho bé). Đều chạy lúc 7:15 sáng Thứ Ba 24/11/2026; các cảnh khác chạy 18:30 nên bản tin không tự mở.

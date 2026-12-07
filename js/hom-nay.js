@@ -289,7 +289,7 @@ export function viewToday() {
   // Cột thông báo đứng trước trong mã trang, để trình đọc màn hình và phím Tab đi qua thông báo trước, như thứ tự nhìn thấy trên điện thoại.
   return h + `<div class="day-cols ${colR ? 'two' : ''}"><div class="dc-side">${colR}</div><div class="dc-main">${colL}</div></div>`;
 }
-function soTodayRow(c) {
+export function soTodayRow(c) {
   const k = CLS[c.code], d = soOf(c.code), st = soStats(d), last = st.done[st.done.length - 1], f = feeOf(c), mk = key(today()).slice(0, 7);
   const cur = soFees(d, f).find(r => r.mk === mk), paid = paidOf(d), mi = soMissing(d);
   const owe = f.off ? [] : soFees(d, f).filter(r => r.mk < mk && !paid[r.mk]), noted = [...st.done].reverse().find(x => x.note);
@@ -304,7 +304,8 @@ function soTodayRow(c) {
 // Menu ⋯ của màn Hôm nay: những cách xem ít dùng hơn, để màn chính chỉ còn việc cần làm.
 export function todayMenu() {
   const off = !kidsList().length;
-  menuSheet('Hôm nay', [menuRow('data-act="today-mode" data-v="week"', '✅', 'Xem cả tuần', 'Mỗi việc một dòng, mỗi ngày một cột', off),
+  menuSheet('Hôm nay', [menuRow('data-act="today-mode" data-v="tin"', '🌅', 'Bản tin sáng', 'Tóm tắt cả nhà: việc cần bố làm, các con 7 ngày qua, lịch hôm nay', off),
+    menuRow('data-act="today-mode" data-v="week"', '✅', 'Xem cả tuần', 'Mỗi việc một dòng, mỗi ngày một cột', off),
     menuRow('data-act="km-open"', '🙂', 'Chế độ cho bé', 'Chữ và nút to để con tự đánh dấu', off),
     menuRow('data-act="sheet-open"', '🖨️', 'In kế hoạch tuần', 'Mỗi con một trang A4 dán bàn học', off),
     menuRow(`data-act="dayoff-form" data-d="${key(UI.date)}" data-kid=""`, '🏖️', `${key(UI.date) === key(today()) ? 'Hôm nay' : key(UI.date) === key(addDays(today(), 1)) ? 'Ngày mai' : `${WDN(UI.date.getDay())} ${dm(UI.date)}`} nghỉ học`, 'Nghỉ học chính, nghỉ học thêm hoặc cả hai. Việc chuẩn bị tối hôm trước hiện mờ, không cần làm', off),
