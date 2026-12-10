@@ -5,6 +5,8 @@
 //   vai        'máy bố mẹ' | 'máy của con' | 'Chế độ cho bé' | 'màn của cô'
 //   man        tên màn, hiện dưới ảnh
 //   trangThai  trạng thái của màn lúc chụp (mặc định 'có dữ liệu')
+//   tt         ảnh một trạng thái khác của màn: đuôi tên file, không dấu (trong, form, sua, xoa, xong, cho-duyet, da-duyet, con, be, co…),
+//              ra anh/<file>-390-<tt>.webp; file là mã mục chính, trangThai ghi trạng thái bằng chữ có dấu ('trống', 'form thêm'…)
 //   buoc(c, x) các bước để tới màn: cùng cách gọi với các cảnh trong tools/kiem-tra/canh.mjs
 //              (c.go, c.hash, c.click, c.check, c.fill, c.files, c.hold), thêm c.doi(ms) để chờ; x.lop(mã sổ) cho mã lớp trong link của cô
 //   sua(ls)    sửa dữ liệu thử trước khi mở app (ví dụ đặt mã PIN, biến máy thành máy của con)

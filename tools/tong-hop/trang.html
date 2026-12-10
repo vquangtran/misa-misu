@@ -136,6 +136,8 @@ main{padding:16px 0 80px}
 .pill.tk-chua-xet::before{background:none;border:2px solid currentColor;width:8px;height:8px}
 .pill.tk-khong{background:none;border:1px dashed var(--ring);color:var(--muted)}
 .pill.tk-khong::before{border-radius:0;height:2px}
+.pill.chua-chac{background:none;border:1px dashed var(--bad);color:var(--bad)}
+.pill.chua-chac::before{display:none}
 .pill.tk-da small,.pill.tk-thieu small,.pill.tk-lai small,.pill.tk-chua-co small{color:inherit;opacity:.8}
 .pill.md-chan{background:var(--bad);color:var(--surface)}
 .pill.md-nham{background:var(--star-soft);color:var(--star-ink)}
@@ -208,7 +210,7 @@ dl{margin:0}
   <p class="eyebrow">Misa Misu</p>
   <h1>Bản tổng hợp</h1>
   <p class="lede">Toàn bộ app trong một trang: tính năng đang có, ý tưởng đã nêu, vấn đề tồn đọng. Mỗi mục có một mã cố định. Cập nhật <b id="cap-nhat">…</b>.</p>
-  <p class="first" id="ban-dau">Đây là bản đầu. Phần rà soát vấn đề (dùng thử app để tìm lỗi) và phần xét thiết kế còn thiếu sẽ có ở bản sau.</p>
+  <p class="first" id="ban-dau" hidden></p>
   <div class="stats" id="stats" aria-label="Số mục theo loại"></div>
   <div class="tk-row" id="tk-row" aria-label="Số mục theo trạng thái thiết kế"></div>
   <details class="howto" id="howto">
@@ -267,6 +269,7 @@ const TK_ORDER = ['Chưa xét', 'Đã có màn', 'Thiếu trạng thái', 'Cần
 const HUONG_ORDER = ['Chưa quyết', 'Giữ nguyên', 'Sửa ở app này', 'Để dành cho app mới', 'Bỏ'];
 const MD = { 'Chặn dùng': 'md-chan', 'Gây nhầm': 'md-nham', 'Nhỏ': 'md-nho' };
 const MD_ORDER = ['Chặn dùng', 'Gây nhầm', 'Nhỏ'];
+const NGUON = { repo: 'Đã ghi sẵn trong repo (bản đầu)', 'rà soát': 'Rà soát: dùng thử app với dữ liệu thử' };
 const AI_ORDER = ['bố mẹ', 'con', 'cô'];
 const QUYET = ['Giữ nguyên', 'Sửa ở app này', 'Để dành cho app mới', 'Bỏ'];
 const VIEWS = ['theo-man', 'van-de', 'y-tuong', 'thiet-ke'];
@@ -296,7 +299,11 @@ function card(m, pre) {
   if (m.loai === 'van-de') {
     if (m['de-xuat']) kv.push(['Đề xuất', esc(m['de-xuat'])]);
     if (arr(m['bang-chung']).length) kv.push(['Bằng chứng', list(m['bang-chung'])]);
+    if (m['chua-kiem-chung'] && m['con-thieu-de-chac']) kv.push(['Còn thiếu gì để chắc', esc(m['con-thieu-de-chac'])]);
+    if (m['ly-do-huong']) kv.push(['Vì sao đề xuất hướng này', esc(m['ly-do-huong'])]);
+    if (m.nguon) kv.push(['Nguồn', esc(NGUON[m.nguon] || m.nguon)]);
   }
+  if (m.loai === 'tinh-nang' && m['ly-do-huong']) kv.push(['Vì sao đề xuất hướng này', esc(m['ly-do-huong'])]);
   if (m.loai === 'y-tuong') {
     if (m['da-co-gi']) kv.push(['Đã có gì', esc(m['da-co-gi'])]);
     if (m['con-thieu']) kv.push(['Còn thiếu', esc(m['con-thieu'])]);
@@ -317,6 +324,7 @@ function card(m, pre) {
     <p class="mo-ta">${esc(m['mo-ta'])}</p>
     <div class="pills">
       ${m.loai === 'van-de' && m['muc-do'] ? `<span class="pill ${MD[m['muc-do']] || ''}"><small>Mức độ</small>${esc(m['muc-do'])}</span>` : ''}
+      ${m['chua-kiem-chung'] ? '<span class="pill chua-chac">Chưa kiểm chứng</span>' : ''}
       ${tk ? `<span class="pill ${TK[tk] || ''}"><small>Thiết kế</small>${esc(tk)}</span>` : ''}
       ${m.huong ? `<span class="pill plain"><small>Hướng</small>${esc(m.huong)}</span>` : ''}
       ${arr(m['ai-dung']).map(a => `<span class="pill plain"><small>Dùng</small>${esc(a)}</span>`).join('')}
@@ -361,7 +369,7 @@ function build() {
   // 2. Vấn đề, xếp theo mức độ
   const vd = muc.filter(m => m.loai === 'van-de');
   const v2 = `<section class="view" id="v-van-de" data-view="van-de" hidden>
-    <p class="intro">Vấn đề tồn đọng, nặng nhất ở trên. Bản đầu chỉ có vấn đề đã ghi sẵn trong repo (pull request đang mở, ghi chú trong mã, phần Về bảo mật của README). Vấn đề tìm được khi dùng thử app sẽ thêm ở bản sau.</p>
+    <p class="intro">Vấn đề tồn đọng, nặng nhất ở trên. Gồm vấn đề đã ghi sẵn trong repo và vấn đề tìm được khi dùng thử app với dữ liệu thử. Mục có nhãn Chưa kiểm chứng là điều mới nghi ngờ, chưa thấy tận mắt trên app.</p>
     ${vd.length ? MD_ORDER.map(md => group('md-' + slug(md), md, vd.filter(m => m['muc-do'] === md).sort(byMa), 'v', '', 'Chưa có vấn đề nào ở mức này.')).join('')
       + (vd.some(m => !MD_ORDER.includes(m['muc-do'])) ? group('md-khac', 'Chưa xếp mức độ', vd.filter(m => !MD_ORDER.includes(m['muc-do'])).sort(byMa), 'v') : '')
       : '<p class="empty">Chưa có vấn đề nào được ghi.</p>'}
@@ -372,15 +380,15 @@ function build() {
     <p class="intro">Ý tưởng đã nêu ra mà app chưa có, hoặc mới có một phần. Mỗi ý tưởng kèm đề xuất hướng và lý do.</p>
     ${HUONG_ORDER.filter(h => ytRepo.some(m => m.huong === h)).map(h => group('yt-' + slug(h), 'Đề xuất: ' + h, ytRepo.filter(m => m.huong === h).sort(byMa), 'y')).join('')}
     ${ytRepo.some(m => !HUONG_ORDER.includes(m.huong)) ? group('yt-khac', 'Chưa đề xuất hướng', ytRepo.filter(m => !HUONG_ORDER.includes(m.huong)).sort(byMa), 'y') : ''}
-    ${group('yt-bo', 'Ý tưởng bố thêm', ytBo.sort(byMa), 'y', 'Ý tưởng từ những cuộc trò chuyện cũ mà repo không có dấu vết.', '<b>Chưa có ý tưởng nào.</b> Claude không đọc được các cuộc trò chuyện cũ của bố nên bản đầu chỉ có ý tưởng tìm thấy trong repo. Bố comment vào ô này, mỗi ý một comment, phiên sau sẽ thêm thành mục có mã YT.')}
+    ${group('yt-bo', 'Ý tưởng bố thêm', ytBo.sort(byMa), 'y', 'Ý tưởng từ những cuộc trò chuyện cũ mà repo không có dấu vết.', '<b>Chưa có ý tưởng nào.</b> Claude không đọc được các cuộc trò chuyện cũ của bố nên ở đây chỉ có ý tưởng tìm thấy trong repo. Bố comment vào ô này, mỗi ý một comment, lần cập nhật sau sẽ thêm thành mục có mã YT.')}
     <p class="empty" data-none hidden>Không có ý tưởng nào khớp. Thử bỏ bớt bộ lọc hoặc đổi chữ tìm.</p></section>`;
   // 4. Cần thêm thiết kế: gom mọi dòng can-them, nhóm theo màn
   const ct = muc.filter(m => canThem(m).length), nCt = ct.reduce((n, m) => n + canThem(m).length, 0);
   const chuaXet = muc.filter(m => tkOf(m) === 'Chưa xét').length;
   const v4 = `<section class="view" id="v-thiet-ke" data-view="thiet-ke" hidden>
-    <p class="intro">Những màn và trạng thái còn thiếu thiết kế, gom từ dòng “Cần thêm thiết kế” của từng mục.</p>
+    <p class="intro">Những màn còn phải vẽ thêm, gom từ dòng “Cần thêm thiết kế” của từng mục. Mỗi dòng là một màn, kèm khổ và máy của ai.</p>
     ${ct.length ? nhom.filter(n => ct.some(m => m.nhom === n)).map(n => group('ct-' + slug(n), n, ct.filter(m => m.nhom === n).sort(byMa), 't')).join('')
-      : `<p class="empty"><b>Chưa có dòng nào.</b> Bản đầu mới chụp màn chính của từng tính năng và đặt trạng thái “Chưa xét” cho ${chuaXet} mục. Phiên sau sẽ xét từng màn (trạng thái trống, lỗi, đang tải, màn của con, màn rộng) rồi ghi ở đây những gì còn thiếu.</p>`}
+      : `<p class="empty"><b>Chưa có dòng nào.</b>${chuaXet ? ` Còn ${chuaXet} mục chưa xét thiết kế.` : ''}</p>`}
     <p class="empty" data-none hidden>Không có mục nào khớp. Thử bỏ bớt bộ lọc hoặc đổi chữ tìm.</p></section>`;
   $('#main').innerHTML = v1 + v2 + v3 + v4;
   // số trên các tab
@@ -392,7 +400,7 @@ function build() {
 function stats() {
   const muc = D.muc, n = l => muc.filter(m => m.loai === l).length;
   $('#cap-nhat').textContent = (D['cap-nhat'] || '').split('-').reverse().join('/');
-  if (D['ghi-chu-ban']) $('#ban-dau').textContent = D['ghi-chu-ban'];
+  if (D['ghi-chu-ban']) { $('#ban-dau').textContent = D['ghi-chu-ban']; $('#ban-dau').hidden = false; }
   $('#stats').innerHTML = [['tinh-nang', 'Tính năng đang có'], ['y-tuong', 'Ý tưởng'], ['van-de', 'Vấn đề tồn đọng']]
     .map(([l, t]) => `<button class="stat" type="button" data-stat-loai="${l}"><b>${n(l)}</b><span>${t}</span></button>`).join('');
   const tks = [...new Set([...TK_ORDER, ...muc.map(tkOf).filter(Boolean)])].map(t => [t, muc.filter(m => tkOf(m) === t).length]).filter(([, c]) => c);
@@ -422,7 +430,7 @@ function match(m) {
   if (F.huong.size && !F.huong.has(m.huong)) return false;
   if (F.md.size && !F.md.has(m['muc-do'])) return false;
   if (Q) {
-    const t = TEXT[m.ma] || (TEXT[m.ma] = norm([m.ma, m.ten, m['mo-ta'], m.nhom, m['cho-trong-app'], arr(m['ma-nguon']).join(' '), arr(m['thao-tac']).join(' '), m['de-xuat'], m['da-co-gi'], m['con-thieu'], canThem(m).join(' '), m['ghi-chu'], arr(m['chi-tiet']).map(c => c.ten + ' ' + c['mo-ta']).join(' ')].join(' ')));
+    const t = TEXT[m.ma] || (TEXT[m.ma] = norm([m.ma, m.ten, m['mo-ta'], m.nhom, m['cho-trong-app'], arr(m['ma-nguon']).join(' '), arr(m['thao-tac']).join(' '), m['de-xuat'], m['da-co-gi'], m['con-thieu'], canThem(m).join(' '), m['ghi-chu'], m['ly-do-huong'], arr(m['bang-chung']).join(' '), m['chua-kiem-chung'] ? 'chưa kiểm chứng' : '', arr(m['chi-tiet']).map(c => c.ten + ' ' + c['mo-ta']).join(' ')].join(' ')));
     if (!Q.split(/\s+/).every(w => t.includes(w))) return false;
   }
   return true;
