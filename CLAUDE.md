@@ -24,6 +24,7 @@ Năm tab của bố mẹ, mỗi tab trả lời một câu hỏi:
 - Thứ con phải làm hoặc cần biết trong hôm nay: Hôm nay. Thứ không phải việc thì gọn trong một dòng nhắc.
 - Lịch học, bài tập, sổ học của cô, học phí, lịch thi: Học tập. Bài bố mẹ và con tự ghi ở tab Trên lớp; thứ cô dạy thêm ghi trong sổ tự hiện ở tab Học thêm; lịch thi, kiểm tra ở tab Thi (không nằm trong Mốc năm học).
 - Tiền vào, tiền ra của con: Tài khoản. Con tự mua thời gian ở tab Tài khoản của con (khoản phí có `by`, bố mẹ bấm Đã thêm thì có `added`); bố mẹ ghi hộ ở Tài khoản › Chi tiêu. Phí sử dụng là mua thời gian: gọi là "số phút muốn mua", không gọi "đã dùng bao lâu".
+- Tiền tiêu vặt là tiền thật của con (bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số dư). App chỉ ghi sổ: không thêm tính năng giữ, nạp, chuyển tiền hay kết nối ngân hàng (đó là dịch vụ trung gian thanh toán, cần giấy phép).
 - Có những việc gì, bao nhiêu tiền, phạt gì: Quy định.
 - Cài đặt ít dùng: Gia đình.
 - Mỗi thứ chỉ thêm, sửa, xoá ở một chỗ. Nơi khác chỉ hiện tóm tắt và bấm để sang chỗ đó.
