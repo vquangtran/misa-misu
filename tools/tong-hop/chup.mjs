@@ -11,7 +11,7 @@
 //   node tools/tong-hop/chup.mjs --kho 390       chỉ chụp một khổ
 //   node tools/tong-hop/chup.mjs --gan           không chụp, chỉ gắn lại ảnh đang có vào du-lieu.json
 //
-// Ảnh ghi vào docs/tong-hop/anh/<tên file>-<khổ>.webp (độ nét 2x; màn dài chụp cả trang) và bản thu nhỏ ở
+// Ảnh ghi vào docs/tong-hop/anh/<tên file>-<khổ>.webp, hoặc <tên file>-<khổ>-<tt>.webp khi ảnh có tt (độ nét 2x; màn dài chụp cả trang) và bản thu nhỏ ở
 // docs/tong-hop/anh/nho/. Bản in chụp ở khổ giấy A4 (<tên file>-A4.webp). Chụp xong, mỗi mục trong du-lieu.json có
 // thiet-ke.anh là các ảnh có mã của mục đó trong anh.mjs. Thêm ảnh mới: thêm một dòng vào anh.mjs rồi chạy lại với --chi.
 import { createRequire } from 'node:module';
@@ -188,12 +188,13 @@ async function diemCat(page, a) {
 // ---------- chụp ----------
 const diemXuatPhat = () => JSON.parse(readFileSync(DIEM, 'utf8'));
 const lopCode = (diem, id) => JSON.parse(diem.ls[MAIN]).paid[id].code;
-const tenFile = (a, kho) => `${a.file}-${kho}.webp`;
+// Ảnh màn chính: <file>-<khổ>.webp. Ảnh một trạng thái khác của màn (a.tt: trong, form, xoa, xong, cho-duyet…): <file>-<khổ>-<tt>.webp.
+const tenFile = (a, kho) => `${a.file}-${kho}${a.tt ? '-' + a.tt : ''}.webp`;
 
 async function chup() {
   const chi = (opt('--chi') || '').split(',').map(s => s.trim()).filter(Boolean);
   const khos = opt('--kho') ? [Number(opt('--kho'))] : [390, 1280];
-  const list = ANH.filter(a => !chi.length || chi.includes(a.file) || (a.ma || []).some(m => chi.includes(m)));
+  const list = ANH.filter(a => !chi.length || chi.includes(a.file) || (a.tt && chi.includes(`${a.file}-${a.tt}`)) || (a.ma || []).some(m => chi.includes(m)));
   if (!list.length) { console.log('Không có ảnh nào khớp với --chi.'); return; }
   mkdirSync(NHO_DIR, { recursive: true });
   const diem = diemXuatPhat();
@@ -210,7 +211,7 @@ async function chup() {
         await dungPhong(ctx, srv.origin);
         if (a.toi) await page.emulateMedia({ colorScheme: 'dark' });
         const c = new May(page, st, kho, srv.origin);
-        const ten = a.in ? `${a.file}-A4.webp` : tenFile(a, kho);
+        const ten = a.in ? tenFile(a, 'A4') : tenFile(a, kho);
         try {
           await a.buoc(c, { diem, lop: id => lopCode(diem, id), PIN, pinHash, kho });
           const png = a.in ? await chupBanIn(page, st) : await chupMan(page, st, kho, a);
@@ -243,7 +244,7 @@ function gan() {
   const co = new Set(existsSync(ANH_DIR) ? readdirSync(ANH_DIR) : []);
   const theoMa = {}, la = new Set();
   for (const a of ANH) for (const kho of a.in ? ['A4'] : a.kho || [390, 1280]) {
-    const f = `${a.file}-${kho}.webp`; if (!co.has(f)) continue;
+    const f = tenFile(a, kho); if (!co.has(f)) continue;
     const [w, h] = coAnh(readFileSync(join(ANH_DIR, f)));
     for (const ma of a.ma || []) (theoMa[ma] = theoMa[ma] || []).push({ file: 'anh/' + f, kho, vai: a.vai, 'trang-thai-man': a.trangThai || 'có dữ liệu', man: a.man, rong: w, cao: h });
   }

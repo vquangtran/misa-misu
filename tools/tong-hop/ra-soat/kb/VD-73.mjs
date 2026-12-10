@@ -1,0 +1,21 @@
+// Gợi ý "Bảng mẫu còn N mục chưa có ở đây": hiện ngay sau khi bố xoá hoặc đổi tên một mục mẫu, không có cách tắt;
+// bấm Thêm vào thì mục đã xoá quay lại và việc đã đổi tên có thêm một bản trùng, không có Hoàn tác.
+import { mo, act, M, dong } from '../thu.mjs';
+import { toast } from './lib-quy-dinh.mjs';
+const m = await mo({ kho: 390 }), c = m.c;
+const dau = async () => (await m.chu()).split('Việc phải làm')[0].replace(/\n+/g, ' | ');
+await c.go('/#quy-dinh');
+console.log('Đầu trang lúc đầu:', await dau());
+await c.click(act('chore-form', { id: 'mau-do-rac' })); await c.click(M + act('chore-del')); await c.click(M + act('chore-del'));
+console.log('Bố xoá việc Đổ rác ->', await toast(m), '| đầu trang:', await dau());
+await c.click(act('chore-form', { id: 'mau-lau-ban' })); await c.fill({ '#cname': 'Lau bàn ăn' }); await c.click(M + act('chore-save'));
+console.log('Bố đổi tên Lau bàn thành Lau bàn ăn -> đầu trang:', await dau());
+await c.reload();
+console.log('Tải lại app -> đầu trang:', await dau());
+console.log('Có nút nào để tắt gợi ý không:', await m.page.evaluate(() => [...document.querySelectorAll('#app .suggest button')].map(b => b.textContent.trim())));
+await c.click(act('seed-prices'));
+console.log('Bấm Thêm vào ->', await toast(m), '| có nút Hoàn tác:', await m.page.evaluate(() => !!document.querySelector('#toast button')));
+const d = await m.du();
+console.log('Việc sau khi thêm:', Object.entries(d.chores).filter(([, x]) => /Đổ rác|Lau bàn/.test(x.name)).map(([id, x]) => `${x.name} (mã ${id}, thứ tự ${x.order})`));
+console.log('KET LUAN: xoá hoặc đổi tên một việc của bảng mẫu thì đầu trang Quy định hiện gợi ý "Bảng mẫu còn N mục chưa có ở đây" mãi, không có nút bỏ qua; bấm Thêm vào thì Đổ rác (đã xoá) quay lại và có thêm việc Lau bàn bên cạnh Lau bàn ăn, xếp cuối danh sách, không có Hoàn tác.');
+await dong();

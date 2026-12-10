@@ -1,0 +1,21 @@
+// Bố bấm Không (không duyệt) hoặc Huỷ lần con mua thời gian: máy của con không có dòng nào báo, mục chỉ biến mất.
+import { mo, act, M, dong, toast, mayCuaCon, tabCon } from './lib-tai-khoan.mjs';
+const k = await mo({ kho: 390, sua: mayCuaCon('k-su') }), c = k.c;
+await c.go('/');
+await c.click('#km ' + act('job-form', { kid: 'k-su' })); await c.fill({ '#jname': 'Nhặt lá ngoài sân', '#jmoney': '5000' }); await c.click(M + act('job-ask'));
+await tabCon(c, 'acct');
+await c.click('#km ' + act('buy-form', { id: 'gia-xem-tv' })); await c.click(M + act('buy-ok')); await c.click(M + act('close'));
+const loc = t => t.split('\n').filter(x => /Nhặt lá|Xem TV 30 phút|Chờ bố|Bố đã|Bố không|không duyệt|huỷ|trả lại|Đang có|^\d[\d.]*đ$|^−?[\d.]+đ$/i.test(x)).slice(0, 14).join(' | ');
+await tabCon(c, 'today'); console.log('CON trước, tab Hôm nay:', loc(await k.chu()));
+const ls = await k.ls(); await k.dong();
+const m = await mo({ kho: 390, ls, sua: (d, l) => { l['be-cham-ngoan-role'] = JSON.stringify({ local: 'parent' }); } });
+await m.c.go('/#tai-khoan');
+await m.c.click(act('merit-no'), { text: '', nth: 1 }); console.log('BỐ bấm Không:', await toast(m));
+await m.c.click(act('ledger-undo'), { nth: 0 }); await m.c.click(act('ledger-undo'), { nth: 0 }); console.log('BỐ bấm Huỷ lần mua:', await toast(m));
+const ls2 = await m.ls(); await m.dong();
+const k2 = await mo({ kho: 390, ls: ls2, sua: (d, l) => { l['be-cham-ngoan-role'] = JSON.stringify({ local: 'k-su' }); } });
+await k2.c.go('/'); const t1 = await k2.chu(); console.log('CON sau, tab Hôm nay:', loc(t1));
+await tabCon(k2.c, 'acct'); const t2 = await k2.chu(); console.log('CON sau, tab Tài khoản:', loc(t2));
+console.log('Màn của con có nhắc "Nhặt lá" không:', /Nhặt lá/.test(t1 + t2), '| có nhắc lần mua hôm nay ("mua lúc", "Con đã mua") không:', /mua lúc|CON ĐÃ MUA/i.test(t1 + t2), '| có chữ không duyệt, huỷ, trả lại không:', /không duyệt|Bố không|đã huỷ|trả lại/i.test(t1 + t2));
+console.log('KET LUAN: con báo việc "Nhặt lá ngoài sân" và mua Xem TV 30 phút. Bố bấm Không và Huỷ. Máy của con chỉ thấy hai mục biến mất và số dư về lại 140.000đ, không có dòng nào báo bố không duyệt hay đã huỷ lần mua (trong khi bố duyệt thì có dòng "Bố đã duyệt", bố thêm thời gian thì có "Bố đã thêm").');
+await dong();
