@@ -3,7 +3,7 @@ import { AVATAR_SETS } from './avatars.js';
 import { icon } from './icons.js';
 import { $, CHEV, dm, esc, key, money, norm, parse, toast, today, WDN, WDS, WEEK_ORDER } from './chung.js';
 import { ageOf, DAY_BONUS, dayBonusOf, family, hasStays, isDaily, kidName, kidsList, modeLabel, pinHash, placeName, placeNames, RO, S, SETTINGS_ID,
-  shortPlace, stayInfo, stayLine, store, WATCH_PW, weekBonusOf } from './du-lieu.js';
+  shortPlace, stayInfo, stayLine, store, weekBonusOf } from './du-lieu.js';
 import { addBtn, ava, avatarOf, avInner, blankAdd, editBtn, photoOf, pillBar, plusBtn, secHead, subjTint, tintOf } from './giao-dien.js';
 import { formFoot, frow, menuRow, openModal, pillNum, titleCard, toggle } from './form.js';
 
@@ -146,10 +146,6 @@ export function kidForm(id) {
     ${!k || isDaily(k) ? frow('Thưởng ngày đủ việc', pillNum('kdb', k ? dayBonusOf(k) : DAY_BONUS, { step: 5000, attr: 'min="0" step="1000"' }), { id: 'kdb', sub: `Ngày nào con xong hết việc phải làm thì app tự cộng tiền này. Để 0 nếu không thưởng.${k ? ' Đổi số tiền thì tính từ hôm nay.' : ''}` })
       : frow('Thưởng đủ tuần', pillNum('kwb', weekBonusOf(k), { step: 5000, attr: 'min="0" step="5000"' }), { id: 'kwb', sub: 'Xong hết việc phải làm từ Thứ Hai đến Chủ nhật thì app tự cộng tiền này. Để 0 nếu không thưởng. Đổi số tiền thì tính từ tuần này.' })
         + `<div class="fr">${toggle('kday', `Chuyển sang thưởng theo ngày <span class="fs">Ngày nào đủ việc thì thưởng ${money(DAY_BONUS)}, thay cho thưởng đủ tuần. Tính từ Thứ Hai tuần này, các tuần trước giữ nguyên</span>`, false)}</div>`}
-  </div>
-  <div class="fg">
-    ${frow('Số đồng hồ định vị', `<input id="kwatch" class="pillin txt num" type="tel" inputmode="tel" maxlength="16" autocomplete="off" value="${esc(k?.watch || '')}" placeholder="Chưa có">`, { id: 'kwatch', sub: 'Số SIM trong đồng hồ của con. Có số thì màn Hôm nay hiện nút Gọi đồng hồ và Hỏi vị trí.' })}
-    ${frow('Mật khẩu lệnh SMS', `<input id="kwpw" class="pillin txt num" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" value="${esc(k?.watchPw || '')}" placeholder="${WATCH_PW}">`, { id: 'kwpw', sub: `Hỏi vị trí là gửi một tin nhắn lệnh tới đồng hồ, đồng hồ nhắn lại link bản đồ. Để trống là ${WATCH_PW}; đồng hồ không nhắn lại thì thử 523681.` })}
   </div>
   <div class="fg"><div class="fr col"><div class="fl"><span class="lbl">Ảnh của con</span><span class="fs">Ảnh được thu nhỏ và chỉ lưu trong dữ liệu của gia đình. Không có ảnh thì dùng hình đại diện bên dưới.</span></div>
     <div class="photo-pick"><span class="ava photo-prev" style="background:${k ? tintOf(k) : 'var(--t3)'}">${photoOf(k) ? `<img src="${photoOf(k)}" alt="">` : k ? avInner(avatarOf(k)) : icon('📷')}</span>

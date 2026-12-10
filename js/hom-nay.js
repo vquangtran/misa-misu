@@ -5,7 +5,7 @@ import { ageOf, choresFor, del, choresList, choreSlot, choresOff, choreVnd, clai
   doneVal, doneVnd, earned, eventTitle, isBirthday, isDaily, isDone, isExtra, isFun, isMust, isWeekly, kidName, kidSince, kidsList, lastReadLog,
   lessonsAt, lessonsOffOn, lessonsOn, mustFor, nextSchool, offWhy, onDay, perWeekOf, placeLow, placeName, prepBreak, prepFor, readLogOf, reqIn, RO, S,
   schoolOn, setDone, skipEntry, skipOn, slotAt, SLOTS, stayInfo, stayLine, stepMask, stepsAll, stepsOf, stepsShow, streakOf, takenBy, tkbOf, todayKid,
-  UI, variantOf, watchAsk, watchCall, weekBonusAt, weekBonusOf, weekCount, weekStats } from './du-lieu.js';
+  UI, variantOf, weekBonusAt, weekBonusOf, weekCount, weekStats } from './du-lieu.js';
 import { ava, barCount, kidTabs, lessonIcon, mini, moneyChip, moreBtn, noKids, pillBar, secHead, secIsOpen, tintOf } from './giao-dien.js';
 import { frow, menuRow, menuSheet, openModal, pillNum } from './form.js';
 import { dayAgenda, eventLines, placeTxt, studyOn, studyRow, studySoon, taskRow, tasksList, tasksSoon } from './hoc-tap.js';
@@ -230,7 +230,7 @@ export function viewToday() {
   // Một dòng tóm tắt: còn mấy việc, chuỗi ngày, số dư (bấm sang Tài khoản).
   const sum = `<section class="kid-sum" style="--tint:${tintOf(k)}"><div class="kid-sum-row"><b class="kid-sum-t">${!list.length ? 'Không có việc phải làm' : left ? `Còn ${left} việc phải làm` : 'Xong hết việc phải làm 🎉'}</b><a href="#tai-khoan" class="acct-link" data-act="acct-go" data-kid="${k.id}" aria-label="Tài khoản của ${esc(k.name)}">${moneyChip(k)}${CHEV}</a></div>
     ${list.length ? `${barCount(n, list.length)}` : ''}
-    ${streakChip(k) || bdayChip(k, d) ? `<div class="kid-sub">${streakChip(k)}${bdayChip(k, d)}</div>` : ''}${k.watch ? `<div class="watch-row"><a class="btn quiet sm" href="${esc(watchCall(k))}">📱 Gọi đồng hồ</a><a class="btn quiet sm" href="${esc(watchAsk(k))}" title="Gửi tin nhắn lệnh, đồng hồ nhắn lại link bản đồ">📍 Hỏi vị trí</a></div>` : ''}</section>`;
+    ${streakChip(k) || bdayChip(k, d) ? `<div class="kid-sub">${streakChip(k)}${bdayChip(k, d)}</div>` : ''}</section>`;
   // Các dòng nhắc gom vào một khối: con đang ở đâu, giờ ở trường, mốc sắp tới, phiếu nghỉ.
   const st = stayLine(d.getDay(), isT), sc = schoolNow(k, d, isT);
   let notes = st ? `<div class="stay-note ${stayInfo(d.getDay()).moved ? 'moved' : ''}">${esc(st)}</div>` : '';
