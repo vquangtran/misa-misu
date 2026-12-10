@@ -581,6 +581,17 @@ export const CANH = [
       await c.fill({ '#kdb': '20000' });
       await c.check('#modal input[name="kava"][value="set:ngua"]');
       await c.click('#modal ' + act('kid-save'));
+      // Đồng hồ định vị: ghi số SIM (số giả) và mật khẩu lệnh, màn Hôm nay của Su có nút Gọi đồng hồ và Hỏi vị trí; xoá số thì hết.
+      await c.click(act('kid-form', { id: 'k-su' }));
+      await c.fill({ '#kwatch': '090 000 0000', '#kwpw': '523681' });
+      await c.click('#modal ' + act('kid-save'));
+      await c.hash('#hom-nay');
+      await c.hash('#gia-dinh');
+      await c.click(act('kid-form', { id: 'k-su' }));
+      await c.fill({ '#kwatch': '' });
+      await c.click('#modal ' + act('kid-save'));
+      await c.hash('#hom-nay');
+      await c.hash('#gia-dinh');
       await c.click(act('page-add'));
       await c.fill({ '#kname': 'Bin' });
       await c.click(X);

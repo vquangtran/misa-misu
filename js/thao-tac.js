@@ -680,6 +680,10 @@ document.addEventListener('click', e => {
       if ($('#kday')?.checked) Object.assign(data, { dayBonus: DAY_BONUS, dayFrom: key(weekStart(today())) });
     }
     if (photoEdit.out !== undefined) { if (photoEdit.out) data.photo = photoEdit.out; else delete data.photo; }
+    // Đồng hồ định vị: chỉ giữ chữ số (và dấu + đầu số); bỏ trống thì xoá.
+    const watch = ($('#kwatch')?.value || '').replace(/[^\d+]/g, '').replace(/(?!^)\+/g, ''), wpw = ($('#kwpw')?.value || '').replace(/\D/g, '');
+    if (watch) data.watch = watch; else delete data.watch;
+    if (watch && wpw) data.watchPw = wpw; else delete data.watchPw;
     closeModal(); put('kids', id || uid(), data); return toast(old ? 'Đã lưu.' : `Đã thêm ${name}.`);
   }
   if (a === 'kid-del') {

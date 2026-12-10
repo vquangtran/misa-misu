@@ -15,6 +15,13 @@ const WEEK_BONUS_OLD = 25000;
 // Trước đây app tính bằng sao. Dữ liệu cũ (sao) được quy đổi: 1 sao = 5.000đ.
 const STAR_VND = 5000;
 
+// ---------- đồng hồ định vị ----------
+// Đồng hồ định vị của con (số SIM ghi ở Gia đình › Các con). Gọi: gọi thẳng vào số SIM. Hỏi vị trí: gửi tin nhắn lệnh
+// "pw,<mật khẩu>,url#", đồng hồ nhắn lại link bản đồ về máy vừa gửi. Không qua máy chủ nào, app không biết vị trí của con.
+export const WATCH_PW = '123456';
+export const watchCall = k => 'tel:' + k.watch;
+export const watchAsk = k => `sms:${k.watch}?&body=${encodeURIComponent(`pw,${k.watchPw || WATCH_PW},url#`)}`;
+
 // ---------- trạng thái ----------
 export let S = Object.fromEntries(COLS.map(c => [c, {}]));
 export const UI = { view: 'hom-nay', date: today(), acctKid: null, acctKind: 'penalty', histAll: false, slotOpen: {}, learn: 'tren-lop', truong: 'bai', todayMode: 'day', todayKid: null, secOpen: {}, gridWs: null, planNext: false, tkbKid: null, tkbDay: null, km: { on: false, kid: null }, kmDate: null, sheet: false };

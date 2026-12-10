@@ -4,7 +4,8 @@
 //
 // Dữ liệu gồm 6 nhóm (collection), mỗi nhóm là { id: object }:
 //   kids     các con        { name, avatar, birthday, weekBonus (đồng), wbLog: [{ from, amount, prev }] các lần đổi mức thưởng tuần, tint, order, since,
-//                             dayBonus (đồng, thưởng mỗi ngày đủ việc), dayFrom: thứ Hai của tuần bắt đầu thưởng theo ngày, dbLog: như wbLog, tableVer: bản bảng mẫu đã xem }
+//                             dayBonus (đồng, thưởng mỗi ngày đủ việc), dayFrom: thứ Hai của tuần bắt đầu thưởng theo ngày, dbLog: như wbLog, tableVer: bản bảng mẫu đã xem,
+//                             watch: số SIM của đồng hồ định vị, watchPw: mật khẩu lệnh SMS của đồng hồ (không có = 123456) }
 //   chores   việc nhà       { name, icon, money (đồng; kind must có money = 0 là việc bắt buộc mỗi ngày, quyết định thưởng đủ tuần), kind: must|extra|fun, kids: [kidId], days: [0..6], order,
 //                             since: ngày thêm việc, weeklyFrom: thứ Hai của tuần việc bắt đầu là việc bắt buộc, claim: ai làm trước thì tính, cùng làm thì chia đều tiền }
 //   rewards  bảng giá       { name, icon, kind: merit|penalty|fee|gift (merit: thành tích học tập ở trường và ở lớp học thêm, con tự báo, bố duyệt), price (đồng; fee là đồng mỗi 30 phút), all: mất hết tiền, week: mất hết tiền được thưởng trong tuần,

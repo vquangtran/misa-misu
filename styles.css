@@ -439,6 +439,8 @@ textarea.hw-in{resize:none;overflow:hidden;min-height:44px}
 .kid-sum-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .kid-sum-t{font-family:var(--display);font-size:22px;font-weight:700;line-height:1.2;min-width:0;letter-spacing:-.01em}
 .kid-sub{display:flex;flex-wrap:wrap;gap:0 10px}
+.watch-row{display:flex;flex-wrap:wrap;gap:8px}
+.watch-row .btn{flex:1 1 0;justify-content:center;text-decoration:none;white-space:nowrap}
 .streak{font-size:13px;font-weight:500;white-space:nowrap}
 .acct-link{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;color:var(--ink);min-height:34px;padding:2px 9px 2px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
 .acct-link .chev{stroke:var(--muted);width:12px;height:12px}
