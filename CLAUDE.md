@@ -92,7 +92,7 @@ Lớp dưới không import lớp trên: `chung`, `nha-minh` ← `du-lieu` ← `
 
 ## Ý tưởng chưa làm
 
-`docs/y-tuong/`: tính năng đã nghĩ kỹ nhưng chưa đưa vào app (để dành cho app mới), mỗi tính năng một thư mục có mô tả và ảnh chụp. App hiện tại không dùng mã nào trong đó. Hiện có: Bản tin sáng (`docs/y-tuong/ban-tin/`): bản tin đã có trong app (`js/ban-tin.js`), thư mục này giữ mô tả, ảnh chụp và phần để dành cho app mới (tự gửi mỗi sáng, chia sẻ ảnh, thời tiết); Thử thách đọc sách (`docs/y-tuong/thu-thach-doc-sach/`, có danh sách sách lớp 4–9 ở `sach.json`).
+`docs/y-tuong/`: tính năng đã nghĩ kỹ nhưng chưa đưa vào app (để dành cho app mới), mỗi tính năng một thư mục có mô tả và ảnh chụp. App hiện tại không dùng mã nào trong đó. Hiện có: Bản tin sáng (`docs/y-tuong/ban-tin/`): bản tin đã có trong app (`js/ban-tin.js`), thư mục này giữ mô tả, ảnh chụp và phần để dành cho app mới (tự gửi mỗi sáng, chia sẻ ảnh, thời tiết); Thử thách đọc sách (`docs/y-tuong/thu-thach-doc-sach/`, có danh sách sách lớp 4–9 ở `sach.json`); Đồng hồ định vị (`docs/y-tuong/dong-ho-dinh-vi/`): gọi và xem vị trí của con qua đồng hồ có SIM, mỗi học sinh cần cung cấp gì, các loại đồng hồ; bản thử hai nút Gọi đồng hồ, Hỏi vị trí đã làm rồi gỡ (commit `b88b4bf`).
 
 ## Kiểm tra
 
