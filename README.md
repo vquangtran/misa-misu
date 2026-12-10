@@ -193,6 +193,8 @@ Mã nằm trong `js/`, mỗi màn một module ES; `index.html` nạp `js/app.js
 | `data/gia-dinh.enc.json` | Lịch gia đình lưu sẵn, đã mã hoá |
 | `tools/ma-hoa.mjs` | Mã hoá bản sao lưu thành file trên |
 | `tools/kiem-tra/` | Bộ kiểm tra: mở app với dữ liệu thử, đi qua mọi màn, so giao diện và dữ liệu giữa hai lần chạy |
+| `docs/tong-hop/` | Bản tổng hợp: mọi tính năng, ý tưởng, vấn đề của app, mỗi mục một mã, kèm ảnh chụp màn. Xem `docs/tong-hop/README.md` |
+| `tools/tong-hop/` | Chụp ảnh các màn (`chup.mjs`, `anh.mjs`) và dựng trang bản tổng hợp (`dung.mjs`, `trang.html`) |
 
 ## Chạy thử trên máy
 

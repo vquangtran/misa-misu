@@ -94,6 +94,14 @@ Lớp dưới không import lớp trên: `chung`, `nha-minh` ← `du-lieu` ← `
 
 `docs/y-tuong/`: tính năng đã nghĩ kỹ nhưng chưa đưa vào app (để dành cho app mới), mỗi tính năng một thư mục có mô tả và ảnh chụp. App hiện tại không dùng mã nào trong đó. Hiện có: Bản tin sáng (`docs/y-tuong/ban-tin/`): bản tin đã có trong app (`js/ban-tin.js`), thư mục này giữ mô tả, ảnh chụp và phần để dành cho app mới (tự gửi mỗi sáng, chia sẻ ảnh, thời tiết); Thử thách đọc sách (`docs/y-tuong/thu-thach-doc-sach/`, có danh sách sách lớp 4–9 ở `sach.json`); Đồng hồ định vị (`docs/y-tuong/dong-ho-dinh-vi/`): gọi và xem vị trí của con qua đồng hồ có SIM, mỗi học sinh cần cung cấp gì, các loại đồng hồ; bản thử hai nút Gọi đồng hồ, Hỏi vị trí đã làm rồi gỡ (commit `b88b4bf`).
 
+## Bản tổng hợp
+
+`docs/tong-hop/`: một trang liệt kê mọi tính năng đang có, ý tưởng và vấn đề tồn đọng của app, mỗi mục một mã cố định (`HN-03`, `YT-02`, `VD-07`...) kèm ảnh chụp màn, để bố quyết định sửa gì ở app này và làm gì ở app mới. Đọc `docs/tong-hop/README.md` trước khi đụng tới: cấu trúc dữ liệu, lệnh, link và slug của trang artifact, cách đọc comment của bố, việc phiên sau làm tiếp.
+
+- `docs/tong-hop/du-lieu.json` là nguồn chính. Mã đã xuất bản không bao giờ đổi; thêm mục thì lấy số kế tiếp.
+- `node tools/tong-hop/chup.mjs` chụp ảnh các màn (danh sách ở `tools/tong-hop/anh.mjs`, dùng dữ liệu thử của bộ kiểm tra); `node tools/tong-hop/dung.mjs` kiểm tra dữ liệu và dựng lại `docs/tong-hop/index.html` từ `tools/tong-hop/trang.html`.
+- Thêm, bỏ hay đổi tên một tính năng của app thì sửa mục tương ứng trong `du-lieu.json` (và chụp lại ảnh nếu màn đổi). App không dùng gì trong hai thư mục này.
+
 ## Kiểm tra
 
 `tools/kiem-tra/` mở app trong Chromium (Playwright có sẵn) với dữ liệu thử Su, Sa, đi qua mọi màn ở khổ 390×844 và 1280×860, ghi innerHTML của `#app`, `#km`, `#modal` và localStorage sau từng bước, rồi so hai lần chạy. Nó tự chặn `js/config.js` (trả về `null`) và mọi request ra ngoài, cố định giờ, múi giờ và số ngẫu nhiên. Các cảnh `firebase-…` chạy đường Firebase của app với Firestore giả trong trang (`firebase-gia.mjs`), không gửi gì ra ngoài. Trước khi sửa, chạy để làm mốc; sửa xong chạy lại và so:

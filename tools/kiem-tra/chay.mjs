@@ -71,9 +71,10 @@ function initScript() {
   try { if (navigator.clipboard) navigator.clipboard.writeText = () => Promise.resolve(); } catch (e) {}
 }
 
-export async function newPage(browser, origin, { kho, ls, gio, fb }) {
+// dsf: độ nét của ảnh chụp (tools/tong-hop/chup.mjs dùng 2); bộ kiểm tra luôn chạy ở 1.
+export async function newPage(browser, origin, { kho, ls, gio, fb, dsf = 1 }) {
   const ctx = await browser.newContext({
-    viewport: KHO[kho], timezoneId: 'Asia/Ho_Chi_Minh', locale: 'vi-VN', deviceScaleFactor: 1,
+    viewport: KHO[kho], timezoneId: 'Asia/Ho_Chi_Minh', locale: 'vi-VN', deviceScaleFactor: dsf,
     storageState: { cookies: [], origins: [{ origin, localStorage: Object.entries(ls || {}).map(([name, value]) => ({ name, value })) }] },
   });
   const st = { errs: [], inflight: 0 };
