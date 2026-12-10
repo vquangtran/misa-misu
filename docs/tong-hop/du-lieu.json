@@ -8146,9 +8146,9 @@
         "can-them": [
           "Việc đặt số lần mỗi tuần và việc đổi nội dung xen kẽ ở màn Hôm nay (0/2 lần tuần này, hôm nay: tiếng Việt), khổ 390, máy bố mẹ và máy của con: app có, chưa chụp vì dữ liệu thử không có"
         ],
-        "da-xet": "form: QD-09; đã thử 2 lần mỗi tuần: Quy định ghi 2 lần/tuần (mỗi ngày), Hôm nay và màn của con ghi 0/2 lần tuần này; đặt 6 lần mà chỉ chọn 2 ngày thì app lưu 2 lần; xen kẽ tiếng Việt, tiếng Anh: Hôm nay ghi hôm nay: tiếng Việt; việc phải làm đặt X lần mỗi tuần vẫn được đếm vào số việc phải làm của từng ngày (câu hỏi ở js/du-lieu.js:257, agent tai-khoan kiểm); kết quả ở Hôm nay chưa có ảnh vì dữ liệu thử không có việc loại này"
+        "da-xet": "form: QD-09; đã thử 2 lần mỗi tuần: Quy định ghi 2 lần/tuần (mỗi ngày), Hôm nay và màn của con ghi 0/2 lần tuần này; đặt 6 lần mà chỉ chọn 2 ngày thì app lưu 2 lần; xen kẽ tiếng Việt, tiếng Anh: Hôm nay ghi hôm nay: tiếng Việt; việc phải làm đặt X lần mỗi tuần vẫn được đếm vào số việc phải làm của từng ngày (xem VD-65); kết quả ở Hôm nay chưa có ảnh vì dữ liệu thử không có việc loại này"
       },
-      "ly-do-huong": "Chạy đúng; riêng cách tính ngày đủ việc với việc X lần mỗi tuần chờ agent tai-khoan kết luận."
+      "ly-do-huong": "Chạy đúng; riêng cách tính ngày đủ việc với việc X lần mỗi tuần thì sai, xem VD-65."
     },
     {
       "ma": "QD-11",
@@ -17291,7 +17291,7 @@
           }
         ],
         "can-them": [
-          "Menu ⋯ của tab Báo cáo khi sổ chưa có buổi đã học (In báo cáo bị khoá), khổ 390, màn của cô: app có, chưa chụp vì hết suất ảnh"
+          "Menu ⋯ của tab Báo cáo khi sổ chưa có buổi đã học (In báo cáo bị khoá), khổ 390, màn của cô: app có, chưa chụp"
         ],
         "da-xet": "có dữ liệu: ảnh IN-06-A4, menu CO-14; cùng nội dung với tờ In sổ học (đã so chữ hai tờ: giống hệt, 3 trang); trống: sổ chưa có buổi đã học thì mục In báo cáo bị khoá (đã chạy thử, chưa chụp); khổ giấy: A4 ngang"
       },
@@ -19595,10 +19595,10 @@
         "Học tập › Su › Trên lớp › Thời khoá biểu › Thứ 4: dòng đầu ghi \"Nghỉ học: Nghỉ học, nghỉ học thêm\".",
         "Mốc năm học và dòng nhắc ở Hôm nay cũng ghi \"Nghỉ học, nghỉ học thêm\".",
         "js/du-lieu.js:307 (offLabel), js/hoc-tap.js:145, js/thao-tac.js:477",
-        "Form mốc loại Nghỉ học, dòng Nghỉ gì: “Nghỉ học chính / Nghỉ học thêm / Nghỉ cả hai” (truoc.json: hoc-tap [390] bước 019, modal); js/du-lieu.js:305 (OFF_KINDS)",
-        "Khối nhắc ở Hôm nay sau khi thêm ngày nghỉ không ghi lý do: “Còn 3 ngày: Nghỉ học thêm (T5 26/11) Còn 4 ngày: Nghỉ học (T6 27/11)” (truoc.json: ngay-nghi [390] bước 050, app; màn của con bước 054); js/du-lieu.js:307 (offLabel)",
+        "Form mốc loại Nghỉ học, dòng Nghỉ gì: “Nghỉ học chính / Nghỉ học thêm / Nghỉ cả hai” (lần chạy bộ kiểm tra, cảnh hoc-tap [390] bước 019, modal); js/du-lieu.js:305 (OFF_KINDS)",
+        "Khối nhắc ở Hôm nay sau khi thêm ngày nghỉ không ghi lý do: “Còn 3 ngày: Nghỉ học thêm (T5 26/11) Còn 4 ngày: Nghỉ học (T6 27/11)” (lần chạy bộ kiểm tra, cảnh ngay-nghi [390] bước 050, app; màn của con bước 054); js/du-lieu.js:307 (offLabel)",
         "Loại mốc cũng tên “Nghỉ học”: js/hoc-tap.js:28 (EVENT_KINDS)",
-        "Thời khoá biểu ngày nghỉ ghi “Nghỉ học: <tên mốc>”, với mốc không lý do thành “Nghỉ học: Nghỉ học, nghỉ học thêm”: js/hoc-tap.js:145 (đọc mã, không thấy trong truoc.json)",
+        "Thời khoá biểu ngày nghỉ ghi “Nghỉ học: <tên mốc>”, với mốc không lý do thành “Nghỉ học: Nghỉ học, nghỉ học thêm”: js/hoc-tap.js:145 (đọc mã, không thấy trong lần chạy bộ kiểm tra)",
         "Bản in kế hoạch tuần dùng cùng nhãn: js/hom-nay.js:354"
       ],
       "de-xuat": "offLabel trả về đúng tên trong bảng Tên gọi (Nghỉ học chính, Nghỉ học thêm, Nghỉ cả hai); thời khoá biểu dùng offWhy để khỏi lặp.",
@@ -20942,9 +20942,9 @@
         "Nhóm Phí sử dụng khi trống: \"Dùng điện thoại, xem tivi mất bao nhiêu tiền mỗi 30 phút\" (js/quy-dinh.js:280).",
         "Cùng một mức phạt: Quy định và Tài khoản ghi \"Mất tiền thưởng tuần\", mục Thưởng phạt ở tab Tài khoản của con ghi \"Mất thưởng tuần\". Phiếu 0đ: Quy định ghi \"Miễn phí\", màn của con ghi \"miễn phí\".",
         "Việc có bật Chỉ khi hôm sau có học thêm: form gọi \"Chỉ khi hôm sau có học thêm\", dòng việc ở Quy định ghi \"tối trước buổi học thêm\" (js/quy-dinh.js:108).",
-        "Menu + của Quy định và form mục giá loại Phí sử dụng: “Trừ tiền theo thời gian dùng điện thoại, tivi…” (truoc.json: quy-dinh [390] bước 004 và 023, modal); js/quy-dinh.js:364 (PRICE_HELP.fee)",
-        "Form mục giá, dưới ô giá: “Tính cho mỗi 30 phút sử dụng” (truoc.json: quy-dinh [390] bước 023); js/quy-dinh.js:364 (PRICE_FEE)",
-        "Ô trống của nhóm Phí sử dụng: “Dùng điện thoại, xem tivi mất bao nhiêu tiền mỗi 30 phút”; js/quy-dinh.js:280 (chỉ hiện khi nhóm chưa có mục nào, không thấy trong truoc.json)",
+        "Menu + của Quy định và form mục giá loại Phí sử dụng: “Trừ tiền theo thời gian dùng điện thoại, tivi…” (lần chạy bộ kiểm tra, cảnh quy-dinh [390] bước 004 và 023, modal); js/quy-dinh.js:364 (PRICE_HELP.fee)",
+        "Form mục giá, dưới ô giá: “Tính cho mỗi 30 phút sử dụng” (lần chạy bộ kiểm tra, cảnh quy-dinh [390] bước 023); js/quy-dinh.js:364 (PRICE_FEE)",
+        "Ô trống của nhóm Phí sử dụng: “Dùng điện thoại, xem tivi mất bao nhiêu tiền mỗi 30 phút”; js/quy-dinh.js:280 (chỉ hiện khi nhóm chưa có mục nào, không thấy trong lần chạy bộ kiểm tra)",
         "Chú thích js/tai-khoan.js:122 “tính theo thời gian dùng”"
       ],
       "de-xuat": "Đổi thành \"Con dùng tiền mua thời gian dùng điện thoại, xem TV, chơi game\", \"Giá của mỗi 30 phút mua\"; dùng một cách viết cho mỗi thứ ở mọi màn.",
@@ -21173,9 +21173,9 @@
         "Form Con đạt được gì? sau khi chọn mục: Không bắt buộc, ghi để bố mẹ dễ xem (js/tai-khoan.js: meritForm)",
         "js/so-hoc.js:829 (lời nhắn Mẹ in hộ con với ạ)",
         "Tab Tài khoản › Lịch sử: khoản Thưởng thêm và thành tích được duyệt đều mang nhãn Thưởng, bảng Tên gọi ghi Thưởng thêm (js/tai-khoan.js:56)",
-        "Màn của con, tab Hôm nay, mục Việc con thích làm: “Con thích làm gì nữa? Bấm để xin bố mẹ thêm” (truoc.json: ban-tin-con [390] bước 003, km; 36 khối); js/tai-khoan.js:228 (cả hai câu của ô)",
+        "Màn của con, tab Hôm nay, mục Việc con thích làm: “Con thích làm gì nữa? Bấm để xin bố mẹ thêm” (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 003, km; 36 khối); js/tai-khoan.js:228 (cả hai câu của ô)",
         "Cùng màn, mục Việc làm thêm con xin: “Bấm để báo bố”, “Bấm để xin bố thêm”; js/tai-khoan.js:260, js/tai-khoan.js:261",
-        "Form Con đạt được gì?, dòng nhỏ dưới ô ghi chú: “Không bắt buộc, ghi để bố mẹ dễ xem” (truoc.json: may-con [390] bước 032, modal); js/tai-khoan.js:320"
+        "Form Con đạt được gì?, dòng nhỏ dưới ô ghi chú: “Không bắt buộc, ghi để bố mẹ dễ xem” (lần chạy bộ kiểm tra, cảnh may-con [390] bước 032, modal); js/tai-khoan.js:320"
       ],
       "de-xuat": "Đổi thành Bấm để xin bố thêm, ghi để bố dễ xem, con bấm ô Bấm để báo bố ở mục Thành tích học tập; lời nhắn in đổi thành Bố mẹ in hộ con với ạ.",
       "nguon": "rà soát",
@@ -22422,10 +22422,10 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Lệch tên",
       "bang-chung": [
-        "Màn của con, tab Tài khoản, mục Thưởng phạt: “Mất thưởng tuần” (truoc.json: ban-tin-con [390] bước 005, km); js/man-con.js:41",
-        "Trang Quy định, nhóm Phạt và Tài khoản › Phạt: “Đánh nhau · Mất tiền thưởng tuần” (truoc.json: quy-dinh [390] bước 001; ban-tin [390] bước 009); js/quy-dinh.js:123",
-        "Form mục giá, công tắc: “Mất hết tiền được thưởng trong tuần” (truoc.json: quy-dinh [390] bước 020, modal); js/quy-dinh.js:374",
-        "Bản in bảng giá: “Đánh nhau: mất tiền thưởng của tuần” (truoc.json: quy-dinh [390] bước 055, print); js/quy-dinh.js:299; ghi chú trong lịch sử js/thao-tac.js:757"
+        "Màn của con, tab Tài khoản, mục Thưởng phạt: “Mất thưởng tuần” (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 005, km); js/man-con.js:41",
+        "Trang Quy định, nhóm Phạt và Tài khoản › Phạt: “Đánh nhau · Mất tiền thưởng tuần” (lần chạy bộ kiểm tra, cảnh quy-dinh [390] bước 001; ban-tin [390] bước 009); js/quy-dinh.js:123",
+        "Form mục giá, công tắc: “Mất hết tiền được thưởng trong tuần” (lần chạy bộ kiểm tra, cảnh quy-dinh [390] bước 020, modal); js/quy-dinh.js:374",
+        "Bản in bảng giá: “Đánh nhau: mất tiền thưởng của tuần” (lần chạy bộ kiểm tra, cảnh quy-dinh [390] bước 055, print); js/quy-dinh.js:299; ghi chú trong lịch sử js/thao-tac.js:757"
       ],
       "de-xuat": "Chọn một tên (ví dụ “Mất tiền kiếm được trong tuần”) và dùng ở cả bốn chỗ; thêm vào bảng Tên gọi.",
       "nguon": "rà soát",
@@ -22458,8 +22458,8 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Lệch tên",
       "bang-chung": [
-        "Tài khoản › Lịch sử: dòng “Thưởng” rồi “Thưởng thêm · 18/11 12:00” (truoc.json: ban-tin [390] bước 009, app; 108 khối có dòng tiêu đề “Thưởng”)",
-        "Màn của con, tab Tài khoản: “👏 Thưởng” cho thành tích bố duyệt (truoc.json: ban-tin-con [390] bước 005, km)",
+        "Tài khoản › Lịch sử: dòng “Thưởng” rồi “Thưởng thêm · 18/11 12:00” (lần chạy bộ kiểm tra, cảnh ban-tin [390] bước 009, app; 108 khối có dòng tiêu đề “Thưởng”)",
+        "Màn của con, tab Tài khoản: “👏 Thưởng” cho thành tích bố duyệt (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 005, km)",
         "js/tai-khoan.js:56 (LEDGER_KIND.bonus là 'Thưởng'), js/tai-khoan.js:139 (mặc định 'Thưởng' / 'Trừ tiền')",
         "README.md:130 cũng viết “ghi vào lịch sử là Thưởng”",
         "Tài khoản của Su › Lịch sử: dòng \"Thưởng · Thưởng thêm · 18/11\", \"Thưởng · Được 10\", \"Thưởng · Rửa xe giúp bố\"",
@@ -22502,13 +22502,13 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Lệch tên",
       "bang-chung": [
-        "Thông báo khi lưu buổi học thêm chưa gõ tên: “Nhập tên lớp học thêm nhé.”, form tên là buổi học thêm; js/thao-tac.js:440 (không có trong truoc.json: bộ kiểm tra không thử lưu thiếu tên)",
-        "Bản in kế hoạch tuần: tiêu đề “💪 Việc làm thêm được thưởng” (truoc.json: hom-nay [390] bước 058, modal), dễ lẫn với Việc được thưởng; js/hom-nay.js:368",
-        "Form bài tập, ô Loại: “Ôn kiểm tra” (truoc.json: hoc-tap [390] bước 004, modal), trong khi việc ôn thi là Kế hoạch ôn tập ở tab Thi; js/hoc-tap.js:263. Dòng ở Mốc năm học: “1 lịch thi, kiểm tra nằm ở tab Thi”; js/hoc-tap.js:78",
-        "“thưởng làm đủ việc” và “Thưởng ngày đủ việc” cho cùng khoản thưởng: “không tính vào thưởng làm đủ việc” (truoc.json: hom-nay [390] bước 018, modal; 22 khối) so với “Thưởng ngày đủ việc” (120 khối); js/quy-dinh.js:277, js/quy-dinh.js:318, js/tai-khoan.js:118",
+        "Thông báo khi lưu buổi học thêm chưa gõ tên: “Nhập tên lớp học thêm nhé.”, form tên là buổi học thêm; js/thao-tac.js:440 (không có trong lần chạy bộ kiểm tra, cảnh bộ kiểm tra không thử lưu thiếu tên)",
+        "Bản in kế hoạch tuần: tiêu đề “💪 Việc làm thêm được thưởng” (lần chạy bộ kiểm tra, cảnh hom-nay [390] bước 058, modal), dễ lẫn với Việc được thưởng; js/hom-nay.js:368",
+        "Form bài tập, ô Loại: “Ôn kiểm tra” (lần chạy bộ kiểm tra, cảnh hoc-tap [390] bước 004, modal), trong khi việc ôn thi là Kế hoạch ôn tập ở tab Thi; js/hoc-tap.js:263. Dòng ở Mốc năm học: “1 lịch thi, kiểm tra nằm ở tab Thi”; js/hoc-tap.js:78",
+        "“thưởng làm đủ việc” và “Thưởng ngày đủ việc” cho cùng khoản thưởng: “không tính vào thưởng làm đủ việc” (lần chạy bộ kiểm tra, cảnh hom-nay [390] bước 018, modal; 22 khối) so với “Thưởng ngày đủ việc” (120 khối); js/quy-dinh.js:277, js/quy-dinh.js:318, js/tai-khoan.js:118",
         "Thứ trong tuần hai kiểu trên cùng app: “Thứ Hai, 16 tháng 11” (tiêu đề ngày, dải tuần) và “Thứ 2 23/11” (sổ học, hạn nộp, biểu đồ); js/chung.js:13 (WD), js/chung.js:49 (WDN)",
-        "Màn của con, mục Thưởng phạt: “con bấm Báo thành tích để báo bố” (truoc.json: ban-tin-con [390] bước 005, km) nhưng không nút nào tên Báo thành tích, ô thật ghi “Bấm để báo bố”; js/man-con.js:40, js/man-con.js:19",
-        "Ô đóng dấu: màn từng ngày đọc là “Đóng dấu: …”, lưới Xem cả tuần đọc là “Đánh dấu: …” (nhãn đọc màn hình) (truoc.json: hom-nay [390] bước 052, app); js/hom-nay.js:170",
+        "Màn của con, mục Thưởng phạt: “con bấm Báo thành tích để báo bố” (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 005, km) nhưng không nút nào tên Báo thành tích, ô thật ghi “Bấm để báo bố”; js/man-con.js:40, js/man-con.js:19",
+        "Ô đóng dấu: màn từng ngày đọc là “Đóng dấu: …”, lưới Xem cả tuần đọc là “Đánh dấu: …” (nhãn đọc màn hình) (lần chạy bộ kiểm tra, cảnh hom-nay [390] bước 052, app); js/hom-nay.js:170",
         "Học tập › Su › Học thêm › nút + của Lịch học thêm, bấm Lưu ngay: thông báo \"Nhập tên lớp học thêm nhé.\"",
         "js/thao-tac.js:440"
       ],

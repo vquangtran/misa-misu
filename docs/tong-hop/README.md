@@ -12,7 +12,7 @@ Repo này công khai, nên mọi thứ trong `docs/tong-hop/` cũng công khai (
 
 - Link: https://claude.ai/artifact/TizhHDEoJGLigdG9QV5xv8
 - Slug: `d86aa7bc-0525-4808-89e4-eea88592bc05`
-- Riêng tư (chỉ bố xem được). Xuất bản từ file: `index.html`, `du-lieu.json`, `anh/*.webp`, `anh/nho/*.webp` (734 file).
+- Riêng tư (chỉ bố xem được). Xuất bản từ file: `index.html`, `du-lieu.json`, `anh/*.webp`, `anh/nho-*.json` (379 file). Một artifact chỉ chứa được 512 file, nên ảnh thu nhỏ không gửi từng file mà gửi theo gói (xem bảng dưới).
 - Trang đã khai báo hai khả năng: `db` (lưu Bố quyết và ghi chú của bố) và `comments` kiểu `composer_only` (nút Comment mục này mở khung comment của trang ngay tại thẻ).
 
 Trang có bốn cách xem, mỗi cách một `#hash`: `#theo-man`, `#van-de`, `#y-tuong`, `#thiet-ke`. Thêm `#<mã>` (ví dụ `#HN-03`) thì nhảy thẳng tới thẻ đó.
@@ -22,7 +22,7 @@ Trang có bốn cách xem, mỗi cách một `#hash`: `#theo-man`, `#van-de`, `#
 | File | Là gì |
 | --- | --- |
 | `docs/tong-hop/du-lieu.json` | Toàn bộ nội dung, là nguồn chính. Sửa nội dung thì sửa ở đây |
-| `docs/tong-hop/anh/` | Ảnh chụp các màn (`<mã>-390.webp`, `<mã>-1280.webp`, bản in `<mã>-A4.webp`), độ nét 2x. Ảnh một trạng thái khác của màn có thêm đuôi: `<mã>-390-trong.webp`, `<mã>-390-form.webp`... Ảnh bằng chứng của vấn đề mang mã vấn đề: `VD-54-390.webp`. `anh/nho/` là ảnh thu nhỏ hiện trên thẻ |
+| `docs/tong-hop/anh/` | Ảnh chụp các màn (`<mã>-390.webp`, `<mã>-1280.webp`, bản in `<mã>-A4.webp`), độ nét 2x. Ảnh một trạng thái khác của màn có thêm đuôi: `<mã>-390-trong.webp`, `<mã>-390-form.webp`... Ảnh bằng chứng của vấn đề mang mã vấn đề: `VD-54-390.webp`. `anh/nho/` là ảnh thu nhỏ hiện trên thẻ. `anh/nho-<tiền tố mã>.json` là các gói ảnh thu nhỏ do `dung.mjs` gom từ `anh/nho/` (tên file → ảnh dạng `data:`); trang chỉ đọc các gói này, thẻ nào sắp cuộn tới thì mới nạp gói |
 | `docs/tong-hop/index.html` | Trang đã dựng (script ghi ra, không sửa tay) |
 | `tools/tong-hop/trang.html` | Mẫu của trang: HTML, CSS, JavaScript trong một file. Sửa giao diện trang thì sửa ở đây |
 | `tools/tong-hop/dung.mjs` | Kiểm tra `du-lieu.json` rồi ghi `index.html` từ mẫu |
@@ -80,9 +80,9 @@ Thêm một mục vào `ANH` trong `tools/tong-hop/anh.mjs` (đầu file ghi rõ
 
 ### Xuất bản lại trang
 
-1. `node tools/tong-hop/dung.mjs --danh-sach <scratchpad>/xb.json` ghi danh sách file, chia sẵn từng đợt (mỗi đợt tối đa 200 file).
+1. `node tools/tong-hop/dung.mjs --danh-sach <scratchpad>/xb.json` gom lại các gói ảnh thu nhỏ, ghi danh sách file, chia sẵn từng đợt (mỗi đợt tối đa 200 file; ảnh đi trước, `index.html` và `du-lieu.json` ở đợt cuối để trang đang mở không thiếu ảnh giữa chừng).
 2. Gọi `get_artifact` với slug ở trên để lấy `version` hiện tại.
-3. Gọi `publish_files` với `slug`, `base_version` và danh sách file của từng đợt (đợt sau dùng `version` mà đợt trước trả về). Chỉ đổi nội dung thì gửi `index.html` và `du-lieu.json` là đủ; ảnh nào chụp lại thì gửi thêm ảnh đó (cả bản trong `anh/nho/`). File không gửi vẫn được giữ.
+3. Gọi `publish_files` với `slug`, `base_version` và danh sách file của từng đợt (đợt sau dùng `version` mà đợt trước trả về). Chỉ đổi nội dung thì gửi `index.html` và `du-lieu.json` là đủ; có ảnh mới hoặc chụp lại thì gửi thêm ảnh đó và gói `anh/nho-<tiền tố>.json` của nó. File không gửi vẫn được giữ; muốn gỡ một file thì ghi đường dẫn của nó vào `remove`. Cả artifact tối đa 512 file (hiện 379), `dung.mjs` báo khi vượt.
 4. Không cần khai báo lại `db` và `comments`: khai báo đi theo artifact. Kiểm tra bằng `read_declaration`.
 
 Trước khi xuất bản, chạy `node tools/tong-hop/kiem-trang.mjs`: không có lỗi console, mọi ảnh tải được, bốn cách xem có dữ liệu, lọc và tìm chạy, xem ảnh lớn được, không tràn ngang.

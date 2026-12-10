@@ -59,16 +59,26 @@ console.log(`Dòng cần thêm thiết kế: ${d.muc.reduce((n, m) => n + ((m['t
 for (const c of canhBao) console.log('Cảnh báo: ' + c);
 if (loi.length) { console.log(`${loi.length} lỗi, chưa ghi trang:\n  ` + loi.join('\n  ')); process.exit(1); }
 
+// ---------- gói ảnh thu nhỏ ----------
+// Một artifact chỉ chứa được 512 file, nên ảnh thu nhỏ (anh/nho/*.webp) được gom thành vài file anh/nho-<tiền tố mã>.json
+// (tên file → ảnh dạng data:). Trang nạp từng gói khi thẻ sắp cuộn tới. Ảnh lớn vẫn là file riêng trong anh/.
+const NHO = join(RA, 'anh/nho'), goi = {};
+for (const f of readdirSync(NHO).filter(f => f.endsWith('.webp')).sort()) (goi[f.slice(0, 2)] = goi[f.slice(0, 2)] || {})[f] = 'data:image/webp;base64,' + readFileSync(join(NHO, f)).toString('base64');
+for (const [p, o] of Object.entries(goi)) { const t = JSON.stringify(o), f = join(RA, 'anh', `nho-${p}.json`); if (!existsSync(f) || readFileSync(f, 'utf8') !== t) writeFileSync(f, t); }
+console.log(`Đã gói ảnh thu nhỏ: ${Object.keys(goi).length} file (${Object.entries(goi).map(([p, o]) => p + ' ' + Object.keys(o).length).join(', ')}).`);
+
 // ---------- ghi trang ----------
 writeFileSync(join(RA, 'index.html'), readFileSync(join(HERE, 'trang.html'), 'utf8'));
 console.log('Đã ghi docs/tong-hop/index.html.');
 
 // ---------- danh sách file để xuất bản ----------
-// Mỗi đợt tối đa 200 file và 40 MB (giới hạn của một lần xuất bản là 256 file, 64 MB). Đợt đầu có index.html và du-lieu.json.
+// Mỗi đợt tối đa 200 file và 40 MB (giới hạn của một lần xuất bản là 256 file, 64 MB; cả artifact tối đa 512 file). Ảnh đi trước,
+// index.html và du-lieu.json nằm ở đợt cuối, để trang đang mở không thiếu ảnh giữa chừng. Ảnh thu nhỏ đi theo gói anh/nho-*.json.
 if (opt('--danh-sach')) {
-  const files = [['index.html', join(RA, 'index.html')], ['du-lieu.json', join(RA, 'du-lieu.json')]];
-  for (const f of readdirSync(join(RA, 'anh')).sort()) if (f.endsWith('.webp')) files.push(['anh/' + f, join(RA, 'anh', f)]);
-  for (const f of readdirSync(join(RA, 'anh/nho')).sort()) if (f.endsWith('.webp')) files.push(['anh/nho/' + f, join(RA, 'anh/nho', f)]);
+  const files = [];
+  for (const f of readdirSync(join(RA, 'anh')).sort()) if (f.endsWith('.webp') || /^nho-[A-Z]{2}\.json$/.test(f)) files.push(['anh/' + f, join(RA, 'anh', f)]);
+  files.push(['index.html', join(RA, 'index.html')], ['du-lieu.json', join(RA, 'du-lieu.json')]);
+  if (files.length > 512) console.log(`Cảnh báo: ${files.length} file, quá 512 file mà một artifact chứa được.`);
   const dot = [[]]; let size = 0;
   for (const [as, path] of files) { const s = statSync(path).size; if (dot.at(-1).length >= 200 || size + s > 40e6) { dot.push([]); size = 0; } dot.at(-1).push({ as, path }); size += s; }
   writeFileSync(resolve(opt('--danh-sach')), JSON.stringify(dot, null, 1));

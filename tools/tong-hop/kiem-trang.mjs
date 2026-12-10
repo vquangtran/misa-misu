@@ -68,13 +68,15 @@ for (const [w, h] of [[390, 844], [1280, 860]]) {
   bao((await tran()) <= 1, 'ảnh lớn: không tràn ngang');
   await page.keyboard.press('Escape'); await sleep(200);
   // mọi ảnh tải được: thử tải từng ảnh thu nhỏ và ảnh lớn qua fetch (HEAD)
-  const files = [...new Set(D.muc.flatMap(m => ((m['thiet-ke'] || {}).anh || []).flatMap(a => [a.file, a.file.replace(/^anh\//, 'anh/nho/')])))];
+  const files = [...new Set(D.muc.flatMap(m => ((m['thiet-ke'] || {}).anh || []).map(a => a.file)))];
+  const thieu = await page.evaluate(async files => { const g = {}, bad = []; for (const f of files) { const n = f.replace(/^anh\//, ''), p = n.slice(0, 2); g[p] = g[p] || await fetch(`anh/nho-${p}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})); if (!String(g[p][n] || '').startsWith('data:image/webp;base64,')) bad.push(n); } return bad; }, files);
+  bao(!thieu.length, `mọi ảnh thu nhỏ có trong gói: ${files.length} ảnh` + (thieu.length ? ', thiếu: ' + thieu.slice(0, 5).join(', ') : ''));
   const hong = await page.evaluate(async files => { const bad = []; await Promise.all(files.map(async f => { try { const r = await fetch(f, { method: 'HEAD' }); if (!r.ok) bad.push(f); } catch (e) { bad.push(f); } })); return bad; }, files);
   bao(!hong.length, `mọi ảnh tải được: ${files.length} file` + (hong.length ? ', hỏng: ' + hong.slice(0, 5).join(', ') : ''));
   // ảnh trong trang đã vẽ: cuộn hết trang cho ảnh lười tải, rồi đếm ảnh hỏng
   for (const v of ['theo-man', 'van-de']) { await page.evaluate(v => { location.hash = '#' + v; }, v); await sleep(200);
-    await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 3000) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } }); await sleep(1500);
-    const r = await page.evaluate(v => { const imgs = [...document.querySelectorAll(`#v-${v} img`)]; return [imgs.length, imgs.filter(i => i.complete && !i.naturalWidth).map(i => i.getAttribute('src'))]; }, v);
+    await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 1200) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } }); await sleep(2500);
+    const r = await page.evaluate(v => { const imgs = [...document.querySelectorAll(`#v-${v} img`)]; return [imgs.length, imgs.filter(i => !i.getAttribute('src') || !i.complete || !i.naturalWidth).map(i => i.dataset.nho)]; }, v);
     bao(!r[1].length, `cách xem ${v}: ${r[0]} ảnh thu nhỏ, hỏng ${r[1].length}` + (r[1].length ? ': ' + r[1].slice(0, 5).join(', ') : '')); }
   bao(!errs.length, 'không có lỗi console' + (errs.length ? ': ' + [...new Set(errs)].slice(0, 6).join(' | ') : ''));
   await page.evaluate(() => { location.hash = '#van-de'; scrollTo(0, 0); }); await sleep(300);

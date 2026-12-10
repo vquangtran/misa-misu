@@ -345,10 +345,24 @@ function card(m, pre) {
     </div>
     <div class="acts"><button class="btn" type="button" data-cmt hidden>Comment mục này</button></div>
   </div>
-  ${anh.length ? `<div class="thumbs">${anh.map((a, i) => `<button class="thumb" type="button" data-anh="${i}" aria-label="Xem ảnh lớn: ${esc(khoTxt(a))}, ${esc(a.vai)}"><span class="ph"><img src="${esc(a.file.replace(/^anh\//, 'anh/nho/'))}" alt="${esc((a.man || m.ten) + ', ' + khoTxt(a))}" loading="lazy" height="190"></span><span>${esc(khoTxt(a))} · ${esc(a.vai)}${a['trang-thai-man'] ? ' · ' + esc(a['trang-thai-man']) : ''}</span></button>`).join('')}</div>`
+  ${anh.length ? `<div class="thumbs">${anh.map((a, i) => `<button class="thumb" type="button" data-anh="${i}" aria-label="Xem ảnh lớn: ${esc(khoTxt(a))}, ${esc(a.vai)}"><span class="ph"><img data-nho="${esc(a.file.replace(/^anh\//, ''))}" alt="${esc((a.man || m.ten) + ', ' + khoTxt(a))}" height="190" style="aspect-ratio:${a.kho === 'A4' ? '520/624' : a.kho === 390 ? '390/663' : '640/435'}"></span><span>${esc(khoTxt(a))} · ${esc(a.vai)}${a['trang-thai-man'] ? ' · ' + esc(a['trang-thai-man']) : ''}</span></button>`).join('')}</div>`
     : (m['thiet-ke'] || {})['chua-chup'] ? `<p class="chua-chup"><b>Chưa chụp được ảnh:</b> ${esc(m['thiet-ke']['chua-chup'])}</p>` : ''}
 </article>`;
 }
+
+// ---------- ảnh thu nhỏ ----------
+// Ảnh thu nhỏ nằm trong vài file gói anh/nho-<tiền tố mã>.json (tên file → ảnh dạng data:), vì một artifact chỉ chứa được 512 file.
+// Thẻ nào sắp cuộn tới thì mới nạp gói của ảnh đó; ảnh lớn (bấm vào ảnh) vẫn là file riêng trong anh/.
+const GOI = {};
+const goi = p => GOI[p] || (GOI[p] = fetch(`anh/nho-${p}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+function napAnh(img) {
+  const f = img.dataset.nho;
+  goi(f.slice(0, 2)).then(g => { if (!g[f]) return; img.onload = () => { img.style.aspectRatio = ''; }; img.src = g[f]; });
+}
+// Quan sát cả dải ảnh của thẻ (không phải từng ảnh): ở điện thoại dải ảnh cuộn ngang, ảnh nằm ngoài mép phải vẫn phải được nạp.
+const napDai = el => { for (const img of $$('img[data-nho]', el)) napAnh(img); };
+const quanSat = 'IntersectionObserver' in window ? new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { quanSat.unobserve(e.target); napDai(e.target); } }, { rootMargin: '900px 0px' }) : null;
+function anhNho() { for (const el of $$('.thumbs')) quanSat ? quanSat.observe(el) : napDai(el); }
 
 // ---------- dựng bốn cách xem (một lần) ----------
 const byMa = (a, b) => a.ma.localeCompare(b.ma, 'en', { numeric: true });
@@ -605,7 +619,7 @@ function capabilities() {
 // ---------- mở trang ----------
 fetch('du-lieu.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
   D = d; BY = Object.fromEntries(d.muc.map(m => [m.ma, m]));
-  stats(); filterUi(); build(); apply(); route(); capabilities();
+  stats(); filterUi(); build(); anhNho(); apply(); route(); capabilities();
 }).catch(e => { $('#load').textContent = 'Không tải được du-lieu.json (' + e.message + '). Trang này cần mở qua máy chủ, cùng thư mục với du-lieu.json và thư mục anh/.'; });
 })();
 </script>
