@@ -313,6 +313,7 @@ function card(m, pre) {
   const more = [];
   // chi-tiet: mô tả đầy đủ của từng phần nhỏ đã gộp vào mục này
   for (const c of arr(m['chi-tiet'])) more.push([esc(c.ten), esc(c['mo-ta'])]);
+  if ((m['thiet-ke'] || {})['da-xet']) more.push(['Trạng thái đã xét', esc(m['thiet-ke']['da-xet'])]);
   if (m['cho-trong-app']) more.push(['Chỗ trong app', esc(m['cho-trong-app'])]);
   if (arr(m['ma-nguon']).length) more.push(['Mã nguồn', list(m['ma-nguon'])]);
   if (arr(m['thao-tac']).length) more.push(['Thao tác (data-act)', `<span class="src">${arr(m['thao-tac']).map(esc).join(', ')}</span>`]);
