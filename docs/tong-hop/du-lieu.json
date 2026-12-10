@@ -5684,7 +5684,8 @@
         "TK-02",
         "TK-11",
         "HN-03",
-        "TK-16"
+        "TK-16",
+        "YT-22"
       ],
       "ghi-chu": "",
       "cho-trong-app": "#tai-khoan › hàng chọn con trên cùng",
@@ -5700,7 +5701,8 @@
         "js/form.js: menuSheet, menuRow",
         "js/thao-tac.js: acct-menu",
         "js/tai-khoan.js: viewAccount",
-        "js/giao-dien.js: moreBtn"
+        "js/giao-dien.js: moreBtn",
+        "js/tai-khoan.js: moneyNote"
       ],
       "thao-tac": [
         "acct-kid",
@@ -5727,6 +5729,10 @@
         {
           "ten": "Sang Quy định từ Tài khoản",
           "mo-ta": "Menu ⋯ của Tài khoản có dòng Sửa quy định (mục phạt, phí sử dụng, phiếu thưởng) mở trang Quy định. Khi chưa có mục phạt, phí sử dụng hay phiếu thưởng nào, phần Ghi cho con cũng có link sang Quy định để thêm."
+        },
+        {
+          "ten": "Dòng ghi chú tiền thật của con",
+          "mo-ta": "Cuối tab Tài khoản có một dòng ghi chú: tiền trong tài khoản là tiền thật của con, bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số đang có; app chỉ ghi sổ, không giữ tiền, không chuyển tiền, không kết nối ngân hàng."
         }
       ],
       "thiet-ke": {
@@ -5739,7 +5745,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 780,
-            "cao": 4972
+            "cao": 5266
           },
           {
             "file": "anh/TK-01-1280.webp",
@@ -5748,7 +5754,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 2560,
-            "cao": 4050
+            "cao": 4226
           },
           {
             "file": "anh/TK-01-390-trong.webp",
@@ -5757,7 +5763,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 780,
-            "cao": 2602
+            "cao": 2896
           },
           {
             "file": "anh/TK-01-1280-trong.webp",
@@ -5766,7 +5772,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 2560,
-            "cao": 1934
+            "cao": 2110
           },
           {
             "file": "anh/TK-01-390-form.webp",
@@ -5935,7 +5941,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 780,
-            "cao": 4972
+            "cao": 5266
           },
           {
             "file": "anh/TK-01-1280.webp",
@@ -5944,7 +5950,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 2560,
-            "cao": 4050
+            "cao": 4226
           }
         ],
         "can-them": [
@@ -6008,7 +6014,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản: Thưởng thêm",
             "rong": 780,
-            "cao": 4804
+            "cao": 5098
           },
           {
             "file": "anh/TK-04-1280.webp",
@@ -6017,7 +6023,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản: Thưởng thêm",
             "rong": 2560,
-            "cao": 4186
+            "cao": 4364
           },
           {
             "file": "anh/TK-12-390-da-duyet.webp",
@@ -6097,7 +6103,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản: Chi tiêu",
             "rong": 780,
-            "cao": 5894
+            "cao": 6188
           },
           {
             "file": "anh/TK-05-1280.webp",
@@ -6106,7 +6112,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản: Chi tiêu",
             "rong": 2560,
-            "cao": 5030
+            "cao": 5206
           }
         ],
         "can-them": [
@@ -6159,7 +6165,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản: Chi tiêu",
             "rong": 780,
-            "cao": 5894
+            "cao": 6188
           },
           {
             "file": "anh/TK-05-1280.webp",
@@ -6168,7 +6174,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản: Chi tiêu",
             "rong": 2560,
-            "cao": 5030
+            "cao": 5206
           }
         ],
         "can-them": [
@@ -6283,7 +6289,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản: Chi tiêu",
             "rong": 780,
-            "cao": 5894
+            "cao": 6188
           },
           {
             "file": "anh/TK-05-1280.webp",
@@ -6292,7 +6298,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản: Chi tiêu",
             "rong": 2560,
-            "cao": 5030
+            "cao": 5206
           }
         ],
         "can-them": [
@@ -6376,7 +6382,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 780,
-            "cao": 4972
+            "cao": 5266
           },
           {
             "file": "anh/TK-01-1280.webp",
@@ -6385,7 +6391,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 2560,
-            "cao": 4050
+            "cao": 4226
           },
           {
             "file": "anh/TK-01-390-trong.webp",
@@ -6394,7 +6400,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 780,
-            "cao": 2602
+            "cao": 2896
           },
           {
             "file": "anh/TK-01-1280-trong.webp",
@@ -6403,7 +6409,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 2560,
-            "cao": 1934
+            "cao": 2110
           },
           {
             "file": "anh/TK-10-390-xong.webp",
@@ -6412,7 +6418,7 @@
             "trang-thai-man": "sau khi lưu",
             "man": "Sau khi Khớp số dư: thông báo và dòng Khớp số dư trong lịch sử",
             "rong": 780,
-            "cao": 4742
+            "cao": 5036
           },
           {
             "file": "anh/TK-10-1280-xong.webp",
@@ -6421,7 +6427,7 @@
             "trang-thai-man": "sau khi lưu",
             "man": "Sau khi Khớp số dư: thông báo và dòng Khớp số dư trong lịch sử",
             "rong": 2560,
-            "cao": 3826
+            "cao": 4004
           }
         ],
         "can-them": [
@@ -6491,7 +6497,7 @@
             "trang-thai-man": "sau khi lưu",
             "man": "Sau khi Khớp số dư: thông báo và dòng Khớp số dư trong lịch sử",
             "rong": 780,
-            "cao": 4742
+            "cao": 5036
           },
           {
             "file": "anh/TK-10-1280-xong.webp",
@@ -6500,7 +6506,7 @@
             "trang-thai-man": "sau khi lưu",
             "man": "Sau khi Khớp số dư: thông báo và dòng Khớp số dư trong lịch sử",
             "rong": 2560,
-            "cao": 3826
+            "cao": 4004
           }
         ],
         "can-them": [],
@@ -6603,7 +6609,7 @@
             "trang-thai-man": "đủ tiền, đã đạt",
             "man": "Mục tiêu đủ tiền (nút Mua) và nhóm Đã đạt sau khi mua",
             "rong": 780,
-            "cao": 5294
+            "cao": 5588
           },
           {
             "file": "anh/TK-11-1280-xong.webp",
@@ -6612,7 +6618,7 @@
             "trang-thai-man": "đủ tiền, đã đạt",
             "man": "Mục tiêu đủ tiền (nút Mua) và nhóm Đã đạt sau khi mua",
             "rong": 2560,
-            "cao": 4426
+            "cao": 4604
           },
           {
             "file": "anh/TK-01-390.webp",
@@ -6621,7 +6627,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 780,
-            "cao": 4972
+            "cao": 5266
           },
           {
             "file": "anh/TK-01-1280.webp",
@@ -6630,7 +6636,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 2560,
-            "cao": 4050
+            "cao": 4226
           },
           {
             "file": "anh/TK-01-390-trong.webp",
@@ -6639,7 +6645,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 780,
-            "cao": 2602
+            "cao": 2896
           },
           {
             "file": "anh/TK-01-1280-trong.webp",
@@ -6648,7 +6654,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 2560,
-            "cao": 1934
+            "cao": 2110
           }
         ],
         "can-them": [
@@ -6742,7 +6748,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 780,
-            "cao": 4972
+            "cao": 5266
           },
           {
             "file": "anh/TK-01-1280.webp",
@@ -6751,7 +6757,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tài khoản của Su (Ghi cho con: Phạt)",
             "rong": 2560,
-            "cao": 4050
+            "cao": 4226
           },
           {
             "file": "anh/TK-01-390-trong.webp",
@@ -6760,7 +6766,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 780,
-            "cao": 2602
+            "cao": 2896
           },
           {
             "file": "anh/TK-01-1280-trong.webp",
@@ -6769,7 +6775,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 2560,
-            "cao": 1934
+            "cao": 2110
           }
         ],
         "can-them": [
@@ -6953,7 +6959,7 @@
             "trang-thai-man": "đã đủ tuần",
             "man": "Tài khoản của con còn tính thưởng đủ tuần: dòng Thưởng đủ tuần trong lịch sử",
             "rong": 780,
-            "cao": 4742
+            "cao": 5036
           },
           {
             "file": "anh/TK-15-1280-xong.webp",
@@ -6962,7 +6968,7 @@
             "trang-thai-man": "đã đủ tuần",
             "man": "Tài khoản của con còn tính thưởng đủ tuần: dòng Thưởng đủ tuần trong lịch sử",
             "rong": 2560,
-            "cao": 3826
+            "cao": 4004
           }
         ],
         "can-them": [
@@ -12459,7 +12465,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Tài khoản của con",
             "rong": 780,
-            "cao": 8262
+            "cao": 8440
           },
           {
             "file": "anh/CN-28-1280.webp",
@@ -12468,7 +12474,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Tài khoản của con",
             "rong": 2560,
-            "cao": 7310
+            "cao": 7448
           },
           {
             "file": "anh/CN-28-390-trong.webp",
@@ -13101,7 +13107,8 @@
         "CN-31",
         "VD-66",
         "VD-82",
-        "VD-83"
+        "VD-83",
+        "YT-22"
       ],
       "ghi-chu": "",
       "cho-trong-app": "Màn của con › tab Tài khoản › hai ô số đầu màn",
@@ -13109,7 +13116,8 @@
         "js/man-con.js: kidAcct",
         "js/tai-khoan.js: acctStats",
         "js/tai-khoan.js: histSection, statement",
-        "js/thao-tac.js: hist-all, km-acct, sec-toggle"
+        "js/thao-tac.js: hist-all, km-acct, sec-toggle",
+        "js/tai-khoan.js: moneyNote"
       ],
       "thao-tac": [
         "hist-all",
@@ -13123,6 +13131,10 @@
         {
           "ten": "Lịch sử cộng trừ của con",
           "mo-ta": "Cuối tab Tài khoản, con xem lịch sử cộng trừ của mình: tiền việc nhà gộp theo ngày, thưởng ngày đủ việc, thưởng đủ tuần, thưởng, phạt, phí sử dụng, chi tiêu, đổi phiếu thưởng, khớp số dư. Mặc định hiện 30 dòng mới nhất, bấm Xem thêm thì hiện tới 300 dòng. Con không có nút Huỷ như bố mẹ."
+        },
+        {
+          "ten": "Dòng ghi chú tiền thật của con",
+          "mo-ta": "Cuối tab Tài khoản của con có một dòng ghi chú: đây là tiền thật của con, bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số con đang có; app chỉ ghi sổ, không giữ tiền."
         }
       ],
       "thiet-ke": {
@@ -13135,7 +13147,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Tài khoản của con",
             "rong": 780,
-            "cao": 8262
+            "cao": 8440
           },
           {
             "file": "anh/CN-28-1280.webp",
@@ -13144,7 +13156,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Tài khoản của con",
             "rong": 2560,
-            "cao": 7310
+            "cao": 7448
           },
           {
             "file": "anh/CN-28-390-trong.webp",
@@ -13281,7 +13293,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Tài khoản của con",
             "rong": 780,
-            "cao": 8262
+            "cao": 8440
           },
           {
             "file": "anh/CN-28-1280.webp",
@@ -13290,7 +13302,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Tài khoản của con",
             "rong": 2560,
-            "cao": 7310
+            "cao": 7448
           },
           {
             "file": "anh/CN-28-390-trong.webp",
@@ -13377,7 +13389,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Tài khoản của con",
             "rong": 780,
-            "cao": 8262
+            "cao": 8440
           },
           {
             "file": "anh/CN-28-1280.webp",
@@ -13386,7 +13398,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Tài khoản của con",
             "rong": 2560,
-            "cao": 7310
+            "cao": 7448
           },
           {
             "file": "anh/CN-28-390-trong.webp",
@@ -15565,7 +15577,7 @@
             "trang-thai-man": "giao diện tối",
             "man": "Tài khoản ở giao diện tối",
             "rong": 780,
-            "cao": 4972
+            "cao": 5266
           },
           {
             "file": "anh/GC-12-1280-tai-khoan.webp",
@@ -15574,7 +15586,7 @@
             "trang-thai-man": "giao diện tối",
             "man": "Tài khoản ở giao diện tối",
             "rong": 2560,
-            "cao": 4050
+            "cao": 4226
           },
           {
             "file": "anh/GC-12-390-con.webp",
@@ -18103,12 +18115,14 @@
         "bố mẹ",
         "con"
       ],
-      "huong": "Sửa ở app này",
-      "ly-do-huong": "Mã đã xong, thay đổi nhỏ, chỉ thêm một dòng chữ và không đổi dữ liệu.",
+      "huong": "Giữ nguyên",
+      "ly-do-huong": "Đã làm xong: dòng ghi chú đang hiện ở cuối tab Tài khoản của bố mẹ và của con.",
       "lien-quan": [
         "VD-30",
         "TK-02",
-        "TK-10"
+        "TK-10",
+        "TK-01",
+        "CN-28"
       ],
       "ghi-chu": "",
       "tu": "repo",
@@ -18117,16 +18131,51 @@
         "nhánh claude/project-thread-b44gkq (commit baa4cc9)",
         "nhánh claude/intelligent-newton-kk8huz (commit 2e426ab, cùng nội dung)"
       ],
-      "da-co-gi": "Chưa có trong main. Mã đã viết xong trong PR #20: hàm moneyNote() ở js/tai-khoan.js, thêm vào tab Tài khoản của con ở js/man-con.js, một đoạn trong README.md và một dòng quy tắc trong CLAUDE.md (4 file, 11 dòng thêm, 3 dòng bớt). Tài khoản đã có Khớp số dư ở nút ⋯.",
-      "con-thieu": "Bố xem rồi gộp hoặc đóng PR. Nhánh tách từ main trước PR #19, #21, #22; thử gộp với main hiện tại không xung đột. Nên chạy lại bộ kiểm tra vì main đã có thêm Bản tin sáng.",
+      "da-co-gi": "Đã có trong app từ 10/12/2026 (PR #20 đã gộp): hàm moneyNote() ở js/tai-khoan.js, hiện ở cuối tab Tài khoản của bố mẹ và của con (js/man-con.js). README.md và CLAUDE.md đã có đoạn tương ứng, kèm quy tắc không thêm tính năng giữ, nạp, chuyển tiền.",
+      "con-thieu": "Không còn thiếu gì.",
       "thiet-ke": {
-        "trang-thai": "Chưa có màn",
-        "anh": [],
-        "can-them": [
-          "Dòng ghi chú tiền thật của con ở cuối tab Tài khoản, khổ 390 và 1280, máy bố mẹ",
-          "Dòng ghi chú tiền thật của con ở cuối tab Tài khoản của con, khổ 390 và 1280, máy của con"
-        ]
-      }
+        "trang-thai": "Đã có màn",
+        "anh": [
+          {
+            "file": "anh/TK-01-390.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "có dữ liệu",
+            "man": "Tài khoản của Su (Ghi cho con: Phạt)",
+            "rong": 780,
+            "cao": 5266
+          },
+          {
+            "file": "anh/TK-01-1280.webp",
+            "kho": 1280,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "có dữ liệu",
+            "man": "Tài khoản của Su (Ghi cho con: Phạt)",
+            "rong": 2560,
+            "cao": 4226
+          },
+          {
+            "file": "anh/CN-28-390.webp",
+            "kho": 390,
+            "vai": "máy của con",
+            "trang-thai-man": "có dữ liệu",
+            "man": "Tab Tài khoản của con",
+            "rong": 780,
+            "cao": 8440
+          },
+          {
+            "file": "anh/CN-28-1280.webp",
+            "kho": 1280,
+            "vai": "máy của con",
+            "trang-thai-man": "có dữ liệu",
+            "man": "Tab Tài khoản của con",
+            "rong": 2560,
+            "cao": 7448
+          }
+        ],
+        "can-them": []
+      },
+      "da-sua": "10/12/2026, PR #20 đã gộp"
     },
     {
       "ma": "YT-23",
@@ -18200,13 +18249,13 @@
       "ghi-chu": "",
       "muc-do": "Chặn dùng",
       "bang-chung": [
-        "README.md:124",
+        "README.md:126",
         "js/store.js:19",
         "js/mot-lan.js:69",
         "js/mot-lan.js:164",
         "js/mot-lan.js:250",
         "Dữ liệu thử có thêm mục phí \"Máy tính bảng\" 20.000đ và đã xoá paid/caidat: mở #quy-dinh, mục này hiện \"10.000đ/30 phút\"; caidat được ghi lại 26 cờ",
-        "README.md:124; js/mot-lan.js:248 (bước phi30)",
+        "README.md:126; js/mot-lan.js:248 (bước phi30)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-01.mjs"
       ],
       "de-xuat": "Sửa hướng dẫn thành chỉ xoá trường pin trong tài liệu paid/caidat; lâu dài thêm cách đặt lại mã PIN không cần Firebase Console.",
@@ -18236,7 +18285,7 @@
       "ghi-chu": "",
       "muc-do": "Gây nhầm",
       "bang-chung": [
-        "README.md:247",
+        "README.md:249",
         "firestore.rules:9",
         "firestore.rules:10",
         "js/gia-dinh.js:73",
@@ -18269,7 +18318,7 @@
       "ghi-chu": "",
       "muc-do": "Gây nhầm",
       "bang-chung": [
-        "README.md:124",
+        "README.md:126",
         "js/du-lieu.js:386",
         "js/gia-dinh.js:67",
         "js/store.js:19",
@@ -18301,8 +18350,8 @@
       "ghi-chu": "",
       "muc-do": "Gây nhầm",
       "bang-chung": [
-        "README.md:249",
-        "README.md:138",
+        "README.md:251",
+        "README.md:140",
         "js/store.js:148",
         "https://github.com/vquangtran/misa-misu/pull/11"
       ],
@@ -18329,8 +18378,8 @@
       "ghi-chu": "",
       "muc-do": "Gây nhầm",
       "bang-chung": [
-        "README.md:227",
-        "CLAUDE.md:85",
+        "README.md:229",
+        "CLAUDE.md:86",
         "js/store.js:115",
         "js/du-lieu.js:41"
       ],
@@ -18360,7 +18409,7 @@
       "ghi-chu": "",
       "muc-do": "Gây nhầm",
       "bang-chung": [
-        "README.md:277",
+        "README.md:279",
         "js/app.js:145",
         "js/app.js:146",
         "js/du-lieu.js:398",
@@ -18392,8 +18441,8 @@
       "ghi-chu": "",
       "muc-do": "Gây nhầm",
       "bang-chung": [
-        "README.md:265",
         "README.md:267",
+        "README.md:269",
         "js/gia-dinh.js:216",
         "js/gia-dinh.js:247"
       ],
@@ -18424,8 +18473,8 @@
       "bang-chung": [
         "data/so-tieng-viet-su.json:1",
         "data/so-tieng-viet-sa.json:4",
-        "README.md:247",
-        "README.md:263",
+        "README.md:249",
+        "README.md:265",
         "js/mot-lan.js:16"
       ],
       "de-xuat": "Khi các sổ đã có cờ đã nhập thì xoá ba file này khỏi repo (cân nhắc xoá cả trong lịch sử git) và sửa câu trong README.",
@@ -18453,7 +18502,7 @@
       "ghi-chu": "",
       "muc-do": "Nhỏ",
       "bang-chung": [
-        "README.md:251",
+        "README.md:253",
         "js/store.js:156",
         "js/store.js:194",
         "js/so-hoc.js:283",
@@ -18548,7 +18597,7 @@
         "https://github.com/vquangtran/misa-misu/pull/9",
         "https://github.com/vquangtran/misa-misu/pull/10",
         "https://github.com/vquangtran/misa-misu/pull/11",
-        "README.md:207",
+        "README.md:209",
         "tools/kiem-tra/firebase-gia.mjs:1"
       ],
       "de-xuat": "Làm một lượt thử tay trên dữ liệu thật (hai máy của nhà và một máy của cô) rồi ghi kết quả vào README.",
@@ -18575,7 +18624,7 @@
       "ghi-chu": "",
       "muc-do": "Nhỏ",
       "bang-chung": [
-        "README.md:223",
+        "README.md:225",
         "js/store.js:212",
         "js/config.js:2"
       ],
@@ -18602,7 +18651,7 @@
       "ghi-chu": "",
       "muc-do": "Nhỏ",
       "bang-chung": [
-        "README.md:259",
+        "README.md:261",
         "js/store.js:127",
         "js/gia-dinh.js:203"
       ],
@@ -18757,8 +18806,8 @@
       "ghi-chu": "",
       "muc-do": "Nhỏ",
       "bang-chung": [
-        "README.md:68",
-        "README.md:105",
+        "README.md:70",
+        "README.md:107",
         "js/du-lieu.js:11",
         "js/du-lieu.js:13",
         "js/du-lieu.js:92"
@@ -18786,7 +18835,7 @@
       "ghi-chu": "",
       "muc-do": "Nhỏ",
       "bang-chung": [
-        "README.md:255",
+        "README.md:257",
         "js/du-lieu.js:16",
         "js/du-lieu.js:84",
         "js/du-lieu.js:86",
@@ -18821,7 +18870,7 @@
         "js/app.js:166",
         "js/app.js:167",
         "js/du-lieu.js:304",
-        "README.md:78"
+        "README.md:80"
       ],
       "de-xuat": "Giữ thêm một thời gian rồi bỏ khi chắc không còn máy nào dùng link và dữ liệu cũ.",
       "nguon": "repo",
@@ -18906,7 +18955,7 @@
       "bang-chung": [
         "CLAUDE.md:5",
         "js/config.js:12",
-        "README.md:207"
+        "README.md:209"
       ],
       "de-xuat": "Chỉ thử bằng bộ kiểm tra; hoặc để app tự lưu trên trình duyệt khi mở ở localhost.",
       "nguon": "repo",
@@ -18991,7 +19040,7 @@
         "js/mot-lan.js:13",
         "js/mot-lan.js:112",
         "js/nha-minh.js:74",
-        "README.md:106"
+        "README.md:108"
       ],
       "de-xuat": "Khi không còn dùng bản sao lưu cũ (kể cả lịch gia đình mã hoá bản 11/11) thì xoá đoạn này.",
       "nguon": "repo",
@@ -19110,7 +19159,8 @@
         "anh": [],
         "can-them": []
       },
-      "ly-do-huong": "Mã đã xong và nhỏ; bố chỉ cần quyết gộp hay đóng."
+      "ly-do-huong": "Mã đã xong và nhỏ; bố chỉ cần quyết gộp hay đóng.",
+      "da-sua": "10/12/2026, PR #20 đã gộp"
     },
     {
       "ma": "VD-31",
@@ -19182,7 +19232,7 @@
       "bang-chung": [
         "README.md:9",
         "README.md:11",
-        "README.md:164",
+        "README.md:166",
         "js/hom-nay.js:307",
         "js/hom-nay.js:311",
         "README.md:11 (không có \"Hãy thêm thời gian\", \"Ôn thi\"); app có cả hai ở đầu màn Hôm nay (ảnh HN-04, HN-13)",
@@ -19192,37 +19242,37 @@
         "Học tập › Cả nhà › Bài tập: có nhóm \"Chưa có hạn\" (bài con tự thêm).",
         "README.md:27, README.md:31; js/app.js:59-63 (parseHash), js/hoc-tap.js:307, js/mot-lan.js:255",
         "README.md:66",
-        "README.md:68",
-        "README.md:89",
+        "README.md:70",
+        "README.md:91",
         "js/thao-tac.js:560",
         "js/tai-khoan.js:104",
         "README (mục Bảng mẫu, dòng 99) không nói tới gợi ý \"Bảng mẫu còn N mục chưa có ở đây\" và nút Thêm vào (đã thấy ở Quy định khi thiếu một mục mẫu).",
         "README không nói tới gợi ý \"Chuyển sang việc phải làm?\" (đã thấy khi nhà chưa có việc phải làm).",
         "README không nhắc hai nút Không dùng bản này và Để sau của form Cập nhật theo bảng mẫu. Đã thử: bấm Không dùng bản này hai lần, thông báo \"Đã bỏ qua bản này, quy định giữ nguyên.\" có Hoàn tác; sau khi thông báo tắt, gợi ý và nút Xem thay đổi không còn, không có chỗ nào mở lại form.",
-        "README dòng 99 ghi Dùng bảng mẫu ở màn Hôm nay: nhà mới không thấy (xem VD-75).",
-        "CLAUDE.md và README dòng 81 ghi Việc quan trọng là việc phải làm; form cho bật với mọi loại việc (xem VD-74).",
-        "CLAUDE.md và README dòng 78 ghi Quy định là nơi duy nhất thêm, sửa, xoá việc nhà; cùng file CLAUDE.md ghi ở Hôm nay bấm vào việc để sửa (xem VD-78).",
-        "Chế độ cho bé, khổ 390: giữ nút Giữ để thoát 1.000 ms rồi thả thì chưa thoát, giữ 1.300 ms thì thoát (js/thao-tac.js:1035 đặt 1200 ms; styles.css:710; README.md:120 ghi 1 giây)",
+        "README dòng 101 ghi Dùng bảng mẫu ở màn Hôm nay: nhà mới không thấy (xem VD-75).",
+        "CLAUDE.md và README dòng 83 ghi Việc quan trọng là việc phải làm; form cho bật với mọi loại việc (xem VD-74).",
+        "CLAUDE.md và README dòng 80 ghi Quy định là nơi duy nhất thêm, sửa, xoá việc nhà; cùng file CLAUDE.md ghi ở Hôm nay bấm vào việc để sửa (xem VD-78).",
+        "Chế độ cho bé, khổ 390: giữ nút Giữ để thoát 1.000 ms rồi thả thì chưa thoát, giữ 1.300 ms thì thoát (js/thao-tac.js:1035 đặt 1200 ms; styles.css:710; README.md:122 ghi 1 giây)",
         "js/gia-dinh.js:85 (chữ trên form Máy của ...: Không thêm, sửa, xoá được gì), js/du-lieu.js:384",
-        "js/man-con.js:72 (chấm cam) so với styles.css:1133 và README.md:114 (chấm xanh)",
+        "js/man-con.js:72 (chấm cam) so với styles.css:1133 và README.md:116 (chấm xanh)",
         "js/thao-tac.js:52 (chú thích trên KID_ACTS)",
-        "Chế độ cho bé: giữ nút 'Giữ để thoát' 1,0 giây rồi thả: vẫn ở Chế độ cho bé; giữ 1,3 giây: thoát (js/thao-tac.js:1035 đặt 1200 ms; README.md:120).",
+        "Chế độ cho bé: giữ nút 'Giữ để thoát' 1,0 giây rồi thả: vẫn ở Chế độ cho bé; giữ 1,3 giây: thoát (js/thao-tac.js:1035 đặt 1200 ms; README.md:122).",
         "Mở form bất kỳ: thẻ .dialog không có lớp 'in' (js/form.js:38) nên hiệu ứng sheetIn ở styles.css:316 không chạy.",
         "Hôm nay, đóng dấu Đọc sách 30 phút, gõ 999 trang rồi bấm +: ô hiện 1000; bấm Xong: lưu 999 (js/thao-tac.js:615 chỉ đọc data-max, js/form.js:13 không ghi data-max).",
         "README.md:13 “buổi đã xong hết tự gập”: khi xem hôm nay, buổi đang diễn ra luôn mở dù đã xong hết (js/hom-nay.js:35, slotOpenDefault)",
         "README.md:27 liệt kê nhóm bài tới “Sau đó”; app còn nhóm “Chưa có hạn” (js/hoc-tap.js:307)",
         "README.md:31 “Link cũ trỏ tới Bài tập, Thời khoá biểu, Mốc năm học mở đúng phần của tab Trên lớp”: địa chỉ #hash không mang tên tab, parseHash chỉ nhận #lich-hoc/so/<mã sổ> (js/app.js:60 tới :64); tên cũ bai-tap, tkb, moc chỉ còn trên nút trong app (js/hoc-tap.js:229)",
         "README.md:66 menu ⋯ của Tài khoản chỉ ghi Khớp số dư; app còn dòng “Sửa quy định” (js/thao-tac.js:561)",
-        "README.md:78 chỉ nhắc link cũ #bang-gia; app còn nhận #phan-thuong và #tien-tieu-vat (js/app.js:32)",
-        "README.md:99 mục Bảng mẫu không nhắc gợi ý “Bảng mẫu còn N mục chưa có ở đây” (nút Thêm vào, js/quy-dinh.js:259), gợi ý “Chuyển sang việc phải làm?” (js/quy-dinh.js:266) và hai nút Không dùng bản này, Để sau (js/quy-dinh.js:215)",
+        "README.md:80 chỉ nhắc link cũ #bang-gia; app còn nhận #phan-thuong và #tien-tieu-vat (js/app.js:32)",
+        "README.md:101 mục Bảng mẫu không nhắc gợi ý “Bảng mẫu còn N mục chưa có ở đây” (nút Thêm vào, js/quy-dinh.js:259), gợi ý “Chuyển sang việc phải làm?” (js/quy-dinh.js:266) và hai nút Không dùng bản này, Để sau (js/quy-dinh.js:215)",
         "README.md:27 không nhắc ô Loại của form bài tập (Bài tập, Ôn kiểm tra, Dự án; js/hoc-tap.js:263)",
-        "README.md:115 “luôn mở ở Trên lớp › Bài tập”: máy của Su, khổ 390, vào Học tập, bấm tab Thi, sang Hôm nay rồi quay lại Học tập thì vẫn ở tab Thi (chạy lam/thu-kmlearn.mjs). App nhớ tab riêng của con (UI.kmLearn, js/man-con.js:143), đúng như CLAUDE.md ghi; chỉ lần mở đầu là Trên lớp › Bài tập",
-        "README.md:120 “muốn thoát thì giữ nút 1 giây”: mã giữ 1,2 giây (js/thao-tac.js:1035 đặt 1200 ms; styles.css:710 chạy thanh 1.2s)",
-        "README.md:272 lệnh mã hoá dùng file misa-misu-sao-luu.json; app tải về file tên misa-misu-sao-luu-<ngày>.json (js/gia-dinh.js:165)",
-        "README.md:154 “Form mở từ dưới lên như sheet của iOS”: hiệu ứng trượt .dialog.in (styles.css:316) không bao giờ chạy vì không chỗ nào trong js gắn lớp in cho form; form hiện ra ngay",
-        "README.md:251 “xoá sổ (nội dung sổ và file bị xoá theo)”: mã chỉ xoá file cô đính kèm (x.files) của buổi và bài, cùng ba mục info lop, bank, paid (js/thao-tac.js:398 tới :400); file bài con nộp (x.sub) và info/off, info/fixes không bị xoá",
-        "README.md:249 và :251 “mã ngẫu nhiên 23 ký tự”: đúng nếu tính cả 3 dấu gạch (js/chung.js:55 ghi 20 ký tự ngẫu nhiên chia 4 nhóm). Không phải lỗi, ghi để khỏi kiểm lại",
-        "README.md:164 tới :197 (bảng Cấu trúc mã): không có js/ban-tin.js và docs/y-tuong/ (đã ghi ở VD-32); cũng không có manifest.webmanifest và thư mục icons/",
+        "README.md:117 “luôn mở ở Trên lớp › Bài tập”: máy của Su, khổ 390, vào Học tập, bấm tab Thi, sang Hôm nay rồi quay lại Học tập thì vẫn ở tab Thi (chạy lam/thu-kmlearn.mjs). App nhớ tab riêng của con (UI.kmLearn, js/man-con.js:143), đúng như CLAUDE.md ghi; chỉ lần mở đầu là Trên lớp › Bài tập",
+        "README.md:122 “muốn thoát thì giữ nút 1 giây”: mã giữ 1,2 giây (js/thao-tac.js:1035 đặt 1200 ms; styles.css:710 chạy thanh 1.2s)",
+        "README.md:274 lệnh mã hoá dùng file misa-misu-sao-luu.json; app tải về file tên misa-misu-sao-luu-<ngày>.json (js/gia-dinh.js:165)",
+        "README.md:156 “Form mở từ dưới lên như sheet của iOS”: hiệu ứng trượt .dialog.in (styles.css:316) không bao giờ chạy vì không chỗ nào trong js gắn lớp in cho form; form hiện ra ngay",
+        "README.md:253 “xoá sổ (nội dung sổ và file bị xoá theo)”: mã chỉ xoá file cô đính kèm (x.files) của buổi và bài, cùng ba mục info lop, bank, paid (js/thao-tac.js:398 tới :400); file bài con nộp (x.sub) và info/off, info/fixes không bị xoá",
+        "README.md:251 và :253 “mã ngẫu nhiên 23 ký tự”: đúng nếu tính cả 3 dấu gạch (js/chung.js:55 ghi 20 ký tự ngẫu nhiên chia 4 nhóm). Không phải lỗi, ghi để khỏi kiểm lại",
+        "README.md:166 tới :199 (bảng Cấu trúc mã): không có js/ban-tin.js và docs/y-tuong/ (đã ghi ở VD-32); cũng không có manifest.webmanifest và thư mục icons/",
         "CLAUDE.md bảng Mã (mục Mã): không có js/config.js, js/avatars.js, js/icons.js, js/xlsx.js (README có đủ bốn file này)",
         "CLAUDE.md “Trong mỗi file, các phần mở đầu bằng dòng // ---------- tên phần ----------”: js/so-hoc.js (901 dòng) chỉ có một dòng kiểu đó (dòng 15), năm phần còn lại mở bằng “// ----- … -----” (dòng 182, 304, 444, 572, 704); js/avatars.js, js/icons.js, js/xlsx.js, js/config.js không có dòng nào",
         "Đã kiểm và ĐÚNG: node tools/kiem-tra/module.mjs chạy được, báo “Đã kiểm tra 21 file: 0 lỗi, 0 cảnh báo” (không có vòng import, không import thừa); node --input-type=module --check chạy được với cả 21 file; mọi hàm đổi trạng thái CLAUDE.md liệt kê đều có (js/du-lieu.js:23, :26, :29, :188; js/form.js:63; js/gia-dinh.js:110, :239; js/so-hoc.js:295); mọi tên hàm trong bảng Mã đều có ở đúng file; thứ tự lớp import đúng",
@@ -20371,7 +20421,7 @@
         "js/du-lieu.js:199",
         "js/du-lieu.js:163",
         "js/du-lieu.js:177",
-        "README.md:68",
+        "README.md:70",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-64-b.mjs, tools/tong-hop/ra-soat/kb/VD-64.mjs"
       ],
       "de-xuat": "Ghi lại khoản thưởng của ngày (và tuần) đã qua thành một khoản cố định khi ngày đó kết thúc, hoặc ghi ngày bắt đầu, ngày kết thúc cho mỗi lần sửa việc như đã làm với since, dbLog, weeklyFrom.",
@@ -20409,7 +20459,7 @@
         "js/du-lieu.js:257",
         "js/du-lieu.js:251",
         "js/quy-dinh.js:351",
-        "README.md:89",
+        "README.md:91",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-65.mjs"
       ],
       "de-xuat": "Khi xét ngày đủ việc (dayFull), bỏ qua việc X lần mỗi tuần; chỉ tính nó trong thưởng đủ tuần, hoặc chỉ tính thiếu khi số ngày còn lại của tuần không đủ để làm cho đủ X lần.",
@@ -20441,11 +20491,11 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Tài khoản của Su với 411 dòng lịch sử, khổ 390: mới mở hiện 30 dòng, nút \"Xem thêm 381 dòng\"; bấm thì hiện 300 dòng, nút đổi thành \"Xem thêm 111 dòng\"; bấm lần nữa vẫn 300 dòng",
-        "js/tai-khoan.js:134",
-        "js/tai-khoan.js:143",
+        "js/tai-khoan.js:139",
+        "js/tai-khoan.js:148",
         "Máy của Su có 411 dòng lịch sử, khổ 390, tab Tài khoản: đầu mục ghi Lịch sử 411, hiện 30 dòng; bấm Xem thêm 381 dòng thì hiện 300 dòng và nút thành Xem thêm 111 dòng; bấm nữa vẫn 300 dòng",
-        "js/tai-khoan.js:134 (slice(0, UI.histAll ? 300 : 30))",
-        "README.md:116 và js/man-con.js:64 ghi toàn bộ lịch sử",
+        "js/tai-khoan.js:139 (slice(0, UI.histAll ? 300 : 30))",
+        "README.md:118 và js/man-con.js:64 ghi toàn bộ lịch sử",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-66-b.mjs, tools/tong-hop/ra-soat/kb/VD-66.mjs"
       ],
       "de-xuat": "Mỗi lần bấm Xem thêm hiện thêm 300 dòng nữa (hoặc gộp theo tháng), tới khi hết.",
@@ -20498,7 +20548,7 @@
         "Tài khoản của Su (140.000đ, Bộ Lego 100.000đ), máy bố mẹ, khổ 390: bấm \"Mua Bộ Lego\" hai lần; thông báo \"Su đã đạt mục tiêu “Bộ Lego”!\" không có Hoàn tác (các thao tác ghi tiền khác đều có)",
         "Lịch sử: Huỷ khoản \"Mua Bộ Lego (mục tiêu tiết kiệm)\"; Đang có về 140.000đ nhưng phần Mục tiêu tiết kiệm hiện ô trống \"Con muốn để dành mua gì?\", nhóm Đã đạt vẫn có \"Bộ Lego · 100.000đ · mua ngày 23/11 · Đã đạt 🎉\", không có nút nào",
         "js/thao-tac.js:607",
-        "js/tai-khoan.js:393",
+        "js/tai-khoan.js:398",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-67.mjs"
       ],
       "de-xuat": "Thêm Hoàn tác vào thông báo sau khi Mua (xoá khoản chi và bỏ cờ Đã đạt), và cho mục trong nhóm Đã đạt một nút mở form để xoá hoặc đưa về đang để dành.",
@@ -20513,7 +20563,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Đã Huỷ khoản Mua Bộ Lego: tiền về 140.000đ nhưng Bộ Lego vẫn ở Đã đạt, không có nút nào",
             "rong": 780,
-            "cao": 4786
+            "cao": 5080
           }
         ],
         "can-them": []
@@ -20543,11 +20593,11 @@
       "bang-chung": [
         "Su xin đóng dấu ngày cũ, xin một việc làm thêm, báo một việc tự do, mua Xem TV 30 phút (cộng các mục chờ có sẵn). Máy bố mẹ, khổ 390: đầu màn Hôm nay \"Chờ bố duyệt 6\" (có cả \"Được 9\" của Sa dù đang xem Su); Tài khoản của Su \"Chờ bố duyệt 2\"; Tài khoản của Sa \"Chờ bố duyệt 1\"",
         "Thẻ \"Hãy thêm thời gian\" (nút Đã thêm, Huỷ) hiện y hệt ở cả hai màn",
-        "js/tai-khoan.js:198",
+        "js/tai-khoan.js:203",
         "js/tai-khoan.js:104",
         "js/hom-nay.js:286",
         "CLAUDE.md: quy tắc \"Mỗi thứ chỉ thêm, sửa, xoá ở một chỗ\"",
-        "README.md:134",
+        "README.md:136",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-68.mjs"
       ],
       "de-xuat": "Giữ chỗ duyệt ở đầu màn Hôm nay; ở Tài khoản chỉ để một dòng tóm tắt \"N mục chờ bố duyệt\" bấm sang Hôm nay (hoặc hiện đủ mọi loại của con đang chọn và ghi rõ \"của Su\").",
@@ -20633,7 +20683,7 @@
         "Su đã đủ việc hôm nay (155.000đ): Chi tiêu › phiếu Một ngày không làm việc nhà › Đổi phiếu cho hôm nay; thông báo \"Còn 135.000đ\" nhưng ô Đang có là 120.000đ, dòng Thưởng ngày đủ việc Thứ 2 23/11 biến mất",
         "Gõ ngày 22/11 (đã qua) vào ô Nghỉ ngày nào: app nhận, thông báo \"Còn 120.000đ\", thật ra còn 105.000đ",
         "js/thao-tac.js:769",
-        "js/tai-khoan.js:328"
+        "js/tai-khoan.js:333"
       ],
       "de-xuat": "Tính số dư sau khi ghi rồi mới báo; hỏi lại khi ngày chọn đã đủ việc; kiểm tra ngày trong mã.",
       "nguon": "rà soát",
@@ -20669,9 +20719,9 @@
         "Mục tiêu \"Kẹo\" 99.000đ của Sa khi đủ tiền: \"99.000đ · 100%\", \"Đã tô 19/20 xu\", \"Đủ tiền rồi!\"",
         "Sa đang −40.000đ, mục tiêu 150.000đ: \"Còn thiếu 150.000đ\" (thật ra phải kiếm 190.000đ)",
         "Ảnh TK-01-390-trong: con thứ ba (Na) đang chọn nhưng viên bị che",
-        "js/tai-khoan.js:141",
-        "js/tai-khoan.js:375",
-        "js/tai-khoan.js:346",
+        "js/tai-khoan.js:146",
+        "js/tai-khoan.js:380",
+        "js/tai-khoan.js:351",
         "styles.css:392"
       ],
       "de-xuat": "Cho bấm vào dòng lịch sử để xem đủ chữ; làm tròn lên số xu đã tô khi đủ tiền; tính phần đang âm vào Còn thiếu; cuộn hàng chọn con tới con đang chọn.",
@@ -20686,7 +20736,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 780,
-            "cao": 2602
+            "cao": 2896
           },
           {
             "file": "anh/TK-01-1280-trong.webp",
@@ -20695,7 +20745,7 @@
             "trang-thai-man": "trống",
             "man": "Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu",
             "rong": 2560,
-            "cao": 1934
+            "cao": 2110
           },
           {
             "file": "anh/TK-09-390-xoa.webp",
@@ -20824,7 +20874,7 @@
         "Thêm Việc thích làm, bật Việc quan trọng: Quy định ghi \"quan trọng\", Hôm nay vẫn để trong nhóm Việc thích làm.",
         "Thêm Việc được thưởng buổi tối, bật Việc quan trọng: Hôm nay và màn của con xếp việc này vào nhóm VIỆC QUAN TRỌNG (0/3), kèm \"+5.000đ\"; tiêu đề Buổi tối vẫn đếm 0/7 (chỉ việc phải làm).",
         "Thêm Việc làm thêm, Tiền mỗi lần 0: \"Đã lưu việc.\", Quy định ghi \"+0đ\" (Việc được thưởng 0đ thì app chặn và nhắc).",
-        "js/quy-dinh.js:339, 352; js/hom-nay.js:64; CLAUDE.md bảng Tên gọi dòng Việc quan trọng; README.md:81",
+        "js/quy-dinh.js:339, 352; js/hom-nay.js:64; CLAUDE.md bảng Tên gọi dòng Việc quan trọng; README.md:83",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-74.mjs"
       ],
       "de-xuat": "Ẩn ô Buổi khi Loại việc là Việc làm thêm; chỉ hiện công tắc Việc quan trọng cho Việc phải làm (hoặc sửa bảng Tên gọi nếu muốn cho cả Việc được thưởng); chặn Việc làm thêm 0đ.",
@@ -20859,7 +20909,7 @@
         "Nhà mới trên Firestore giả, khổ 390: Tạo gia đình mới, Thêm con tên Bin, Lưu. Màn Hôm nay: \"Còn 1 việc phải làm\", buổi tối có Hoàn thành BTVN trên lớp và Chơi game hoặc dùng iPad/điện thoại 15 phút, thông báo \"Đã thêm 2 việc quan trọng về BTVN và mục phạt Thiếu BTVN\". Không có khối \"Chưa biết bắt đầu từ đâu?\" và nút Dùng bảng mẫu.",
         "Sang Quy định mới thấy \"Bảng mẫu còn 36 mục chưa có ở đây · 23 việc, 13 mục phạt, phí và phiếu thưởng · Thêm vào\".",
         "Nút Dùng bảng mẫu (data-act seed) chỉ hiện khi nhà có con mà không còn việc nào, tức là sau khi xoá hết việc: đã thấy khi xoá hết việc trong dữ liệu thử.",
-        "js/hom-nay.js:243, js/mot-lan.js:74 đến 80 (cờ hw), README.md:99",
+        "js/hom-nay.js:243, js/mot-lan.js:74 đến 80 (cờ hw), README.md:101",
         "Nhà mới trên Firestore giả, khổ 390: Tạo gia đình › Thêm con \"Bin\" › Hôm nay: có sẵn \"Hoàn thành BTVN trên lớp\" và \"Chơi game hoặc dùng iPad/điện thoại 15 phút\", không có nút Dùng bảng mẫu; trang Quy định có \"Bảng mẫu còn 36 mục chưa có ở đây · Thêm vào\"",
         "Dữ liệu thử xoá hết việc (d.chores = {}) thì gợi ý mới hiện",
         "js/hom-nay.js:243 (điều kiện Object.keys(S.chores).length)",
@@ -21168,14 +21218,14 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Lệch tên",
       "bang-chung": [
-        "Máy của Su, tab Hôm nay, cuối màn, mục Việc con thích làm: ô ghi Con thích làm gì nữa? Bấm để xin bố mẹ thêm (js/tai-khoan.js:228)",
+        "Máy của Su, tab Hôm nay, cuối màn, mục Việc con thích làm: ô ghi Con thích làm gì nữa? Bấm để xin bố mẹ thêm (js/tai-khoan.js:233)",
         "Tab Tài khoản › Thưởng phạt: Được khen, được điểm tốt thì con bấm Báo thành tích để báo bố (js/man-con.js:40)",
         "Form Con đạt được gì? sau khi chọn mục: Không bắt buộc, ghi để bố mẹ dễ xem (js/tai-khoan.js: meritForm)",
         "js/so-hoc.js:829 (lời nhắn Mẹ in hộ con với ạ)",
         "Tab Tài khoản › Lịch sử: khoản Thưởng thêm và thành tích được duyệt đều mang nhãn Thưởng, bảng Tên gọi ghi Thưởng thêm (js/tai-khoan.js:56)",
-        "Màn của con, tab Hôm nay, mục Việc con thích làm: “Con thích làm gì nữa? Bấm để xin bố mẹ thêm” (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 003, km; 36 khối); js/tai-khoan.js:228 (cả hai câu của ô)",
-        "Cùng màn, mục Việc làm thêm con xin: “Bấm để báo bố”, “Bấm để xin bố thêm”; js/tai-khoan.js:260, js/tai-khoan.js:261",
-        "Form Con đạt được gì?, dòng nhỏ dưới ô ghi chú: “Không bắt buộc, ghi để bố mẹ dễ xem” (lần chạy bộ kiểm tra, cảnh may-con [390] bước 032, modal); js/tai-khoan.js:320"
+        "Màn của con, tab Hôm nay, mục Việc con thích làm: “Con thích làm gì nữa? Bấm để xin bố mẹ thêm” (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 003, km; 36 khối); js/tai-khoan.js:233 (cả hai câu của ô)",
+        "Cùng màn, mục Việc làm thêm con xin: “Bấm để báo bố”, “Bấm để xin bố thêm”; js/tai-khoan.js:265, js/tai-khoan.js:266",
+        "Form Con đạt được gì?, dòng nhỏ dưới ô ghi chú: “Không bắt buộc, ghi để bố mẹ dễ xem” (lần chạy bộ kiểm tra, cảnh may-con [390] bước 032, modal); js/tai-khoan.js:325"
       ],
       "de-xuat": "Đổi thành Bấm để xin bố thêm, ghi để bố dễ xem, con bấm ô Bấm để báo bố ở mục Thành tích học tập; lời nhắn in đổi thành Bố mẹ in hộ con với ạ.",
       "nguon": "rà soát",
@@ -21615,7 +21665,7 @@
       "bang-chung": [
         "Máy bố mẹ, khổ 390: Gia đình › + › gõ \"Sa\" › Lưu khi nhà đã có Sa: \"Đã thêm Sa.\", danh sách có hai Sa, con mới có hình gà (avatar set:ga)",
         "Form của con chỉ có: tên, ngày sinh, thưởng, ảnh, hình đại diện",
-        "js/gia-dinh.js:136, js/thao-tac.js:662, js/giao-dien.js:13, README.md:105"
+        "js/gia-dinh.js:136, js/thao-tac.js:662, js/giao-dien.js:13, README.md:107"
       ],
       "de-xuat": "Nhắc khi trùng tên; chọn sẵn bộ hình theo tên; thêm chỗ kéo đổi thứ tự các con.",
       "nguon": "rà soát",
@@ -22460,15 +22510,15 @@
       "bang-chung": [
         "Tài khoản › Lịch sử: dòng “Thưởng” rồi “Thưởng thêm · 18/11 12:00” (lần chạy bộ kiểm tra, cảnh ban-tin [390] bước 009, app; 108 khối có dòng tiêu đề “Thưởng”)",
         "Màn của con, tab Tài khoản: “👏 Thưởng” cho thành tích bố duyệt (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 005, km)",
-        "js/tai-khoan.js:56 (LEDGER_KIND.bonus là 'Thưởng'), js/tai-khoan.js:139 (mặc định 'Thưởng' / 'Trừ tiền')",
-        "README.md:130 cũng viết “ghi vào lịch sử là Thưởng”",
+        "js/tai-khoan.js:56 (LEDGER_KIND.bonus là 'Thưởng'), js/tai-khoan.js:144 (mặc định 'Thưởng' / 'Trừ tiền')",
+        "README.md:132 cũng viết “ghi vào lịch sử là Thưởng”",
         "Tài khoản của Su › Lịch sử: dòng \"Thưởng · Thưởng thêm · 18/11\", \"Thưởng · Được 10\", \"Thưởng · Rửa xe giúp bố\"",
         "Tab Tài khoản của con › Thưởng phạt: \"Đánh nhau … Mất thưởng tuần\"; Tài khoản bố mẹ: \"Đánh nhau · Mất tiền thưởng tuần\"",
         "js/tai-khoan.js:56",
         "js/man-con.js:40",
         "js/man-con.js:41",
         "js/quy-dinh.js:123",
-        "README.md:130"
+        "README.md:132"
       ],
       "de-xuat": "Đổi tiêu đề theo nguồn: “Thưởng thêm” cho khoản bố mẹ ghi, “Thành tích” cho thành tích, “Việc làm thêm” cho việc tự do; hoặc ghi rõ trong bảng Tên gọi rằng lịch sử gọi chung là Thưởng.",
       "nguon": "rà soát",
@@ -22580,12 +22630,12 @@
         "js/quy-dinh.js:19 “phí sử dụng theo giờ”; :25 “việc BẮT BUỘC”; :244 “có tiền từng lần”",
         "js/du-lieu.js:69 “(phải làm, có tiền)”; :175 “(bắt buộc)”; :384 máy của con “không thêm, sửa, xoá được gì”; :385 paid “nhóm cũ không còn dùng”",
         "js/hom-nay.js:39 “bắt buộc”, :90 “(có tiền, không bắt buộc)”",
-        "js/man-con.js:72 “chấm cam” (styles.css:1133 tô màu --accent xanh, README.md:114 ghi chấm xanh)",
+        "js/man-con.js:72 “chấm cam” (styles.css:1133 tô màu --accent xanh, README.md:116 ghi chấm xanh)",
         "js/giao-dien.js:60 “ô nét đứt” (styles.css:5 ghi không dùng khung nét đứt); :13 “theo màu đã chọn” (form của con không có chỗ chọn màu)",
         "js/thao-tac.js:52 chú thích trên KID_ACTS thiếu: báo thành tích, việc tự do, xin đóng dấu ngày cũ, mua thời gian, bản tin, xem bài cô giao, nhờ in",
         "js/hoc-tap.js:52 tả tham số own “mốc chung cả nhà đã hiện một lần ở đầu màn Hôm nay”, không nơi nào truyền own",
         "js/mot-lan.js:123 chú thích của bước readlog nằm trên đoạn water5k, đoạn readlog ở dòng 133 không có chú thích",
-        "styles.css:3 “vàng = ngôi sao, việc đã xong” (README.md:156 và mã: việc xong màu xanh lá); :256 “Học tập có 4 tab” (nay 3); :499 “có tiền”; :673 “bảng giá”; :738 “hai tab của con” (nay 3)",
+        "styles.css:3 “vàng = ngôi sao, việc đã xong” (README.md:158 và mã: việc xong màu xanh lá); :256 “Học tập có 4 tab” (nay 3); :499 “có tiền”; :673 “bảng giá”; :738 “hai tab của con” (nay 3)",
         "js/store.js:29 so với js/so-hoc.js:47 (bookName)",
         "js/store.js:144-153 so với js/so-hoc.js:57, 148-149, 401",
         "js/store.js:5, js/store.js:8, js/store.js:10, js/store.js:18, js/store.js:36",
@@ -22689,7 +22739,7 @@
         "js/hom-nay.js:219 (const dateTxt) và :299 (dateTxt(last.date))",
         "js/hom-nay.js:164 (cell = (c, d, ri))",
         "Dữ liệu thử thêm 61 bài đã xong: Học tập › Đã xong hiện 40, bấm Xem thêm thành 61; sang Tài khoản rồi quay lại vẫn 61 (cờ không đặt lại), đổi tab của Học tập mới về 40.",
-        "js/hoc-tap.js:53, 465, 471, 28, 320; js/tai-khoan.js:134; js/hom-nay.js (không có chỗ nào đọc a.tasks)",
+        "js/hoc-tap.js:53, 465, 471, 28, 320; js/tai-khoan.js:139; js/hom-nay.js (không có chỗ nào đọc a.tasks)",
         "Tìm trong js/: không nút nào có data-act=\"sess-view\" (chỉ còn trong TEACH_ACTS js/thao-tac.js:57 và bộ xử lý dòng 303; hàm sessView js/so-hoc.js:540).",
         "js/thao-tac.js:241: hw-form không có mã bài thì mở form buổi học; js/thao-tac.js:300 luôn mở một bài đã có, nên nhánh !t của hwForm (js/so-hoc.js:684, 699) và thông báo ở js/thao-tac.js:335 không chạy tới.",
         "js/so-hoc.js:306, 317",
@@ -22697,7 +22747,7 @@
         "js/thao-tac.js:742: radioVal('akid') nhưng không còn ô nào tên akid",
         "js/tai-khoan.js:96: biến t, ws khai báo mà không dùng",
         "js/thao-tac.js:604: biến rest không dùng",
-        "js/man-con.js:72: chú thích ghi \"chấm cam\", styles.css:1133 tô màu --accent (xanh), README.md:114 ghi \"chấm xanh\"",
+        "js/man-con.js:72: chú thích ghi \"chấm cam\", styles.css:1133 tô màu --accent (xanh), README.md:116 ghi \"chấm xanh\"",
         "js/thao-tac.js:838: fun-cancel chỉ kiểm mã bắt đầu bằng \"xin-\", không kiểm loại yêu cầu như extra-cancel (dòng 870), late-cancel (dòng 902); máy của con đã được chặn ở kidMay (dòng 79) nên chưa thấy hậu quả",
         "js/tai-khoan.js:122: chú thích \"tính theo thời gian dùng\", lệch quy tắc gọi là mua thời gian",
         "styles.css:25 và styles.css:37 (data-theme: tìm trong js/ và index.html không có chỗ nào đặt)",

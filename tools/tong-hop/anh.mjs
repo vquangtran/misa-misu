@@ -188,7 +188,7 @@ export const ANH = [
     async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-tab', { v: 'hoc-them' })); await c.click('[data-act="hw-view"][data-id$="~hw-thu"]'); } },
 
   // ---------- Tài khoản ----------
-  { file: 'TK-01', ma: ['TK-01', 'TK-03', 'TK-09', 'TK-11', 'TK-12'], vai: BM, man: 'Tài khoản của Su (Ghi cho con: Phạt)',
+  { file: 'TK-01', ma: ['YT-22', 'TK-01', 'TK-03', 'TK-09', 'TK-11', 'TK-12'], vai: BM, man: 'Tài khoản của Su (Ghi cho con: Phạt)',
     async buoc(c) { await c.go('/#tai-khoan'); } },
   { file: 'TK-15', ma: ['TK-15', 'GD-03'], vai: BM, man: 'Form thông tin của con còn tính thưởng đủ tuần', trangThai: 'con còn tính thưởng đủ tuần', sua: sua(d => { delete d.kids['k-sa'].dayFrom; }),
     async buoc(c) { await c.go('/#gia-dinh'); await c.click(act('kid-form', { id: 'k-sa' })); await coChu(c, 'Thưởng đủ tuần'); } },
@@ -275,7 +275,7 @@ export const ANH = [
     async buoc(c) { await c.go('/'); await tabCon(c, 'learn'); await c.click('#km ' + act('learn-tab', { v: 'hoc-them' })); await c.click('#km [data-act="hw-view"][data-id$="~hw-thu"]'); await c.files('#sub-file', [trang(1), trang(2)]); } },
   { file: 'CN-27', ma: ['CN-27'], vai: MC, man: 'Tab Học tập của con: Thi', sua: mayCon,
     async buoc(c) { await c.go('/'); await tabCon(c, 'learn'); await c.click('#km ' + act('learn-tab', { v: 'thi' })); } },
-  { file: 'CN-28', ma: ['CN-28', 'CN-29', 'CN-30', 'CN-20'], vai: MC, man: 'Tab Tài khoản của con', sua: mayCon,
+  { file: 'CN-28', ma: ['YT-22', 'CN-28', 'CN-29', 'CN-30', 'CN-20'], vai: MC, man: 'Tab Tài khoản của con', sua: mayCon,
     async buoc(c) { await c.go('/'); await tabCon(c, 'acct'); } },
   { file: 'CN-29', ma: ['CN-29'], vai: MC, man: 'Con mua thời gian: chọn số phút muốn mua', sua: mayCon,
     async buoc(c) { await c.go('/'); await tabCon(c, 'acct'); await c.click('#km ' + act('buy-form', { id: 'gia-choi-game' })); await c.check('#modal input[name="bmins"][value="60"]'); } },

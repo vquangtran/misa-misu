@@ -326,7 +326,7 @@ function card(m, pre) {
     <div class="pills">
       ${m.loai === 'van-de' && m['muc-do'] ? `<span class="pill ${MD[m['muc-do']] || ''}"><small>Mức độ</small>${esc(m['muc-do'])}</span>` : ''}
       ${m['chua-kiem-chung'] ? '<span class="pill chua-chac">Chưa kiểm chứng</span>' : ''}
-      ${m['da-sua'] ? `<span class="pill tk-da"><small>Đã sửa</small>${esc(m['da-sua'])}</span>` : ''}
+      ${m['da-sua'] ? `<span class="pill tk-da"><small>${m.loai === 'y-tuong' ? 'Đã làm' : 'Đã sửa'}</small>${esc(m['da-sua'])}</span>` : ''}
       ${tk ? `<span class="pill ${TK[tk] || ''}"><small>Thiết kế</small>${esc(tk)}</span>` : ''}
       ${m.huong ? `<span class="pill plain"><small>Hướng</small>${esc(m.huong)}</span>` : ''}
       ${arr(m['ai-dung']).map(a => `<span class="pill plain"><small>Dùng</small>${esc(a)}</span>`).join('')}
