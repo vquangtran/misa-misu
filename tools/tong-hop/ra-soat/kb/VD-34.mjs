@@ -1,0 +1,20 @@
+// Xem cả tuần: bấm ô của việc đọc sách thì đóng dấu ngay, không hỏi đã đọc gì, bao nhiêu trang (màn từng ngày thì hỏi).
+import { mo, act, M, dong } from '../thu.mjs';
+const m = await mo({ kho: 390 }), c = m.c;
+const toast = () => m.page.evaluate(() => { const t = document.getElementById('toast'); return t && !t.hidden ? t.innerText.trim() : ''; });
+const modal = () => m.page.evaluate(() => { const t = document.getElementById('modal'); return t && !t.hidden ? t.innerText.trim().replace(/\n+/g, ' | ') : '(không có form)'; });
+await c.go('/#hom-nay');
+for (let i = 0; i < 8; i++) if (!(await c.click('#app [data-act="slot-toggle"][aria-expanded="false"]', { optional: true }))) break;
+await c.click(act('tick', { kid: 'k-su', chore: 'mau-doc-sach-30-phut' }));
+console.log('Màn từng ngày, bấm ngôi sao Đọc sách 30 phút:', (await modal()).slice(0, 160));
+await c.click(M + act('close'));
+await c.click(act('today-menu')); await c.click(M + act('today-mode', { v: 'week' }));
+await c.click(act('grid-tick', { kid: 'k-su', chore: 'mau-doc-sach-30-phut', d: '2026-11-23' }));
+const f = await modal(), t = await toast(), su = (await m.du()).done['2026-11-23']['k-su'];
+console.log('Xem cả tuần, bấm ô Đọc sách 30 phút ngày 23/11:', f, '| thông báo:', JSON.stringify(t));
+console.log('Dữ liệu ngày 23/11 của Su:', JSON.stringify(su));
+await c.click(act('today-mode', { v: 'day' }));
+for (let i = 0; i < 8; i++) if (!(await c.click('#app [data-act="slot-toggle"][aria-expanded="false"]', { optional: true }))) break;
+console.log('Dòng việc ở màn từng ngày sau đó:', await m.page.evaluate(() => [...document.querySelectorAll('.item.edit-row')].find(x => x.innerText.includes('Đọc sách 30 phút'))?.innerText.replace(/\n+/g, ' | ')));
+console.log(`KET LUAN: ${su['mau-doc-sach-30-phut'] && !su['mau-doc-sach-30-phut~r'] && f === '(không có form)' ? 'CÓ LỖI' : 'không tái hiện'}: Xem cả tuần đóng dấu việc đọc sách và cộng tiền mà không hỏi, không ghi đã đọc gì`);
+await dong();

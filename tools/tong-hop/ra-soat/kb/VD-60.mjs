@@ -1,0 +1,22 @@
+// Bài cũ bị ẩn theo ngày hwFrom của sổ: cô vẫn thấy bài đang làm, quá hạn và chờ con nộp lại; con và tab Học thêm không thấy bài đó;
+// trang sổ của bố mẹ lại đếm cả bài đó. Không màn nào cho biết hay sửa ngày hwFrom.
+import { mo, mayCuaCon, tabCon, act, dong, gio } from './lib-so-hoc.mjs';
+let m = await mo({ kho: 390, gio: gio(1) }), c = m.c;
+await c.go('/?lop=' + m.lop('lop-k-su-0'));
+console.log('hwFrom của sổ Tiếng Việt của Su:', (await m.du()).paid['lop-k-su-0'].hwFrom); await c.click(act('t-tab', { v: 'bai' }));
+console.log('Màn của cô, nhóm Đang làm:', await c.eval(() => [...document.querySelectorAll('.slot.tn0 .item')].map(el => el.innerText.replace(/\n+/g, ' | ').slice(0, 230))));
+await c.go('/#lich-hoc/so/lop-k-su-0');
+console.log('Bố mẹ, trang sổ, ô tóm tắt:', await c.eval(() => document.querySelectorAll('.stat2 .stat')[1].innerText.replace(/\n+/g, ' | ')));
+await c.go('/#lich-hoc'); await c.click(act('learn-kid', { kid: 'k-su' })); await c.click(act('learn-tab', { v: 'hoc-them' }));
+console.log('Bố mẹ, thẻ sổ ở tab Học thêm:', await c.eval(() => [...document.querySelectorAll('.so-card')][0].innerText.replace(/\n+/g, ' | ').replace(/BUỔI VỪA QUA.*docs.google.com \| /, '… | ')));
+await c.go('/#hom-nay'); await c.click(act('today-kid', { kid: 'k-su' }), { optional: true });
+console.log('Bố mẹ, thẻ Sổ học của cô ở Hôm nay:', await c.eval(() => [...document.querySelectorAll('[data-act="cls-open"]')][0].innerText.replace(/\n+/g, ' | ')));
+await c.go('/#lich-hoc/so/lop-k-su-0'); await c.click(act('so-menu')); await c.click('#modal ' + act('cls-form'));
+console.log('Form Sửa sổ, các dòng:', await c.eval(() => [...document.querySelectorAll('#modal .fr')].map(x => x.innerText.split('\n')[0]).join(', ')));
+await m.dong();
+m = await mo({ kho: 390, gio: gio(2), sua: mayCuaCon('k-su') }); c = m.c;
+await c.go('/'); await tabCon(c, 'learn'); await c.click('#km ' + act('learn-tab', { v: 'hoc-them' }));
+console.log('Máy của Su, thẻ sổ Tiếng Việt:', await c.eval(() => [...document.querySelectorAll('#km .so-card')][0].innerText.replace(/\n+/g, ' | ').replace(/BUỔI VỪA QUA.*docs.google.com/, '…')));
+console.log('Máy của Su có thấy bài "Kể chuyện yêu thích" ở đâu không:', (await m.chu()).includes('Kể chuyện yêu thích'));
+await m.dong(); await dong();
+console.log('KET LUAN: cô thấy 2 bài Đang làm, quá hạn 20 và 23 ngày, một bài cô ghi "đang đợi BTVN nộp lại". Trang sổ của bố mẹ ghi 4/6, 2 bài đang làm. Thẻ sổ ở tab Học thêm (bố mẹ và con) không có bài nào chưa xong, con không thấy hai bài đó ở đâu. Ngày hwFrom (2026-11-22) không hiện và không sửa được trên màn nào.');

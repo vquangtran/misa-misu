@@ -96,11 +96,12 @@ Lớp dưới không import lớp trên: `chung`, `nha-minh` ← `du-lieu` ← `
 
 ## Bản tổng hợp
 
-`docs/tong-hop/`: một trang liệt kê mọi tính năng đang có, ý tưởng và vấn đề tồn đọng của app, mỗi mục một mã cố định (`HN-03`, `YT-02`, `VD-07`...) kèm ảnh chụp màn, để bố quyết định sửa gì ở app này và làm gì ở app mới. Đọc `docs/tong-hop/README.md` trước khi đụng tới: cấu trúc dữ liệu, lệnh, link và slug của trang artifact, cách đọc comment của bố, việc phiên sau làm tiếp.
+`docs/tong-hop/`: một trang liệt kê mọi tính năng đang có, ý tưởng và vấn đề tồn đọng của app, mỗi mục một mã cố định (`HN-03`, `YT-02`, `VD-07`...) kèm ảnh chụp màn, trạng thái thiết kế, các màn còn phải vẽ và hướng đề xuất, để bố quyết định sửa gì ở app này và làm gì ở app mới. Đọc `docs/tong-hop/README.md` trước khi đụng tới: cấu trúc dữ liệu, lệnh, link và slug của trang artifact, cách đọc comment của bố, cách cập nhật thường kỳ.
 
 - `docs/tong-hop/du-lieu.json` là nguồn chính. Mã đã xuất bản không bao giờ đổi; thêm mục thì lấy số kế tiếp.
 - `node tools/tong-hop/chup.mjs` chụp ảnh các màn (danh sách ở `tools/tong-hop/anh.mjs`, dùng dữ liệu thử của bộ kiểm tra); `node tools/tong-hop/dung.mjs` kiểm tra dữ liệu và dựng lại `docs/tong-hop/index.html` từ `tools/tong-hop/trang.html`.
-- Thêm, bỏ hay đổi tên một tính năng của app thì sửa mục tương ứng trong `du-lieu.json` (và chụp lại ảnh nếu màn đổi). App không dùng gì trong hai thư mục này.
+- `node tools/tong-hop/kiem-trang.mjs` mở trang đã dựng ở khổ 390 và 1280 để kiểm trước khi xuất bản. `tools/tong-hop/ra-soat/kb/VD-xx.mjs` là script tái hiện của từng vấn đề tìm được khi rà soát (dùng `ra-soat/thu.mjs`, cùng cách chặn Firebase thật như bộ kiểm tra); sửa xong một vấn đề thì chạy lại script của nó để thấy đã hết.
+- Thêm, bỏ hay đổi tên một tính năng của app thì sửa mục tương ứng trong `du-lieu.json` (và chụp lại ảnh nếu màn đổi). Sửa xong một vấn đề `VD-xx` thì ghi `da-sua` (ngày và PR) vào mục đó; không xoá mục, không dùng lại mã. App không dùng gì trong hai thư mục này.
 
 ## Kiểm tra
 

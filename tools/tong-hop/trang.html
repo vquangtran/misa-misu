@@ -320,12 +320,13 @@ function card(m, pre) {
   const dl = (rows, cls = '') => `<dl class="kv ${cls}">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   return `<article class="card${anh.length ? ' has-img' : ''}" id="${pre}-${esc(m.ma)}" data-ma="${esc(m.ma)}" data-comment-target>
   <div class="card-main">
-    <div class="card-head"><span class="ma">${esc(m.ma)}</span><span class="loai">${LOAI[m.loai] || esc(m.loai)} · ${esc(m.nhom)}</span></div>
+    <div class="card-head"><span class="ma">${esc(m.ma)}</span><span class="loai">${LOAI[m.loai] || esc(m.loai)} · ${esc(m.nhom)}${m['loai-van-de'] ? ' · ' + esc(m['loai-van-de']) : ''}</span></div>
     <h3>${esc(m.ten)}</h3>
     <p class="mo-ta">${esc(m['mo-ta'])}</p>
     <div class="pills">
       ${m.loai === 'van-de' && m['muc-do'] ? `<span class="pill ${MD[m['muc-do']] || ''}"><small>Mức độ</small>${esc(m['muc-do'])}</span>` : ''}
       ${m['chua-kiem-chung'] ? '<span class="pill chua-chac">Chưa kiểm chứng</span>' : ''}
+      ${m['da-sua'] ? `<span class="pill tk-da"><small>Đã sửa</small>${esc(m['da-sua'])}</span>` : ''}
       ${tk ? `<span class="pill ${TK[tk] || ''}"><small>Thiết kế</small>${esc(tk)}</span>` : ''}
       ${m.huong ? `<span class="pill plain"><small>Hướng</small>${esc(m.huong)}</span>` : ''}
       ${arr(m['ai-dung']).map(a => `<span class="pill plain"><small>Dùng</small>${esc(a)}</span>`).join('')}
@@ -371,8 +372,9 @@ function build() {
   const vd = muc.filter(m => m.loai === 'van-de');
   const v2 = `<section class="view" id="v-van-de" data-view="van-de" hidden>
     <p class="intro">Vấn đề tồn đọng, nặng nhất ở trên. Gồm vấn đề đã ghi sẵn trong repo và vấn đề tìm được khi dùng thử app với dữ liệu thử. Mục có nhãn Chưa kiểm chứng là điều mới nghi ngờ, chưa thấy tận mắt trên app.</p>
-    ${vd.length ? MD_ORDER.map(md => group('md-' + slug(md), md, vd.filter(m => m['muc-do'] === md).sort(byMa), 'v', '', 'Chưa có vấn đề nào ở mức này.')).join('')
-      + (vd.some(m => !MD_ORDER.includes(m['muc-do'])) ? group('md-khac', 'Chưa xếp mức độ', vd.filter(m => !MD_ORDER.includes(m['muc-do'])).sort(byMa), 'v') : '')
+    ${vd.length ? MD_ORDER.map(md => group('md-' + slug(md), md, vd.filter(m => m['muc-do'] === md && !m['da-sua']).sort(byMa), 'v', '', 'Chưa có vấn đề nào ở mức này.')).join('')
+      + (vd.some(m => !MD_ORDER.includes(m['muc-do']) && !m['da-sua']) ? group('md-khac', 'Chưa xếp mức độ', vd.filter(m => !MD_ORDER.includes(m['muc-do']) && !m['da-sua']).sort(byMa), 'v') : '')
+      + (vd.some(m => m['da-sua']) ? group('md-da-sua', 'Đã sửa', vd.filter(m => m['da-sua']).sort(byMa), 'v', 'Vấn đề đã sửa xong, giữ lại để tra mã.') : '')
       : '<p class="empty">Chưa có vấn đề nào được ghi.</p>'}
     <p class="empty" data-none hidden>Không có vấn đề nào khớp. Thử bỏ bớt bộ lọc hoặc đổi chữ tìm.</p></section>`;
   // 3. Ý tưởng: có dấu vết trong repo, và ý tưởng bố thêm
@@ -431,7 +433,7 @@ function match(m) {
   if (F.huong.size && !F.huong.has(m.huong)) return false;
   if (F.md.size && !F.md.has(m['muc-do'])) return false;
   if (Q) {
-    const t = TEXT[m.ma] || (TEXT[m.ma] = norm([m.ma, m.ten, m['mo-ta'], m.nhom, m['cho-trong-app'], arr(m['ma-nguon']).join(' '), arr(m['thao-tac']).join(' '), m['de-xuat'], m['da-co-gi'], m['con-thieu'], canThem(m).join(' '), m['ghi-chu'], m['ly-do-huong'], arr(m['bang-chung']).join(' '), m['chua-kiem-chung'] ? 'chưa kiểm chứng' : '', arr(m['chi-tiet']).map(c => c.ten + ' ' + c['mo-ta']).join(' ')].join(' ')));
+    const t = TEXT[m.ma] || (TEXT[m.ma] = norm([m.ma, m.ten, m['mo-ta'], m.nhom, m['cho-trong-app'], arr(m['ma-nguon']).join(' '), arr(m['thao-tac']).join(' '), m['de-xuat'], m['da-co-gi'], m['con-thieu'], canThem(m).join(' '), m['ghi-chu'], m['ly-do-huong'], m['loai-van-de'], arr(m['bang-chung']).join(' '), m['chua-kiem-chung'] ? 'chưa kiểm chứng' : '', arr(m['chi-tiet']).map(c => c.ten + ' ' + c['mo-ta']).join(' ')].join(' ')));
     if (!Q.split(/\s+/).every(w => t.includes(w))) return false;
   }
   return true;

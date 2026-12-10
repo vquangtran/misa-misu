@@ -1,0 +1,21 @@
+// Tháng đã xác nhận đóng học phí: cô ghi thêm một buổi vào tháng đó thì số tiền tăng nhưng tháng vẫn ghi Đã đóng, không báo còn thiếu.
+import { mo, act, M, dong, soCua, gio } from './lib-so-hoc.mjs';
+const hang = c => c.eval(() => [...document.querySelectorAll('.fee-row')].map(el => el.innerText.replace(/\n/g, ' | ')).filter(t => t.includes('Tháng 10')));
+const m = await mo({ kho: 390, gio: gio(1) }), c = m.c;
+await c.go('/#lich-hoc/so/lop-k-su-0');
+console.log('Trước, trang sổ Tiếng Việt của Su (bố mẹ):', await hang(c));
+console.log('Dữ liệu đã đóng:', JSON.stringify(soCua(await m.ls(), await m.du(), 'lop-k-su-0').info.paid));
+await c.go('/?lop=' + m.lop('lop-k-su-0'));
+await c.click(act('sess-form'), { nth: 0 });
+await c.fill({ '#sdate': '2026-10-29', '#scontent': 'Học bù', '#snote': 'Tốt' });
+await c.fill({ '#shw-list .hw-in': 'Bài bù' });
+await c.click(M + act('sess-save'));
+await c.click(act('t-tab', { v: 'bao-cao' }));
+console.log('Cô ghi thêm buổi 29/10. Màn của cô, tab Báo cáo:', await hang(c));
+await c.go('/#lich-hoc/so/lop-k-su-0');
+console.log('Sau, trang sổ (bố mẹ):', await hang(c));
+console.log('Dữ liệu đã đóng (không đổi):', JSON.stringify(soCua(await m.ls(), await m.du(), 'lop-k-su-0').info.paid));
+await c.go('/#lich-hoc'); await c.click(act('learn-tab', { v: 'hoc-them' }));
+console.log('Mục Học phí ở tab Học thêm:', await c.eval(() => [...document.querySelectorAll('.foot-note')].map(el => el.innerText).filter(t => t.includes('tháng nào'))));
+await m.dong(); await dong();
+console.log('KET LUAN: bố mẹ đã xác nhận 1.200.000đ cho tháng 10 (6 buổi); cô ghi thêm buổi thứ 7 thì cả hai bên thấy "7 buổi · 1.400.000đ · Đã đóng 1/11". Số tiền đã xác nhận (1.200.000đ) có lưu nhưng không được so, không ai được báo còn thiếu 200.000đ.');
