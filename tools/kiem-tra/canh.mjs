@@ -511,6 +511,17 @@ export const CANH = [
       await c.click('#modal ' + act('quiz-hint'), { optional: true });
       await c.click('#modal ' + act('quiz-self', { v: '1' }), { optional: true, label: 'tự chấm: làm được' });
       await c.click(X);
+      await c.click(act('quiz-open', { id: 'hk1-2026-kh-k-su' }), { label: 'bài thử Khoa học: đề ôn của cô' });
+      await c.cho(3000);
+      await c.click('#modal ' + act('quiz-part', { i: 0 }));
+      for (let i = 0; i < 3; i++) {
+        await c.click('#modal ' + act('quiz-check'), { optional: true, label: 'câu chọn nhiều ý: chưa chọn thì báo' });
+        await c.click('#modal ' + act('quiz-pick'), { nth: 0, optional: true });
+        await c.click('#modal ' + act('quiz-pick'), { nth: 1, optional: true });
+        await c.click('#modal ' + act('quiz-check'), { optional: true });
+        await c.click('#modal ' + act('quiz-next'), { optional: true });
+      }
+      await c.click(X);
       await c.click(act('exam-form', { id: 'ev-8' }));
       await c.click('#modal ' + act('exam-save'), { label: 'sửa lịch thi vẫn giữ bộ câu hỏi và kết quả' });
       await c.hash('#hom-nay');
@@ -518,6 +529,19 @@ export const CANH = [
       await c.click(act('quiz-open'), { nth: 0, optional: true, label: 'nút Làm bài thử ở khối Ôn thi' });
       await c.click(X, { optional: true });
       await c.reload('tải lại: không thêm lịch thi lần nữa');
+    },
+  },
+  // Bước một lần hk1l4b: lịch thi môn nhóm 2 đã thêm với đợt 14/12 – 27/12 đổi thành 14/12 – 25/12, thay dòng "trường chưa báo"; lịch bố mẹ đã sửa ngày giữ nguyên.
+  {
+    ten: 'hk1-nhom2',
+    gio: '2026-12-12T09:00:00+07:00',
+    sua: sua(d => { delete d.paid.caidat.hk1l4b;
+      d.events['hk1-2026-lsdl-k-su'] = { ...d.events['hk1-2026-lsdl-k-su'], to: '2026-12-27', content: 'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)\nHà Nội' };
+      d.events['hk1-2026-kh-k-su'] = { ...d.events['hk1-2026-kh-k-su'], to: '2026-12-20' }; }),
+    async chay(c) {
+      await c.go('/#lich-hoc');
+      await c.click(act('learn-kid', { kid: 'k-su' }));
+      await c.click(act('learn-tab', { v: 'thi' }), { label: 'LS-ĐL đổi thành 14/12 – 25/12; Khoa học bố mẹ đã sửa ngày giữ nguyên' });
     },
   },
   {

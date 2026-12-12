@@ -8,7 +8,7 @@
 // giữ nguyên. Bước nào dùng hằng số riêng ở nha-minh.js (SAMPLE_CLASSES, SU_TV_HW_FROM, SA_TV_HW_FROM…) thì xem còn chỗ nào dùng không.
 //   - Giữ: merit, hw (nhà mới cũng được thêm sẵn 5 mục thành tích, hai việc BTVN và mục phạt Thiếu BTVN).
 //   - Bỏ được: autoFill; các cờ bottle, nodone, read, screen, vac, game, so, book, hwfromSa, hwfrom, dur2, trang1745, trangHome,
-//     homeAll, sportOut, dur, water, water5k, readlog, nghi2411, thi1con, phi30, tbc2511, sao10, hk1l4 (chỉ sửa dữ liệu của nhà mình; nhà mới có việc uống nước trong bảng mẫu).
+//     homeAll, sportOut, dur, water, water5k, readlog, nghi2411, thi1con, phi30, tbc2511, sao10, hk1l4, hk1l4b (chỉ sửa dữ liệu của nhà mình; nhà mới có việc uống nước trong bảng mẫu).
 //   - Đổi tên nơi ở cũ (Nhà mẹ, Nhà bố) không có cờ, chạy mỗi lần mở app: bỏ được khi không còn nạp bản sao lưu cũ (lúc hiện,
 //     placeName vẫn đổi tên cũ sang tên mới).
 //   - Sổ học: suAutoImport, suFixes, suTeachFix (sổ Tiếng Việt của Su) và planAuto (kế hoạch Toán của Su, sổ Tiếng Việt của Sa)
@@ -16,7 +16,7 @@
 //     data/ke-hoach-toan-su.json, data/so-tieng-viet-sa.json không còn được dùng.
 // Bỏ hay thêm bước thì chạy lại `node tools/kiem-tra/chay.mjs tao-diem-xuat-phat` (dữ liệu sau lần mở đầu sẽ khác).
 import { addDays, DAILY, key, money, newFamilyCode, norm, parse, slug, toast, today } from './chung.js';
-import { HK1_LOP4, isSa, isSu, isSuTV, NGHI_2411, SA, SA_TV_HW_FROM, SAMPLE_CLASSES, SU, SU_TV_BOOK, SU_TV_DUR, SU_TV_HW_FROM, SU_TV_MODE, TBC_2511 } from './nha-minh.js';
+import { HK1_LOP4, HK1_NHOM2, isSa, isSu, isSuTV, NGHI_2411, SA, SA_TV_HW_FROM, SAMPLE_CLASSES, SU, SU_TV_BOOK, SU_TV_DUR, SU_TV_HW_FROM, SU_TV_MODE, TBC_2511 } from './nha-minh.js';
 import { choresList, del, deviceRole, eventsList, isDaily, isDone, isFun, isWeekly, kidName, kidsList, lessonsList, loaded, offOf, placeName,
   pricesList, priceVnd, put, S, setDone, SETTINGS_ID, stale, stepMask, stepText, TEACH } from './du-lieu.js';
 import { classesList, classesOf, classLessons, classTitle, CLS, clsPut, fixedFor, okDate, onSoData, paidOf, parseSoRows, sessList, soImportApply,
@@ -61,7 +61,8 @@ const classSamples = () => kidsList().flatMap(k => SAMPLE_CLASSES.map((sp, i) =>
 //   tbc2511: bài của Su theo tin cô chủ nhiệm nhắn 25/11/2026 (TBC_2511 ở nha-minh.js).
 //   sao10: thành tích Được 10 đổi biểu tượng 💯 (dễ đọc thành một trăm) sang ngôi sao lấp lánh 🌟, cả mục ở Quy định và các lần đã báo trong sổ tài khoản.
 //   thi1con: lịch thi (mốc kind exam) ghi chung cả nhà hoặc cho nhiều con được tách ra, mỗi con một bản.
-//   hk1l4: lịch Kiểm tra học kì I lớp 4 của Su, 14/12 – 27/12/2026 (HK1_LOP4 ở nha-minh.js), kèm bộ câu hỏi làm thử.
+//   hk1l4: lịch Kiểm tra học kì I lớp 4 của Su, 14/12 – 25/12/2026 (HK1_LOP4 ở nha-minh.js), kèm bộ câu hỏi làm thử.
+//   hk1l4b: các môn nhóm 2 đã thêm với đợt 14/12 – 27/12 đổi thành 14/12 – 25/12 theo thông báo của trường (HK1_NHOM2).
 //   Các cờ còn lại ghi ngay ở từng đoạn bên dưới.
 let addsChecked = false;
 export function autoAdds() {
@@ -284,6 +285,16 @@ export function autoAdds() {
       if (n) toast(`Đã ghi lịch Kiểm tra học kì I của ${su.name}: ${n} môn, có kế hoạch ôn và bài thử (Học tập › Thi).`);
     }
     flags.hk1l4 = 1;
+  }
+  // Trường báo (7/12/2026) các môn nhóm 2 kiểm tra 14/12 – 25/12 theo thời khoá biểu, Tiếng Anh nói cũng xong trước 25/12 (HK1_NHOM2 ở nha-minh.js):
+  // lịch thi đã thêm với đợt 14/12 – 27/12 thì đổi ngày cuối thành 25/12 và thay dòng "trường chưa báo". Lịch bố mẹ đã sửa ngày thì giữ.
+  if (!set.hk1l4b) {
+    const su = kidsList().find(k => isSu(k.name)), N = HK1_NHOM2;
+    if (su) for (const id of [...Object.keys(N.days), 'ta-noi']) {
+      const eid = `hk1-2026-${id}-${su.id}`, e = S.events[eid]; if (!e || e.to !== '2026-12-27') continue;
+      put('events', eid, { ...e, to: N.to, content: String(e.content || '').split('\n').map(x => x.startsWith(N.old) ? N.line(N.days[id]) + x.slice(N.old.length) : x).join('\n') });
+    }
+    flags.hk1l4b = 1;
   }
   if (!set.sao10) {
     for (const r of pricesList('merit')) if (r.icon === '💯') put('rewards', r.id, { ...S.rewards[r.id], icon: '🌟' });

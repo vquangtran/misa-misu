@@ -1,5 +1,6 @@
 // Làm bài thử của một môn thi: bộ câu hỏi ôn tập (data/on-tap/*.json) gắn với lịch thi bằng trường quiz ("<file>/<môn>", ví dụ "hk1-lop4/tv-doc").
-// Mỗi bộ có các phần (một bài đọc, một chủ đề); mỗi câu là trắc nghiệm (c: các lựa chọn, đáp án đúng ghi đầu tiên, app tự xáo), câu gõ đáp số
+// Mỗi bộ có các phần (một bài đọc, một chủ đề); mỗi câu là trắc nghiệm (c: các lựa chọn, đáp án đúng ghi đầu tiên, app tự xáo; có n thì n lựa chọn đầu
+// đều đúng, con chọn hết các ý đúng rồi bấm Kiểm tra), câu gõ đáp số
 // (dap: các đáp án được chấp nhận, so sau khi bỏ dấu cách, dấu chấm), hoặc câu tự luyện (loai: noi | viet | lam, mau: gợi ý) con tự đánh giá.
 // Làm xong một lượt thì kết quả ghi vào lịch thi (thu: [{ d, p, n, of }], 20 lần gần nhất) để bố mẹ xem ở tab Thi. Con làm được trên máy của con.
 import { esc, key, norm, parse, dm, today, toast, confetti } from './chung.js';
@@ -59,7 +60,7 @@ function quizHome() {
 function startRound(qs, part) {
   // Mỗi câu trắc nghiệm: xáo lựa chọn, nhớ vị trí đáp án đúng (đáp án đúng là c[0] trong file).
   UI.quiz.part = part;
-  UI.quiz.qs = qs.map(q => q.c ? { ...q, opts: shuffle(q.c.map((t, k) => ({ t, ok: k === 0 }))) } : { ...q });
+  UI.quiz.qs = qs.map(q => q.c ? { ...q, opts: shuffle(q.c.map((t, k) => ({ t, ok: k < (q.n || 1) }))) } : { ...q });
   UI.quiz.i = 0; UI.quiz.ans = [];
   quizStep();
 }
@@ -72,7 +73,12 @@ function quizStep(keep) {
   const why = q.g ? `<p class="quiz-why">💡 ${esc(q.g)}</p>` : '';
   const next = `<button class="btn primary quiz-next" data-act="quiz-next">${z.i + 1 < n ? 'Câu tiếp' : 'Xem kết quả'}</button>`;
   let body;
-  if (q.opts) {
+  if (q.opts && q.n) {
+    // Chọn nhiều ý đúng: bấm để chọn, bỏ chọn; Kiểm tra thì tô xanh các ý đúng, tô đỏ ý chọn sai.
+    const sel = a ? a.sel : z.sel || [];
+    body = `<p class="s">Chọn tất cả các ý đúng (có ${q.n} ý đúng).</p><div class="quiz-opts">${q.opts.map((o, k) => `<button class="quiz-opt ${a ? (o.ok ? 'ok' : sel.includes(k) ? 'bad' : '') : sel.includes(k) ? 'on' : ''}" data-act="quiz-pick" data-k="${k}" aria-pressed="${sel.includes(k)}" ${a ? 'disabled' : ''}>${sel.includes(k) ? '☑' : '☐'} ${esc(o.t)}</button>`).join('')}</div>`
+      + (a ? `<p class="quiz-res ${a.ok ? 'ok' : 'bad'}">${a.ok ? 'Đúng rồi! 🎉' : 'Chưa đúng. Các ý đúng được tô xanh.'}</p>${why}${next}` : '<button class="btn primary" data-act="quiz-check">Kiểm tra</button>');
+  } else if (q.opts) {
     body = `<div class="quiz-opts">${q.opts.map((o, k) => `<button class="quiz-opt ${a ? (o.ok ? 'ok' : a.k === k ? 'bad' : '') : ''}" data-act="quiz-pick" data-k="${k}" ${a ? 'disabled' : ''}>${esc(o.t)}</button>`).join('')}</div>`
       + (a ? `<p class="quiz-res ${a.ok ? 'ok' : 'bad'}">${a.ok ? 'Đúng rồi! 🎉' : 'Chưa đúng. Đáp án đúng được tô xanh.'}</p>${why}${next}` : '');
   } else if (q.dap) {
@@ -96,7 +102,7 @@ function quizEnd() {
   if (e) put('events', z.id, { ...e, thu: [...(Array.isArray(e.thu) ? e.thu : []), { d: key(today()), p: partName(), n: right, of: n }].slice(-20) });
   if (right === n) confetti();
   const pct = right / n, stars = pct === 1 ? '🌟🌟🌟' : pct >= .8 ? '⭐⭐⭐' : pct >= .5 ? '⭐⭐' : '⭐';
-  const ans = q => q.opts ? q.opts.find(o => o.ok).t : q.dap ? (q.g || q.dap[0]) : '';
+  const ans = q => q.opts ? q.opts.filter(o => o.ok).map(o => o.t).join('; ') : q.dap ? (q.g || q.dap[0]) : '';
   draw(`<div class="quiz-score"><div class="big num">${right}/${n}</div><div>${stars}</div><p>${self ? `Đã làm được ${right} trên ${n} đề.` : right === n ? 'Đúng hết! Giỏi quá!' : `Đúng ${right} câu, sai ${n - right} câu.`}</p></div>
     ${wrong.length && !self ? `<div class="sb-f"><div class="sb-l">Xem lại câu sai</div>${wrong.map(({ q }) => `<div class="quiz-wrong"><div>${esc(q.h)}</div><div class="s">Đáp án: <b>${esc(ans(q))}</b></div></div>`).join('')}</div>` : ''}
     <div class="row quiz-end">${wrong.length ? `<button class="btn primary" data-act="quiz-retry">${self ? 'Luyện lại phần chưa được' : 'Làm lại câu sai'}</button>` : ''}<button class="btn quiet" data-act="quiz-home">Chọn phần khác</button></div>`);
@@ -111,18 +117,23 @@ export function quizAct(a, b) {
     const i = Number(b.dataset.i);
     if (i < 0) return startRound(shuffle(mixable()).slice(0, 10), -1);
     const p = parts()[i]; if (!p) return;
-    // Bài đọc giữ thứ tự câu hỏi; phần khác xáo thứ tự câu.
-    return startRound(p.doc || p.cau.every(isSelf) ? p.cau : shuffle(p.cau), i);
+    // Bài đọc và đề của cô (giu) giữ thứ tự câu hỏi; phần khác xáo thứ tự câu.
+    return startRound(p.doc || p.giu || p.cau.every(isSelf) ? p.cau : shuffle(p.cau), i);
   }
   const q = z.qs?.[z.i]; if (!q) return;
   z.show = a === 'quiz-hint' ? true : z.show;
   if (a === 'quiz-hint') return quizStep(true);
+  if (a === 'quiz-pick' && q.n && !z.ans[z.i]) { const k = Number(b.dataset.k), sel = z.sel || []; z.sel = sel.includes(k) ? sel.filter(x => x !== k) : [...sel, k]; return quizStep(true); }
+  if (a === 'quiz-check' && q.n && !z.ans[z.i]) {
+    const sel = z.sel || []; if (!sel.length) return toast('Chọn ít nhất một ý nhé.');
+    z.ans[z.i] = { sel, ok: q.opts.every((o, k) => o.ok === sel.includes(k)) }; return quizStep(true);
+  }
   if (a === 'quiz-pick' && q.opts && !z.ans[z.i]) { const k = Number(b.dataset.k); z.ans[z.i] = { k, ok: !!q.opts[k]?.ok }; return quizStep(true); }
   if (a === 'quiz-check' && q.dap && !z.ans[z.i]) {
     const v = document.getElementById('quiz-in')?.value || ''; if (!v.trim()) return toast('Gõ đáp số trước nhé.');
     z.ans[z.i] = { v, ok: q.dap.some(x => plain(x) === plain(v)) }; return quizStep(true);
   }
   if (a === 'quiz-self' && isSelf(q)) { z.ans[z.i] = { ok: b.dataset.v === '1' }; return quizStep(true); }
-  if (a === 'quiz-next') { z.show = false; if (z.i + 1 < z.qs.length) { z.i++; return quizStep(); } return quizEnd(); }
+  if (a === 'quiz-next') { z.show = false; z.sel = []; if (z.i + 1 < z.qs.length) { z.i++; return quizStep(); } return quizEnd(); }
   if (a === 'quiz-retry') { const again = z.qs.filter((x, i) => !z.ans[i]?.ok).map(x => (({ opts, ...r }) => r)(x)); return startRound(shuffle(again), z.part); }
 }

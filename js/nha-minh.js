@@ -104,9 +104,13 @@ export const SAMPLE_CLASSES = [
 // ---------- kiểm tra học kì I lớp 4 (Su) ----------
 // Đề cương ôn tập kiểm tra học kì I lớp 4A, năm học 2026 – 2027 (bố gửi 12/12/2026). autoAdds (cờ hk1l4) thêm một lần vào tab Thi của Su: mỗi môn
 // một lịch thi tên "Kiểm tra học kì I", có nội dung ôn tập, kế hoạch ôn tập và bộ câu hỏi làm thử (quiz: data/on-tap/hk1-lop4.json, xem luyen-thi.js).
-// Môn trường chưa báo ngày thì ghi cả đợt 14/12 – 27/12, biết ngày thì bố mẹ sửa ở tab Thi. Âm nhạc, Mĩ thuật, GDTC chỉ nhắc lịch.
-const HK1 = { from: '2026-12-14', to: '2026-12-27' };
-export const HK1_LOP4 = { name: 'Kiểm tra học kì I', icon: '📘', last: '2026-12-27', base: ['2026-12-01', '2026-12-31'], items: [
+// Các môn nhóm 2 kiểm tra trong giờ học theo thời khoá biểu, từ 14/12 đến 25/12; biết ngày cụ thể thì bố mẹ sửa ở tab Thi. Âm nhạc, Mĩ thuật, GDTC chỉ nhắc lịch.
+const HK1 = { from: '2026-12-14', to: '2026-12-25' };
+// Trường báo 7/12/2026: các môn nhóm 2 kiểm tra từ 14/12 đến 25/12 trong giờ học, theo thời khoá biểu (thứ có tiết của môn đó, theo SAMPLE_TKBS lớp 4A).
+// autoAdds (cờ hk1l4b) sửa một lần các lịch thi đã thêm với đợt 14/12 – 27/12.
+const nhom2 = d => `Kiểm tra trong giờ học, từ 14/12 đến 25/12 theo thời khoá biểu (tiết của môn: ${d})`;
+export const HK1_NHOM2 = { to: '2026-12-25', old: 'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', days: {'lsdl': 'Thứ Hai, Thứ Năm', 'kh': 'Thứ Ba, Thứ Năm', 'cn': 'Thứ Tư', 'tin': 'Thứ Tư', 'am-nhac': 'Thứ Ba', 'mi-thuat': 'Thứ Tư', 'gdtc': 'Thứ Năm, Thứ Sáu'}, line: nhom2 };
+export const HK1_LOP4 = { name: 'Kiểm tra học kì I', icon: '📘', last: '2026-12-25', base: ['2026-12-01', '2026-12-31'], items: [
   { id: 'tv-doc', subj: 'Tiếng Việt (đọc)', from: '2026-12-14', to: '2026-12-21', quiz: 'hk1-lop4/tv-doc', content: [
     'Đọc thành tiếng và trả lời câu hỏi các bài tuần 10–15, SGK Tiếng Việt 4 tập 1 (Bài 17 Vẽ màu đến Bài 28 Bốn mùa mơ ước)',
     'Danh từ, động từ, tính từ', 'Biện pháp nhân hoá', 'Dấu gạch ngang'], plan: [
@@ -131,32 +135,32 @@ export const HK1_LOP4 = { name: 'Kiểm tra học kì I', icon: '📘', last: '2
     'Unit 10: Were you … last weekend? Where were you last summer?', 'Từ vựng: trường học, môn học, nghề nghiệp, ngày tháng, nơi du lịch, thành phố'], plan: [
     ['2026-12-12', 'Unit 6 và Unit 7, làm bài thử'], ['2026-12-13', 'Unit 8, làm bài thử'], ['2026-12-14', 'Unit 9 và Unit 10, làm bài thử'],
     ['2026-12-18', 'Làm bài thử trộn ngẫu nhiên'], ['2026-12-20', 'Viết lại từ vựng: trường học, môn học, nghề nghiệp, tháng, nơi chốn']] },
-  { id: 'ta-noi', subj: 'Tiếng Anh (nói)', from: '2026-12-16', to: '2026-12-27', quiz: 'hk1-lop4/ta', content: [
+  { id: 'ta-noi', subj: 'Tiếng Anh (nói)', from: '2026-12-16', to: '2026-12-25', quiz: 'hk1-lop4/ta', content: [
     'Trả lời các câu hỏi của Unit 6–10 (trường học, môn học, môn yêu thích, ngày hội thể thao, kỳ nghỉ)'], plan: [
-    ['2026-12-15', 'Luyện nói 10 câu hỏi (bài thử phần Luyện nói)'], ['2026-12-19', 'Luyện nói lại, nhờ bố mẹ hỏi'], ['2026-12-24', 'Luyện nói lại các câu chưa trôi chảy']] },
+    ['2026-12-15', 'Luyện nói 10 câu hỏi (bài thử phần Luyện nói)'], ['2026-12-19', 'Luyện nói lại, nhờ bố mẹ hỏi'], ['2026-12-22', 'Luyện nói lại các câu chưa trôi chảy']] },
   { id: 'lsdl', subj: 'LS-ĐL', ...HK1, quiz: 'hk1-lop4/lsdl', content: [
-    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)',
+    nhom2('Thứ Hai, Thứ Năm'),
     'Hà Nội: thiên nhiên, tên gọi trong lịch sử, cảnh đẹp, lễ hội, ẩm thực, nghề truyền thống, bảo vệ môi trường',
     'Vùng Trung du và miền núi phía Bắc', 'Vùng Đồng bằng Bắc Bộ: vị trí, địa hình, văn hoá'], plan: [
     ['2026-12-13', 'Ôn Hà Nội, làm bài thử'], ['2026-12-16', 'Ôn Trung du và miền núi phía Bắc, làm bài thử'], ['2026-12-19', 'Ôn Đồng bằng Bắc Bộ, làm bài thử']] },
   { id: 'kh', subj: 'Khoa học', ...HK1, quiz: 'hk1-lop4/kh', content: [
-    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Chủ đề Chất: bài 1–6 (nước, không khí)', 'Chủ đề Năng lượng: bài 8–13 (ánh sáng, âm thanh, nhiệt)'], plan: [
+    nhom2('Thứ Ba, Thứ Năm'), 'Chủ đề Chất: bài 1–6 (nước, không khí)', 'Chủ đề Năng lượng: bài 8–13 (ánh sáng, âm thanh, nhiệt)'], plan: [
     ['2026-12-14', 'Ôn nước (bài 1–3), làm bài thử'], ['2026-12-15', 'Ôn không khí (bài 4–6), làm bài thử'],
     ['2026-12-18', 'Ôn ánh sáng, âm thanh (bài 8–11), làm bài thử'], ['2026-12-21', 'Ôn nhiệt (bài 12–13), làm bài thử']] },
   { id: 'cn', subj: 'Công nghệ', ...HK1, quiz: 'hk1-lop4/cn', content: [
-    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Bài 1–5: hoa và cây cảnh, gieo hạt, trồng hoa và cây cảnh trong chậu'], plan: [
+    nhom2('Thứ Tư'), 'Bài 1–5: hoa và cây cảnh, gieo hạt, trồng hoa và cây cảnh trong chậu'], plan: [
     ['2026-12-20', 'Ôn bài 1–5, làm bài thử']] },
   { id: 'tin', subj: 'Tin học', ...HK1, quiz: 'hk1-lop4/tin', content: [
-    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12). Thi thực hành trên máy',
+    nhom2('Thứ Tư') + '. Thi thực hành trên máy',
     'Phần cứng, phần mềm', 'Tìm kiếm thông tin, sao chép, lưu tệp đúng đường dẫn', 'Thư mục, tệp, cây thư mục; tắt máy nhanh bằng bàn phím',
     'Làm bài trình chiếu PowerPoint', 'Chủ đề 1 bài 1–5, Chủ đề 5 bài 7–8 (Tin học 4 Kết nối tri thức)'], plan: [
     ['2026-12-17', 'Ôn lí thuyết, làm bài thử'], ['2026-12-21', 'Thực hành trên máy: tạo thư mục, làm 3 trang trình chiếu, lưu đúng chỗ, tắt máy']] },
   { id: 'am-nhac', subj: 'Âm nhạc', ...HK1, content: [
-    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Hát bài “Nếu em là” và “Tết là Tết”', 'Đọc nhạc số 1 và số 2'], plan: [
+    nhom2('Thứ Ba'), 'Hát bài “Nếu em là” và “Tết là Tết”', 'Đọc nhạc số 1 và số 2'], plan: [
     ['2026-12-16', 'Hát “Nếu em là”, “Tết là Tết”; đọc nhạc số 1, 2']] },
   { id: 'mi-thuat', subj: 'Mĩ thuật', ...HK1, content: [
-    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Vẽ tranh “Chiếc ô tô mơ ước”', 'Mang đủ đồ dùng vẽ'], plan: [
+    nhom2('Thứ Tư'), 'Vẽ tranh “Chiếc ô tô mơ ước”', 'Mang đủ đồ dùng vẽ'], plan: [
     ['2026-12-13', 'Chuẩn bị bút màu, giấy vẽ; nghĩ ý tưởng “Chiếc ô tô mơ ước”']] },
-  { id: 'gdtc', subj: 'GDTC', ...HK1, content: ['Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Mặc đồ thể thao, đi giày'], plan: [
+  { id: 'gdtc', subj: 'GDTC', ...HK1, content: [nhom2('Thứ Năm, Thứ Sáu'), 'Mặc đồ thể thao, đi giày'], plan: [
     ['2026-12-13', 'Chuẩn bị đồ thể thao, giày cho các buổi GDTC']] },
 ] };
