@@ -7,7 +7,7 @@ import { addDays, CHEV, daysTo, dm, dueLabel, esc, hm, key, money, nowMin, parse
 import { balance, choresList, dayBonusAt, dayBonusIn, dayFull, earned, eventsOf, eventTitle, holidayOn, isBirthday, isDone, isExtra, isFun, kidName, kidSince, kidsList, ledgerVnd,
   lessonsAt, lessonsOffOn, lessonsOn, mustFor, offWhy, readLogOf, S, schoolOn, slotAt, stayLine, streakOf, tkbOf, weekGain } from './du-lieu.js';
 import { ava, bar, noKids, tintOf } from './giao-dien.js';
-import { dueOff, examPlan, placeTxt, studySoon, tasksList, tasksSoon } from './hoc-tap.js';
+import { dueOff, examMinor, examPlan, examWatch, placeTxt, studySoon, tasksList, tasksSoon } from './hoc-tap.js';
 import { bookName, classesList, classesOf, feeOf, paidOf, soFees, soOf } from './so-hoc.js';
 import { buyList, buyName, buyWhen, earnPlan, extraAsks, extraVnd, funAsks, goalProgress, lateAsks, pendingList } from './tai-khoan.js';
 import { dayPlan, soTodayRow } from './hom-nay.js';
@@ -53,7 +53,7 @@ function needRows() {
       rows.push(nav(toLearn('hoc-them', c.kid), '💰', `Học phí tháng ${Number(r.mk.slice(5))} chưa đóng${c.teacher ? ` · ${esc(c.teacher)}` : ''}`, `${esc(bookName(c))} · ${esc(kidName(c.kid))} · ${r.n} buổi`, side(money(r.amount))));
   }
   for (const k of kidsList()) {
-    for (const e of eventsOf(k.id).filter(e => e.kind === 'exam' && e.from >= tk && daysTo(e.from) <= 14 && !examPlan(e).length))
+    for (const e of eventsOf(k.id).filter(e => e.kind === 'exam' && !examMinor(e) && e.from >= tk && daysTo(e.from) <= 14 && !examPlan(e).length))
       rows.push(nav(toLearn('thi', k.id), '📝', `${esc(k.name)} · ${esc(eventTitle(e))}: chưa có kế hoạch ôn tập`, `Thi ${esc(dayShort(e.from))}, còn ${daysTo(e.from)} ngày`));
     for (const l of lessonsAt(k.id, t).filter(l => l.home === false && (!String(l.go || '').trim() || !String(l.back || '').trim())))
       rows.push(nav(toLearn('hoc-them', k.id), '🚗', `Chưa có người ${!String(l.go || '').trim() ? 'đưa' : 'đón'} ${esc(k.name)} · ${esc(l.name)}`, `Hôm nay ${esc(l.s)} – ${esc(l.e)}`));
@@ -120,12 +120,18 @@ function learnPart(kids) {
       rows.push(nav(toLearn(x.cls ? 'hoc-them' : 'bai-tap', k.id), '📝', `${esc(k.name)} · ${x.subj ? `${esc(x.subj)}: ` : ''}${esc(x.title)}`,
         [`<span class="${daysTo(x.due) < 0 ? 'late' : ''}">${daysTo(x.due) < 0 ? '' : 'hạn '}${esc(dueLabel(x.due))}</span>`, off ? 'ngày nghỉ, chưa phải nộp' : '', x.steps.length ? `${nd}/${x.steps.length} bước` : '', x.cls ? `${esc(x.cls.teacher || 'cô')} giao` : ''].filter(Boolean).join(' · ')));
     }
-    const study = studySoon(k.id);
-    for (const e of eventsOf(k.id).filter(e => e.kind === 'exam' && e.to >= tk && daysTo(e.from) <= 14)) {
-      const plan = examPlan(e), nd = plan.filter(p => p.done).length, now = study.filter(x => x.e.id === e.id), n = daysTo(e.from);
-      rows.push(nav(toLearn('thi', k.id), '📖', `${esc(k.name)} · Lịch thi ${esc(eventTitle(e))}`,
-        [n <= 0 ? '<span class="late">đang thi</span>' : `thi ${esc(dayShort(e.from))}, còn ${n} ngày`, plan.length ? `đã ôn ${nd}/${plan.length}` : '', now.length ? `hôm nay ôn: ${esc(now.map(x => x.p.t).join(', '))}` : ''].filter(Boolean).join(' · ')));
+    // Lịch thi trong 14 ngày: mỗi kỳ thi một dòng (đã ôn bao nhiêu, mấy việc trễ, hôm nay ôn gì), rồi tối đa ba môn đáng lo (examWatch).
+    const study = studySoon(k.id), exams = eventsOf(k.id).filter(e => e.kind === 'exam' && e.to >= tk && daysTo(e.from) <= 14), groups = new Map();
+    for (const e of exams) { const g = groups.get(e.name) || []; g.push(e); groups.set(e.name, g); }
+    for (const [name, g] of groups) {
+      const plan = g.flatMap(examPlan), nd = plan.filter(p => p.done).length, now = study.filter(x => g.includes(x.e)), late = now.filter(x => x.p.d < tk).length;
+      const from = g.map(e => e.from).sort()[0], to = g.map(e => e.to).sort().slice(-1)[0], n = daysTo(from), subs = g.filter(e => e.subj).length;
+      rows.push(nav(toLearn('thi', k.id), '📖', `${esc(k.name)} · ${subs > 1 ? `${esc(name)}, ${subs} môn` : `Lịch thi ${esc(eventTitle(g[0]))}`}`,
+        [n <= 0 ? '<span class="late">đang thi</span>' : `thi ${esc(dayShort(from))}${to !== from ? ` – ${esc(dayShort(to))}` : ''}, còn ${n} ngày`, plan.length ? `đã ôn ${nd}/${plan.length}` : '',
+          late ? `<span class="late">${late} việc trễ</span>` : '', now.length - late ? `hôm nay ôn: ${esc(now.filter(x => x.p.d >= tk).map(x => `${x.e.subj ? x.e.subj + ' ' : ''}${x.p.t}`).join(', '))}` : ''].filter(Boolean).join(' · ')));
     }
+    for (const { e, why } of examWatch(k.id).slice(0, 3))
+      rows.push(nav(toLearn('thi', k.id), '⚠️', `${esc(k.name)} · ${esc(e.subj)} thi ${esc(e.to !== e.from ? `từ ${dayShort(e.from)}` : dayShort(e.from))}`, `<span class="late">${esc(why.join(', '))}</span>`));
   }
   return rows.length ? part('tin-learn', head('📝', 'Bài cần nộp và lịch thi', rows.length, toLearn('bai-tap')), `<div class="slot-list list">${rows.join('')}</div>`) : '';
 }
@@ -231,10 +237,10 @@ export function viewKidTin(k) {
   for (const x of tasksSoon(k.id)) rows.push(big(close, '📝', `Nộp ${x.subj ? `${esc(x.subj)}: ` : ''}${esc(x.title)}`, `<span class="${daysTo(x.due) < 0 ? 'late' : ''}">${daysTo(x.due) < 0 ? '' : 'hạn '}${esc(dueLabel(x.due))}</span>${dueOff(x) ? ' · ngày nghỉ, chưa phải nộp' : ''}`));
   for (const x of studySoon(k.id)) rows.push(big(close, '📖', `Ôn thi ${esc(x.e.subj || x.e.name)}: ${esc(x.p.t)}`, x.p.d < tk ? '<span class="late">Lẽ ra ôn từ hôm trước</span>' : ''));
   h += kidPart('☀️', 'Hôm nay con cần', rows.length ? `<div class="big-list">${rows.join('')}</div>` : `<div class="slot-blank ro"><span>Hôm nay con được nghỉ! 🎈</span></div>`);
-  // Lịch thi trong 14 ngày tới: còn mấy ngày, đã ôn bao nhiêu.
-  const exams = eventsOf(k.id).filter(e => e.kind === 'exam' && e.to >= tk && daysTo(e.from) <= 14);
-  if (exams.length) h += kidPart('📝', 'Lịch thi sắp tới', `<div class="big-list">${exams.map(e => { const plan = examPlan(e), nd = plan.filter(p => p.done).length, d = daysTo(e.from);
-    return big('data-act="tkb-go" data-tab="thi"', '📖', `${d <= 0 ? 'Hôm nay thi' : `Còn ${d} ngày thi`} ${esc(eventTitle(e))}`, `${esc(dayShort(e.from))}${plan.length ? ` · con đã ôn ${nd}/${plan.length}${bar(nd, plan.length)}` : ''}`); }).join('')}</div>`);
+  // Lịch thi trong 14 ngày tới: còn mấy ngày, đã ôn bao nhiêu. Chỉ môn thi thật (bỏ môn chỉ đánh giá trong giờ), ba môn gần nhất.
+  const exams = eventsOf(k.id).filter(e => e.kind === 'exam' && !examMinor(e) && e.to >= tk && daysTo(e.from) <= 14).sort((a, b) => a.from.localeCompare(b.from) || (a.to !== a.from) - (b.to !== b.from));
+  if (exams.length) h += kidPart('📝', 'Lịch thi sắp tới', `<div class="big-list">${exams.slice(0, 3).map(e => { const plan = examPlan(e), nd = plan.filter(p => p.done).length, d = daysTo(e.from);
+    return big('data-act="tkb-go" data-tab="thi"', '📖', `${d <= 0 ? (e.to !== e.from ? 'Đang trong đợt thi' : 'Hôm nay thi') : `Còn ${d} ngày thi`} ${esc(eventTitle(e))}`, `${esc(dayShort(e.from))}${plan.length ? ` · con đã ôn ${nd}/${plan.length}${bar(nd, plan.length)}` : ''}`); }).join('')}${exams.length > 3 ? big('data-act="tkb-go" data-tab="thi"', '🗓️', `Và ${exams.length - 3} môn thi nữa`, 'Xem cả lịch ở Học tập › Thi') : ''}</div>`);
   // Tiền của con và mục tiêu số 1.
   const bal = balance(k.id), g = goalProgress(k.id)[0];
   h += kidPart('💰', 'Tiền của con', `<button class="big-item tin-money-k" data-act="km-acct"><span class="tin-nums"><span><span class="cap">Đang có</span><b class="num ${bal < 0 ? 'minus' : ''}">${money(bal)}</b></span><span><span class="cap">Tuần này</span><b class="num plus">+${money(weekGain(k.id))}</b></span></span>
