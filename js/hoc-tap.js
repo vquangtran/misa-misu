@@ -7,6 +7,7 @@ import { eventsList, eventsOf, eventTitle, holidayOn, kidName, kidsList, lessonM
 import { addBtn, ava, barCount, blankAdd, editBtn, kidChip, kidTabs, lessonIcon, mini, noKids, pillBar, plusBtn, secHead, secIsOpen, subjDot, subjTint,
   suggest } from './giao-dien.js';
 import { formFoot, frow, kidRow, openModal, pillSel, radioVal, titleCard, toggle } from './form.js';
+import { quizBtn, quizRef } from './luyen-thi.js';
 import { classesList, classesSection, classTasks, hwState, linkList, noteLinks, soPage } from './so-hoc.js';
 
 // ---------- thời khoá biểu có sẵn ----------
@@ -382,14 +383,15 @@ export const studyOn = (kidId, dk) => eventsOf(kidId).filter(e => e.kind === 'ex
 export function studyRow({ e, i, p }, mode = '') {
   const late = p.d < key(today());
   return `<div class="${mode === 'big' ? 'big-item task' : 'item task'}"><button class="check" data-act="exam-step" data-id="${esc(e.id)}" data-i="${i}" aria-pressed="false" aria-label="Ôn xong: ${esc(p.t)}">✓</button>
-    <div class="txt"><div class="t">📖 ${esc(p.t)}</div><div class="s">${e.subj ? subjDot(e.subj) : ''}${esc(eventTitle(e))} · thi ${esc(eventShort(e))}${late ? ` · <span class="late">lẽ ra ôn ${esc(planDay(p.d))}</span>` : ''}</div></div></div>`;
+    <div class="txt"><div class="t">📖 ${esc(p.t)}</div><div class="s">${e.subj ? subjDot(e.subj) : ''}${esc(eventTitle(e))} · thi ${esc(eventShort(e))}${late ? ` · <span class="late">lẽ ra ôn ${esc(planDay(p.d))}</span>` : ''}</div>${quizRef(e) ? `<button class="linkbtn quiz-mini" data-act="quiz-open" data-id="${esc(e.id)}">✍️ Làm bài thử</button>` : ''}</div></div>`;
 }
 // Một môn thi (hoặc cả đợt): ngày thi, còn mấy ngày, nội dung ôn tập và kế hoạch ôn tập có ô tick. grouped: kỳ thi này có ghi từng môn.
 function examRow(e, grouped) {
   const w = eventWhen(e), plan = examPlan(e), nd = plan.filter(p => p.done).length, tk = key(today());
   const lines = String(e.content || '').split('\n').map(x => x.trim()).filter(Boolean);
   const sub = e.subj ? eventRange(e) : grouped ? 'Cả đợt thi' : '';
-  const body = (lines.length ? `<div class="sb-f"><div class="sb-l">Nội dung ôn tập</div><div class="sb-v">${lines.map(x => `<div class="sb-line">${esc(x)}</div>`).join('')}</div></div>` : '')
+  const quiz = w.past ? '' : quizBtn(e);
+  const body = quiz + (lines.length ? `<div class="sb-f"><div class="sb-l">Nội dung ôn tập</div><div class="sb-v">${lines.map(x => `<div class="sb-line">${esc(x)}</div>`).join('')}</div></div>` : '')
     + (plan.length ? `<div class="sb-f"><div class="sb-l">Kế hoạch ôn tập · xong ${nd}/${plan.length}</div>${barCount(nd, plan.length)}<div class="steps">${plan.map((p, i) => `<button class="step ${p.done ? 'on' : ''}" data-act="exam-step" data-id="${esc(e.id)}" data-i="${i}" aria-pressed="${p.done}">${p.d ? `<span class="num plan-day ${!p.done && p.d < tk ? 'late' : ''}">${esc(planDay(p.d))}</span>` : ''}<span>${esc(p.t)}</span></button>`).join('')}</div></div>` : '');
   return `<div class="item sess exam-it ${w.now ? 'now' : ''} ${w.past ? 'past' : ''}"><span class="ico">${e.subj ? lessonIcon(e.subj) : esc(e.icon || '📝')}</span><div class="txt"><div class="t">${esc(e.subj || eventRange(e))}</div><div class="s num">${esc(sub)}</div></div>
     <div class="acts">${w.past ? '' : `<span class="badge ${w.now ? 'ok' : ''}">${esc(w.txt)}</span>`}${editBtn('exam-form', e.id, eventTitle(e))}</div>

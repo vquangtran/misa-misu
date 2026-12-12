@@ -1185,3 +1185,34 @@ textarea.input.ft-input.ft-long{resize:none;overflow:hidden;min-height:0;margin:
 .big-item .s .bar{margin-top:6px}
 .km-chip.tin-open{border:0;color:var(--accent);cursor:pointer}
 .km-tin .btn.tin-go{margin-top:6px;min-height:54px}
+
+/* Làm bài thử (luyen-thi.js): nút ở tab Thi và việc ôn thi, màn làm bài trong form. */
+.quiz-go{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 8px}
+.quiz-go .s{font-size:13px;color:var(--muted)}
+.linkbtn.quiz-mini{margin-top:4px;padding:0;font-size:14px}
+.quiz{display:flex;flex-direction:column;gap:12px}
+.quiz-intro{margin:0;color:var(--muted);font-size:14px}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.quiz-top .s{font-weight:400;color:var(--muted);font-size:13px;text-align:right}
+.quiz-doc{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface);max-height:45vh;overflow:auto}
+.quiz-doc summary{font-weight:600;cursor:pointer}
+.quiz-doc p{margin:6px 0;line-height:1.5}
+.quiz-q{font-size:18px;font-weight:600;line-height:1.4}
+.quiz-opts{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:inherit;font-size:16px;line-height:1.35}
+.quiz-opt:not([disabled]):active{transform:scale(.98)}
+.quiz-opt[disabled]{cursor:default;opacity:1}
+.quiz-opt.ok{border-color:var(--good-fill);background:var(--good-soft)}
+.quiz-opt.bad{border-color:var(--bad-fill);background:var(--bad-soft)}
+.quiz-res{margin:0;font-weight:600}
+.quiz-res.ok{color:var(--good)} .quiz-res.bad{color:var(--bad)}
+.quiz-why{margin:0;font-size:14px;line-height:1.45}
+.quiz-in .input{flex:1;min-width:0;font-size:18px}
+.quiz-mau{border-radius:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line)}
+.quiz-mau p{margin:4px 0;line-height:1.45}
+.quiz-self,.quiz-end{gap:8px;flex-wrap:wrap}
+.btn.quiz-next{align-self:stretch}
+.quiz-score{text-align:center}
+.quiz-score .big{font-size:40px;font-weight:700}
+.quiz-wrong{padding:6px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.quiz-wrong .s{color:var(--muted)}
