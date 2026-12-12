@@ -105,6 +105,8 @@ export const SAMPLE_CLASSES = [
 // Đề cương ôn tập kiểm tra học kì I lớp 4A, năm học 2026 – 2027 (bố gửi 12/12/2026). autoAdds (cờ hk1l4) thêm một lần vào tab Thi của Su: mỗi môn
 // một lịch thi tên "Kiểm tra học kì I", có nội dung ôn tập, kế hoạch ôn tập và bộ câu hỏi làm thử (quiz: data/on-tap/hk1-lop4.json, xem luyen-thi.js).
 // Các môn nhóm 2 kiểm tra trong giờ học theo thời khoá biểu, từ 14/12 đến 25/12; biết ngày cụ thể thì bố mẹ sửa ở tab Thi. Âm nhạc, Mĩ thuật, GDTC chỉ nhắc lịch.
+// Mỗi việc ôn: [ngày, ôn gì, tên các phần bài thử của việc đó ('*': trộn ngẫu nhiên)]; nút Làm bài thử của việc ôn mở thẳng các phần ấy (q, luyen-thi.js).
+// Phần bài thử gắn thêm một lần vào các lịch thi đã thêm (cờ hk1q).
 const HK1 = { from: '2026-12-14', to: '2026-12-25' };
 // Trường báo 7/12/2026: các môn nhóm 2 kiểm tra từ 14/12 đến 25/12 trong giờ học, theo thời khoá biểu (thứ có tiết của môn đó, theo SAMPLE_TKBS lớp 4A).
 // autoAdds (cờ hk1l4b) sửa một lần các lịch thi đã thêm với đợt 14/12 – 27/12.
@@ -114,47 +116,47 @@ export const HK1_LOP4 = { name: 'Kiểm tra học kì I', icon: '📘', last: '2
   { id: 'tv-doc', subj: 'Tiếng Việt (đọc)', from: '2026-12-14', to: '2026-12-21', quiz: 'hk1-lop4/tv-doc', content: [
     'Đọc thành tiếng và trả lời câu hỏi các bài tuần 10–15, SGK Tiếng Việt 4 tập 1 (Bài 17 Vẽ màu đến Bài 28 Bốn mùa mơ ước)',
     'Danh từ, động từ, tính từ', 'Biện pháp nhân hoá', 'Dấu gạch ngang'], plan: [
-    ['2026-12-12', 'Đọc lại Bài 17–20, làm bài thử các bài này'], ['2026-12-13', 'Đọc lại Bài 21–24, làm bài thử các bài này'],
-    ['2026-12-14', 'Đọc lại Bài 25–28, làm bài thử các bài này'], ['2026-12-15', 'Ôn danh từ, động từ, tính từ, làm bài thử'],
-    ['2026-12-16', 'Ôn nhân hoá và dấu gạch ngang, làm bài thử'], ['2026-12-17', 'Làm bài thử Đọc hiểu bài mới, luyện đọc thành tiếng']] },
+    ['2026-12-12', 'Đọc lại Bài 17–20, làm bài thử các bài này', ['Bài 17', 'Bài 18', 'Bài 19', 'Bài 20']], ['2026-12-13', 'Đọc lại Bài 21–24, làm bài thử các bài này', ['Bài 21', 'Bài 22', 'Bài 23', 'Bài 24']],
+    ['2026-12-14', 'Đọc lại Bài 25–28, làm bài thử các bài này', ['Bài 25', 'Bài 26', 'Bài 27', 'Bài 28']], ['2026-12-15', 'Ôn danh từ, động từ, tính từ, làm bài thử', ['Danh từ, động từ, tính từ']],
+    ['2026-12-16', 'Ôn nhân hoá và dấu gạch ngang, làm bài thử', ['Nhân hoá và dấu gạch ngang']], ['2026-12-17', 'Làm bài thử Đọc hiểu bài mới, luyện đọc thành tiếng', ['Đọc hiểu bài mới', 'Luyện đọc thành tiếng']]] },
   { id: 'tv-viet', subj: 'Tiếng Việt (viết)', from: '2026-12-22', quiz: 'hk1-lop4/tv-viet', content: [
     'Viết đoạn văn tưởng tượng', 'Viết hướng dẫn thực hiện một công việc', 'Viết bài văn miêu tả con vật'], plan: [
-    ['2026-12-17', 'Viết một đoạn văn tưởng tượng'], ['2026-12-18', 'Viết hướng dẫn thực hiện một công việc'],
+    ['2026-12-17', 'Viết một đoạn văn tưởng tượng', ['Cách viết bài']], ['2026-12-18', 'Viết hướng dẫn thực hiện một công việc'],
     ['2026-12-19', 'Lập dàn ý bài văn tả con vật'], ['2026-12-20', 'Viết cả bài văn tả con vật'], ['2026-12-21', 'Đọc lại các bài đã viết, sửa chính tả, dấu câu']] },
   { id: 'toan', subj: 'Toán', from: '2026-12-23', quiz: 'hk1-lop4/toan', content: [
     'Đọc, viết số; hàng và lớp; so sánh các số có nhiều chữ số; làm tròn số đến hàng trăm nghìn', 'Bốn phép tính cộng, trừ, nhân, chia',
     'Biểu thức có chữ; tìm thành phần chưa biết; tính nhanh', 'Giải toán có ba bước tính; tìm hai số khi biết Tổng và Hiệu',
     'Đơn vị đo khối lượng, độ dài, thời gian, diện tích', 'Hai đường thẳng vuông góc, song song; chu vi, diện tích'], plan: [
-    ['2026-12-15', 'Số có nhiều chữ số: hàng, lớp, so sánh, làm tròn'], ['2026-12-16', 'Bốn phép tính: đặt tính rồi tính'],
-    ['2026-12-17', 'Biểu thức có chữ, tìm thành phần chưa biết, tính nhanh'], ['2026-12-18', 'Giải toán ba bước tính, Tổng – Hiệu'],
-    ['2026-12-19', 'Đổi đơn vị đo khối lượng, độ dài, thời gian, diện tích'], ['2026-12-20', 'Góc, vuông góc, song song, chu vi, diện tích'],
-    ['2026-12-22', 'Làm bài thử trộn ngẫu nhiên, xem lại câu sai']] },
+    ['2026-12-15', 'Số có nhiều chữ số: hàng, lớp, so sánh, làm tròn', ['Số có nhiều chữ số']], ['2026-12-16', 'Bốn phép tính: đặt tính rồi tính', ['Bốn phép tính']],
+    ['2026-12-17', 'Biểu thức có chữ, tìm thành phần chưa biết, tính nhanh', ['Biểu thức có chữ, tìm thành phần chưa biết, tính nhanh']], ['2026-12-18', 'Giải toán ba bước tính, Tổng – Hiệu', ['Giải toán']],
+    ['2026-12-19', 'Đổi đơn vị đo khối lượng, độ dài, thời gian, diện tích', ['Đơn vị đo']], ['2026-12-20', 'Góc, vuông góc, song song, chu vi, diện tích', ['Hình học']],
+    ['2026-12-22', 'Làm bài thử trộn ngẫu nhiên, xem lại câu sai', ['*']]] },
   { id: 'ta-viet', subj: 'Tiếng Anh (viết)', from: '2026-12-21', quiz: 'hk1-lop4/ta', content: [
     'Unit 6: Where\'s your school? How many … are there? There is / There are …', 'Unit 7: What subjects do you have today? When do you have …?',
     'Unit 8: What\'s your favourite subject? Why? Because I want to be …', 'Unit 9: Sports day. When\'s …? Is … in …?',
     'Unit 10: Were you … last weekend? Where were you last summer?', 'Từ vựng: trường học, môn học, nghề nghiệp, ngày tháng, nơi du lịch, thành phố'], plan: [
-    ['2026-12-12', 'Unit 6 và Unit 7, làm bài thử'], ['2026-12-13', 'Unit 8, làm bài thử'], ['2026-12-14', 'Unit 9 và Unit 10, làm bài thử'],
-    ['2026-12-18', 'Làm bài thử trộn ngẫu nhiên'], ['2026-12-20', 'Viết lại từ vựng: trường học, môn học, nghề nghiệp, tháng, nơi chốn']] },
+    ['2026-12-12', 'Unit 6 và Unit 7, làm bài thử', ['Unit 6', 'Unit 7']], ['2026-12-13', 'Unit 8, làm bài thử', ['Unit 8']], ['2026-12-14', 'Unit 9 và Unit 10, làm bài thử', ['Unit 9', 'Unit 10']],
+    ['2026-12-18', 'Làm bài thử trộn ngẫu nhiên', ['*']], ['2026-12-20', 'Viết lại từ vựng: trường học, môn học, nghề nghiệp, tháng, nơi chốn']] },
   { id: 'ta-noi', subj: 'Tiếng Anh (nói)', from: '2026-12-16', to: '2026-12-25', quiz: 'hk1-lop4/ta', content: [
     'Trả lời các câu hỏi của Unit 6–10 (trường học, môn học, môn yêu thích, ngày hội thể thao, kỳ nghỉ)'], plan: [
-    ['2026-12-15', 'Luyện nói 10 câu hỏi (bài thử phần Luyện nói)'], ['2026-12-19', 'Luyện nói lại, nhờ bố mẹ hỏi'], ['2026-12-22', 'Luyện nói lại các câu chưa trôi chảy']] },
+    ['2026-12-15', 'Luyện nói 10 câu hỏi (bài thử phần Luyện nói)', ['Luyện nói']], ['2026-12-19', 'Luyện nói lại, nhờ bố mẹ hỏi', ['Luyện nói']], ['2026-12-22', 'Luyện nói lại các câu chưa trôi chảy', ['Luyện nói']]] },
   { id: 'lsdl', subj: 'LS-ĐL', ...HK1, quiz: 'hk1-lop4/lsdl', content: [
     nhom2('Thứ Hai, Thứ Năm'),
     'Hà Nội: thiên nhiên, tên gọi trong lịch sử, cảnh đẹp, lễ hội, ẩm thực, nghề truyền thống, bảo vệ môi trường',
     'Vùng Trung du và miền núi phía Bắc', 'Vùng Đồng bằng Bắc Bộ: vị trí, địa hình, văn hoá'], plan: [
-    ['2026-12-13', 'Ôn Hà Nội, làm bài thử'], ['2026-12-16', 'Ôn Trung du và miền núi phía Bắc, làm bài thử'], ['2026-12-19', 'Ôn Đồng bằng Bắc Bộ, làm bài thử']] },
+    ['2026-12-13', 'Ôn Hà Nội, làm bài thử', ['Hà Nội']], ['2026-12-16', 'Ôn Trung du và miền núi phía Bắc, làm bài thử', ['Trung du và miền núi phía Bắc']], ['2026-12-19', 'Ôn Đồng bằng Bắc Bộ, làm bài thử', ['Đồng bằng Bắc Bộ']]] },
   { id: 'kh', subj: 'Khoa học', ...HK1, quiz: 'hk1-lop4/kh', content: [
     nhom2('Thứ Ba, Thứ Năm'), 'Chủ đề Chất: bài 1–6 (nước, không khí)', 'Chủ đề Năng lượng: bài 8–13 (ánh sáng, âm thanh, nhiệt)'], plan: [
-    ['2026-12-14', 'Ôn nước (bài 1–3), làm bài thử'], ['2026-12-15', 'Ôn không khí (bài 4–6), làm bài thử'],
-    ['2026-12-18', 'Ôn ánh sáng, âm thanh (bài 8–11), làm bài thử'], ['2026-12-21', 'Ôn nhiệt (bài 12–13), làm bài thử']] },
+    ['2026-12-14', 'Ôn nước (bài 1–3), làm bài thử', ['Chất: nước']], ['2026-12-15', 'Ôn không khí (bài 4–6), làm bài thử', ['Chất: không khí']],
+    ['2026-12-18', 'Ôn ánh sáng, âm thanh (bài 8–11), làm bài thử', ['Năng lượng: ánh sáng', 'Năng lượng: âm thanh']], ['2026-12-21', 'Ôn nhiệt (bài 12–13), làm bài thử', ['Năng lượng: nhiệt']]] },
   { id: 'cn', subj: 'Công nghệ', ...HK1, quiz: 'hk1-lop4/cn', content: [
     nhom2('Thứ Tư'), 'Bài 1–5: hoa và cây cảnh, gieo hạt, trồng hoa và cây cảnh trong chậu'], plan: [
-    ['2026-12-20', 'Ôn bài 1–5, làm bài thử']] },
+    ['2026-12-20', 'Ôn bài 1–5, làm bài thử', ['Hoa và cây cảnh trong chậu']]] },
   { id: 'tin', subj: 'Tin học', ...HK1, quiz: 'hk1-lop4/tin', content: [
     nhom2('Thứ Tư') + '. Thi thực hành trên máy',
     'Phần cứng, phần mềm', 'Tìm kiếm thông tin, sao chép, lưu tệp đúng đường dẫn', 'Thư mục, tệp, cây thư mục; tắt máy nhanh bằng bàn phím',
     'Làm bài trình chiếu PowerPoint', 'Chủ đề 1 bài 1–5, Chủ đề 5 bài 7–8 (Tin học 4 Kết nối tri thức)'], plan: [
-    ['2026-12-17', 'Ôn lí thuyết, làm bài thử'], ['2026-12-21', 'Thực hành trên máy: tạo thư mục, làm 3 trang trình chiếu, lưu đúng chỗ, tắt máy']] },
+    ['2026-12-17', 'Ôn lí thuyết, làm bài thử', ['Phần cứng, phần mềm, bàn phím', 'Tìm kiếm, sao chép, lưu tệp', 'Thư mục, tệp, cây thư mục, tắt máy', 'PowerPoint']], ['2026-12-21', 'Thực hành trên máy: tạo thư mục, làm 3 trang trình chiếu, lưu đúng chỗ, tắt máy', ['Thực hành trên máy']]] },
   { id: 'am-nhac', subj: 'Âm nhạc', ...HK1, content: [
     nhom2('Thứ Ba'), 'Hát bài “Nếu em là” và “Tết là Tết”', 'Đọc nhạc số 1 và số 2'], plan: [
     ['2026-12-16', 'Hát “Nếu em là”, “Tết là Tết”; đọc nhạc số 1, 2']] },
@@ -176,51 +178,51 @@ export const HK1_LOP7 = { name: 'Kiểm tra học kì I', icon: '📗', last: '2
     'Đại số: các phép tính với số hữu tỉ, số thực; biểu đồ hình quạt tròn, biểu đồ đoạn thẳng',
     'Hình học: góc ở vị trí đặc biệt, tia phân giác; hai đường thẳng song song; tổng ba góc trong tam giác; tam giác bằng nhau',
     'Đề cương: Bài 1–14 và 3 đề tham khảo'], plan: [
-    ['2026-12-12', 'Tính, tìm x với số hữu tỉ (Bài 1–3), làm bài thử'], ['2026-12-13', 'Bài toán giảm giá, biểu đồ (Bài 4–8)'],
-    ['2026-12-13', 'Góc, tia phân giác, song song, tổng ba góc'], ['2026-12-14', 'Chứng minh tam giác bằng nhau (Bài 9–13)'],
+    ['2026-12-12', 'Tính, tìm x với số hữu tỉ (Bài 1–3), làm bài thử', ['Số hữu tỉ: tính', 'Tìm x']], ['2026-12-13', 'Bài toán giảm giá, biểu đồ (Bài 4–8)', ['Bài toán thực tế, thống kê']],
+    ['2026-12-13', 'Góc, tia phân giác, song song, tổng ba góc', ['Hình học']], ['2026-12-14', 'Chứng minh tam giác bằng nhau (Bài 9–13)', ['Tự luận hình học']],
     ['2026-12-14', 'Làm Đề số 1 trong 90 phút, xem lại câu sai']] },
   { id: 'van', subj: 'Ngữ văn', from: '2026-12-16', quiz: 'hk1-lop7/van', content: [
     'Thứ Tư 16/12, tiết 1, 2. Tự luận 90 phút: Đọc hiểu 6 điểm, Viết 4 điểm',
     'Truyện: ngôi kể, nhân vật, chi tiết, chủ đề, bài học', 'Thơ năm chữ và thơ tự do: thể thơ, vần, nhịp, biện pháp tu từ, cảm xúc',
     'Tiếng Việt: từ láy, biện pháp tu từ, số từ, phó từ, dấu ngoặc đơn, dấu ngoặc kép, nghĩa của từ trong ngữ cảnh',
     'Viết: bài văn phân tích đặc điểm nhân vật; bài văn biểu cảm về con người hoặc sự việc'], plan: [
-    ['2026-12-12', 'Ôn đặc trưng truyện, thơ năm chữ, thơ tự do'], ['2026-12-13', 'Ôn từ láy, biện pháp tu từ, số từ, phó từ, dấu ngoặc'],
-    ['2026-12-14', 'Lập dàn ý phân tích nhân vật (thầy Đuy-sen)'], ['2026-12-15', 'Làm Đề số 1 hoặc Đề số 2, viết bài biểu cảm']] },
+    ['2026-12-12', 'Ôn đặc trưng truyện, thơ năm chữ, thơ tự do', ['Đề số 1']], ['2026-12-13', 'Ôn từ láy, biện pháp tu từ, số từ, phó từ, dấu ngoặc', ['Thực hành tiếng Việt']],
+    ['2026-12-14', 'Lập dàn ý phân tích nhân vật (thầy Đuy-sen)', ['Bài viết']], ['2026-12-15', 'Làm Đề số 1 hoặc Đề số 2, viết bài biểu cảm', ['Đề số 2']]] },
   { id: 'ta', subj: 'Tiếng Anh', from: '2026-12-17', quiz: 'hk1-lop7/ta', content: [
     'Thứ Năm 17/12, 9h25 – 10h25. Trắc nghiệm và tự luận 60 phút',
     'Unit 1 Hobbies (Present Simple), Unit 2 Healthy living (Simple sentences), Unit 3 Community service (Past Simple)',
     'Unit 4 Music and arts (as … as, the same as, different from, like), Unit 5 Food and drink (some, a lot of, lots of)',
     'Phát âm: /ə/, /ɜː/, /f/, /v/, /ɪd/, /t/, /d/, /ʃ/, /ʒ/, /ɒ/, /ɔː/; trọng âm', 'Đề cương: 100 câu luyện tập'], plan: [
-    ['2026-12-13', 'Từ vựng, ngữ pháp Unit 1–2'], ['2026-12-14', 'Từ vựng, ngữ pháp Unit 3–5'],
-    ['2026-12-15', 'Phát âm, trọng âm (câu 1–20)'], ['2026-12-16', 'Bài đọc, biển báo, viết câu (câu 46–100)']] },
+    ['2026-12-13', 'Từ vựng, ngữ pháp Unit 1–2', ['Từ vựng, ngữ pháp, giao tiếp']], ['2026-12-14', 'Từ vựng, ngữ pháp Unit 3–5', ['Từ vựng, ngữ pháp, giao tiếp']],
+    ['2026-12-15', 'Phát âm, trọng âm (câu 1–20)', ['Phát âm và trọng âm']], ['2026-12-16', 'Bài đọc, biển báo, viết câu (câu 46–100)', ['Bài đọc The Beatles', 'Điền từ: Listening to music', 'Biển báo, sắp xếp câu', 'Điền câu vào đoạn văn']]] },
   { id: 'cn', subj: 'Công nghệ', from: '2026-12-22', quiz: 'hk1-lop7/cn', content: [
     'Thứ Ba 22/12, 13h45 – 14h45. Trắc nghiệm và tự luận 45 phút',
     'Trắc nghiệm: bài 1 đến bài 6',
     'Tự luận: nguyên tắc, biện pháp phòng trừ sâu bệnh; vì sao tăng biện pháp sinh học, hạn chế hoá học',
     'Tự luận: xử lí thùng rau cải mầm mọc dày, đọng nước, vàng lá'], plan: [
-    ['2026-12-18', 'Ôn bài 1–3, làm bài thử'], ['2026-12-19', 'Ôn bài 4–6, làm bài thử'], ['2026-12-20', 'Viết hai câu tự luận'], ['2026-12-21', 'Làm lại bài thử, xem câu sai']] },
+    ['2026-12-18', 'Ôn bài 1–3, làm bài thử', ['Trồng trọt']], ['2026-12-19', 'Ôn bài 4–6, làm bài thử', ['Trồng trọt', 'Câu gợi ý trong đề cương']], ['2026-12-20', 'Viết hai câu tự luận', ['Tự luận']], ['2026-12-21', 'Làm lại bài thử, xem câu sai', ['*']]] },
   { id: 'gdcd', subj: 'GDCD', from: '2026-12-23', quiz: 'hk1-lop7/gdcd', content: [
     'Thứ Tư 23/12, 9h25 – 10h25. Trắc nghiệm 45 phút (32 câu một đáp án, 2 câu đúng – sai)',
     'Giữ chữ tín', 'Bảo tồn di sản văn hoá'], plan: [
-    ['2026-12-19', 'Ôn Giữ chữ tín'], ['2026-12-20', 'Ôn Bảo tồn di sản văn hoá'], ['2026-12-22', 'Làm đề minh hoạ 34 câu']] },
+    ['2026-12-19', 'Ôn Giữ chữ tín'], ['2026-12-20', 'Ôn Bảo tồn di sản văn hoá'], ['2026-12-22', 'Làm đề minh hoạ 34 câu', ['Đề minh hoạ']]] },
   { id: 'lsdl', subj: 'Lịch sử và Địa lí', from: '2026-12-24', quiz: 'hk1-lop7/lsdl', content: [
     'Thứ Năm 24/12, 13h45 – 14h45. Trắc nghiệm và tự luận 60 phút (Lịch sử 5 điểm, Địa lí 5 điểm)',
     'Lịch sử: Trung Quốc từ thế kỉ III TCN đến giữa thế kỉ XIX; Ấn Độ từ thế kỉ IV đến giữa thế kỉ XIX',
     'Phát kiến địa lí: nguyên nhân, điều kiện, tác động',
     'Địa lí châu Phi: vị trí, hình dạng; khí hậu; địa hình, khoáng sản; di sản lịch sử'], plan: [
-    ['2026-12-18', 'Ôn Trung Quốc'], ['2026-12-19', 'Ôn Ấn Độ và phát kiến địa lí'], ['2026-12-21', 'Ôn châu Phi'],
-    ['2026-12-22', 'Viết 3 câu tự luận châu Phi'], ['2026-12-23', 'Làm lại bài thử, xem câu sai']] },
+    ['2026-12-18', 'Ôn Trung Quốc', ['Lịch sử']], ['2026-12-19', 'Ôn Ấn Độ và phát kiến địa lí', ['Lịch sử']], ['2026-12-21', 'Ôn châu Phi', ['Địa lí']],
+    ['2026-12-22', 'Viết 3 câu tự luận châu Phi', ['Tự luận']], ['2026-12-23', 'Làm lại bài thử, xem câu sai', ['*']]] },
   { id: 'khtn', subj: 'KHTN', from: '2026-12-25', quiz: 'hk1-lop7/khtn', content: [
     'Thứ Sáu 25/12, 13h45 – 14h45. Trắc nghiệm và tự luận 60 phút',
     'Chất (25%): nguyên tử, nguyên tố hoá học, bảng tuần hoàn (bài 2–4)',
     'Năng lượng (25%): tốc độ, đồ thị quãng đường – thời gian, tốc độ an toàn giao thông, sóng âm (bài 7, 8, 11, 12)',
     'Vật sống (50%): vai trò của nước và chất dinh dưỡng; trao đổi nước và chất dinh dưỡng ở thực vật, động vật (bài 29–31)'], plan: [
-    ['2026-12-17', 'Nguyên tử, nguyên tố hoá học'], ['2026-12-18', 'Bảng tuần hoàn'], ['2026-12-20', 'Tốc độ, đồ thị, sóng âm'],
-    ['2026-12-21', 'Trao đổi nước và chất dinh dưỡng'], ['2026-12-23', 'Đúng – sai, trả lời ngắn'], ['2026-12-24', 'Tự luận câu 1–6']] },
+    ['2026-12-17', 'Nguyên tử, nguyên tố hoá học', ['Nguyên tử, nguyên tố hóa học']], ['2026-12-18', 'Bảng tuần hoàn', ['Bảng tuần hoàn']], ['2026-12-20', 'Tốc độ, đồ thị, sóng âm', ['Tốc độ, sóng âm']],
+    ['2026-12-21', 'Trao đổi nước và chất dinh dưỡng', ['Vật sống']], ['2026-12-23', 'Đúng – sai, trả lời ngắn', ['Trắc nghiệm đúng – sai']], ['2026-12-24', 'Tự luận câu 1–6', ['Trả lời ngắn và tự luận']]] },
   { id: 'tin', subj: 'Tin học', ...HK1, quiz: 'hk1-lop7/tin', content: [
     theoTkb('Thứ Ba'), 'Nhập dữ liệu, trình bày bảng tính theo mẫu', 'Lập công thức tính toán',
     'Hàm SUM, AVERAGE, MAX, MIN, COUNT cho bài toán thực tế', 'Bài tập thực hành'], plan: [
-    ['2026-12-13', 'Ôn công thức và năm hàm, làm bài thử'], ['2026-12-14', 'Thực hành bảng điểm trên máy']] },
+    ['2026-12-13', 'Ôn công thức và năm hàm, làm bài thử', ['Bảng tính, công thức, hàm']], ['2026-12-14', 'Thực hành bảng điểm trên máy', ['Thực hành trên máy']]] },
   { id: 'nghe-thuat', subj: 'Nghệ thuật', ...HK1, content: [theoTkb('Âm nhạc Thứ Năm, Mĩ thuật Thứ Ba')] },
   { id: 'gdtc', subj: 'GDTC', ...HK1, content: [theoTkb('Thứ Ba'), 'Mặc đồ thể thao, đi giày'] },
   { id: 'hdtn', subj: 'HĐTN – HN', ...HK1, content: [theoTkb('Thứ Hai')] },

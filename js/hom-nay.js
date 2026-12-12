@@ -8,7 +8,7 @@ import { ageOf, choresFor, del, choresList, choreSlot, choresOff, choreVnd, clai
   UI, variantOf, weekBonusAt, weekBonusOf, weekCount, weekStats } from './du-lieu.js';
 import { ava, barCount, kidTabs, lessonIcon, mini, moneyChip, moreBtn, noKids, pillBar, secHead, secIsOpen, tintOf } from './giao-dien.js';
 import { frow, menuRow, menuSheet, openModal, pillNum } from './form.js';
-import { dayAgenda, eventLines, placeTxt, studyOn, studyRow, studySoon, taskRow, tasksList, tasksSoon } from './hoc-tap.js';
+import { dayAgenda, eventLines, examWatch, placeTxt, studyOn, studyRow, studySoon, taskRow, tasksList, tasksSoon, watchRow } from './hoc-tap.js';
 import { classesOf, classTitle, CLS, feeOf, paidOf, sessList, soFees, soMissing, soOf, soStats } from './so-hoc.js';
 import { coins, coinUnit, goalProgress, lateId, pendingCard } from './tai-khoan.js';
 import { SAMPLE_CHORES } from './quy-dinh.js';
@@ -246,9 +246,10 @@ export function viewToday() {
   const ts = isT ? tasksSoon(k.id) : [];
   // Bấm tiêu đề để sang Học tập: toàn bài cô dạy thêm giao thì mở tab Học thêm, còn lại mở Trên lớp › Bài tập.
   if (ts.length) side += `<section class="slot s-task"><div class="slot-h"><a class="slot-pill" href="#lich-hoc" data-act="tkb-go" data-tab="${ts.every(x => x.cls) ? 'hoc-them' : 'bai-tap'}" data-kid="${k.id}">📝<span>Bài cần nộp</span><i class="num">${ts.length}</i>${CHEV}</a></div><div class="slot-list list">${ts.map(x => taskRow(x, false, 'mini')).join('')}</div></section>`;
-  // Ôn thi: việc trong kế hoạch ôn tập tới ngày (hoặc đã qua mà chưa ôn), tick là ôn xong. Bấm tiêu đề để sang tab Thi.
-  const study = isT ? studySoon(k.id) : [];
-  if (study.length) side += `<section class="slot s-task"><div class="slot-h"><a class="slot-pill" href="#lich-hoc" data-act="tkb-go" data-tab="thi" data-kid="${k.id}">📖<span>Ôn thi</span><i class="num">${study.length}</i>${CHEV}</a></div><div class="slot-list list">${study.map(x => studyRow(x)).join('')}</div></section>`;
+  // Ôn thi: môn đáng lo (thi trong 7 ngày mà còn việc ôn trễ, bài thử thấp, chưa làm bài thử) để bố thấy, rồi việc trong kế hoạch ôn tập tới ngày
+  // (hoặc đã qua mà chưa ôn), tick là ôn xong. Bấm tiêu đề để sang tab Thi.
+  const study = isT ? studySoon(k.id) : [], watch = isT ? examWatch(k.id).slice(0, 3) : [];
+  if (study.length || watch.length) side += `<section class="slot s-task"><div class="slot-h"><a class="slot-pill" href="#lich-hoc" data-act="tkb-go" data-tab="thi" data-kid="${k.id}">📖<span>Ôn thi</span>${study.length ? `<i class="num">${study.length}</i>` : ''}${CHEV}</a></div><div class="slot-list list">${watch.map(x => watchRow(x, k.id)).join('')}${study.map(x => studyRow(x)).join('')}</div></section>`;
   // Sổ học của cô: mỗi sổ một dòng tóm tắt (buổi gần nhất, nhận xét mới nhất, học phí tháng này, buổi cô chưa ghi), bấm để mở sổ.
   const cls = isT && !RO ? classesOf(k.id) : [];
   if (cls.length) side += `<section class="slot">${secHead('📒', 'Sổ học của cô', { cnt: cls.length, key: 'today-so' })}${secIsOpen('today-so') ? `<div class="slot-list list">${cls.map(soTodayRow).join('')}</div>` : ''}</section>`;

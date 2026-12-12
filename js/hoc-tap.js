@@ -1,5 +1,5 @@
 // Màn Học tập: ba tab Trên lớp (bài tập tự ghi, thời khoá biểu, mốc năm học), Học thêm (cô ghi gì, lịch học thêm, đưa đón), Thi (lịch thi, nội dung và kế hoạch ôn tập).
-import { $, addDays, CHEV, daysTo, dm, dmy, dueLabel, durTxt, esc, hm, key, norm, nowMin, parse, PLUS, printHtml, today, toMin, WD, WDN, WDS, WEEK_ORDER,
+import { $, addDays, CHEV, daysTo, DOWN, dm, dmy, dueLabel, durTxt, esc, hm, key, norm, nowMin, parse, PLUS, printHtml, today, toMin, WD, WDN, WDS, WEEK_ORDER,
   weekStart } from './chung.js';
 import { SAMPLE_PERIODS, SAMPLE_TKBS, SAMPLE_YEAR } from './nha-minh.js';
 import { eventsList, eventsOf, eventTitle, holidayOn, kidName, kidsList, lessonMin, lessonsAt, lessonsList, lessonsOf, lessonsOffOn, lessonsOn, memoize,
@@ -7,7 +7,7 @@ import { eventsList, eventsOf, eventTitle, holidayOn, kidName, kidsList, lessonM
 import { addBtn, ava, barCount, blankAdd, editBtn, kidChip, kidTabs, lessonIcon, mini, noKids, pillBar, plusBtn, secHead, secIsOpen, subjDot, subjTint,
   suggest } from './giao-dien.js';
 import { formFoot, frow, kidRow, openModal, pillSel, radioVal, titleCard, toggle } from './form.js';
-import { quizBtn, quizRef } from './luyen-thi.js';
+import { quizBtn, quizLast, quizRef, quizWeak } from './luyen-thi.js';
 import { classesList, classesSection, classTasks, hwState, linkList, noteLinks, soPage } from './so-hoc.js';
 
 // ---------- thời khoá biểu có sẵn ----------
@@ -47,9 +47,13 @@ const eventsSoon = kidId => eventsOf(kidId).filter(isSoon);
 const eventShort = e => { const a = parse(e.from), b = parse(e.to); return e.from === e.to ? `${WDS[a.getDay()]} ${dm(a)}` : `${dm(a)} – ${dm(b)}`; };
 const eventDay = (e, cls) => `<span class="muted">(${esc(cls === 'km-event' ? eventRange(e) : eventShort(e))})</span>`;
 const eventLine = (e, cls, kid) => `<a class="${cls} ${esc(e.kind)}" href="#lich-hoc" data-act="tkb-go" data-tab="moc" data-kid="${kid}"><b>${esc(e.icon || '📌')} ${esc(eventWhen(e).txt)}:</b> ${esc(e.name)} ${eventDay(e, cls)}</a>`;
-// Lịch thi: các môn của cùng một kỳ thi gom vào một dòng (Kiểm tra học kì I · Toán (T3 15/12), Tiếng Việt (T4 16/12)), bấm sang tab Thi.
-const examLine = (g, cls, kid) => { const e = g[0], subs = g.filter(x => x.subj);
-  return `<a class="${cls} exam" href="#lich-hoc" data-act="tkb-go" data-tab="thi" data-kid="${kid}"><b>${esc(e.icon || '📌')} ${esc(eventWhen(e).txt)}:</b> ${esc(e.name)}${subs.length ? ' · ' + subs.map(x => `${esc(x.subj)} ${eventDay(x, cls)}`).join(', ') : ' ' + eventDay(e, cls)}</a>`; };
+// Lịch thi: các môn của cùng một kỳ thi gom vào một dòng, chỉ nêu hai môn thi gần nhất có ngày riêng
+// (Kiểm tra học kì I (14/12 – 25/12) · thi Toán (T3 15/12), Ngữ văn (T4 16/12) và 10 môn khác), bấm sang tab Thi.
+const examLine = (g, cls, kid) => {
+  const tk = key(today()), subs = g.filter(x => x.subj), from = g.map(x => x.from).sort()[0], to = g.map(x => x.to).sort().slice(-1)[0], e = { ...g[0], from, to };
+  const next = subs.filter(x => x.from === x.to && x.from >= tk).sort(examOrder), pick = (next.length ? next : subs.filter(x => !examMinor(x) && x.to >= tk).sort(examOrder)).slice(0, 2);
+  const more = subs.length - pick.length;
+  return `<a class="${cls} exam" href="#lich-hoc" data-act="tkb-go" data-tab="thi" data-kid="${kid}"><b>${esc(g[0].icon || '📌')} ${esc(eventWhen(e).txt)}:</b> ${esc(e.name)} ${eventDay(e, cls)}${pick.length ? ` · thi ${pick.map(x => `${esc(x.subj)} ${eventDay(x, cls)}`).join(', ')}${more > 0 ? ` và ${more} môn khác` : ''}` : ''}</a>`; };
 // own: chỉ lấy mốc ghi riêng cho con này (mốc chung cả nhà đã hiện một lần ở đầu màn Hôm nay).
 export function eventLines(k, cls = 'event-line', own = false) {
   const list = eventsSoon(k.id).filter(e => !own || (e.kids || []).length), seen = new Set();
@@ -359,7 +363,7 @@ export function taskForm(id, kidPre, lock) {
 // ---------- thi: lịch thi, nội dung ôn tập, kế hoạch ôn tập ----------
 // Lịch thi luôn là của một con (kids có đúng một con): mỗi lớp thi môn khác, ngày khác. Dữ liệu cũ ghi chung được tách ra một lần (cờ thi1con, mot-lan.js).
 // Lịch thi là mốc kind 'exam' trong nhóm events, có thêm: subj (môn thi; không có là cả đợt, ví dụ Kiểm tra học kì I, 14/12 – 27/12),
-//   content (nội dung ôn tập, mỗi dòng một phần), plan (kế hoạch ôn tập): [{ t: ôn gì, d: "YYYY-MM-DD" ngày ôn (không bắt buộc), done }].
+//   content (nội dung ôn tập, mỗi dòng một phần), plan (kế hoạch ôn tập): [{ t: ôn gì, d: "YYYY-MM-DD" ngày ôn (không bắt buộc), done, q: phần bài thử (không bắt buộc) }].
 // Các môn cùng tên kỳ thi (name) của một con trong một năm học gom thành một nhóm. Tab Thi chỉ hiện kỳ thi gần nhất của mỗi con;
 // kỳ thi sau đó và kỳ thi đã qua gập lại ở mục Kỳ thi khác. Có kỳ thi mới thì bố mẹ nhập, app không thêm sẵn. Việc ôn tới ngày thì hiện ở màn Hôm nay (studySoon), ôn xong thì tick.
 const EXAM_NAMES = ['Kiểm tra giữa kì I', 'Kiểm tra học kì I', 'Kiểm tra giữa kì II', 'Kiểm tra học kì II', 'Kiểm tra 15 phút', 'Kiểm tra 1 tiết'];
@@ -367,8 +371,10 @@ const EXAM_ICONS = ['📝', '📘', '🎒', '🏫', '🎓', '🏆'];
 // Năm học của một ngày (bắt đầu từ tháng 8).
 const schoolYear = dk => Number(dk.slice(0, 4)) - (Number(dk.slice(5, 7)) < 8 ? 1 : 0);
 const examKey = e => `${norm(e.name)}|${schoolYear(e.from)}`;
+// q của một việc ôn: tên các phần trong bộ câu hỏi làm thử cần làm cho việc này ('*': trộn ngẫu nhiên 10 câu của cả môn), xem luyen-thi.js.
+const examQ = q => { const x = Array.isArray(q) ? q.filter(v => typeof v === 'string' && v).slice(0, 10) : []; return x.length ? x : null; };
 export const examPlan = e => (Array.isArray(e?.plan) ? e.plan : []).filter(p => p && typeof p.t === 'string' && p.t.trim()).slice(0, 30)
-  .map(p => ({ t: p.t.trim(), d: /^\d{4}-\d{2}-\d{2}$/.test(p.d || '') ? p.d : '', done: !!p.done }));
+  .map(p => ({ t: p.t.trim(), d: /^\d{4}-\d{2}-\d{2}$/.test(p.d || '') ? p.d : '', done: !!p.done, ...(examQ(p.q) ? { q: examQ(p.q) } : {}) }));
 const examsOf = kidId => eventsOf(kidId).filter(e => e.kind === 'exam');
 const planDay = dk => dk === key(today()) ? 'Hôm nay' : `${WDS[parse(dk).getDay()]} ${dm(parse(dk))}`;
 // Việc ôn thi cần nhắc ở màn Hôm nay: việc trong kế hoạch ôn tập có ngày là hôm nay, hoặc đã qua mà chưa ôn, của các kỳ thi chưa qua.
@@ -379,23 +385,72 @@ export function studySoon(kidId) {
 }
 // Việc ôn thi xếp vào ngày dk (bản in kế hoạch tuần).
 export const studyOn = (kidId, dk) => eventsOf(kidId).filter(e => e.kind === 'exam').flatMap(e => examPlan(e).filter(p => p.d === dk && !p.done).map(p => ({ e, p })));
+// Nút làm bài thử của một việc ôn: việc có q (tên các phần trong bộ câu hỏi) thì mở thẳng các phần đó, làm xong tự tick; không có q thì mở cả môn
+// (any: false thì việc không có q không có nút, như ở tab Thi, nơi đã có nút Làm bài thử của cả môn).
+const stepQuiz = (e, i, p, any = true) => quizRef(e) && (p.q || any) ? `<button class="linkbtn quiz-mini" data-act="quiz-open" data-id="${esc(e.id)}"${p.q ? ` data-i="${i}"` : ''}>✍️ ${p.q ? 'Làm bài thử phần này' : 'Làm bài thử'}</button>` : '';
 // Một việc ôn thi ở màn Hôm nay (mode 'big': màn của con), cùng kiểu với dòng bài tập: tick là ôn xong.
 export function studyRow({ e, i, p }, mode = '') {
   const late = p.d < key(today());
   return `<div class="${mode === 'big' ? 'big-item task' : 'item task'}"><button class="check" data-act="exam-step" data-id="${esc(e.id)}" data-i="${i}" aria-pressed="false" aria-label="Ôn xong: ${esc(p.t)}">✓</button>
-    <div class="txt"><div class="t">📖 ${esc(p.t)}</div><div class="s">${e.subj ? subjDot(e.subj) : ''}${esc(eventTitle(e))} · thi ${esc(eventShort(e))}${late ? ` · <span class="late">lẽ ra ôn ${esc(planDay(p.d))}</span>` : ''}</div>${quizRef(e) ? `<button class="linkbtn quiz-mini" data-act="quiz-open" data-id="${esc(e.id)}">✍️ Làm bài thử</button>` : ''}</div></div>`;
+    <div class="txt"><div class="t">📖 ${esc(p.t)}</div><div class="s">${e.subj ? subjDot(e.subj) : ''}${esc(eventTitle(e))} · thi ${esc(eventShort(e))}${late ? ` · <span class="late">lẽ ra ôn ${esc(planDay(p.d))}</span>` : ''}</div>${stepQuiz(e, i, p)}</div></div>`;
 }
-// Một môn thi (hoặc cả đợt): ngày thi, còn mấy ngày, nội dung ôn tập và kế hoạch ôn tập có ô tick. grouped: kỳ thi này có ghi từng môn.
-function examRow(e, grouped) {
-  const w = eventWhen(e), plan = examPlan(e), nd = plan.filter(p => p.done).length, tk = key(today());
-  const lines = String(e.content || '').split('\n').map(x => x.trim()).filter(Boolean);
-  const sub = e.subj ? eventRange(e) : grouped ? 'Cả đợt thi' : '';
-  const quiz = w.past ? '' : quizBtn(e);
-  const body = quiz + (lines.length ? `<div class="sb-f"><div class="sb-l">Nội dung ôn tập</div><div class="sb-v">${lines.map(x => `<div class="sb-line">${esc(x)}</div>`).join('')}</div></div>` : '')
-    + (plan.length ? `<div class="sb-f"><div class="sb-l">Kế hoạch ôn tập · xong ${nd}/${plan.length}</div>${barCount(nd, plan.length)}<div class="steps">${plan.map((p, i) => `<button class="step ${p.done ? 'on' : ''}" data-act="exam-step" data-id="${esc(e.id)}" data-i="${i}" aria-pressed="${p.done}">${p.d ? `<span class="num plan-day ${!p.done && p.d < tk ? 'late' : ''}">${esc(planDay(p.d))}</span>` : ''}<span>${esc(p.t)}</span></button>`).join('')}</div></div>` : '');
-  return `<div class="item sess exam-it ${w.now ? 'now' : ''} ${w.past ? 'past' : ''}"><span class="ico">${e.subj ? lessonIcon(e.subj) : esc(e.icon || '📝')}</span><div class="txt"><div class="t">${esc(e.subj || eventRange(e))}</div><div class="s num">${esc(sub)}</div></div>
-    <div class="acts">${w.past ? '' : `<span class="badge ${w.now ? 'ok' : ''}">${esc(w.txt)}</span>`}${editBtn('exam-form', e.id, eventTitle(e))}</div>
-    ${body ? `<div class="sess-body">${body}</div>` : RO || w.past || (grouped && !e.subj) ? '' : `<button class="linkbtn exam-more" data-act="exam-form" data-id="${esc(e.id)}">Thêm nội dung và kế hoạch ôn tập</button>`}</div>`;
+// Môn chỉ đánh giá trong giờ học, không có bài thử (Nghệ thuật, GDTC...): gom vào một dòng gập ở cuối kỳ thi để môn thi thật đứng trên.
+export const examMinor = e => !!e.subj && !quizRef(e) && e.to !== e.from;
+// Thứ tự các môn của một kỳ thi: môn chưa thi trước, theo ngày thi; cùng ngày thì môn thi một ngày đứng trước môn kiểm tra cả đợt.
+const examOrder = (a, b) => { const tk = key(today()); return (a.to < tk) - (b.to < tk) || a.from.localeCompare(b.from) || (a.to !== a.from) - (b.to !== b.from) || a.to.localeCompare(b.to); };
+// Việc ôn tới ngày (hôm nay hoặc đã qua mà chưa ôn) của một lịch thi.
+const dueSteps = e => { const tk = key(today()); return e.to < tk ? [] : examPlan(e).map((p, i) => ({ p, i })).filter(x => x.p.d && x.p.d <= tk && !x.p.done); };
+// Kế hoạch ôn tập của một môn: mỗi việc một ô tick; việc tới ngày (hoặc không ghi ngày) có phần bài thử thì có nút mở thẳng phần đó.
+function planSteps(e) {
+  const plan = examPlan(e), tk = key(today()), nd = plan.filter(p => p.done).length;
+  if (!plan.length) return '';
+  return `<div class="sb-f"><div class="sb-l">Kế hoạch ôn tập · xong ${nd}/${plan.length}</div>${barCount(nd, plan.length)}<div class="steps">${plan.map((p, i) => `<div class="pstep"><button class="step ${p.done ? 'on' : ''}" data-act="exam-step" data-id="${esc(e.id)}" data-i="${i}" aria-pressed="${p.done}">${p.d ? `<span class="num plan-day ${!p.done && p.d < tk ? 'late' : ''}">${esc(planDay(p.d))}</span>` : ''}<span>${esc(p.t)}</span></button>${p.done || (p.d && p.d > tk) ? '' : stepQuiz(e, i, p, false)}</div>`).join('')}</div></div>`;
+}
+const contentLines = e => String(e.content || '').split('\n').map(x => x.trim()).filter(Boolean);
+// Cần ôn lại: các phần bài thử lần gần nhất dưới 70% và nút làm lại các câu đang sai (luyen-thi.js, quizWeak).
+function weakPart(e) {
+  if (!quizRef(e)) return '';
+  const w = quizWeak(e); if (!w.weak.length && !w.wrong.size) return '';
+  return `<div class="sb-f weak"><div class="sb-l">Cần ôn lại</div>${w.weak.length ? `<div class="sb-v">${w.weak.map(x => `<div class="sb-line">${esc(x.p)} · <span class="late num">${x.n}/${x.of}</span></div>`).join('')}</div>` : ''}
+    ${w.wrong.size ? `<button class="btn quiet sm" data-act="quiz-open" data-id="${esc(e.id)}" data-sai="1">🔁 Làm lại ${w.wrong.size} câu đang sai</button>` : ''}</div>`;
+}
+// Môn đáng lo của một con (bố theo dõi ở Hôm nay, Bản tin): môn thi trong 7 ngày tới (kể cả đang trong đợt) còn việc ôn trễ, bài thử lần gần nhất
+// dưới 70%, hoặc còn 3 ngày mà chưa làm bài thử. Mỗi môn kèm lý do; môn trễ việc hay điểm thấp đứng trước, rồi theo ngày thi.
+export function examWatch(kidId) {
+  const tk = key(today());
+  return eventsOf(kidId).filter(e => e.kind === 'exam' && e.subj && !examMinor(e) && e.to >= tk && daysTo(e.from) <= 7).sort(examOrder).map(e => {
+    const late = dueSteps(e).filter(x => x.p.d < tk).length, last = quizLast(e), why = [];
+    if (late) why.push(`chưa ôn ${late} việc`);
+    if (last && last.n / last.of < .7) why.push(`bài thử ${last.n}/${last.of}`);
+    if (quizRef(e) && !last && daysTo(e.from) <= 3) why.push('chưa làm bài thử');
+    return { e, why, soft: why.length === 1 && why[0] === 'chưa làm bài thử' };
+  }).filter(x => x.why.length).sort((a, b) => a.soft - b.soft);
+}
+// Một môn đáng lo ở khối Ôn thi của màn Hôm nay (máy bố mẹ): bấm sang tab Thi.
+export const watchRow = ({ e, why }, kidId) => `<a class="item nav exam-watch" href="#lich-hoc" data-act="tkb-go" data-tab="thi" data-kid="${kidId}"><span class="ico">⚠️</span><div class="txt"><div class="t">${esc(e.subj)} thi ${esc(e.to !== e.from ? `từ ${eventShort(e).split(' – ')[0]}` : eventShort(e))} · ${esc(eventWhen(e).txt.toLowerCase())}</div><div class="s late">${esc(why.join(', '))}</div></div></a>`;
+// Một môn thi (hoặc cả đợt) là một dòng gọn: ngày thi, đã ôn mấy việc, điểm bài thử gần nhất, việc ôn hôm nay. Bấm để mở kế hoạch ôn tập,
+// nội dung ôn tập và bài thử. open: mở sẵn (môn có việc ôn tới ngày, hoặc môn thi gần nhất). grouped: kỳ thi này có ghi từng môn.
+function examRow(e, grouped, open) {
+  const w = eventWhen(e), plan = examPlan(e), nd = plan.filter(p => p.done).length, due = dueSteps(e), last = quizLast(e), k = `thi-${e.id}`;
+  const isOpen = UI.secOpen[k] ?? open, lines = contentLines(e);
+  const when = e.subj ? (e.to !== e.from ? `Trong giờ học, ${eventShort(e)}` : eventShort(e)) : grouped ? 'Cả đợt thi' : '';
+  const late = due.filter(x => x.p.d < key(today())).length, low = last && last.n / last.of < .7;
+  const meta = [esc(when), plan.length ? `ôn ${nd}/${plan.length}${late ? ` <span class="late">(${late} việc trễ)</span>` : ''}` : '', last ? `<span class="${low ? 'late' : ''}">bài thử ${last.n}/${last.of}</span>` : ''].filter(Boolean).join(' · ');
+  const body = planSteps(e) + weakPart(e) + (lines.length ? `<div class="sb-f"><div class="sb-l">Nội dung ôn tập</div><div class="sb-v">${lines.map(x => `<div class="sb-line">${esc(x)}</div>`).join('')}</div></div>` : '')
+    + (w.past ? '' : quizBtn(e)) + (RO ? '' : `<button class="btn sm so-edit" data-act="exam-form" data-id="${esc(e.id)}">✏️ Sửa lịch thi</button>`);
+  return `<div class="item sess tap exam-it ${w.now ? 'now' : ''} ${w.past ? 'past' : ''} ${isOpen ? 'open' : ''}" data-act="sess-toggle" data-key="${k}" aria-expanded="${!!isOpen}" role="button" tabindex="0"><span class="ico">${e.subj ? lessonIcon(e.subj) : esc(e.icon || '📝')}</span>
+    <div class="txt"><div class="t">${esc(e.subj || eventRange(e))}</div><div class="s num">${meta}</div>${due.length ? `<div class="s exam-due">📖 ${due[0].p.d < key(today()) ? 'Chưa ôn' : 'Hôm nay'}: ${esc(due[0].p.t)}${due.length > 1 ? ` (+${due.length - 1})` : ''}</div>` : ''}</div>
+    <div class="acts">${w.past ? '' : `<span class="badge ${w.now ? 'ok' : ''}">${esc(w.txt)}</span>`}<span class="sess-chev">${DOWN}</span></div>
+    <div class="sess-body" data-act="none" ${isOpen ? '' : 'hidden'}>${body || '<div class="sb-v muted">Chưa có nội dung ôn tập.</div>'}</div></div>`;
+}
+// Các môn chỉ đánh giá trong giờ học: một dòng gập, mở ra thì mỗi môn vài dòng.
+function minorRow(list, kidId) {
+  const k = `thi-gio-${kidId}`, isOpen = !!UI.secOpen[k];
+  const one = e => `<div class="minor-it"><div class="t">${lessonIcon(e.subj)} ${esc(e.subj)}${RO ? '' : ` <button class="linkbtn" data-act="exam-form" data-id="${esc(e.id)}">Sửa</button>`}</div>${contentLines(e).map(x => `<div class="sb-line">${esc(x)}</div>`).join('')}${planSteps(e)}</div>`;
+  return `<div class="item sess tap exam-it ${isOpen ? 'open' : ''}" data-act="sess-toggle" data-key="${k}" aria-expanded="${isOpen}" role="button" tabindex="0"><span class="ico">🏫</span>
+    <div class="txt"><div class="t">Đánh giá trong giờ học</div><div class="s">${esc(list.map(e => e.subj).join(', '))}</div></div>
+    <div class="acts"><span class="sess-chev">${DOWN}</span></div>
+    <div class="sess-body" data-act="none" ${isOpen ? '' : 'hidden'}><div class="sb-v">${list.map(one).join('')}</div></div></div>`;
 }
 // Các kỳ thi của một con: rest là kỳ thi chưa qua, gần nhất đứng đầu (next: ngày thi sớm nhất chưa qua của kỳ đó); past là kỳ thi đã qua, mới nhất đứng đầu.
 function examGroups(list) {
@@ -414,15 +469,17 @@ function examsView(ks) {
   const kidPart = k => {
     const kidAttr = `data-kid="${k.id}"`, { rest, past } = examGroups(examsOf(k.id)), more = [...rest.slice(1), ...past], mk = `thi-khac-${k.id}`;
     // Nút + của một kỳ thi: thêm môn vào kỳ thi đó (điền sẵn tên kỳ thi và hình).
-    const group = g => { const e0 = g.items[0], subs = g.items.filter(e => e.subj);
+    // Kỳ thi gần nhất mở sẵn một môn: môn thi sớm nhất có việc ôn trễ, rồi môn có việc ôn hôm nay, không có thì môn thi gần nhất. Môn khác có việc ôn hôm nay thì dòng gọn đã ghi.
+    const group = g => { const e0 = g.items[0], subs = g.items.filter(e => e.subj), main = g.items.filter(e => !examMinor(e)).sort(examOrder), minor = g.items.filter(examMinor);
+      const tk = key(today()), first = (main.find(e => dueSteps(e).some(x => x.p.d < tk)) || main.find(e => dueSteps(e).length) || main.find(e => !eventWhen(e).past))?.id;
       return `<section class="slot ${g.next ? 'tn3' : ''}">${secHead(esc(e0.icon || '📝'), esc(e0.name), { cnt: subs.length ? `${subs.length} môn` : '', add: addBtn('exam-form', `Thêm môn thi: ${esc(e0.name)}`, `${kidAttr} data-like="${esc(e0.id)}"`) })}
-        <div class="slot-list list">${g.items.map(e => examRow(e, subs.length > 0)).join('')}</div></section>`; };
+        <div class="slot-list list">${main.map(e => examRow(e, subs.length > 0, g === rest[0] && e.id === first)).join('')}${minor.length ? minorRow(minor, k.id) : ''}</div></section>`; };
     return `${multi ? kidChip(k) : ''}<div class="slots">${rest.length ? group(rest[0]) : `<section class="slot">${blankAdd(`Có lịch thi của ${esc(k.name)} thì thêm vào đây: môn nào, ngày nào, cần ôn gì`, 'exam-form', kidAttr, 'Chưa có lịch thi nào sắp tới')}</section>`}
       ${more.length ? `<section class="slot">${secHead('', 'Kỳ thi khác', { cnt: more.length, key: mk, closed: true })}</section>${secIsOpen(mk, true) ? more.map(group).join('') : ''}` : ''}</div>`;
   };
   return ks.map(kidPart).join('') + (RO || ks.some(k => examsOf(k.id).length) ? '' : '<p class="foot-note">Lịch thi ghi riêng cho từng con, có kỳ thi thì nhập vào. App nhắc trước 14 ngày ở màn Hôm nay; việc ôn theo kế hoạch hiện ở màn Hôm nay đúng ngày, ôn xong thì tick.</p>');
 }
-const planRow = (p = {}) => `<div class="plan-row" ${p.done ? 'data-done="1"' : ''}><input type="date" class="input num plan-d" value="${esc(p.d || '')}" aria-label="Ngày ôn"><input class="input plan-t" maxlength="120" value="${esc(p.t || '')}" placeholder="Ôn gì?" aria-label="Ôn gì"><button class="iconbtn del" data-act="plan-row-del" aria-label="Xoá việc ôn này">×</button></div>`;
+const planRow = (p = {}) => `<div class="plan-row" ${p.done ? 'data-done="1"' : ''} ${p.q ? `data-q="${esc(JSON.stringify(p.q))}"` : ''}><input type="date" class="input num plan-d" value="${esc(p.d || '')}" aria-label="Ngày ôn"><input class="input plan-t" maxlength="120" value="${esc(p.t || '')}" placeholder="Ôn gì?" aria-label="Ôn gì"><button class="iconbtn del" data-act="plan-row-del" aria-label="Xoá việc ôn này">×</button></div>`;
 export const planRows = list => list.map(planRow).join('');
 // Môn gợi ý trong form lịch thi: các môn trong thời khoá biểu ở trường của con đó (bỏ các môn ít khi thi). Đổi con thì đổi theo.
 const examSubjects = kidId => tkbOf(kidId) ? tkbStats(tkbOf(kidId)).subjects.map(x => x[0]).filter(x => !rareHw(x)) : [];

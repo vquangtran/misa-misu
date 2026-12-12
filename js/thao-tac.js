@@ -53,7 +53,7 @@ function pageAdd() {
 // Việc máy của con được làm: đánh dấu việc, bài tập của chính mình, gập mở các buổi, xin thêm hoặc xin sửa việc thích làm, xin thêm việc làm thêm (bố duyệt), và xin vào phần bố mẹ.
 // Thêm các nút chỉ để xem ở mục Học tập: đổi tab, chọn thứ, mở nhóm đã qua; và tick việc ôn thi của mình.
 const KID_ACTS = new Set(['close', 'tick', 'step', 'read-save', 'slot-toggle', 'task-done', 'task-step', 'role-kid', 'role-kid-ok', 'role-parent', 'pin-ok',
-  'km-tin', 'km-tin-close', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'quiz-open', 'quiz-home', 'quiz-part', 'quiz-hint', 'quiz-pick', 'quiz-check', 'quiz-self', 'quiz-next', 'quiz-retry', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-ok']);
+  'km-tin', 'km-tin-close', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'sess-toggle', 'quiz-open', 'quiz-home', 'quiz-part', 'quiz-hint', 'quiz-pick', 'quiz-check', 'quiz-self', 'quiz-next', 'quiz-retry', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-ok']);
 // Việc màn của cô được làm: chỉ những gì thuộc sổ học.
 const TEACH_ACTS = new Set(['close', 't-tab', 't-menu', 'sess-form', 'sess-view', 'sess-toggle', 'none', 'so-plan-more', 'so-off', 'sess-save', 'hw-row-add', 'so-import', 'so-import-go', 'sess-del', 'hw-form', 'hw-save', 'hw-del', 'hw-due', 'file-open', 'sub-dl', 'att-del', 'so-print', 'sec-toggle', 'num-step', 'bank-form', 'bank-save']);
 function kidMay(a, b) {
@@ -308,7 +308,8 @@ document.addEventListener('click', e => {
   if (a === 'none') return;
   if (a === 'so-plan-more') { UI.secOpen['so-plan-all'] = !UI.secOpen['so-plan-all']; return render(); }
   if (a === 'sess-toggle') {
-    const on = !UI.secOpen[b.dataset.key]; UI.secOpen[b.dataset.key] = on;
+    // Dòng mở sẵn (lịch thi có việc ôn hôm nay) chưa có trong UI.secOpen: đọc trạng thái đang hiện.
+    const on = b.getAttribute('aria-expanded') !== 'true'; UI.secOpen[b.dataset.key] = on;
     b.classList.toggle('open', on); b.setAttribute('aria-expanded', on); const body = b.querySelector('.sess-body'); if (body) body.hidden = !on;
     return;
   }
@@ -516,7 +517,9 @@ document.addEventListener('click', e => {
     const from = $('#xfrom').value, to = $('#xto').value;
     if (!from) { $('#xfrom').focus(); return toast('Chọn ngày thi nhé.'); }
     if (to && to < from) return toast('Ngày kết thúc phải sau ngày bắt đầu.');
-    const plan = [...document.querySelectorAll('#modal .plan-row')].map(r => ({ t: r.querySelector('.plan-t').value.trim(), d: r.querySelector('.plan-d').value || '', done: !!r.dataset.done })).filter(p => p.t).slice(0, 30);
+    // q (phần bài thử của việc ôn) giữ nguyên khi sửa.
+    const qOf = r => { try { const q = JSON.parse(r.dataset.q || 'null'); return Array.isArray(q) && q.length ? { q } : {}; } catch (e) { return {}; } };
+    const plan = [...document.querySelectorAll('#modal .plan-row')].map(r => ({ t: r.querySelector('.plan-t').value.trim(), d: r.querySelector('.plan-d').value || '', done: !!r.dataset.done, ...qOf(r) })).filter(p => p.t).slice(0, 30);
     // Lịch thi luôn của đúng một con.
     const kid = radioVal('xkid') || document.querySelector('#modal input[name=xkid]')?.value; if (!S.kids[kid]) return toast('Chọn lịch thi của con nào nhé.');
     const data = { name, icon: radioVal('xico') || '📝', kind: 'exam', from, kids: [kid] };

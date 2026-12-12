@@ -8,7 +8,7 @@
 // giữ nguyên. Bước nào dùng hằng số riêng ở nha-minh.js (SAMPLE_CLASSES, SU_TV_HW_FROM, SA_TV_HW_FROM…) thì xem còn chỗ nào dùng không.
 //   - Giữ: merit, hw (nhà mới cũng được thêm sẵn 5 mục thành tích, hai việc BTVN và mục phạt Thiếu BTVN).
 //   - Bỏ được: autoFill; các cờ bottle, nodone, read, screen, vac, game, so, book, hwfromSa, hwfrom, dur2, trang1745, trangHome,
-//     homeAll, sportOut, dur, water, water5k, readlog, nghi2411, thi1con, phi30, tbc2511, sao10, hk1l4, hk1l4b, hk1l7 (chỉ sửa dữ liệu của nhà mình; nhà mới có việc uống nước trong bảng mẫu).
+//     homeAll, sportOut, dur, water, water5k, readlog, nghi2411, thi1con, phi30, tbc2511, sao10, hk1l4, hk1l4b, hk1l7, hk1q (chỉ sửa dữ liệu của nhà mình; nhà mới có việc uống nước trong bảng mẫu).
 //   - Đổi tên nơi ở cũ (Nhà mẹ, Nhà bố) không có cờ, chạy mỗi lần mở app: bỏ được khi không còn nạp bản sao lưu cũ (lúc hiện,
 //     placeName vẫn đổi tên cũ sang tên mới).
 //   - Sổ học: suAutoImport, suFixes, suTeachFix (sổ Tiếng Việt của Su) và planAuto (kế hoạch Toán của Su, sổ Tiếng Việt của Sa)
@@ -64,6 +64,7 @@ const classSamples = () => kidsList().flatMap(k => SAMPLE_CLASSES.map((sp, i) =>
 //   hk1l4: lịch Kiểm tra học kì I lớp 4 của Su, 14/12 – 25/12/2026 (HK1_LOP4 ở nha-minh.js), kèm bộ câu hỏi làm thử.
 //   hk1l4b: các môn nhóm 2 đã thêm với đợt 14/12 – 27/12 đổi thành 14/12 – 25/12 theo thông báo của trường (HK1_NHOM2).
 //   hk1l7: lịch Kiểm tra học kì I lớp 7 của Sa, 14/12 – 25/12/2026 (HK1_LOP7 ở nha-minh.js), kèm bộ câu hỏi làm thử.
+//   hk1q: việc ôn của hai lịch thi trên gắn thêm phần bài thử (q) để nút Làm bài thử của việc ôn mở đúng phần.
 //   Các cờ còn lại ghi ngay ở từng đoạn bên dưới.
 let addsChecked = false;
 export function autoAdds() {
@@ -280,6 +281,8 @@ export function autoAdds() {
     flags.hk1l4b = 1;
   }
   if (!set.hk1l7) { examSet(kidsList().find(k => isSa(k.name)), HK1_LOP7); flags.hk1l7 = 1; }
+  // Việc ôn trong kế hoạch của hai lịch thi trên (đã thêm trước khi có q) gắn thêm phần bài thử, để nút Làm bài thử của việc ôn mở đúng phần.
+  if (!set.hk1q) { examQ(kidsList().find(k => isSu(k.name)), HK1_LOP4); examQ(kidsList().find(k => isSa(k.name)), HK1_LOP7); flags.hk1q = 1; }
   if (!set.sao10) {
     for (const r of pricesList('merit')) if (r.icon === '💯') put('rewards', r.id, { ...S.rewards[r.id], icon: '🌟' });
     for (const [id, l] of Object.entries(S.ledger)) if (l && l.icon === '💯') put('ledger', id, { ...l, icon: '🌟' });
@@ -330,12 +333,24 @@ function examSet(kid, H) {
     const same = have.filter(e => e.subj && base(e.subj) === base(it.subj));
     if (same.length) { for (const e of same) if (!e.quiz && it.quiz) put('events', e.id, { ...S.events[e.id], quiz: it.quiz }); continue; }
     const id = `hk1-2026-${it.id}-${kid.id}`; if (S.events[id]) continue;
-    const plan = (it.plan || []).filter(([d]) => d >= tk).map(([d, t]) => ({ t, d, done: false }));
+    const plan = (it.plan || []).filter(([d]) => d >= tk).map(([d, t, q]) => ({ t, d, done: false, ...(q ? { q } : {}) }));
     put('events', id, { name: H.name, icon: H.icon, kind: 'exam', from: it.from, ...(it.to ? { to: it.to } : {}), kids: [kid.id], subj: it.subj,
       content: it.content.join('\n'), ...(plan.length ? { plan } : {}), ...(it.quiz ? { quiz: it.quiz } : {}) });
     n++;
   }
   if (n) toast(`Đã ghi lịch ${H.name} của ${kid.name}: ${n} môn, có kế hoạch ôn và bài thử (Học tập › Thi).`);
+}
+// Gắn phần bài thử (q) vào các việc ôn chưa có q của lịch thi đã thêm từ H: lịch thi cùng bộ câu hỏi, cùng môn; việc ôn khớp theo chữ.
+function examQ(kid, H) {
+  if (!kid) return;
+  for (const it of H.items) {
+    const qs = new Map((it.plan || []).filter(x => x[2]).map(([, t, q]) => [t, q])); if (!qs.size || !it.quiz) continue;
+    for (const e of eventsList().filter(e => e.kind === 'exam' && (e.kids || []).includes(kid.id) && e.quiz === it.quiz && (e.id === `hk1-2026-${it.id}-${kid.id}` || norm(e.subj) === norm(it.subj)))) {
+      const was = S.events[e.id], plan = Array.isArray(was?.plan) ? was.plan : [];
+      if (!plan.some(p => p && !p.q && qs.has(p.t))) continue;
+      put('events', e.id, { ...was, plan: plan.map(p => p && !p.q && qs.has(p.t) ? { ...p, q: qs.get(p.t) } : p) });
+    }
+  }
 }
 
 function suFixes(code, c, k) {
