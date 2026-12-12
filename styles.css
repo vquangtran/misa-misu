@@ -1216,3 +1216,4 @@ textarea.input.ft-input.ft-long{resize:none;overflow:hidden;min-height:0;margin:
 .quiz-score .big{font-size:40px;font-weight:700}
 .quiz-wrong{padding:6px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
 .quiz-wrong .s{color:var(--muted)}
+.quiz-opt.on{border-color:var(--accent);background:var(--accent-soft)}
