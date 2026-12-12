@@ -1111,6 +1111,14 @@ textarea.input.ft-input.ft-long{resize:none;overflow:hidden;min-height:0;margin:
 .item.exam-it.past{opacity:.6}
 .item.exam-it.now .t{color:var(--accent);font-weight:600}
 .exam-it .sess-body .bar{margin:2px 0 0}
+.item.exam-it .s.exam-due{color:var(--accent);font-weight:500}
+.item.exam-it.open .s.exam-due{display:none}
+.pstep{display:flex;flex-direction:column;align-items:flex-start}
+.pstep .linkbtn.quiz-mini{margin:0 0 6px 30px}
+.minor-it+.minor-it{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.minor-it>.t{font-weight:600;margin-bottom:2px}
+.minor-it .linkbtn{padding:0 0 0 6px;font-size:13px;font-weight:500}
+.minor-it .sb-f{margin-top:6px}
 .plan-day{flex:none;min-width:54px;font-size:13px;line-height:1.6;color:var(--muted)}
 .plan-day.late{color:var(--bad)}
 .linkbtn.exam-more{position:relative;z-index:1;flex:1 1 100%;margin-left:56px;padding:0 0 8px;font-size:14px;text-align:left}

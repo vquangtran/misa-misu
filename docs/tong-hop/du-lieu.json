@@ -991,7 +991,7 @@
         },
         {
           "ten": "Nhắc lịch thi ở màn Hôm nay trước 14 ngày",
-          "mo-ta": "Lịch thi còn không quá 14 ngày, hoặc đang diễn ra, hiện một dòng nhắc ở Hôm nay và trên màn của con. Các môn của cùng một kỳ thi gom vào một dòng kèm ngày từng môn. Bấm dòng đó sang tab Thi."
+          "mo-ta": "Lịch thi còn không quá 14 ngày, hoặc đang diễn ra, hiện một dòng nhắc ở Hôm nay và trên màn của con. Các môn của cùng một kỳ thi gom vào một dòng, chỉ nêu hai môn thi gần nhất có ngày riêng và số môn còn lại. Bấm dòng đó sang tab Thi."
         }
       ],
       "thiet-ke": {
@@ -4095,7 +4095,7 @@
         },
         {
           "ten": "Làm bài thử",
-          "mo-ta": "Lịch thi có bộ câu hỏi ôn tập (trường quiz, file data/on-tap/*.json) thì có nút Làm bài thử ở tab Thi và ở việc ôn của khối Ôn thi, cả trên máy của con. Chọn một phần (một bài đọc, một chủ đề) hoặc trộn ngẫu nhiên 10 câu; câu trắc nghiệm, câu gõ đáp số, câu tự luyện nói, viết, thực hành có gợi ý để con tự chấm. Làm xong hiện điểm, các câu sai kèm đáp án, làm lại câu sai; kết quả ghi vào lịch thi (Lần gần nhất). Có sẵn bộ Kiểm tra học kì I lớp 4 (2026 – 2027) cho Su và lớp 7 cho Sa, app tự thêm một lần (cờ hk1l4, hk1l7)."
+          "mo-ta": "Lịch thi có bộ câu hỏi ôn tập (trường quiz, file data/on-tap/*.json) thì có nút Làm bài thử ở tab Thi và ở việc ôn của khối Ôn thi, cả trên máy của con. Chọn một phần (một bài đọc, một chủ đề) hoặc trộn ngẫu nhiên 10 câu; câu trắc nghiệm, câu gõ đáp số, câu tự luyện nói, viết, thực hành có gợi ý để con tự chấm. Làm xong hiện điểm, các câu sai kèm đáp án, làm lại câu sai; kết quả ghi vào lịch thi (Lần gần nhất). Việc ôn có q (tên các phần bài thử) thì có nút Làm bài thử phần này, mở thẳng các phần đó; làm hết một lượt thì việc ôn tự tick (cờ hk1q gắn q vào các việc ôn đã thêm). Có sẵn bộ Kiểm tra học kì I lớp 4 (2026 – 2027) cho Su và lớp 7 cho Sa, app tự thêm một lần (cờ hk1l4, hk1l7)."
         }
       ],
       "thiet-ke": {
@@ -4168,7 +4168,7 @@
       "loai": "tinh-nang",
       "nhom": "Học tập",
       "ten": "Tick việc ôn và thanh tiến độ ôn tập",
-      "mo-ta": "Ở tab Thi, mỗi việc ôn là một viên có ngày, bấm để tick ôn xong; có dòng đếm xong mấy trên mấy kèm thanh tiến độ, việc quá ngày chưa ôn tô đỏ. Ôn xong hết kế hoạch thì bắn hoa giấy.",
+      "mo-ta": "Ở tab Thi, mỗi môn là một dòng gọn (ngày thi, ôn mấy trên mấy, điểm bài thử gần nhất, việc ôn hôm nay), xếp theo ngày thi; bấm để mở kế hoạch ôn tập. Mỗi việc ôn có ngày, bấm để tick ôn xong; có dòng đếm xong mấy trên mấy kèm thanh tiến độ, việc quá ngày chưa ôn tô đỏ. Môn thi sớm nhất có việc ôn tới ngày mở sẵn; môn chỉ đánh giá trong giờ học gom một dòng gập. Ôn xong hết kế hoạch thì bắn hoa giấy.",
       "ai-dung": [
         "bố mẹ",
         "con"
@@ -4190,7 +4190,7 @@
       "chi-tiet": [
         {
           "ten": "Tick việc ôn và thanh tiến độ ôn tập",
-          "mo-ta": "Ở tab Thi, mỗi việc ôn là một viên có ngày, bấm để tick ôn xong; có dòng đếm xong mấy trên mấy kèm thanh tiến độ, việc quá ngày chưa ôn tô đỏ. Ôn xong hết kế hoạch thì bắn hoa giấy. Con tick được việc ôn của lịch thi ghi cho mình."
+          "mo-ta": "Ở tab Thi, mỗi môn là một dòng gọn (ngày thi, ôn mấy trên mấy, điểm bài thử gần nhất, việc ôn hôm nay), xếp theo ngày thi; bấm để mở kế hoạch ôn tập. Mỗi việc ôn có ngày, bấm để tick ôn xong; có dòng đếm xong mấy trên mấy kèm thanh tiến độ, việc quá ngày chưa ôn tô đỏ. Môn thi sớm nhất có việc ôn tới ngày mở sẵn; môn chỉ đánh giá trong giờ học gom một dòng gập. Ôn xong hết kế hoạch thì bắn hoa giấy. Con tick được việc ôn của lịch thi ghi cho mình."
         }
       ],
       "thiet-ke": {

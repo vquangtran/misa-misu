@@ -487,7 +487,7 @@ export const CANH = [
       await c.click(act('learn-kid', { kid: 'k-su' }));
       await c.click(act('learn-tab', { v: 'thi' }), { label: 'tab Thi: lịch Kiểm tra học kì I đã thêm, Toán của bố mẹ có nút Làm bài thử' });
       await c.click(act('sec-toggle', { key: 'thi-khac-k-su' }), { optional: true });
-      await c.click(act('quiz-open'), { nth: 0, label: 'mở bài thử môn đầu tiên' });
+      await c.click('.quiz-go ' + act('quiz-open'), { nth: 0, label: 'mở bài thử môn đầu tiên' });
       await c.cho(3000, 'tải xong bộ câu hỏi');
       await c.click('#modal ' + act('quiz-part', { i: 0 }), { label: 'làm phần đầu' });
       for (let i = 0; i < 6; i++) {
@@ -505,13 +505,13 @@ export const CANH = [
       await c.fill({ '#quiz-in': '1' });
       await c.click('#modal ' + act('quiz-check'), { label: 'gõ sai: hiện đáp số' });
       await c.click(X);
-      await c.click(act('quiz-open'), { nth: 0 });
+      await c.click('.quiz-go ' + act('quiz-open'), { nth: 0 });
       await c.cho(3000);
       await c.click('#modal ' + act('quiz-part'), { nth: 16, label: 'phần tự luyện' });
       await c.click('#modal ' + act('quiz-hint'), { optional: true });
       await c.click('#modal ' + act('quiz-self', { v: '1' }), { optional: true, label: 'tự chấm: làm được' });
       await c.click(X);
-      await c.click(act('quiz-open', { id: 'hk1-2026-kh-k-su' }), { label: 'bài thử Khoa học: đề ôn của cô' });
+      await c.click('.quiz-go ' + act('quiz-open', { id: 'hk1-2026-kh-k-su' }), { label: 'bài thử Khoa học: đề ôn của cô' });
       await c.cho(3000);
       await c.click('#modal ' + act('quiz-part', { i: 0 }));
       for (let i = 0; i < 3; i++) {
@@ -551,8 +551,9 @@ export const CANH = [
     async chay(c) {
       await c.go('/');
       await c.click(act('km-tin-close'), { optional: true });
-      await c.click('#km ' + act('quiz-open'), { nth: 0, label: 'con mở bài thử từ khối Ôn thi' });
+      await c.click('#km ' + act('quiz-open'), { nth: 0, label: 'con mở bài thử từ khối Ôn thi: vào thẳng các bài của việc ôn hôm nay' });
       await c.cho(3000);
+      await c.click('#modal ' + act('quiz-home'), { optional: true, label: 'chọn phần khác' });
       await c.click('#modal ' + act('quiz-part', { i: 3 }));
       await c.click('#modal ' + act('quiz-pick'), { nth: 0 });
       await c.click(X);
@@ -567,7 +568,7 @@ export const CANH = [
       await c.go('/#lich-hoc');
       await c.click(act('learn-kid', { kid: 'k-sa' }));
       await c.click(act('learn-tab', { v: 'thi' }), { label: 'tab Thi của Sa: lịch Kiểm tra học kì I lớp 7' });
-      await c.click(act('quiz-open', { id: 'hk1-2026-van-k-sa' }), { label: 'bài thử Ngữ văn 7' });
+      await c.click('.quiz-go ' + act('quiz-open', { id: 'hk1-2026-van-k-sa' }), { label: 'bài thử Ngữ văn 7' });
       await c.cho(3000);
       await c.click('#modal ' + act('quiz-part', { i: 0 }), { label: 'Đề số 1: có bài thơ để đọc' });
       await c.click('#modal ' + act('quiz-pick'), { nth: 0 });
@@ -581,12 +582,60 @@ export const CANH = [
     async chay(c) {
       await c.go('/');
       await c.click(act('km-tin-close'), { optional: true });
-      await c.click('#km ' + act('quiz-open'), { nth: 0, label: 'Sa mở bài thử từ khối Ôn thi' });
+      await c.click('#km ' + act('quiz-open'), { nth: 0, label: 'Sa mở bài thử từ khối Ôn thi: vào thẳng phần tính và tìm x' });
       await c.cho(3000);
+      await c.click('#modal ' + act('quiz-home'), { optional: true });
       await c.click('#modal ' + act('quiz-part', { i: 1 }), { label: 'Toán: Tìm x' });
       await c.fill({ '#quiz-in': '−1/2' });
       await c.click('#modal ' + act('quiz-check'), { label: 'gõ phân số' });
       await c.click(X);
+    },
+  },
+  // Tab Thi gọn: mỗi môn một dòng, xếp theo ngày thi, môn thi gần nhất có việc ôn hôm nay mở sẵn, môn chỉ đánh giá trong giờ gom một dòng gập.
+  // Việc ôn có phần bài thử: nút Làm bài thử phần này mở thẳng các phần đó, làm hết một lượt thì việc ôn tự tick, mỗi phần ghi một dòng kết quả.
+  {
+    ten: 'on-thi-gon',
+    gio: '2026-12-12T17:00:00+07:00',
+    async chay(c) {
+      await c.go('/#lich-hoc');
+      await c.click(act('learn-kid', { kid: 'k-sa' }));
+      await c.click(act('learn-tab', { v: 'thi' }), { label: 'Sa: Toán mở sẵn, Ngữ văn ghi việc ôn hôm nay, bốn môn đánh giá trong giờ gom một dòng' });
+      await c.click(act('sess-toggle', { key: 'thi-gio-k-sa' }), { label: 'mở dòng Đánh giá trong giờ học' });
+      await c.click(act('sess-toggle', { key: 'thi-hk1-2026-toan-k-sa' }), { label: 'gập Toán' });
+      await c.click(act('sess-toggle', { key: 'thi-hk1-2026-van-k-sa' }), { label: 'mở Ngữ văn' });
+      await c.click(act('quiz-open', { id: 'hk1-2026-toan-k-sa', i: 0 }), { label: 'Làm bài thử phần này: Số hữu tỉ và Tìm x' });
+      await c.cho(3000);
+      for (let i = 0; i < 20; i++) {
+        await c.click('#modal ' + act('quiz-pick'), { nth: 0, optional: true });
+        if (await c.eval(() => !!document.querySelector('#quiz-in:not([disabled])'))) { await c.fill({ '#quiz-in': '1' }); await c.click('#modal ' + act('quiz-check'), { optional: true }); }
+        await c.click('#modal ' + act('quiz-next'), { optional: true });
+      }
+      await c.click(X, { label: 'xong lượt: việc ôn Toán hôm nay tự tick, kết quả từng phần' });
+      await c.click(act('learn-kid', { kid: 'k-su' }), { label: 'Su: Tiếng Việt (đọc) mở sẵn, ba môn đánh giá trong giờ gom một dòng' });
+      await c.click(act('quiz-open', { id: 'hk1-2026-ta-viet-k-su', i: 0 }), { label: 'Tiếng Anh: Unit 6 và Unit 7' });
+      await c.cho(3000);
+      await c.click('#modal ' + act('quiz-pick'), { nth: 0 });
+      await c.click(X);
+      await c.hash('#hom-nay');
+      await c.click(act('today-kid', { kid: 'k-sa' }), { label: 'Hôm nay: dòng lịch thi chỉ nêu hai môn thi gần nhất' });
+      await c.click(act('exam-form', { id: 'hk1-2026-van-k-sa' }), { optional: true });
+      await c.hash('#lich-hoc');
+      await c.click(act('learn-kid', { kid: 'k-sa' }));
+      await c.click(act('exam-form', { id: 'hk1-2026-van-k-sa' }), { label: 'sửa lịch thi Ngữ văn' });
+      await c.click('#modal ' + act('exam-save'), { label: 'lưu: việc ôn vẫn giữ phần bài thử' });
+    },
+  },
+  // Bước một lần hk1q: việc ôn của lịch thi đã thêm trước khi có phần bài thử thì gắn thêm q; việc bố mẹ đã sửa chữ thì giữ nguyên.
+  {
+    ten: 'hk1q',
+    gio: '2026-12-12T17:00:00+07:00',
+    sua: sua(d => { delete d.paid.caidat.hk1q;
+      for (const e of Object.values(d.events)) if (Array.isArray(e.plan)) e.plan = e.plan.map(({ q, ...p }) => p);
+      d.events['hk1-2026-toan-k-sa'].plan[1].t = 'Bài toán giảm giá (bố sửa)'; }),
+    async chay(c) {
+      await c.go('/#lich-hoc');
+      await c.click(act('learn-kid', { kid: 'k-sa' }));
+      await c.click(act('learn-tab', { v: 'thi' }), { label: 'việc ôn Toán hôm nay có lại nút Làm bài thử phần này' });
     },
   },
   {
