@@ -22,6 +22,7 @@ import { addSamples, CHORE_KIND_SUB, CHORE_KINDS, choreForm, guessIcon, kindHelp
 import { decryptSeed, exportBackup, hashPin, importBackup, importData, kidForm, kidLink, photoEdit, photoLoad, photoRender, pinForm, roleKidForm,
   seedForm, setPhotoEdit, setSeedChecked, setSeedMem, stayForm } from './gia-dinh.js';
 import { kidTinSeen, tinSeen } from './ban-tin.js';
+import { quizAct } from './luyen-thi.js';
 
 // ---------- nút + của các màn ----------
 // Nút + ở góc phải của mỗi màn: thêm thứ thuộc về màn đó. Chỉ có một thứ thì mở thẳng form, nhiều thứ thì hỏi.
@@ -52,7 +53,7 @@ function pageAdd() {
 // Việc máy của con được làm: đánh dấu việc, bài tập của chính mình, gập mở các buổi, xin thêm hoặc xin sửa việc thích làm, xin thêm việc làm thêm (bố duyệt), và xin vào phần bố mẹ.
 // Thêm các nút chỉ để xem ở mục Học tập: đổi tab, chọn thứ, mở nhóm đã qua; và tick việc ôn thi của mình.
 const KID_ACTS = new Set(['close', 'tick', 'step', 'read-save', 'slot-toggle', 'task-done', 'task-step', 'role-kid', 'role-kid-ok', 'role-parent', 'pin-ok',
-  'km-tin', 'km-tin-close', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-ok']);
+  'km-tin', 'km-tin-close', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'quiz-open', 'quiz-home', 'quiz-part', 'quiz-hint', 'quiz-pick', 'quiz-check', 'quiz-self', 'quiz-next', 'quiz-retry', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-ok']);
 // Việc màn của cô được làm: chỉ những gì thuộc sổ học.
 const TEACH_ACTS = new Set(['close', 't-tab', 't-menu', 'sess-form', 'sess-view', 'sess-toggle', 'none', 'so-plan-more', 'so-off', 'sess-save', 'hw-row-add', 'so-import', 'so-import-go', 'sess-del', 'hw-form', 'hw-save', 'hw-del', 'hw-due', 'file-open', 'sub-dl', 'att-del', 'so-print', 'sec-toggle', 'num-step', 'bank-form', 'bank-save']);
 function kidMay(a, b) {
@@ -63,6 +64,8 @@ function kidMay(a, b) {
   if (a === 'file-open') return classesList().some(c => c.code === b.dataset.code && c.kid === r);
   // Ôn thi: con chỉ tick việc ôn của lịch thi ghi cho mình. Thêm, sửa lịch thi là việc của bố mẹ.
   if (a === 'exam-step') { const x = S.events[b.dataset.id]; return !!x && x.kind === 'exam' && (x.kids || []).includes(r); }
+  // Làm bài thử (luyen-thi.js): con chỉ làm bài thử của lịch thi ghi cho mình.
+  if (a.startsWith('quiz-')) { const x = S.events[a === 'quiz-open' ? b.dataset.id : UI.quiz?.id]; return !!x && x.kind === 'exam' && (x.kids || []).includes(r); }
   // Bài tập: con tự thêm bài cho chính mình; chỉ sửa, xoá được bài do chính con thêm (bài bố mẹ ghi thì chỉ tick).
   if (a === 'task-form' || a === 'task-save' || a === 'task-del') {
     const t = S.tasks[b.dataset.id];
@@ -105,6 +108,7 @@ document.addEventListener('click', e => {
   if (UI.kmTin && b.closest('.km-tin')) { UI.kmTin = false; const kk = deviceRole() !== 'parent' ? deviceRole() : UI.km.kid; if (kk) kidTinSeen(kk); UI.kmDate = null; $('#km').scrollTop = 0; if (a === 'km-tin-close') return render(); }
   if (a === 'km-tin') { UI.kmTin = true; UI.kmDate = null; $('#km').scrollTop = 0; return render(); }
   if (a === 'close') return closeModal();
+  if (a.startsWith('quiz-')) return quizAct(a, b);
   if (a === 'role-parent') return pinForm('unlock');
   if (a === 'pin-set') return pinForm('set');
   if (a === 'role-kid') return roleKidForm(b.dataset.kid, deviceRole() === 'parent');
@@ -520,6 +524,8 @@ document.addEventListener('click', e => {
     if (subj) data.subj = subj;
     if ($('#xcontent').value.trim()) data.content = $('#xcontent').value.trim();
     if (plan.length) data.plan = plan;
+    // Bộ câu hỏi làm thử và kết quả các lần làm thử (luyen-thi.js) giữ nguyên khi sửa lịch thi.
+    const was = id ? S.events[id] : null; if (was?.quiz) data.quiz = was.quiz; if (Array.isArray(was?.thu)) data.thu = was.thu;
     // Tab Thi chỉ hiện kỳ thi gần nhất: lịch thi vừa lưu thuộc kỳ thi khác thì mở sẵn mục Kỳ thi khác để thấy ngay.
     const xid = id || uid(); if (!examIsNearest(kid, xid, data)) UI.secOpen['thi-khac-' + kid] = true;
     closeModal(); put('events', xid, data); if (UI.view === 'lich-hoc') setLearn('thi');
@@ -1008,6 +1014,8 @@ document.addEventListener('mousedown', e => { if (e.target.closest('.qa-chip, .q
 // Bấm vào ngày tháng ở đầu màn Hôm nay thì mở ô chọn ngày của máy.
 document.addEventListener('click', e => { if (e.target.matches?.('.day-pick input')) { try { e.target.showPicker(); } catch (err) {} } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'qname') { e.preventDefault(); $('#modal [data-act="qa-save"]')?.click(); } });
+// Làm bài thử: gõ đáp số rồi Enter là kiểm tra.
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'quiz-in') { e.preventDefault(); $('#modal [data-act="quiz-check"]')?.click(); } });
 // Dải tuần ở màn Hôm nay: vuốt ngang để sang tuần trước / tuần sau.
 let swipe = null;
 document.addEventListener('touchstart', e => { const w = e.target.closest('[data-swipe]'), p = e.touches[0]; swipe = w && e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null; }, { passive: true });

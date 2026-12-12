@@ -100,3 +100,63 @@ export const SAMPLE_CLASSES = [
   { kids: SU, name: 'Tiếng Việt', book: SU_TV_BOOK, dur: SU_TV_DUR, teacher: 'Cô Thảo', fee: 200000 }, { kids: SU, name: 'Toán', dur: [0, 120, 0, 0, 120, 0, 0], teacher: 'Cô Trang', fee: 220000 },
   { kids: SA, name: 'Tiếng Việt', dur: [120, 0, 0, 60, 0, 0, 0], teacher: 'Cô Ngân', fee: 140000, feeOn: 65000 }, { kids: SA, name: 'Toán', dur: [0, 0, 120, 0, 120, 0, 0], teacher: 'Cô Hải', feeOff: true },
 ];
+
+// ---------- kiểm tra học kì I lớp 4 (Su) ----------
+// Đề cương ôn tập kiểm tra học kì I lớp 4A, năm học 2026 – 2027 (bố gửi 12/12/2026). autoAdds (cờ hk1l4) thêm một lần vào tab Thi của Su: mỗi môn
+// một lịch thi tên "Kiểm tra học kì I", có nội dung ôn tập, kế hoạch ôn tập và bộ câu hỏi làm thử (quiz: data/on-tap/hk1-lop4.json, xem luyen-thi.js).
+// Môn trường chưa báo ngày thì ghi cả đợt 14/12 – 27/12, biết ngày thì bố mẹ sửa ở tab Thi. Âm nhạc, Mĩ thuật, GDTC chỉ nhắc lịch.
+const HK1 = { from: '2026-12-14', to: '2026-12-27' };
+export const HK1_LOP4 = { name: 'Kiểm tra học kì I', icon: '📘', last: '2026-12-27', base: ['2026-12-01', '2026-12-31'], items: [
+  { id: 'tv-doc', subj: 'Tiếng Việt (đọc)', from: '2026-12-14', to: '2026-12-21', quiz: 'hk1-lop4/tv-doc', content: [
+    'Đọc thành tiếng và trả lời câu hỏi các bài tuần 10–15, SGK Tiếng Việt 4 tập 1 (Bài 17 Vẽ màu đến Bài 28 Bốn mùa mơ ước)',
+    'Danh từ, động từ, tính từ', 'Biện pháp nhân hoá', 'Dấu gạch ngang'], plan: [
+    ['2026-12-12', 'Đọc lại Bài 17–20, làm bài thử các bài này'], ['2026-12-13', 'Đọc lại Bài 21–24, làm bài thử các bài này'],
+    ['2026-12-14', 'Đọc lại Bài 25–28, làm bài thử các bài này'], ['2026-12-15', 'Ôn danh từ, động từ, tính từ, làm bài thử'],
+    ['2026-12-16', 'Ôn nhân hoá và dấu gạch ngang, làm bài thử'], ['2026-12-17', 'Làm bài thử Đọc hiểu bài mới, luyện đọc thành tiếng']] },
+  { id: 'tv-viet', subj: 'Tiếng Việt (viết)', from: '2026-12-22', quiz: 'hk1-lop4/tv-viet', content: [
+    'Viết đoạn văn tưởng tượng', 'Viết hướng dẫn thực hiện một công việc', 'Viết bài văn miêu tả con vật'], plan: [
+    ['2026-12-17', 'Viết một đoạn văn tưởng tượng'], ['2026-12-18', 'Viết hướng dẫn thực hiện một công việc'],
+    ['2026-12-19', 'Lập dàn ý bài văn tả con vật'], ['2026-12-20', 'Viết cả bài văn tả con vật'], ['2026-12-21', 'Đọc lại các bài đã viết, sửa chính tả, dấu câu']] },
+  { id: 'toan', subj: 'Toán', from: '2026-12-23', quiz: 'hk1-lop4/toan', content: [
+    'Đọc, viết số; hàng và lớp; so sánh các số có nhiều chữ số; làm tròn số đến hàng trăm nghìn', 'Bốn phép tính cộng, trừ, nhân, chia',
+    'Biểu thức có chữ; tìm thành phần chưa biết; tính nhanh', 'Giải toán có ba bước tính; tìm hai số khi biết Tổng và Hiệu',
+    'Đơn vị đo khối lượng, độ dài, thời gian, diện tích', 'Hai đường thẳng vuông góc, song song; chu vi, diện tích'], plan: [
+    ['2026-12-15', 'Số có nhiều chữ số: hàng, lớp, so sánh, làm tròn'], ['2026-12-16', 'Bốn phép tính: đặt tính rồi tính'],
+    ['2026-12-17', 'Biểu thức có chữ, tìm thành phần chưa biết, tính nhanh'], ['2026-12-18', 'Giải toán ba bước tính, Tổng – Hiệu'],
+    ['2026-12-19', 'Đổi đơn vị đo khối lượng, độ dài, thời gian, diện tích'], ['2026-12-20', 'Góc, vuông góc, song song, chu vi, diện tích'],
+    ['2026-12-22', 'Làm bài thử trộn ngẫu nhiên, xem lại câu sai']] },
+  { id: 'ta-viet', subj: 'Tiếng Anh (viết)', from: '2026-12-21', quiz: 'hk1-lop4/ta', content: [
+    'Unit 6: Where\'s your school? How many … are there? There is / There are …', 'Unit 7: What subjects do you have today? When do you have …?',
+    'Unit 8: What\'s your favourite subject? Why? Because I want to be …', 'Unit 9: Sports day. When\'s …? Is … in …?',
+    'Unit 10: Were you … last weekend? Where were you last summer?', 'Từ vựng: trường học, môn học, nghề nghiệp, ngày tháng, nơi du lịch, thành phố'], plan: [
+    ['2026-12-12', 'Unit 6 và Unit 7, làm bài thử'], ['2026-12-13', 'Unit 8, làm bài thử'], ['2026-12-14', 'Unit 9 và Unit 10, làm bài thử'],
+    ['2026-12-18', 'Làm bài thử trộn ngẫu nhiên'], ['2026-12-20', 'Viết lại từ vựng: trường học, môn học, nghề nghiệp, tháng, nơi chốn']] },
+  { id: 'ta-noi', subj: 'Tiếng Anh (nói)', from: '2026-12-16', to: '2026-12-27', quiz: 'hk1-lop4/ta', content: [
+    'Trả lời các câu hỏi của Unit 6–10 (trường học, môn học, môn yêu thích, ngày hội thể thao, kỳ nghỉ)'], plan: [
+    ['2026-12-15', 'Luyện nói 10 câu hỏi (bài thử phần Luyện nói)'], ['2026-12-19', 'Luyện nói lại, nhờ bố mẹ hỏi'], ['2026-12-24', 'Luyện nói lại các câu chưa trôi chảy']] },
+  { id: 'lsdl', subj: 'LS-ĐL', ...HK1, quiz: 'hk1-lop4/lsdl', content: [
+    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)',
+    'Hà Nội: thiên nhiên, tên gọi trong lịch sử, cảnh đẹp, lễ hội, ẩm thực, nghề truyền thống, bảo vệ môi trường',
+    'Vùng Trung du và miền núi phía Bắc', 'Vùng Đồng bằng Bắc Bộ: vị trí, địa hình, văn hoá'], plan: [
+    ['2026-12-13', 'Ôn Hà Nội, làm bài thử'], ['2026-12-16', 'Ôn Trung du và miền núi phía Bắc, làm bài thử'], ['2026-12-19', 'Ôn Đồng bằng Bắc Bộ, làm bài thử']] },
+  { id: 'kh', subj: 'Khoa học', ...HK1, quiz: 'hk1-lop4/kh', content: [
+    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Chủ đề Chất: bài 1–6 (nước, không khí)', 'Chủ đề Năng lượng: bài 8–13 (ánh sáng, âm thanh, nhiệt)'], plan: [
+    ['2026-12-14', 'Ôn nước (bài 1–3), làm bài thử'], ['2026-12-15', 'Ôn không khí (bài 4–6), làm bài thử'],
+    ['2026-12-18', 'Ôn ánh sáng, âm thanh (bài 8–11), làm bài thử'], ['2026-12-21', 'Ôn nhiệt (bài 12–13), làm bài thử']] },
+  { id: 'cn', subj: 'Công nghệ', ...HK1, quiz: 'hk1-lop4/cn', content: [
+    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Bài 1–5: hoa và cây cảnh, gieo hạt, trồng hoa và cây cảnh trong chậu'], plan: [
+    ['2026-12-20', 'Ôn bài 1–5, làm bài thử']] },
+  { id: 'tin', subj: 'Tin học', ...HK1, quiz: 'hk1-lop4/tin', content: [
+    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12). Thi thực hành trên máy',
+    'Phần cứng, phần mềm', 'Tìm kiếm thông tin, sao chép, lưu tệp đúng đường dẫn', 'Thư mục, tệp, cây thư mục; tắt máy nhanh bằng bàn phím',
+    'Làm bài trình chiếu PowerPoint', 'Chủ đề 1 bài 1–5, Chủ đề 5 bài 7–8 (Tin học 4 Kết nối tri thức)'], plan: [
+    ['2026-12-17', 'Ôn lí thuyết, làm bài thử'], ['2026-12-21', 'Thực hành trên máy: tạo thư mục, làm 3 trang trình chiếu, lưu đúng chỗ, tắt máy']] },
+  { id: 'am-nhac', subj: 'Âm nhạc', ...HK1, content: [
+    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Hát bài “Nếu em là” và “Tết là Tết”', 'Đọc nhạc số 1 và số 2'], plan: [
+    ['2026-12-16', 'Hát “Nếu em là”, “Tết là Tết”; đọc nhạc số 1, 2']] },
+  { id: 'mi-thuat', subj: 'Mĩ thuật', ...HK1, content: [
+    'Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Vẽ tranh “Chiếc ô tô mơ ước”', 'Mang đủ đồ dùng vẽ'], plan: [
+    ['2026-12-13', 'Chuẩn bị bút màu, giấy vẽ; nghĩ ý tưởng “Chiếc ô tô mơ ước”']] },
+  { id: 'gdtc', subj: 'GDTC', ...HK1, content: ['Ngày thi: trường chưa báo (trong đợt 14/12 – 27/12)', 'Mặc đồ thể thao, đi giày'], plan: [
+    ['2026-12-13', 'Chuẩn bị đồ thể thao, giày cho các buổi GDTC']] },
+] };

@@ -475,6 +475,65 @@ export const CANH = [
   },
 
   // Tài khoản: ghi phạt (cả phạt tăng nặng), phí sử dụng theo giờ, thưởng thêm, chi tiêu, phiếu thưởng, duyệt, lịch sử, mục tiêu.
+  // Kiểm tra học kì I lớp 4 (cờ hk1l4, mot-lan.js) và Làm bài thử (luyen-thi.js). Bố mẹ đã tự nhập lịch thi Toán của Su: app chỉ gắn bộ câu hỏi,
+  // không thêm bản trùng; các môn khác được thêm kèm nội dung, kế hoạch ôn. Làm thử trắc nghiệm, gõ đáp số, tự luyện; con làm thử trên máy của con.
+  {
+    ten: 'lam-bai-thu',
+    gio: '2026-12-12T09:00:00+07:00',
+    sua: sua(d => { delete d.paid.caidat.hk1l4; for (const id of Object.keys(d.events)) if (id.startsWith('hk1-2026-')) delete d.events[id];
+      d.events['ev-8'] = { name: 'Kiểm tra cuối kì I', icon: '📝', kind: 'exam', from: '2026-12-23', kids: ['k-su'], subj: 'Toán', content: 'Số có nhiều chữ số' }; }),
+    async chay(c) {
+      await c.go('/#lich-hoc');
+      await c.click(act('learn-kid', { kid: 'k-su' }));
+      await c.click(act('learn-tab', { v: 'thi' }), { label: 'tab Thi: lịch Kiểm tra học kì I đã thêm, Toán của bố mẹ có nút Làm bài thử' });
+      await c.click(act('sec-toggle', { key: 'thi-khac-k-su' }), { optional: true });
+      await c.click(act('quiz-open'), { nth: 0, label: 'mở bài thử môn đầu tiên' });
+      await c.cho(3000, 'tải xong bộ câu hỏi');
+      await c.click('#modal ' + act('quiz-part', { i: 0 }), { label: 'làm phần đầu' });
+      for (let i = 0; i < 6; i++) {
+        await c.click('#modal ' + act('quiz-pick'), { nth: i % 2, optional: true });
+        await c.click('#modal ' + act('quiz-next'), { optional: true });
+      }
+      await c.click('#modal ' + act('quiz-retry'), { optional: true, label: 'làm lại câu sai' });
+      await c.click('#modal ' + act('quiz-home'), { optional: true });
+      await c.click('#modal ' + act('quiz-part', { i: -1 }), { optional: true, label: 'trộn ngẫu nhiên 10 câu' });
+      await c.click(X);
+      await c.click(act('quiz-open', { id: 'ev-8' }), { label: 'bài thử Toán gắn vào lịch thi bố mẹ đã nhập' });
+      await c.cho(3000);
+      await c.click('#modal ' + act('quiz-part', { i: 1 }), { label: 'phần tính: gõ đáp số' });
+      await c.click('#modal ' + act('quiz-check'), { label: 'chưa gõ: báo' });
+      await c.fill({ '#quiz-in': '1' });
+      await c.click('#modal ' + act('quiz-check'), { label: 'gõ sai: hiện đáp số' });
+      await c.click(X);
+      await c.click(act('quiz-open'), { nth: 0 });
+      await c.cho(3000);
+      await c.click('#modal ' + act('quiz-part'), { nth: 16, label: 'phần tự luyện' });
+      await c.click('#modal ' + act('quiz-hint'), { optional: true });
+      await c.click('#modal ' + act('quiz-self', { v: '1' }), { optional: true, label: 'tự chấm: làm được' });
+      await c.click(X);
+      await c.click(act('exam-form', { id: 'ev-8' }));
+      await c.click('#modal ' + act('exam-save'), { label: 'sửa lịch thi vẫn giữ bộ câu hỏi và kết quả' });
+      await c.hash('#hom-nay');
+      await c.click(act('today-kid', { kid: 'k-su' }));
+      await c.click(act('quiz-open'), { nth: 0, optional: true, label: 'nút Làm bài thử ở khối Ôn thi' });
+      await c.click(X, { optional: true });
+      await c.reload('tải lại: không thêm lịch thi lần nữa');
+    },
+  },
+  {
+    ten: 'lam-bai-thu-con',
+    gio: '2026-12-12T09:00:00+07:00',
+    sua: (ls, { pinHash, PIN }) => { const d = data(ls); d.paid.caidat = { ...d.paid.caidat, pin: pinHash(PIN) }; ls[MAIN] = JSON.stringify(d); ls['be-cham-ngoan-role'] = JSON.stringify({ local: 'k-su' }); return ls; },
+    async chay(c) {
+      await c.go('/');
+      await c.click(act('km-tin-close'), { optional: true });
+      await c.click('#km ' + act('quiz-open'), { nth: 0, label: 'con mở bài thử từ khối Ôn thi' });
+      await c.cho(3000);
+      await c.click('#modal ' + act('quiz-part', { i: 3 }));
+      await c.click('#modal ' + act('quiz-pick'), { nth: 0 });
+      await c.click(X);
+    },
+  },
   {
     ten: 'tai-khoan',
     async chay(c) {

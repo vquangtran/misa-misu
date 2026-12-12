@@ -1,0 +1,424 @@
+{
+  "ten": "Ôn tập kiểm tra học kì I lớp 4, năm học 2026 – 2027",
+  "ghi": "Câu hỏi soạn theo đề cương của trường và sách lớp 4 (Tiếng Việt 4 Kết nối tri thức tập 1 Bài 17–28; Tiếng Anh 4 Global Success Unit 6–10; Toán, Khoa học, Lịch sử và Địa lí, Công nghệ, Tin học 4 Kết nối tri thức). Trong mỗi câu trắc nghiệm, đáp án đúng ghi đầu tiên; app tự xáo thứ tự khi hiện.",
+  "mon": {
+    "tv-doc": {
+      "ten": "Tiếng Việt (đọc)",
+      "phan": [
+        { "ten": "Bài 17. Vẽ màu", "sgk": "SGK trang 77", "cau": [
+          { "h": "Trong bài thơ “Vẽ màu”, bạn nhỏ tô hoa hồng màu gì?", "c": ["Màu đỏ", "Màu tím", "Màu vàng", "Màu trắng"] },
+          { "h": "Hoàng hôn được bạn nhỏ tô màu gì?", "c": ["Màu tím", "Màu đỏ", "Màu xanh", "Màu nâu"] },
+          { "h": "Rừng đại ngàn được bạn nhỏ tô màu gì?", "c": ["Màu nâu", "Màu hồng", "Màu tím", "Màu trắng"] },
+          { "h": "Hai dòng thơ “Em tô thêm màu trắng / Trên tóc mẹ sương rơi” muốn nói gì?", "c": ["Mẹ đã có những sợi tóc bạc", "Buổi sáng có nhiều sương", "Mẹ đội chiếc mũ màu trắng", "Bạn nhỏ vẽ tuyết rơi"], "g": "Tóc mẹ có sợi bạc trắng như sương: mẹ đã bắt đầu già, bạn nhỏ thương mẹ." }
+        ] },
+        { "ten": "Bài 18. Đồng cỏ nở hoa", "sgk": "SGK trang 81", "cau": [
+          { "h": "Ai là người đầu tiên phát hiện ra tài vẽ của Bống?", "c": ["Bác Lan", "Ông họa sĩ Phan", "Cô giáo của Bống", "Bạn cùng lớp"] },
+          { "h": "Ông họa sĩ khen tranh của Bống: “Vẽ như đồng cỏ đến kì nở hoa!”. Câu đó có nghĩa là gì?", "c": ["Tranh của Bống rất sinh động, tự nhiên", "Bống chỉ vẽ cỏ và hoa", "Tranh vẽ một đồng cỏ thật to", "Tranh của Bống chưa vẽ xong"] },
+          { "h": "Bống giải thích hàng chấm dưới bụng con gà mái là gì?", "c": ["Là “tí” của gà mẹ để gà con bú", "Là những quả trứng", "Là hạt thóc rơi", "Là lông gà"] },
+          { "h": "Những lời giải thích ngộ nghĩnh về bức tranh cho thấy Bống là cô bé thế nào?", "c": ["Có trí tưởng tượng phong phú", "Vẽ cẩu thả", "Không thích vẽ", "Sợ ông họa sĩ"] }
+        ] },
+        { "ten": "Bài 19. Thanh âm của núi", "sgk": "SGK trang 85", "cau": [
+          { "h": "Bài “Thanh âm của núi” nói về tiếng nhạc cụ nào của người Mông?", "c": ["Tiếng khèn", "Tiếng sáo trúc", "Tiếng đàn tính", "Tiếng cồng chiêng"] },
+          { "h": "Cây khèn có thân bằng gỗ, gắn mấy ống trúc?", "c": ["Sáu ống", "Bốn ống", "Năm ống", "Tám ống"] },
+          { "h": "Các ống trúc xếp song song trên cây khèn tượng trưng cho điều gì?", "c": ["Tình anh em", "Các ngọn núi", "Các mùa trong năm", "Các bản làng"] },
+          { "h": "Vì sao tiếng khèn trở thành báu vật của người Mông?", "c": ["Vì tiếng khèn gắn bó với người Mông khi lên nương, xuống chợ, mỗi độ xuân về", "Vì cây khèn làm bằng vàng", "Vì chỉ có một cây khèn duy nhất", "Vì khèn rất đắt tiền"] },
+          { "h": "Chủ đề của bài đọc là gì?", "c": ["Tiếng khèn là nét văn hoá quý báu của người Mông, cần được lưu giữ, bảo tồn", "Cách làm một cây khèn", "Du lịch Tây Bắc rất vui", "Người Mông thích đi chợ"] }
+        ] },
+        { "ten": "Bài 20. Bầu trời mùa thu", "sgk": "SGK trang 89", "cau": [
+          { "h": "Thầy giáo đưa học sinh ra cánh đồng và giao nhiệm vụ gì?", "c": ["Tìm từ ngữ thích hợp để tả bầu trời", "Vẽ bầu trời mùa thu", "Đếm những đám mây", "Hát một bài về mùa thu"] },
+          { "h": "Các câu “bầu trời buồn bã”, “bầu trời trầm ngâm”, “bầu trời cúi xuống lắng nghe” dùng biện pháp gì?", "c": ["Nhân hoá", "So sánh", "Liệt kê", "Điệp từ"], "g": "Bầu trời được tả bằng tâm trạng, hoạt động của người (buồn bã, trầm ngâm, lắng nghe)." },
+          { "h": "Câu nào dùng cả so sánh và nhân hoá?", "c": ["Bầu trời xanh như mặt nước mệt mỏi trong ao.", "Bầu trời xanh biếc.", "Bầu trời mùa thu rất cao.", "Hôm nay trời không có mây."], "g": "“Xanh như mặt nước” là so sánh; mặt nước “mệt mỏi” là nhân hoá." },
+          { "h": "Vì sao mỗi bạn tả bầu trời một khác?", "c": ["Vì mỗi bạn có cảm nhận và cách quan sát riêng", "Vì mỗi bạn nhìn một bầu trời khác", "Vì thầy bắt nói khác nhau", "Vì trời thay đổi liên tục"] }
+        ] },
+        { "ten": "Bài 21. Làm thỏ con bằng giấy", "sgk": "SGK trang 93", "cau": [
+          { "h": "Hà làm chú thỏ con bằng giấy để làm gì?", "c": ["Tặng Hoa nhân dịp sinh nhật", "Mang đi bán", "Nộp bài cho cô giáo", "Trang trí lớp học"] },
+          { "h": "Các bước làm thỏ con theo đúng thứ tự là gì?", "c": ["Cắt, dán, vẽ", "Vẽ, cắt, dán", "Dán, cắt, vẽ", "Cắt, vẽ, dán"] },
+          { "h": "Đồ dùng nào KHÔNG cần khi làm thỏ con bằng giấy?", "c": ["Búa và đinh", "Kéo", "Hồ dán", "Bút màu"] },
+          { "h": "Bài “Làm thỏ con bằng giấy” thuộc loại bài viết nào?", "c": ["Hướng dẫn thực hiện một công việc", "Kể chuyện", "Bài thơ", "Miêu tả con vật"] }
+        ] },
+        { "ten": "Bài 22. Bức tường có nhiều phép lạ", "sgk": "SGK trang 97", "cau": [
+          { "h": "Quy gặp khó khăn gì khi làm bài tập làm văn?", "c": ["Đề bài tả một trận mưa rào mà trời đang nắng", "Quy không có bút", "Quy chưa đọc đề", "Bức tường che mất ánh sáng"] },
+          { "h": "Bố của Quy làm nghề gì?", "c": ["Nhà văn", "Họa sĩ", "Thầy giáo", "Kĩ sư"] },
+          { "h": "Vì sao bố kể cho Quy nghe về những trận mưa?", "c": ["Để gợi cho Quy nhớ lại những trận mưa cậu đã gặp", "Để Quy sợ mưa", "Để bố viết bài hộ Quy", "Để Quy đi ngủ"] },
+          { "h": "Vì sao cuối cùng Quy viết được bài mà không cần nhìn bức tường nữa?", "c": ["Vì Quy nhớ lại những cơn mưa đã gặp nên có đủ hình ảnh để viết", "Vì bức tường có phép lạ thật", "Vì bố viết hộ", "Vì Quy chép bài của bạn"] }
+        ] },
+        { "ten": "Bài 23. Bét-tô-ven và bản xô-nát Ánh trăng", "sgk": "SGK trang 101", "cau": [
+          { "h": "Bét-tô-ven là ai?", "c": ["Nhà soạn nhạc cổ điển vĩ đại thế giới", "Một họa sĩ nổi tiếng", "Một nhà thơ", "Một nhà khoa học"] },
+          { "h": "Cô gái mù trong câu chuyện có ước mơ gì?", "c": ["Được ngắm ánh trăng trên sông Đa-nuýp", "Có một cây đàn mới", "Được đi học", "Được gặp Bét-tô-ven"] },
+          { "h": "Bét-tô-ven đã làm gì để giúp cô gái?", "c": ["Chơi một bản nhạc tặng cô", "Đưa cô ra bờ sông", "Chữa mắt cho cô", "Tặng cô một cây đàn"] },
+          { "h": "Bản nhạc được tả thế nào?", "c": ["Lúc êm nhẹ như ánh trăng, lúc mạnh mẽ như sóng sông Đa-nuýp", "Rất buồn và chậm", "Rất ồn ào", "Ngắn và vui nhộn"] }
+        ] },
+        { "ten": "Bài 24. Người tìm đường lên các vì sao", "sgk": "SGK trang 105", "cau": [
+          { "h": "Từ nhỏ, Xi-ôn-cốp-xki mơ ước điều gì?", "c": ["Được bay lên bầu trời", "Làm thuyền trưởng", "Làm nhà văn", "Làm họa sĩ"] },
+          { "h": "Hồi nhỏ, Xi-ôn-cốp-xki nhảy qua cửa sổ để bay theo chim. Kết quả là gì?", "c": ["Ông bị gãy chân", "Ông bay được", "Ông được thưởng", "Ông bắt được chim"] },
+          { "h": "Xi-ôn-cốp-xki đã đề xuất mô hình gì?", "c": ["Tên lửa nhiều tầng", "Máy bay giấy", "Tàu thuỷ", "Ô tô điện"] },
+          { "h": "Ông miệt mài nghiên cứu trong bao lâu?", "c": ["Hơn bốn mươi năm", "Bốn năm", "Mười năm", "Một trăm năm"] },
+          { "h": "Câu chuyện muốn khuyên em điều gì?", "c": ["Ham tìm tòi và kiên trì thì sẽ đạt được ước mơ", "Không nên mơ ước", "Chỉ cần đọc sách là đủ", "Nên nhảy qua cửa sổ để bay"] }
+        ] },
+        { "ten": "Bài 25. Bay cùng ước mơ", "sgk": "SGK trang 109", "cau": [
+          { "h": "Các bạn nhỏ trò chuyện về ước mơ ở đâu, vào lúc nào?", "c": ["Trên bãi cỏ lưng đồi, vào buổi chiều", "Trong lớp học, buổi sáng", "Bên bờ biển, buổi tối", "Trong vườn nhà, buổi trưa"] },
+          { "h": "Đêm đó, bạn nhỏ kể chuyện mơ thấy các ước mơ biến thành gì?", "c": ["Những quả bóng bay đủ màu", "Những ngôi sao", "Những đám mây trắng", "Những cánh chim"] },
+          { "h": "Hình ảnh các bạn bám vào những quả bóng ước mơ bay lên trời cho thấy điều gì?", "c": ["Các bạn hồn nhiên, có những ước mơ đẹp", "Các bạn sợ độ cao", "Các bạn không có ước mơ", "Các bạn thích chơi bóng"] }
+        ] },
+        { "ten": "Bài 26. Con trai người làm vườn", "sgk": "SGK trang 114", "cau": [
+          { "h": "Cậu bé trong câu chuyện mơ ước trở thành gì?", "c": ["Thuyền trưởng", "Người làm vườn", "Phi công", "Bác sĩ"] },
+          { "h": "Người cha mong con trở thành gì?", "c": ["Người làm vườn như cha", "Thuyền trưởng", "Thầy giáo", "Nhà văn"] },
+          { "h": "Chi tiết nào cho thấy cậu bé rất say mê ước mơ của mình?", "c": ["Cắt hình tàu thuyền dán lên đầu giường để lúc nào cũng nhìn thấy", "Ngày nào cũng tưới cây", "Không bao giờ ra biển", "Hay ngủ quên"] },
+          { "h": "Vì sao người cha rơi nước mắt khi con trở về?", "c": ["Ông xúc động, nhận ra ước mơ của con không hão huyền và mình đã sai", "Vì con không về thăm", "Vì khu vườn bị hỏng", "Vì ông bị ốm"] },
+          { "h": "Câu chuyện muốn nói điều gì?", "c": ["Có đam mê và lòng kiên trì thì sẽ thực hiện được ước mơ", "Con phải luôn làm nghề của cha", "Đi biển rất nguy hiểm", "Làm vườn là nghề tốt nhất"] }
+        ] },
+        { "ten": "Bài 27. Nếu em có một khu vườn", "sgk": "SGK trang 118", "cau": [
+          { "h": "Vì sao bạn nhỏ muốn trồng cây mít?", "c": ["Để lấy lá làm đồ chơi: đàn trâu, chong chóng, vòng đội đầu", "Để lấy quả đem bán", "Để lấy gỗ đóng bàn", "Để làm hàng rào"] },
+          { "h": "Hoa anh đào trong bài được tả thế nào?", "c": ["Phơn phớt hồng, phơn phớt tím, thoang thoảng hương", "Bé xíu, trắng muốt", "Non, vị chua", "Đỏ rực, to"] },
+          { "h": "Những khóm hoa dại được tả thế nào?", "c": ["Bé xíu, trắng muốt", "Phơn phớt hồng", "Non, vị chua", "Vàng rực"] },
+          { "h": "Vì sao khu vườn hiện ra sống động trong bài?", "c": ["Vì bạn nhỏ có trí tưởng tượng rất phong phú", "Vì bạn nhỏ đã có khu vườn thật", "Vì bạn nhỏ chụp ảnh khu vườn", "Vì cô giáo kể lại"] }
+        ] },
+        { "ten": "Bài 28. Bốn mùa mơ ước", "sgk": "SGK trang 122", "cau": [
+          { "h": "Mùa xuân, bạn nhỏ ước được làm gì?", "c": ["Chim én", "Làn gió", "Ngọn lửa", "Đám mây"] },
+          { "h": "Mùa hè, bạn nhỏ ước làm làn gió để làm gì?", "c": ["Đem cơn mưa mát lành cho ngày nắng nóng", "Thổi bay lá vàng", "Sưởi ấm mọi nhà", "Gọi mùa xuân về"] },
+          { "h": "Mùa đông, bạn nhỏ ước làm ngọn lửa để làm gì?", "c": ["Xua cái lạnh, sưởi ấm bữa cơm gia đình", "Thắp sáng đường đi", "Nấu cơm", "Đốt lá khô"] },
+          { "h": "Các ước mơ của bạn nhỏ có điểm gì chung?", "c": ["Đều muốn làm những điều có ích cho mọi người", "Đều muốn đi chơi xa", "Đều muốn có đồ chơi mới", "Đều muốn được khen"] }
+        ] },
+        { "ten": "Danh từ, động từ, tính từ", "cau": [
+          { "h": "Từ nào là danh từ?", "c": ["bàn học", "chạy nhảy", "xinh xắn", "suy nghĩ"] },
+          { "h": "Danh từ riêng trong câu “Bạn Lan sống ở Hà Nội.” là những từ nào?", "c": ["Lan, Hà Nội", "bạn, sống", "sống, ở", "bạn, Hà Nội"], "g": "Danh từ riêng là tên riêng của người, nơi chốn, phải viết hoa." },
+          { "h": "Từ nào là danh từ chỉ hiện tượng tự nhiên?", "c": ["sấm", "cái bàn", "cô giáo", "chăm chỉ"] },
+          { "h": "Từ nào là danh từ chỉ thời gian?", "c": ["buổi sáng", "đi học", "vui vẻ", "quyển vở"] },
+          { "h": "Từ nào là động từ?", "c": ["nhảy dây", "bông hoa", "đỏ thắm", "con mèo"] },
+          { "h": "Động từ trong câu “Chú mèo đang rình chuột.” là từ nào?", "c": ["rình", "chú mèo", "đang", "chuột"] },
+          { "h": "Từ “sẽ” trong câu “Ngày mai, em sẽ đi thăm ông bà.” cho biết hoạt động diễn ra khi nào?", "c": ["Chưa diễn ra, sắp tới mới diễn ra", "Đã diễn ra rồi", "Đang diễn ra", "Diễn ra mỗi ngày"] },
+          { "h": "Tính từ là từ chỉ gì?", "c": ["Đặc điểm của sự vật, hoạt động, trạng thái", "Tên của sự vật", "Hoạt động của người, con vật", "Tên riêng của người"] },
+          { "h": "Từ nào là tính từ?", "c": ["xanh biếc", "trồng cây", "học sinh", "ngôi nhà"] },
+          { "h": "Trong câu “Chú thỏ chạy rất nhanh.”, tính từ nào chỉ đặc điểm của hoạt động?", "c": ["nhanh", "chú thỏ", "chạy", "rất"] },
+          { "h": "Trong câu “Cánh đồng lúa chín vàng ruộm.”, tính từ là từ nào?", "c": ["vàng ruộm", "cánh đồng", "lúa", "chín"] },
+          { "h": "Dòng nào gồm toàn tính từ?", "c": ["cao, thấp, xanh mướt, thơm ngát", "cao, chạy, bàn, ghế", "học, viết, đọc, vẽ", "mèo, chó, gà, vịt"] }
+        ] },
+        { "ten": "Nhân hoá và dấu gạch ngang", "cau": [
+          { "h": "Câu nào có dùng biện pháp nhân hoá?", "c": ["Chị gió thì thầm với hàng cây.", "Gió thổi rất mạnh.", "Hàng cây xanh mướt.", "Hôm nay trời nhiều gió."] },
+          { "h": "Trong câu “Ông mặt trời vươn vai thức dậy.”, mặt trời được nhân hoá bằng cách nào?", "c": ["Gọi bằng từ chỉ người (ông) và tả bằng hoạt động của người (vươn vai, thức dậy)", "So sánh mặt trời với quả bóng", "Nói với mặt trời như nói với người", "Không dùng nhân hoá"] },
+          { "h": "Câu thơ “Trăng ơi, từ đâu đến?” nhân hoá bằng cách nào?", "c": ["Nói với sự vật như nói với người", "Gọi sự vật bằng từ chỉ người", "Tả sự vật bằng đặc điểm của người", "So sánh trăng với quả bóng"] },
+          { "h": "Câu nào dùng biện pháp so sánh (không phải nhân hoá)?", "c": ["Mặt trăng tròn như cái đĩa.", "Bác mặt trăng mỉm cười.", "Chị trăng soi gương dưới hồ.", "Trăng ơi, ở lại chơi với em!"] },
+          { "h": "Dấu gạch ngang trong “chuyến tàu Hà Nội – Lào Cai” dùng để làm gì?", "c": ["Nối các từ ngữ trong một liên danh", "Đánh dấu lời nói của nhân vật", "Đánh dấu các ý liệt kê", "Kết thúc câu"] },
+          { "h": "Dấu gạch ngang ở đầu câu “– Con chào mẹ ạ!” dùng để làm gì?", "c": ["Đánh dấu lời nói trực tiếp của nhân vật", "Nối các từ trong liên danh", "Đánh dấu các ý liệt kê", "Ngăn cách hai câu"] },
+          { "h": "Bài hướng dẫn viết: “Cần chuẩn bị: – giấy màu; – kéo; – hồ dán.” Dấu gạch ngang dùng để làm gì?", "c": ["Đánh dấu các ý trong một đoạn liệt kê", "Đánh dấu lời nói của nhân vật", "Nối các từ trong liên danh", "Thay cho dấu chấm hỏi"] },
+          { "h": "Dấu gạch ngang có mấy công dụng đã học ở lớp 4?", "c": ["Ba: đánh dấu lời nói trực tiếp, đánh dấu các ý liệt kê, nối các từ ngữ trong liên danh", "Một: kết thúc câu", "Hai: hỏi và cảm thán", "Bốn: chấm, phẩy, hỏi, than"] }
+        ] },
+        { "ten": "Đọc hiểu bài mới: Chiếc đèn ông sao", "doc": "Gần đến Tết Trung thu, Nam muốn có một chiếc đèn ông sao để tặng em Bông. Cậu xin bố mấy thanh tre nhỏ, một tờ giấy bóng đỏ và lọ hồ dán.\nĐầu tiên, Nam vót tre thật nhẵn để khỏi đứt tay. Tiếp theo, cậu ghép năm thanh tre thành hình ngôi sao rồi buộc chặt các góc. Sau đó, cậu dán giấy bóng đỏ lên khung. Cuối cùng, Nam gắn một chiếc que dài làm cán cầm.\nTối rằm, chị trăng tròn vành vạnh nhô lên sau rặng tre, mỉm cười nhìn xuống sân nhà. Bông cầm chiếc đèn đỏ rực, chạy quanh sân, cười khanh khách:\n– Anh Nam ơi, đèn của em đẹp nhất xóm!\nNam thấy lòng ấm áp lạ thường. Cậu hiểu rằng món quà tự tay mình làm bao giờ cũng quý nhất.", "cau": [
+          { "h": "Nam làm chiếc đèn ông sao để làm gì?", "c": ["Tặng em Bông dịp Trung thu", "Mang đi bán", "Nộp cho cô giáo", "Treo ở cổng trường"] },
+          { "h": "Nam làm đèn theo thứ tự nào?", "c": ["Vót tre, ghép khung ngôi sao, dán giấy bóng, gắn cán cầm", "Dán giấy, vót tre, gắn cán, ghép khung", "Gắn cán, dán giấy, vót tre, ghép khung", "Ghép khung, gắn cán, vót tre, dán giấy"] },
+          { "h": "Câu nào trong bài có dùng biện pháp nhân hoá?", "c": ["Chị trăng tròn vành vạnh nhô lên sau rặng tre, mỉm cười nhìn xuống sân nhà.", "Cậu xin bố mấy thanh tre nhỏ.", "Cuối cùng, Nam gắn một chiếc que dài làm cán cầm.", "Nam thấy lòng ấm áp lạ thường."] },
+          { "h": "Dấu gạch ngang trong bài dùng để làm gì?", "c": ["Đánh dấu lời nói trực tiếp của Bông", "Nối các từ trong liên danh", "Đánh dấu các ý liệt kê", "Ngăn cách hai đoạn văn"] },
+          { "h": "Từ nào trong bài là tính từ?", "c": ["đỏ rực", "thanh tre", "dán", "Nam"] },
+          { "h": "Các từ “Đầu tiên, Tiếp theo, Sau đó, Cuối cùng” giúp em biết điều gì?", "c": ["Thứ tự các bước làm đèn", "Thời gian Tết Trung thu", "Tên các đồ dùng", "Cảm xúc của Nam"] },
+          { "h": "Câu chuyện muốn nói điều gì?", "c": ["Món quà tự tay làm bao giờ cũng quý", "Đèn mua ở chợ đẹp hơn", "Trung thu chỉ dành cho em bé", "Làm đèn rất nguy hiểm"] }
+        ] },
+        { "ten": "Luyện đọc thành tiếng", "cau": [
+          { "loai": "noi", "h": "Đọc to một đoạn khoảng 90 tiếng trong một bài từ Bài 17 đến Bài 28 (ví dụ đoạn đầu bài “Người tìm đường lên các vì sao”), trong khoảng 1 phút.", "mau": "Đọc rõ ràng, đúng tiếng, ngắt nghỉ đúng ở dấu câu, giọng phù hợp với bài. Nhờ bố mẹ bấm giờ." },
+          { "loai": "noi", "h": "Đọc thuộc lòng hoặc đọc diễn cảm bài thơ “Vẽ màu” hoặc “Bốn mùa mơ ước”.", "mau": "Ngắt nhịp theo từng dòng thơ, nghỉ lâu hơn sau mỗi khổ, nhấn giọng ở các từ chỉ màu sắc, hình ảnh." },
+          { "loai": "noi", "h": "Sau khi đọc, trả lời: Em thích nhân vật nào trong các bài đã học? Vì sao?", "mau": "Ví dụ: Em thích Xi-ôn-cốp-xki vì ông rất kiên trì, làm thí nghiệm hàng trăm lần và nghiên cứu hơn bốn mươi năm để thực hiện ước mơ." }
+        ] }
+      ]
+    },
+    "tv-viet": {
+      "ten": "Tiếng Việt (viết)",
+      "phan": [
+        { "ten": "Cách viết bài", "cau": [
+          { "h": "Bài văn miêu tả con vật gồm mấy phần?", "c": ["Ba phần: mở bài, thân bài, kết bài", "Hai phần: mở bài, kết bài", "Một phần", "Bốn phần"] },
+          { "h": "Phần mở bài của bài văn tả con vật nên viết gì?", "c": ["Giới thiệu con vật định tả (tên, của ai, có từ bao giờ)", "Tả đôi mắt con vật", "Nói con vật đang ngủ", "Kể chuyện đi chơi"] },
+          { "h": "Thân bài của bài văn tả con vật thường tả những gì?", "c": ["Ngoại hình (bao quát rồi từng bộ phận) và hoạt động, thói quen", "Chỉ tả màu lông", "Chỉ kể tên con vật", "Kể về gia đình em"] },
+          { "h": "Câu nào tả hoạt động của con vật?", "c": ["Chú mèo rón rén bước từng bước rồi bất ngờ vồ lấy cuộn len.", "Bộ lông chú mèo màu vàng như lụa.", "Đôi mắt mèo tròn xoe như hai hòn bi.", "Chú mèo nhà em ba tuổi."] },
+          { "h": "Câu nào tả ngoại hình của con vật?", "c": ["Hai tai cún dựng đứng như hai chiếc lá non.", "Cún chạy ra cổng đón em.", "Cún vẫy đuôi rối rít.", "Cún sủa vang khi có người lạ."] },
+          { "h": "Trong bài hướng dẫn thực hiện một công việc, các từ “đầu tiên, tiếp theo, sau đó, cuối cùng” dùng để làm gì?", "c": ["Chỉ thứ tự các bước", "Tả ngoại hình", "Nêu cảm xúc", "Kể tên nhân vật"] },
+          { "h": "Bài hướng dẫn thực hiện một công việc thường gồm những phần nào?", "c": ["Tên công việc, chuẩn bị (dụng cụ, vật liệu), các bước làm, lưu ý hoặc kết quả", "Mở bài, thân bài, kết bài tả con vật", "Chỉ có một câu", "Lời chào và chữ kí"] },
+          { "h": "Đoạn văn tưởng tượng là đoạn văn thế nào?", "c": ["Kể lại điều em nghĩ ra, không có thật hoặc chưa xảy ra, dựa trên điều đã biết", "Chép lại nguyên văn bài đọc", "Chỉ liệt kê đồ vật", "Tả lại một con vật thật"] }
+        ] },
+        { "ten": "Đề luyện viết", "cau": [
+          { "loai": "viet", "h": "Viết đoạn văn tưởng tượng: Em có một chiếc bút thần, vẽ gì cũng thành thật. Em sẽ vẽ gì và chuyện gì xảy ra?", "mau": "Câu mở đoạn: giới thiệu chiếc bút thần em có được.\nCác câu tiếp: em vẽ gì, vật đó hiện ra thế nào (tả màu sắc, hình dáng), em dùng nó làm việc gì có ích.\nCâu kết: cảm xúc, mong ước của em.\nNhớ: có từ ngữ gợi tả, một câu nhân hoá hoặc so sánh, viết hoa đầu câu." },
+          { "loai": "viet", "h": "Viết đoạn văn tưởng tượng một kết thúc khác cho câu chuyện “Con trai người làm vườn” hoặc một câu chuyện em đã đọc.", "mau": "Nêu câu chuyện và chỗ em muốn đổi.\nKể diễn biến mới theo thứ tự, có lời nói của nhân vật (dùng dấu gạch ngang).\nKết: cảm nghĩ của em về kết thúc mới." },
+          { "loai": "viet", "h": "Viết hướng dẫn các bước làm một đồ chơi em thích (ví dụ: chong chóng giấy, thuyền giấy).", "mau": "Tên đồ chơi.\nChuẩn bị: liệt kê dụng cụ, vật liệu (mỗi ý một dòng, có dấu gạch ngang).\nCác bước: Bước 1… Bước 2… Bước 3… (đầu tiên, tiếp theo, sau đó, cuối cùng).\nLưu ý: cẩn thận khi dùng kéo; giới thiệu đồ chơi làm xong." },
+          { "loai": "viet", "h": "Viết hướng dẫn một công việc em thường làm ở nhà (ví dụ: gấp quần áo, trồng cây vào chậu, pha nước chanh).", "mau": "Tên công việc → chuẩn bị → các bước theo thứ tự → lưu ý, kết quả. Câu văn ngắn, rõ, mỗi bước một câu." },
+          { "loai": "viet", "h": "Viết bài văn tả một con vật nuôi trong nhà mà em yêu thích.", "mau": "Mở bài: giới thiệu con vật (tên, của ai, có từ bao giờ).\nThân bài: tả bao quát (to hay nhỏ, bộ lông); tả từng bộ phận (đầu, mắt, tai, mõm, chân, đuôi); tả hoạt động, thói quen (ăn, ngủ, chơi, đón em đi học về).\nKết bài: tình cảm của em, em chăm sóc nó thế nào.\nNhớ dùng tính từ gợi tả, ít nhất một câu so sánh và một câu nhân hoá." },
+          { "loai": "viet", "h": "Viết bài văn tả một con vật em đã nhìn thấy ở vườn thú hoặc trên ti vi.", "mau": "Mở bài: em thấy con vật ở đâu, khi nào.\nThân bài: ngoại hình nổi bật; hoạt động em thích nhất.\nKết bài: cảm nghĩ; mong muốn bảo vệ loài vật." }
+        ] }
+      ]
+    },
+    "toan": {
+      "ten": "Toán",
+      "phan": [
+        { "ten": "Số có nhiều chữ số", "cau": [
+          { "h": "Số “Ba mươi hai triệu không trăm năm mươi nghìn bốn trăm” viết là:", "c": ["32 050 400", "32 500 400", "3 250 400", "32 050 040"] },
+          { "h": "Trong số 7 485 312, chữ số 4 thuộc hàng nào, lớp nào?", "c": ["Hàng trăm nghìn, lớp nghìn", "Hàng chục nghìn, lớp nghìn", "Hàng triệu, lớp triệu", "Hàng trăm, lớp đơn vị"] },
+          { "h": "Giá trị của chữ số 8 trong số 2 863 905 là:", "c": ["800 000", "80 000", "8 000 000", "8 000"] },
+          { "h": "Lớp triệu gồm những hàng nào?", "c": ["Hàng triệu, hàng chục triệu, hàng trăm triệu", "Hàng nghìn, chục nghìn, trăm nghìn", "Hàng đơn vị, chục, trăm", "Chỉ có hàng triệu"] },
+          { "h": "Viết số gồm 5 triệu, 3 trăm nghìn và 7 chục.", "dap": ["5300070"], "g": "5 300 070" },
+          { "h": "Số nào lớn nhất?", "c": ["500 001", "498 765", "499 999", "489 999"] },
+          { "h": "Dãy số nào xếp theo thứ tự từ bé đến lớn?", "c": ["98 765; 123 456; 132 465; 1 000 000", "123 456; 98 765; 132 465; 1 000 000", "1 000 000; 132 465; 123 456; 98 765", "132 465; 123 456; 98 765; 1 000 000"] },
+          { "h": "Làm tròn số 2 368 400 đến hàng trăm nghìn được:", "c": ["2 400 000", "2 300 000", "2 370 000", "2 000 000"], "g": "Chữ số hàng chục nghìn là 6 (từ 5 trở lên) nên làm tròn lên: 2 400 000." },
+          { "h": "Làm tròn số 7 349 999 đến hàng trăm nghìn được:", "c": ["7 300 000", "7 400 000", "7 350 000", "7 000 000"], "g": "Chữ số hàng chục nghìn là 4 (bé hơn 5) nên làm tròn xuống: 7 300 000." },
+          { "h": "Làm tròn số 4 950 000 đến hàng trăm nghìn được:", "c": ["5 000 000", "4 900 000", "4 950 000", "4 000 000"] },
+          { "h": "Số chẵn lớn nhất có sáu chữ số khác nhau là số nào? (viết liền, không cách)", "dap": ["987654"], "g": "987 654" }
+        ] },
+        { "ten": "Bốn phép tính", "cau": [
+          { "h": "375 286 + 248 937 = ?", "dap": ["624223"], "g": "624 223" },
+          { "h": "702 040 − 358 765 = ?", "dap": ["343275"], "g": "343 275" },
+          { "h": "4 307 × 6 = ?", "dap": ["25842"], "g": "25 842" },
+          { "h": "36 528 : 4 = ?", "dap": ["9132"], "g": "9 132" },
+          { "h": "12 615 × 8 = ?", "dap": ["100920"], "g": "100 920" },
+          { "h": "45 615 : 5 = ?", "dap": ["9123"], "g": "9 123" },
+          { "h": "Kết quả của 50 000 − 4 × 2 500 là:", "c": ["40 000", "115 000", "10 000", "47 500"], "g": "Nhân trước, trừ sau: 4 × 2 500 = 10 000; 50 000 − 10 000 = 40 000." }
+        ] },
+        { "ten": "Biểu thức có chữ, tìm thành phần chưa biết, tính nhanh", "cau": [
+          { "h": "Với a = 15 và b = 7, giá trị của biểu thức a + b × 2 là:", "c": ["29", "44", "37", "22"], "g": "Nhân trước: 7 × 2 = 14; 15 + 14 = 29." },
+          { "h": "Chu vi hình vuông cạnh a là P = a × 4. Với a = 9 cm thì P = ? (chỉ viết số)", "dap": ["36"], "g": "36 cm" },
+          { "h": "Với m = 120, n = 4, giá trị của (m − 40) : n là:", "c": ["20", "110", "80", "30"] },
+          { "h": "Tìm x: x − 1 250 = 4 780", "dap": ["6030"], "g": "x = 4 780 + 1 250 = 6 030" },
+          { "h": "Tìm x: x × 5 = 2 015", "dap": ["403"], "g": "x = 2 015 : 5 = 403" },
+          { "h": "Tìm x: x : 4 = 1 208", "dap": ["4832"], "g": "x = 1 208 × 4 = 4 832" },
+          { "h": "Tìm x: 9 000 − x = 3 475", "dap": ["5525"], "g": "x = 9 000 − 3 475 = 5 525" },
+          { "h": "Tính nhanh: 25 × 7 × 4 = ?", "dap": ["700"], "g": "25 × 4 = 100; 100 × 7 = 700" },
+          { "h": "Tính nhanh: 136 + 248 + 64 = ?", "dap": ["448"], "g": "136 + 64 = 200; 200 + 248 = 448" },
+          { "h": "Tính nhanh: 2 × 125 × 5 × 8 = ?", "dap": ["10000"], "g": "(2 × 5) × (125 × 8) = 10 × 1 000 = 10 000" },
+          { "h": "Tính chất nào được dùng khi viết 47 + 53 + 28 = (47 + 53) + 28?", "c": ["Tính chất kết hợp của phép cộng", "Tính chất giao hoán của phép nhân", "Nhân một số với một tổng", "Trừ một số cho một tổng"] }
+        ] },
+        { "ten": "Giải toán", "cau": [
+          { "h": "Cửa hàng có 3 thùng nước, mỗi thùng 24 chai. Cửa hàng bán 30 chai rồi nhập thêm 15 chai. Cửa hàng còn bao nhiêu chai? (chỉ viết số)", "dap": ["57"], "g": "3 × 24 = 72; 72 − 30 = 42; 42 + 15 = 57 chai" },
+          { "h": "Mẹ mua 4 kg táo, mỗi ki-lô-gam giá 35 000 đồng. Mẹ đưa cô bán hàng 200 000 đồng. Cô trả lại mẹ bao nhiêu đồng? (chỉ viết số)", "dap": ["60000"], "g": "4 × 35 000 = 140 000; 200 000 − 140 000 = 60 000 đồng" },
+          { "h": "Tổng của hai số là 120, hiệu của chúng là 24. Số lớn là bao nhiêu?", "dap": ["72"], "g": "Số lớn = (120 + 24) : 2 = 72; số bé = 72 − 24 = 48" },
+          { "h": "Hai lớp trồng được 86 cây. Lớp 4A trồng nhiều hơn lớp 4B 10 cây. Lớp 4B trồng được bao nhiêu cây?", "dap": ["38"], "g": "Số bé = (86 − 10) : 2 = 38 cây; lớp 4A: 38 + 10 = 48 cây" },
+          { "h": "Tuổi bố và tuổi con cộng lại là 48 tuổi. Bố hơn con 30 tuổi. Con bao nhiêu tuổi?", "dap": ["9"], "g": "Tuổi con = (48 − 30) : 2 = 9 tuổi; tuổi bố = 9 + 30 = 39 tuổi" },
+          { "h": "Một hình chữ nhật có nửa chu vi là 25 cm, chiều dài hơn chiều rộng 5 cm. Chiều rộng là bao nhiêu xăng-ti-mét?", "dap": ["10"], "g": "Chiều rộng = (25 − 5) : 2 = 10 cm; chiều dài = 15 cm" },
+          { "h": "Muốn tìm số lớn khi biết tổng và hiệu của hai số, ta làm thế nào?", "c": ["(Tổng + Hiệu) : 2", "(Tổng − Hiệu) : 2", "Tổng − Hiệu", "(Tổng + Hiệu) × 2"] },
+          { "h": "Một xe chở 5 bao gạo, mỗi bao 50 kg, và 3 bao ngô, mỗi bao 40 kg. Xe chở tất cả bao nhiêu ki-lô-gam?", "dap": ["370"], "g": "5 × 50 = 250; 3 × 40 = 120; 250 + 120 = 370 kg" }
+        ] },
+        { "ten": "Đơn vị đo", "cau": [
+          { "h": "3 tấn 50 kg = ? kg", "dap": ["3050"], "g": "1 tấn = 1 000 kg nên 3 tấn 50 kg = 3 050 kg" },
+          { "h": "5 tạ = ? kg", "dap": ["500"], "g": "1 tạ = 100 kg" },
+          { "h": "2 yến 5 kg = ? kg", "dap": ["25"], "g": "1 yến = 10 kg" },
+          { "h": "1 thế kỉ = ? năm", "dap": ["100"] },
+          { "h": "Năm 2026 thuộc thế kỉ thứ mấy?", "c": ["Thế kỉ XXI", "Thế kỉ XX", "Thế kỉ XIX", "Thế kỉ XXII"], "g": "Thế kỉ XXI tính từ năm 2001 đến năm 2100." },
+          { "h": "3 phút 15 giây = ? giây", "dap": ["195"], "g": "3 × 60 + 15 = 195 giây" },
+          { "h": "1 m² = ? dm²", "dap": ["100"] },
+          { "h": "5 dm² 7 cm² = ? cm²", "dap": ["507"], "g": "1 dm² = 100 cm² nên 5 dm² 7 cm² = 507 cm²" },
+          { "h": "1 cm² = ? mm²", "dap": ["100"] },
+          { "h": "4 m 5 cm = ? cm", "dap": ["405"] },
+          { "h": "2 km 30 m = ? m", "dap": ["2030"] },
+          { "h": "Đơn vị nào thích hợp để đo diện tích lớp học?", "c": ["m²", "cm²", "km", "kg"] }
+        ] },
+        { "ten": "Hình học", "cau": [
+          { "h": "Góc bé hơn góc vuông gọi là góc gì?", "c": ["Góc nhọn", "Góc tù", "Góc bẹt", "Góc vuông"] },
+          { "h": "Góc lớn hơn góc vuông nhưng bé hơn góc bẹt gọi là góc gì?", "c": ["Góc tù", "Góc nhọn", "Góc vuông", "Góc bẹt"] },
+          { "h": "Góc bẹt bằng mấy góc vuông?", "c": ["Hai góc vuông", "Một góc vuông", "Ba góc vuông", "Bốn góc vuông"] },
+          { "h": "Góc vuông có số đo bao nhiêu độ?", "c": ["90°", "60°", "180°", "45°"] },
+          { "h": "Hai đường thẳng vuông góc với nhau tạo thành mấy góc vuông?", "c": ["4", "2", "1", "3"] },
+          { "h": "Hình chữ nhật ABCD có mấy cặp cạnh song song với nhau?", "c": ["2 cặp", "1 cặp", "3 cặp", "4 cặp"] },
+          { "h": "Hai đường thẳng song song thì:", "c": ["Kéo dài mãi cũng không bao giờ cắt nhau", "Cắt nhau tạo thành góc vuông", "Cắt nhau tại một điểm", "Luôn dài bằng nhau"] },
+          { "h": "Chu vi hình chữ nhật có chiều dài 12 cm, chiều rộng 8 cm là bao nhiêu xăng-ti-mét?", "dap": ["40"], "g": "(12 + 8) × 2 = 40 cm" },
+          { "h": "Diện tích hình vuông cạnh 7 cm là bao nhiêu xăng-ti-mét vuông?", "dap": ["49"], "g": "7 × 7 = 49 cm²" },
+          { "h": "Hình chữ nhật có chu vi 30 cm, chiều dài 9 cm. Diện tích là bao nhiêu xăng-ti-mét vuông?", "dap": ["54"], "g": "Nửa chu vi 15 cm; chiều rộng 15 − 9 = 6 cm; diện tích 9 × 6 = 54 cm²" },
+          { "h": "Một mảnh vườn hình vuông có chu vi 36 m. Diện tích mảnh vườn là bao nhiêu mét vuông?", "dap": ["81"], "g": "Cạnh 36 : 4 = 9 m; diện tích 9 × 9 = 81 m²" }
+        ] }
+      ]
+    },
+    "ta": {
+      "ten": "Tiếng Anh",
+      "phan": [
+        { "ten": "Unit 6. Our school facilities", "cau": [
+          { "h": "Where's your school? – It's ___ Hoa Binh Village.", "c": ["in", "on", "at", "under"] },
+          { "h": "How many classrooms are there? – ___ twenty classrooms.", "c": ["There are", "There is", "It is", "They is"] },
+          { "h": "There ___ a library in my school.", "c": ["is", "are", "am", "be"] },
+          { "h": "How many ___ are there in your school?", "c": ["computer rooms", "computer room", "a computer room", "computer roomes"] },
+          { "h": "We read books in the ___.", "c": ["library", "gym", "playground", "music room"] },
+          { "h": "We play sports in the ___.", "c": ["gym", "library", "computer room", "art room"] },
+          { "h": "Is there a garden in your school? – Yes, ___.", "c": ["there is", "there are", "it is", "I am"] }
+        ] },
+        { "ten": "Unit 7. Our timetables", "cau": [
+          { "h": "Môn Tin học trong tiếng Anh là:", "c": ["IT", "PE", "Art", "Music"] },
+          { "h": "Môn Giáo dục thể chất trong tiếng Anh là:", "c": ["PE", "IT", "Science", "Maths"] },
+          { "h": "What subjects do you have today? – I ___ Maths and English.", "c": ["have", "has", "am", "is"] },
+          { "h": "When do you have Science? – I have it ___ Mondays.", "c": ["on", "in", "at", "of"] },
+          { "h": "Thứ Năm trong tiếng Anh là:", "c": ["Thursday", "Tuesday", "Wednesday", "Friday"] },
+          { "h": "Từ nào viết đúng chính tả?", "c": ["Wednesday", "Wensday", "Wednesdy", "Wenesday"] },
+          { "h": "___ do you have Music? – I have it on Fridays.", "c": ["When", "What", "Where", "How many"] }
+        ] },
+        { "ten": "Unit 8. My favourite subjects", "cau": [
+          { "h": "What's your ___ subject? – It's Art.", "c": ["favourite", "favourites", "like", "love"] },
+          { "h": "Why do you like Art? – ___ I want to be a painter.", "c": ["Because", "Why", "And", "But"] },
+          { "h": "I like Music. I want to be a ___.", "c": ["singer", "doctor", "pilot", "farmer"] },
+          { "h": "A person who works in a hospital and helps sick people is a ___.", "c": ["doctor", "teacher", "singer", "writer"] },
+          { "h": "I like Vietnamese. I want to be a ___.", "c": ["writer", "pilot", "footballer", "doctor"] },
+          { "h": "Why ___ you like Maths?", "c": ["do", "does", "are", "is"] }
+        ] },
+        { "ten": "Unit 9. Our sports day", "cau": [
+          { "h": "When's sports day? – It's ___ October.", "c": ["in", "on", "at", "of"] },
+          { "h": "Is sports day in June? – No, it ___.", "c": ["isn't", "aren't", "doesn't", "don't"] },
+          { "h": "Tháng Mười Hai trong tiếng Anh là:", "c": ["December", "November", "October", "September"] },
+          { "h": "Tháng thứ ba trong năm là:", "c": ["March", "May", "April", "February"] },
+          { "h": "Ngày 12 tháng 12 nói là:", "c": ["the twelfth of December", "the twelve of December", "the twentieth of December", "December the twelve"] },
+          { "h": "What sports do you play on sports day? – I play ___.", "c": ["basketball", "library", "Maths", "summer"] }
+        ] },
+        { "ten": "Unit 10. Our summer holidays", "cau": [
+          { "h": "Where were you last summer? – I ___ at the beach.", "c": ["was", "were", "am", "is"] },
+          { "h": "___ you at home last weekend? – Yes, I was.", "c": ["Were", "Was", "Are", "Did"] },
+          { "h": "Were you in the mountains? – No, I ___.", "c": ["wasn't", "weren't", "am not", "don't"] },
+          { "h": "“countryside” nghĩa là:", "c": ["nông thôn", "thành phố", "bãi biển", "núi"] },
+          { "h": "Ha Noi is a big ___.", "c": ["city", "village", "beach", "subject"] },
+          { "h": "Where ___ you last weekend? – I was at my grandparents' house.", "c": ["were", "was", "are", "do"] }
+        ] },
+        { "ten": "Luyện nói", "cau": [
+          { "loai": "noi", "h": "Where's your school?", "mau": "It's in Ha Noi. / My school is in the city." },
+          { "loai": "noi", "h": "How many classrooms are there in your school?", "mau": "There are … classrooms." },
+          { "loai": "noi", "h": "Is there a library in your school?", "mau": "Yes, there is. / No, there isn't." },
+          { "loai": "noi", "h": "What subjects do you have today?", "mau": "I have Maths, Vietnamese and English." },
+          { "loai": "noi", "h": "When do you have English?", "mau": "I have it on Mondays, Tuesdays, Thursdays and Fridays. (theo thời khoá biểu lớp 4A)" },
+          { "loai": "noi", "h": "What's your favourite subject? Why do you like it?", "mau": "My favourite subject is Science. Because I want to be a scientist." },
+          { "loai": "noi", "h": "When's your sports day? What do you do on sports day?", "mau": "It's in November. I play football and run." },
+          { "loai": "noi", "h": "Where were you last summer?", "mau": "I was at the beach. / I was in the countryside." },
+          { "loai": "noi", "h": "Were you at home last weekend?", "mau": "Yes, I was. / No, I wasn't. I was at the park." },
+          { "loai": "noi", "h": "When's your birthday?", "mau": "It's on the … of … (ví dụ: the fifth of May)." }
+        ] }
+      ]
+    },
+    "lsdl": {
+      "ten": "Lịch sử và Địa lí",
+      "phan": [
+        { "ten": "Hà Nội", "cau": [
+          { "h": "Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư về thành Đại La và đổi tên là gì?", "c": ["Thăng Long", "Đông Đô", "Hà Nội", "Phú Xuân"] },
+          { "h": "Tên gọi Hà Nội có từ năm nào, dưới thời vua nào?", "c": ["Năm 1831, vua Minh Mạng", "Năm 1010, vua Lý Thái Tổ", "Năm 1945, Chủ tịch Hồ Chí Minh", "Năm 1070, vua Lý Thánh Tông"] },
+          { "h": "Dòng sông lớn chảy qua Hà Nội là sông nào?", "c": ["Sông Hồng", "Sông Hương", "Sông Cửu Long", "Sông Đà Rằng"] },
+          { "h": "Hồ nào ở trung tâm Hà Nội gắn với truyền thuyết trả gươm?", "c": ["Hồ Hoàn Kiếm", "Hồ Tây", "Hồ Ba Bể", "Hồ Trúc Bạch"] },
+          { "h": "Trường đại học đầu tiên của nước ta là:", "c": ["Quốc Tử Giám", "Đại học Quốc gia Hà Nội", "Trường Bưởi", "Trường Quốc học Huế"] },
+          { "h": "Làng nghề gốm nổi tiếng của Hà Nội là:", "c": ["Bát Tràng", "Vạn Phúc", "Đông Hồ", "Phù Lãng"] },
+          { "h": "Làng Vạn Phúc (Hà Đông) nổi tiếng với nghề gì?", "c": ["Dệt lụa", "Làm gốm", "Làm nón", "Đúc đồng"] },
+          { "h": "Món ăn nào là đặc sản nổi tiếng của Hà Nội?", "c": ["Phở và cốm làng Vòng", "Bánh pía", "Bún bò Huế", "Hủ tiếu Nam Vang"] },
+          { "h": "Lễ hội Gióng ở Hà Nội tưởng nhớ ai?", "c": ["Thánh Gióng", "Hai Bà Trưng", "Vua Hùng", "Lý Thái Tổ"] },
+          { "h": "Việc làm nào góp phần bảo vệ môi trường Thủ đô?", "c": ["Bỏ rác đúng nơi quy định, trồng cây xanh, đi xe buýt", "Xả rác xuống hồ", "Đốt rác ngoài đường", "Bẻ cành cây ở công viên"] }
+        ] },
+        { "ten": "Trung du và miền núi phía Bắc", "cau": [
+          { "h": "Đỉnh núi cao nhất Việt Nam là:", "c": ["Phan-xi-păng", "Ngọc Linh", "Bà Đen", "Tây Côn Lĩnh"] },
+          { "h": "Đỉnh Phan-xi-păng nằm trên dãy núi nào?", "c": ["Hoàng Liên Sơn", "Trường Sơn", "Bạch Mã", "Tam Đảo"] },
+          { "h": "Khí hậu vùng Trung du và miền núi phía Bắc có đặc điểm gì?", "c": ["Có mùa đông lạnh nhất cả nước", "Nóng quanh năm", "Chỉ có mùa khô", "Không bao giờ có mưa"] },
+          { "h": "Ở vùng núi dốc, người dân làm gì để trồng lúa?", "c": ["Làm ruộng bậc thang", "Đắp đê lấn biển", "Trồng lúa trên thuyền", "Không trồng được lúa"] },
+          { "h": "Cây công nghiệp nổi tiếng của Thái Nguyên là:", "c": ["Chè", "Cà phê", "Cao su", "Hồ tiêu"] },
+          { "h": "Đền Hùng nằm ở tỉnh nào?", "c": ["Phú Thọ", "Cao Bằng", "Lào Cai", "Bắc Ninh"] },
+          { "h": "Giỗ Tổ Hùng Vương là ngày nào?", "c": ["Ngày 10 tháng 3 âm lịch", "Ngày 2 tháng 9", "Ngày 1 tháng 1", "Ngày 15 tháng 8 âm lịch"] },
+          { "h": "Kiểu nhà truyền thống của nhiều dân tộc ở vùng núi phía Bắc là:", "c": ["Nhà sàn", "Nhà nổi trên sông", "Nhà chọc trời", "Nhà rông"] },
+          { "h": "Những dân tộc nào sống ở vùng Trung du và miền núi phía Bắc?", "c": ["Thái, Mông, Dao, Tày, Nùng…", "Chăm, Khơ-me", "Ê-đê, Gia-rai", "Chỉ có người Kinh"] }
+        ] },
+        { "ten": "Đồng bằng Bắc Bộ", "cau": [
+          { "h": "Đồng bằng Bắc Bộ do phù sa của những sông nào bồi đắp?", "c": ["Sông Hồng và sông Thái Bình", "Sông Tiền và sông Hậu", "Sông Mã và sông Cả", "Sông Đồng Nai"] },
+          { "h": "Đồng bằng Bắc Bộ có dạng hình gì?", "c": ["Hình tam giác", "Hình tròn", "Hình vuông", "Hình chữ S"] },
+          { "h": "Người dân Đồng bằng Bắc Bộ đắp đê ven sông để làm gì?", "c": ["Ngăn lũ lụt", "Để đi dạo", "Để trồng chè", "Để nuôi cá biển"] },
+          { "h": "Dân tộc sống chủ yếu ở Đồng bằng Bắc Bộ là:", "c": ["Người Kinh", "Người Mông", "Người Chăm", "Người Ê-đê"] },
+          { "h": "Đồng bằng Bắc Bộ là vựa lúa lớn thứ mấy của nước ta?", "c": ["Thứ hai", "Thứ nhất", "Thứ ba", "Thứ tư"], "g": "Lớn nhất là Đồng bằng sông Cửu Long." },
+          { "h": "Tranh dân gian Đông Hồ là nghề truyền thống của tỉnh nào?", "c": ["Bắc Ninh", "Lạng Sơn", "Lào Cai", "Cà Mau"] },
+          { "h": "Mùa đông ở Đồng bằng Bắc Bộ người dân trồng thêm cây gì?", "c": ["Rau, khoai tây, su hào, bắp cải (cây vụ đông)", "Cà phê", "Cao su", "Thanh long"] }
+        ] }
+      ]
+    },
+    "kh": {
+      "ten": "Khoa học",
+      "phan": [
+        { "ten": "Chất: nước", "cau": [
+          { "h": "Nước có những tính chất nào?", "c": ["Trong suốt, không màu, không mùi, không vị, không có hình dạng nhất định", "Màu xanh, có mùi thơm", "Có hình dạng nhất định", "Màu trắng, vị ngọt"] },
+          { "h": "Nước chảy như thế nào?", "c": ["Từ chỗ cao xuống chỗ thấp", "Từ chỗ thấp lên chỗ cao", "Đứng yên một chỗ", "Theo mọi hướng như nhau"] },
+          { "h": "Chất nào hoà tan được trong nước?", "c": ["Muối, đường", "Cát, sỏi", "Dầu ăn", "Đá cuội"] },
+          { "h": "Nước chuyển thành hơi nước gọi là gì?", "c": ["Bay hơi", "Ngưng tụ", "Đông đặc", "Nóng chảy"] },
+          { "h": "Hơi nước gặp lạnh chuyển thành những giọt nước gọi là gì?", "c": ["Ngưng tụ", "Bay hơi", "Đông đặc", "Nóng chảy"] },
+          { "h": "Nước chuyển thành nước đá gọi là gì?", "c": ["Đông đặc", "Nóng chảy", "Bay hơi", "Ngưng tụ"] },
+          { "h": "Mây được tạo thành như thế nào?", "c": ["Hơi nước bay lên cao gặp lạnh ngưng tụ thành những hạt nước nhỏ li ti", "Do khói nhà máy", "Do bụi bay lên", "Do gió thổi"] },
+          { "h": "Dấu hiệu nào cho biết nước bị ô nhiễm?", "c": ["Nước có màu, có mùi hôi, có chất bẩn", "Nước trong suốt", "Nước không mùi", "Nước không vị"] },
+          { "h": "Cách nào giúp diệt vi khuẩn trong nước trước khi uống?", "c": ["Đun sôi", "Để nguyên trong thùng", "Cho thêm đường", "Lọc qua vải là đủ"] }
+        ] },
+        { "ten": "Chất: không khí", "cau": [
+          { "h": "Không khí có ở đâu?", "c": ["Ở xung quanh mọi vật và trong những chỗ rỗng của vật", "Chỉ ở trên bầu trời", "Chỉ ở trong quả bóng", "Chỉ ở ngoài trời"] },
+          { "h": "Tính chất nào là của không khí?", "c": ["Trong suốt, không màu, không mùi, có thể bị nén lại hoặc giãn ra", "Có màu xanh", "Có hình dạng nhất định", "Có vị mặn"] },
+          { "h": "Hai thành phần chính của không khí là:", "c": ["Khí ni-tơ và khí ô-xi", "Khí các-bô-níc và hơi nước", "Bụi và khói", "Khí ô-xi và hơi nước"] },
+          { "h": "Khí nào cần cho sự cháy và sự hô hấp?", "c": ["Khí ô-xi", "Khí ni-tơ", "Khí các-bô-níc", "Hơi nước"] },
+          { "h": "Gió được tạo thành do đâu?", "c": ["Không khí chuyển động", "Cây cối rung lắc", "Mây bay", "Nước chảy"] },
+          { "h": "Không khí chuyển động từ đâu đến đâu?", "c": ["Từ nơi lạnh đến nơi nóng", "Từ nơi nóng đến nơi lạnh", "Chỉ từ trên xuống", "Không chuyển động"] },
+          { "h": "Nguyên nhân nào gây ô nhiễm không khí?", "c": ["Khói xe, khói nhà máy, đốt rác", "Trồng cây xanh", "Đi xe đạp", "Tưới cây"] },
+          { "h": "Việc làm nào giúp bảo vệ bầu không khí trong lành?", "c": ["Trồng nhiều cây xanh", "Đốt rác bừa bãi", "Vứt rác ra đường", "Để xe nổ máy lâu"] }
+        ] },
+        { "ten": "Năng lượng: ánh sáng", "cau": [
+          { "h": "Vật nào tự phát ra ánh sáng?", "c": ["Mặt Trời", "Mặt Trăng", "Cái gương", "Quyển sách"] },
+          { "h": "Trong không khí, ánh sáng truyền đi như thế nào?", "c": ["Theo đường thẳng", "Theo đường cong", "Theo đường zích zắc", "Không truyền đi được"] },
+          { "h": "Vật nào cho ánh sáng truyền qua?", "c": ["Tấm kính trong", "Tấm gỗ", "Bức tường", "Quyển vở"] },
+          { "h": "Bóng tối xuất hiện ở đâu?", "c": ["Phía sau vật cản sáng", "Phía trước vật cản sáng", "Ngay ở nguồn sáng", "Ở mọi nơi"] },
+          { "h": "Ta nhìn thấy một vật khi nào?", "c": ["Khi có ánh sáng từ vật truyền vào mắt", "Khi nhắm mắt lại", "Khi trời tối", "Khi vật ở sau tường"] },
+          { "h": "Việc làm nào bảo vệ đôi mắt?", "c": ["Ngồi học nơi đủ ánh sáng, không nhìn thẳng vào Mặt Trời", "Đọc sách nơi thiếu ánh sáng", "Nhìn thẳng vào đèn pha", "Xem điện thoại thật lâu trong bóng tối"] }
+        ] },
+        { "ten": "Năng lượng: âm thanh", "cau": [
+          { "h": "Âm thanh do đâu mà có?", "c": ["Do các vật rung động phát ra", "Do ánh sáng", "Do nhiệt độ", "Do màu sắc"] },
+          { "h": "Âm thanh truyền qua những chất nào?", "c": ["Chất khí, chất lỏng và chất rắn", "Chỉ chất khí", "Chỉ chất rắn", "Chân không"] },
+          { "h": "Khi càng ra xa nguồn âm thì âm thanh nghe thấy thế nào?", "c": ["Nhỏ dần", "To dần", "Không đổi", "Thành ánh sáng"] },
+          { "h": "Cách nào giúp giảm tiếng ồn?", "c": ["Trồng cây xanh, đóng cửa, đeo nút bịt tai khi cần", "Bật loa thật to", "Bóp còi liên tục", "Mở cửa khi có tiếng ồn"] }
+        ] },
+        { "ten": "Năng lượng: nhiệt", "cau": [
+          { "h": "Dụng cụ dùng để đo nhiệt độ là:", "c": ["Nhiệt kế", "Thước kẻ", "Cân", "Đồng hồ"] },
+          { "h": "Nhiệt độ cơ thể người khoẻ mạnh khoảng bao nhiêu?", "c": ["37 °C", "20 °C", "50 °C", "100 °C"] },
+          { "h": "Nhiệt truyền như thế nào?", "c": ["Từ vật nóng hơn sang vật lạnh hơn", "Từ vật lạnh hơn sang vật nóng hơn", "Không truyền", "Chỉ truyền qua nước"] },
+          { "h": "Vật nào dẫn nhiệt tốt?", "c": ["Chiếc thìa bằng nhôm", "Chiếc đũa gỗ", "Chiếc áo len", "Miếng xốp"] },
+          { "h": "Vì sao cán xoong, nồi thường làm bằng nhựa hoặc gỗ?", "c": ["Vì nhựa, gỗ dẫn nhiệt kém, cầm không bị nóng", "Vì nhựa, gỗ dẫn nhiệt tốt", "Vì để trang trí", "Vì nhựa, gỗ rất nặng"] },
+          { "h": "Mùa đông, mặc áo bông giúp ta ấm vì:", "c": ["Bông dẫn nhiệt kém nên giữ ấm cho cơ thể", "Bông tự tạo ra nhiệt", "Bông dẫn nhiệt tốt", "Bông có màu đẹp"] },
+          { "h": "Nhiệt độ của nước đang sôi là khoảng:", "c": ["100 °C", "37 °C", "0 °C", "50 °C"] }
+        ] }
+      ]
+    },
+    "cn": {
+      "ten": "Công nghệ",
+      "phan": [
+        { "ten": "Hoa và cây cảnh trong chậu (Bài 1–5)", "cau": [
+          { "h": "Hoa và cây cảnh có lợi ích gì?", "c": ["Trang trí, làm đẹp nhà cửa, làm không khí trong lành", "Dùng làm thức ăn chính", "Làm nhà ồn ào hơn", "Không có lợi ích gì"] },
+          { "h": "Cây hoa hồng có đặc điểm nào?", "c": ["Thân có gai, hoa nhiều màu, có hương thơm", "Thân không có lá", "Hoa chỉ màu đen", "Lá hình kim"] },
+          { "h": "Hoa hướng dương có đặc điểm nào?", "c": ["Hoa to, màu vàng, thường hướng về phía mặt trời", "Hoa nhỏ màu tím, mọc dưới nước", "Không có lá", "Chỉ nở vào ban đêm"] },
+          { "h": "Ở miền Bắc, nhà nhà thường chơi hoa gì vào dịp Tết?", "c": ["Hoa đào", "Hoa sen", "Hoa phượng", "Hoa súng"] },
+          { "h": "Cây xương rồng cần được tưới nước như thế nào?", "c": ["Ít tưới, vì cây ưa khô", "Tưới thật nhiều mỗi giờ", "Ngâm cả chậu trong nước", "Không bao giờ cần nước"] },
+          { "h": "Chậu trồng cây cần có gì ở đáy?", "c": ["Lỗ thoát nước", "Một lớp kính", "Nắp đậy kín", "Không cần gì"] },
+          { "h": "Cây hoa, cây cảnh cần những điều kiện nào để sống và phát triển?", "c": ["Ánh sáng, nước, đất (giá thể), nhiệt độ và chất dinh dưỡng", "Chỉ cần nước", "Chỉ cần bóng tối", "Không cần gì"] },
+          { "h": "Thứ tự gieo hạt hoa trong chậu nào đúng?", "c": ["Cho đất vào chậu → gieo hạt → phủ một lớp đất mỏng → tưới nước nhẹ", "Tưới nước → gieo hạt → bỏ đất ra", "Gieo hạt → để khô → không tưới", "Phủ đất dày → gieo hạt lên trên → không tưới"] },
+          { "h": "Khi trồng cây con vào chậu, sau khi đặt cây vào giữa chậu ta làm gì?", "c": ["Cho thêm đất, ấn nhẹ quanh gốc rồi tưới nước", "Nhổ cây ra", "Đổ đầy nước ngập cây", "Để cây nằm nghiêng"] },
+          { "h": "Việc nào cần làm để an toàn khi trồng cây?", "c": ["Đeo găng tay, dùng dụng cụ cẩn thận, rửa tay sau khi làm", "Dùng tay không bới đất có vật sắc", "Ăn uống khi đang trồng cây", "Để dụng cụ bừa bãi"] }
+        ] }
+      ]
+    },
+    "tin": {
+      "ten": "Tin học",
+      "phan": [
+        { "ten": "Phần cứng, phần mềm, bàn phím", "cau": [
+          { "h": "Thiết bị nào là phần cứng?", "c": ["Chuột máy tính", "Phần mềm PowerPoint", "Phần mềm Paint", "Trò chơi trên máy tính"] },
+          { "h": "Cái nào là phần mềm?", "c": ["PowerPoint", "Bàn phím", "Màn hình", "Loa"] },
+          { "h": "Phần cứng và phần mềm có quan hệ thế nào?", "c": ["Phần mềm chỉ chạy được khi có phần cứng; phần cứng cần phần mềm để làm việc", "Không liên quan gì đến nhau", "Phần mềm là vỏ máy", "Phần cứng là chương trình"] },
+          { "h": "Hai phím có gờ nổi trên hàng phím cơ sở là:", "c": ["F và J", "A và L", "G và H", "D và K"] }
+        ] },
+        { "ten": "Tìm kiếm, sao chép, lưu tệp", "cau": [
+          { "h": "Để tìm thông tin trên Internet, em gõ gì vào ô tìm kiếm?", "c": ["Từ khoá", "Mật khẩu", "Tên máy tính", "Số điện thoại"] },
+          { "h": "Tổ hợp phím để sao chép là:", "c": ["Ctrl + C", "Ctrl + V", "Ctrl + X", "Ctrl + S"] },
+          { "h": "Tổ hợp phím để dán là:", "c": ["Ctrl + V", "Ctrl + C", "Ctrl + Z", "Ctrl + P"] },
+          { "h": "Tổ hợp phím để lưu tệp là:", "c": ["Ctrl + S", "Ctrl + C", "Ctrl + A", "Ctrl + N"] },
+          { "h": "Với đường dẫn D:\\HocTap\\TinHoc\\baitap.pptx, tệp baitap.pptx nằm trong thư mục nào?", "c": ["TinHoc", "HocTap", "Ổ D", "baitap"] },
+          { "h": "Khi dùng thông tin, hình ảnh của người khác, em cần làm gì?", "c": ["Xin phép hoặc ghi rõ nguồn, tôn trọng bản quyền", "Sao chép tuỳ ý", "Nói là của mình", "Xoá tên tác giả"] }
+        ] },
+        { "ten": "Thư mục, tệp, cây thư mục, tắt máy", "cau": [
+          { "h": "Thư mục có thể chứa gì?", "c": ["Tệp và các thư mục con", "Chỉ chứa phần cứng", "Chỉ chứa một tệp", "Không chứa gì"] },
+          { "h": "Cây thư mục cho em biết điều gì?", "c": ["Cách các thư mục, thư mục con được sắp xếp lồng vào nhau", "Số cây trong vườn trường", "Máy tính có bao nhiêu phím", "Mật khẩu của máy"] },
+          { "h": "Sắp xếp tệp vào các thư mục hợp lí giúp gì?", "c": ["Dễ tìm, dễ quản lí tệp", "Máy chạy chậm hơn", "Tệp bị mất", "Không giúp gì"] },
+          { "h": "Ở màn hình nền (Desktop), nhấn tổ hợp phím nào để mở hộp tắt máy?", "c": ["Alt + F4", "Ctrl + C", "Ctrl + S", "Shift + A"], "g": "Ở màn hình nền nhấn Alt + F4, chọn Shut down rồi nhấn Enter." }
+        ] },
+        { "ten": "PowerPoint", "cau": [
+          { "h": "Để thêm một trang chiếu mới, em chọn:", "c": ["Home → New Slide", "File → Exit", "Insert → Table", "View → Zoom"] },
+          { "h": "Phím nào để trình chiếu từ trang đầu tiên?", "c": ["F5", "Esc", "Enter", "Delete"] },
+          { "h": "Phím nào để kết thúc trình chiếu?", "c": ["Esc", "F5", "Ctrl + S", "Tab"] },
+          { "h": "Để chèn hình ảnh vào trang chiếu, em chọn thẻ nào?", "c": ["Insert", "Home", "Review", "View"] },
+          { "h": "Hiệu ứng chuyển trang chiếu nằm ở thẻ nào?", "c": ["Transitions", "Insert", "Home", "File"] },
+          { "h": "Tệp trình chiếu PowerPoint thường có phần mở rộng là:", "c": [".pptx", ".docx", ".jpg", ".mp3"] }
+        ] },
+        { "ten": "Thực hành trên máy", "cau": [
+          { "loai": "lam", "h": "Tạo thư mục mang tên em trong ổ D (hoặc nơi cô cho), trong đó tạo thư mục con TinHoc.", "mau": "Mở File Explorer → chọn ổ D → nháy chuột phải → New → Folder → gõ tên → Enter." },
+          { "loai": "lam", "h": "Tìm trên Internet một đoạn thông tin về Hồ Gươm, sao chép (Ctrl + C) và dán (Ctrl + V) vào trang chiếu.", "mau": "Gõ từ khoá “Hồ Hoàn Kiếm” → mở trang tin cậy → bôi đen đoạn cần lấy → Ctrl + C → sang PowerPoint → Ctrl + V. Ghi nguồn ở cuối trang." },
+          { "loai": "lam", "h": "Tạo bài trình chiếu 3 trang (trang tiêu đề, trang có hình ảnh, trang kết), thêm hiệu ứng chuyển trang, lưu đúng vào thư mục TinHoc của em.", "mau": "Home → New Slide; Insert → Pictures; Transitions → chọn hiệu ứng; Ctrl + S → chọn đúng thư mục → đặt tên → Save. Nhấn F5 để trình chiếu, Esc để thoát." },
+          { "loai": "lam", "h": "Tắt máy nhanh bằng bàn phím.", "mau": "Đóng hết các cửa sổ (đã lưu bài) → ở màn hình nền nhấn Alt + F4 → chọn Shut down → Enter." }
+        ] }
+      ]
+    }
+  }
+}

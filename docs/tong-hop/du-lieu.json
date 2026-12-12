@@ -4057,13 +4057,26 @@
         "js/hoc-tap.js: examForm, planRows, examPlan",
         "js/thao-tac.js: plan-row-add, plan-row-del, exam-save",
         "js/thao-tac.js: plan-fill",
-        "js/hoc-tap.js: planRows, examForm"
+        "js/hoc-tap.js: planRows, examForm",
+        "js/luyen-thi.js: quizBtn, quizOpen, quizAct",
+        "data/on-tap/hk1-lop4.json",
+        "js/nha-minh.js: HK1_LOP4",
+        "js/mot-lan.js: autoAdds (cờ hk1l4)"
       ],
       "thao-tac": [
         "exam-form",
         "plan-row-add",
         "plan-row-del",
-        "plan-fill"
+        "plan-fill",
+        "quiz-open",
+        "quiz-part",
+        "quiz-pick",
+        "quiz-check",
+        "quiz-hint",
+        "quiz-self",
+        "quiz-next",
+        "quiz-retry",
+        "quiz-home"
       ],
       "chi-tiet": [
         {
@@ -4077,6 +4090,10 @@
         {
           "ten": "Chia nội dung đều tới ngày thi",
           "mo-ta": "Nút trong form lịch thi tự xếp các phần của Nội dung ôn tập thành kế hoạch, chia đều theo thứ tự từ ngày mai tới hôm trước ngày thi (mai thi thì ôn hôm nay). Cần có nội dung và ngày thi sau hôm nay. Đang có kế hoạch thì phải bấm lần nữa mới thay; xếp xong sửa lại tuỳ ý rồi Lưu."
+        },
+        {
+          "ten": "Làm bài thử",
+          "mo-ta": "Lịch thi có bộ câu hỏi ôn tập (trường quiz, file data/on-tap/*.json) thì có nút Làm bài thử ở tab Thi và ở việc ôn của khối Ôn thi, cả trên máy của con. Chọn một phần (một bài đọc, một chủ đề) hoặc trộn ngẫu nhiên 10 câu; câu trắc nghiệm, câu gõ đáp số, câu tự luyện nói, viết, thực hành có gợi ý để con tự chấm. Làm xong hiện điểm, các câu sai kèm đáp án, làm lại câu sai; kết quả ghi vào lịch thi (Lần gần nhất). Có sẵn bộ Kiểm tra học kì I lớp 4 (2026 – 2027) cho Su, app tự thêm một lần (cờ hk1l4)."
         }
       ],
       "thiet-ke": {
