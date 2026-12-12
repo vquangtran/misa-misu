@@ -1,0 +1,495 @@
+{
+  "ten": "Ôn tập kiểm tra học kì I lớp 7, năm học 2026 – 2027",
+  "ghi": "Soạn theo Hướng dẫn ôn tập các môn học kỳ I lớp 7 của trường và đề cương Công nghệ 7 (bố gửi 12/12/2026). Câu trong đề cương giữ nguyên lời; câu thêm soạn theo nội dung ôn tập. Trong mỗi câu trắc nghiệm, đáp án đúng ghi đầu tiên; app tự xáo thứ tự khi hiện.",
+  "mon": {
+    "toan": {
+      "ten": "Toán 7",
+      "phan": [
+        { "ten": "Số hữu tỉ: tính", "cau": [
+          { "h": "Tính: 2/5 + 3/5 − 2/3 (viết dạng phân số tối giản, ví dụ 1/3)", "dap": ["1/3"], "g": "1/3. Cách làm: 2/5 + 3/5 = 1; 1 − 2/3 = 1/3" },
+          { "h": "Tính: 3/2 + 1/3 − 5/4", "dap": ["7/12"], "g": "7/12. Cách làm: Quy đồng mẫu 12: 18/12 + 4/12 − 15/12 = 7/12" },
+          { "h": "Tính: 4/5 − 4/5 : 12/15", "dap": ["-1/5", "−1/5"], "g": "-1/5. Cách làm: Chia trước: 4/5 : 12/15 = 4/5 · 15/12 = 1; 4/5 − 1 = −1/5" },
+          { "h": "Tính: −4/7 + 3/7", "dap": ["-1/7", "−1/7"] },
+          { "h": "Tính: 5/9 + (−14/9)", "dap": ["-1", "−1"], "g": "-1. Cách làm: (5 − 14)/9 = −9/9 = −1" },
+          { "h": "Tính hợp lí: (4/15 + 11/15) − 2,9 (viết số thập phân)", "dap": ["-1,9", "−1,9", "-19/10", "−19/10"], "g": "-1,9. Cách làm: 4/15 + 11/15 = 1; 1 − 2,9 = −1,9" },
+          { "h": "Tính hợp lí: −3/17 · 2/3 + 2/3 · (−14/17)", "dap": ["-2/3", "−2/3"], "g": "-2/3. Cách làm: Đặt 2/3 ra ngoài: 2/3 · (−3/17 − 14/17) = 2/3 · (−1) = −2/3" },
+          { "h": "Tính hợp lí: 2/3 · 4/11 + 2/3 · 7/11", "dap": ["2/3"], "g": "2/3. Cách làm: 2/3 · (4/11 + 7/11) = 2/3 · 1 = 2/3" },
+          { "h": "Tính: (−1/2)² ", "dap": ["1/4"] },
+          { "h": "Tính: 2026⁰ + (0,25)⁰", "dap": ["2"], "g": "2. Cách làm: Mọi số khác 0 mũ 0 đều bằng 1: 1 + 1 = 2" },
+          { "h": "Tính: |−3,5| + |2|", "dap": ["5,5", "11/2"] },
+          { "h": "Số nào sau đây là số vô tỉ?", "c": ["√2", "0,5", "−3/4", "1,(3)"], "g": "√2 = 1,41421356… là số thập phân vô hạn không tuần hoàn." },
+          { "h": "Số đối của −2/5 là:", "c": ["2/5", "−5/2", "5/2", "−2/5"] },
+          { "h": "√49 bằng:", "c": ["7", "−7", "24,5", "49"] }
+        ] },
+        { "ten": "Tìm x", "cau": [
+          { "h": "Tìm x: x − 1/3 = 0,75", "dap": ["13/12"], "g": "13/12. Cách làm: x = 3/4 + 1/3 = 9/12 + 4/12 = 13/12" },
+          { "h": "Tìm x: 7/8 − x = 3/4", "dap": ["1/8"] },
+          { "h": "Tìm x: x − 3/2 = −2", "dap": ["-1/2", "−1/2"] },
+          { "h": "Tìm x: 2x − 3/5 = 1/3", "dap": ["7/15"], "g": "7/15. Cách làm: 2x = 1/3 + 3/5 = 14/15; x = 7/15" },
+          { "h": "Tìm x: 1/2 + 3/4 : x = 5/6", "dap": ["9/4"], "g": "9/4. Cách làm: 3/4 : x = 5/6 − 1/2 = 1/3; x = 3/4 : 1/3 = 9/4" },
+          { "h": "Tìm x (x > 0): x² = 16/25", "dap": ["4/5"] }
+        ] },
+        { "ten": "Bài toán thực tế, thống kê", "cau": [
+          { "h": "Siêu thị giảm giá tủ lạnh 12%, bàn ủi 10%. Bà Lan mua 1 tủ lạnh giá niêm yết 12 500 000 đồng và 1 bàn ủi giá 240 000 đồng. Bà Lan trả bao nhiêu đồng? (chỉ viết số)", "dap": ["11216000"], "g": "11216000. Cách làm: 12 500 000 · 88% = 11 000 000; 240 000 · 90% = 216 000; cộng lại 11 216 000 đồng" },
+          { "h": "Điện thoại giảm 4%, ti vi giảm 15%. Ông Nam mua điện thoại giá niêm yết 25 000 000 đồng và 1 ti vi, trả tất cả 39 640 000 đồng. Giá niêm yết của ti vi là bao nhiêu đồng? (chỉ viết số)", "dap": ["18400000"], "g": "18400000. Cách làm: Điện thoại: 25 000 000 · 96% = 24 000 000. Ti vi sau giảm: 39 640 000 − 24 000 000 = 15 640 000 = 85% giá niêm yết. Giá niêm yết: 15 640 000 : 0,85 = 18 400 000 đồng" },
+          { "h": "Lớp 7A khảo sát phim yêu thích: Hành động 7 bạn, Khoa học viễn tưởng 8, Hoạt hình 15, Hài 10. Có bao nhiêu bạn tham gia khảo sát?", "dap": ["40"] },
+          { "h": "Cũng khảo sát trên: số bạn thích phim hài chiếm bao nhiêu phần trăm cả lớp? (chỉ viết số)", "dap": ["25"], "g": "25. Cách làm: 10 : 40 · 100% = 25%" },
+          { "h": "Ti vi 21 inch có đường chéo dài bao nhiêu cm? Biết 1 inch = 2,54 cm, làm tròn với độ chính xác 0,05.", "dap": ["53,3"], "g": "53,3. Cách làm: 21 · 2,54 = 53,34. Độ chính xác 0,05 thì làm tròn đến hàng phần mười: 53,3 cm" },
+          { "h": "1 pound = 0,45359237 kg. Người nặng 45 kg bằng bao nhiêu pound? (làm tròn với độ chính xác 0,05)", "dap": ["99,2"], "g": "99,2. Cách làm: 45 : 0,45359237 ≈ 99,208… ≈ 99,2 pound" },
+          { "h": "Cặp sách không nên nặng quá 10% cơ thể. Đức nặng 46 kg, cặp nặng 3,5 kg. Mỗi quyển vở nặng 4/25 kg. Đức mang thêm được nhiều nhất bao nhiêu quyển vở?", "dap": ["6"], "g": "6. Cách làm: 10% · 46 = 4,6 kg; còn 4,6 − 3,5 = 1,1 kg; 1,1 : 0,16 = 6,875 nên nhiều nhất 6 quyển" },
+          { "h": "Trong biểu đồ hình quạt tròn, tổng tỉ lệ phần trăm của tất cả các phần bằng:", "c": ["100%", "180%", "360%", "50%"] },
+          { "h": "Biểu đồ đoạn thẳng thường dùng để:", "c": ["Biểu diễn sự thay đổi của một đại lượng theo thời gian", "Biểu diễn các phần của một tổng thể", "Vẽ hình tam giác", "Biểu diễn số hữu tỉ trên trục số"] }
+        ] },
+        { "ten": "Hình học", "cau": [
+          { "h": "Hai góc đối đỉnh thì:", "c": ["Bằng nhau", "Bù nhau", "Phụ nhau", "Kề nhau"] },
+          { "h": "Hai góc kề bù có tổng số đo bằng:", "c": ["180°", "90°", "360°", "120°"] },
+          { "h": "Tia Oz là tia phân giác của góc xOy khi:", "c": ["Oz nằm giữa Ox, Oy và góc xOz = góc zOy", "Góc xOz = 90°", "Oz trùng Ox", "Oz nằm ngoài góc xOy"] },
+          { "h": "Một đường thẳng cắt hai đường thẳng a, b. Nếu có một cặp góc so le trong bằng nhau thì:", "c": ["a // b", "a ⊥ b", "a cắt b", "Chưa kết luận được"] },
+          { "h": "Nếu một đường thẳng vuông góc với một trong hai đường thẳng song song thì:", "c": ["Nó cũng vuông góc với đường thẳng kia", "Nó song song với đường thẳng kia", "Nó trùng với đường thẳng kia", "Không kết luận được"] },
+          { "h": "Tổng ba góc trong một tam giác bằng:", "c": ["180°", "90°", "360°", "270°"] },
+          { "h": "Tam giác ABC vuông tại A có góc B = 40°. Tính góc C (chỉ viết số đo độ).", "dap": ["50"], "g": "50. Cách làm: Hai góc nhọn của tam giác vuông phụ nhau: 90° − 40° = 50°" },
+          { "h": "Tam giác ABC có góc A = 50°, góc C = 75°. Tính góc B (chỉ viết số đo độ).", "dap": ["55"], "g": "55. Cách làm: 180° − 50° − 75° = 55°" },
+          { "h": "Tam giác ABC vuông tại A có góc C = 30°. Tính góc B.", "dap": ["60"] },
+          { "h": "ΔABC và ΔDEF có AB = DE, góc B = góc E, BC = EF. Hai tam giác bằng nhau theo trường hợp:", "c": ["cạnh – góc – cạnh (c.g.c)", "cạnh – cạnh – cạnh (c.c.c)", "góc – cạnh – góc (g.c.g)", "Không bằng nhau"] },
+          { "h": "ΔABC = ΔMNP. Cạnh nào bằng cạnh BC?", "c": ["NP", "MN", "MP", "AB"], "g": "Viết theo đúng thứ tự đỉnh: B ứng với N, C ứng với P." },
+          { "h": "ΔABC = ΔMNP. Góc nào bằng góc A?", "c": ["Góc M", "Góc N", "Góc P", "Góc B"] }
+        ] },
+        { "ten": "Bài khó (điểm 10)", "cau": [
+          { "h": "Tính Q = (1 − 1/2²)(1 − 1/3²)(1 − 1/4²)…(1 − 1/100²)", "dap": ["101/200"], "g": "101/200. Cách làm: 1 − 1/k² = (k−1)(k+1)/k². Nhân lại rút gọn: (1/2) · (101/100) = 101/200" },
+          { "h": "Giá trị nhỏ nhất của A = |x + 10| − 5 là bao nhiêu?", "dap": ["-5", "−5"], "g": "-5. Cách làm: |x + 10| ≥ 0 nên A ≥ −5, dấu bằng khi x = −10" },
+          { "h": "Giá trị lớn nhất của C = 5/(|x| + 6) là bao nhiêu? (phân số)", "dap": ["5/6"], "g": "5/6. Cách làm: |x| + 6 ≥ 6 nên C ≤ 5/6, dấu bằng khi x = 0" },
+          { "h": "Có bao nhiêu số tự nhiên b nhỏ hơn 63 để (b − 1)/2 là số nguyên?", "dap": ["31"], "g": "31. Cách làm: b − 1 chia hết cho 2 nên b lẻ: 1, 3, 5, …, 61 có 31 số" }
+        ] },
+        { "ten": "Tự luận hình học", "cau": [
+          { "loai": "lam", "h": "Cho góc xOy nhọn, Oz là tia phân giác. Trên Ox, Oy lấy A, B sao cho OA = OB. Lấy M trên Oz. Chứng minh ΔOAM = ΔOBM, suy ra MA = MB.", "mau": "Vẽ hình, ghi GT, KL.\nXét ΔOAM và ΔOBM: OA = OB (gt); góc AOM = góc BOM (Oz là phân giác); OM là cạnh chung.\nNên ΔOAM = ΔOBM (c.g.c), suy ra MA = MB (hai cạnh tương ứng)." },
+          { "loai": "lam", "h": "Cho ΔABC vuông tại A, góc B = 40°. Trên BC lấy E sao cho BE = BA. Tia phân giác góc B cắt AC tại D. Chứng minh ΔABD = ΔEBD và DE ⊥ BC.", "mau": "ΔABD và ΔEBD: BA = BE (gt); góc ABD = góc EBD (BD là phân giác); BD chung ⇒ bằng nhau (c.g.c).\nSuy ra góc BED = góc BAD = 90° nên DE ⊥ BC." },
+          { "loai": "lam", "h": "Cho đoạn AB, M là trung điểm. Qua M kẻ d ⊥ AB, lấy C trên d. Chứng minh ΔMAC = ΔMBC và CM là tia phân giác của góc ACB.", "mau": "MA = MB (M trung điểm); góc AMC = góc BMC = 90°; MC chung ⇒ ΔMAC = ΔMBC (c.g.c).\nSuy ra góc ACM = góc BCM nên CM là tia phân giác của góc ACB." }
+        ] }
+      ]
+    },
+    "van": {
+      "ten": "Ngữ văn 7",
+      "phan": [
+        { "ten": "Đề số 1: Mẹ vắng nhà ngày bão", "doc": "(1) Mấy ngày mẹ về quê\nLà mấy ngày bão nổi\nCon đường mẹ đi về\nCơn mưa dài chặn lối.\nHai chiếc giường ướt một\nBa bố con nằm chung\nVẫn thấy trống phía trong\nNằm ấm mà thao thức.\n\n(2) Nghĩ giờ này ở quê\nMẹ cũng không ngủ được\nThương bố con vụng về\nCủi mùn thì lại ướt.\n\n(3) Nhưng chị vẫn hái lá\nCho thỏ mẹ, thỏ con\nEm thì chăm đàn ngan\nSớm lại chiều no bữa\nBố đội nón đi chợ\nMua cá về nấu chua…\nThế rồi cơn bão qua\nBầu trời xanh trở lại\nMẹ về như nắng mới\nSáng ấm cả gian nhà.\n\n(Theo Đặng Hiển)", "cau": [
+          { "h": "Văn bản được viết theo thể thơ nào?", "c": ["Thơ năm chữ", "Thơ bốn chữ", "Thơ lục bát", "Thơ tự do"], "g": "Mỗi dòng có 5 chữ." },
+          { "h": "Ai là tác giả bài thơ?", "c": ["Đặng Hiển", "Hoàng Trung Thông", "Trần Đăng Khoa", "Tố Hữu"] },
+          { "h": "Chi tiết nào cho thấy ba bố con nhớ mẹ trong những ngày mẹ vắng nhà?", "c": ["“Vẫn thấy trống phía trong / Nằm ấm mà thao thức”", "“Bố đội nón đi chợ”", "“Em thì chăm đàn ngan”", "“Bầu trời xanh trở lại”"] },
+          { "h": "Hai dòng “Mẹ về như nắng mới / Sáng ấm cả gian nhà” dùng biện pháp tu từ nào?", "c": ["So sánh", "Nhân hoá", "Hoán dụ", "Điệp ngữ"], "g": "Mẹ được so sánh với nắng mới (từ so sánh “như”): mẹ mang lại ánh sáng, hơi ấm, niềm vui cho cả nhà." },
+          { "h": "Trong khổ (3), việc làm nào là của bố?", "c": ["Đội nón đi chợ, mua cá về nấu chua", "Hái lá cho thỏ", "Chăm đàn ngan", "Phơi củi mùn"] },
+          { "h": "Từ “thao thức” là:", "c": ["Từ láy", "Từ ghép", "Từ đơn", "Số từ"] },
+          { "h": "Trong dòng “Ba bố con nằm chung”, từ “Ba” là:", "c": ["Số từ", "Phó từ", "Danh từ chỉ người", "Tính từ"] },
+          { "h": "Trong dòng “Vẫn thấy trống phía trong”, từ “vẫn” là:", "c": ["Phó từ", "Số từ", "Danh từ", "Từ láy"] },
+          { "loai": "viet", "h": "Câu 5: Khổ thơ (3) gợi cho em bài học gì về sự sẻ chia công việc trong gia đình? Viết 5–7 dòng.", "mau": "Ý chính: khi mẹ vắng, mỗi người tự nhận một việc (chị hái lá cho thỏ, em chăm ngan, bố đi chợ nấu ăn).\nBài học: mỗi thành viên đều có trách nhiệm với việc nhà, không ỷ lại vào mẹ; biết chia sẻ việc giúp gia đình ấm êm, bố mẹ đỡ vất vả.\nLiên hệ: em làm việc gì ở nhà (dọn dẹp, trông em, rửa bát…)." }
+        ] },
+        { "ten": "Đề số 2: Bộ đội về làng", "doc": "Các anh về\nMái ấm nhà vui,\nTiếng hát câu cười\nRộn ràng xóm nhỏ.\n\nCác anh về\nTưng bừng trước ngõ,\nLớp lớp đàn em hớn hở chạy theo sau.\nMẹ già bịn rịn áo nâu\nVui đàn con ở rừng sâu mới về.\n\nLàng tôi nghèo\nMái lá nhà tre.\nCác anh về\nXôn xao làng bé nhỏ.\n\nNhà lá đơn sơ\nTấm lòng rộng mở\nNồi cơm nấu dở\nBát nước chè xanh\nNgồi vui kể chuyện tâm tình bên nhau…\n\n(Trích Bộ đội về làng, Hoàng Trung Thông, 1955)", "cau": [
+          { "h": "Văn bản thuộc thể thơ nào?", "c": ["Thơ tự do", "Thơ năm chữ", "Thơ lục bát", "Thơ bốn chữ"], "g": "Số chữ trong các dòng không đều nhau." },
+          { "h": "Đối tượng trữ tình của văn bản là ai?", "c": ["Các anh bộ đội về làng", "Mẹ già", "Đàn em nhỏ", "Tác giả"] },
+          { "h": "Biện pháp tu từ nổi bật ở cụm “Các anh về” lặp lại nhiều lần là:", "c": ["Điệp ngữ", "So sánh", "Ẩn dụ", "Nói giảm nói tránh"], "g": "Nhấn mạnh niềm vui, sự háo hức của cả làng khi bộ đội trở về; tạo nhịp điệu rộn ràng." },
+          { "h": "Dòng thơ nào thể hiện rõ tình cảm quân dân?", "c": ["“Mẹ già bịn rịn áo nâu / Vui đàn con ở rừng sâu mới về”", "“Làng tôi nghèo”", "“Mái lá nhà tre”", "“Rộn ràng xóm nhỏ”"] },
+          { "h": "Từ nào sau đây là từ láy?", "c": ["hớn hở", "nhà tre", "áo nâu", "nước chè"] },
+          { "h": "Tác giả Hoàng Trung Thông viết bài thơ trong thời kì nào?", "c": ["Kháng chiến chống thực dân Pháp", "Kháng chiến chống Mỹ", "Thời Lý", "Sau năm 2000"] },
+          { "loai": "viet", "h": "Câu 5: Qua văn bản, tác giả nhắn nhủ điều gì? Là học sinh, em sẽ làm gì để góp phần xây dựng, bảo vệ quê hương? (5–7 dòng)", "mau": "Thông điệp: trân trọng tình quân dân gắn bó, biết ơn người lính.\nViệc em làm: học tốt, rèn luyện sức khoẻ, yêu quê hương, giữ gìn cảnh quan, tham gia hoạt động uống nước nhớ nguồn, thăm hỏi gia đình thương binh liệt sĩ…" }
+        ] },
+        { "ten": "Thực hành tiếng Việt", "cau": [
+          { "h": "Từ nào là phó từ?", "c": ["đã", "hai", "nhà", "đẹp"], "g": "Phó từ đi kèm động từ, tính từ: đã, đang, sẽ, vẫn, cũng, rất, lắm, không, chưa…" },
+          { "h": "Câu nào có số từ?", "c": ["Lớp em có ba mươi bạn.", "Em rất thích đọc sách.", "Trời đã sáng.", "Mẹ đi chợ về."] },
+          { "h": "Dấu ngoặc đơn dùng để:", "c": ["Đánh dấu phần chú thích, giải thích, bổ sung", "Đánh dấu lời nói trực tiếp", "Kết thúc câu hỏi", "Liệt kê"] },
+          { "h": "Dấu ngoặc kép KHÔNG dùng để:", "c": ["Đánh dấu phần chú thích thêm cho câu", "Đánh dấu lời dẫn trực tiếp", "Đánh dấu tên tác phẩm", "Đánh dấu từ ngữ hiểu theo nghĩa đặc biệt"] },
+          { "h": "Câu “Bàn tay ta làm nên tất cả” dùng biện pháp:", "c": ["Hoán dụ", "So sánh", "Nhân hoá", "Liệt kê"], "g": "“Bàn tay” chỉ người lao động (lấy bộ phận chỉ toàn thể)." },
+          { "h": "Câu “Bác đã đi rồi sao Bác ơi” dùng biện pháp:", "c": ["Nói giảm nói tránh", "Hoán dụ", "So sánh", "Liệt kê"], "g": "“Đi” thay cho “mất” để giảm nỗi đau." },
+          { "h": "“Thuyền về có nhớ bến chăng” – “thuyền”, “bến” là biện pháp:", "c": ["Ẩn dụ", "So sánh", "Liệt kê", "Điệp ngữ"] },
+          { "h": "Câu nào dùng biện pháp nhân hoá?", "c": ["Ông mặt trời thức dậy sau rặng tre.", "Mặt trời mọc ở đằng đông.", "Trời hôm nay nắng to.", "Nắng chiếu vào sân."] },
+          { "h": "Câu “Vườn nhà em có cam, quýt, bưởi, na” dùng biện pháp:", "c": ["Liệt kê", "So sánh", "Ẩn dụ", "Nói giảm nói tránh"] },
+          { "h": "Truyện kể theo ngôi thứ nhất thì người kể:", "c": ["Xưng “tôi”, trực tiếp kể điều mình chứng kiến, trải qua", "Giấu mình, gọi nhân vật bằng tên", "Luôn là tác giả", "Không có trong truyện"] },
+          { "h": "Văn bản “Người thầy đầu tiên” là của tác giả nào?", "c": ["Ai-tơ-ma-tốp", "Đặng Hiển", "Hoàng Trung Thông", "An-đéc-xen"] }
+        ] },
+        { "ten": "Bài viết", "cau": [
+          { "loai": "viet", "h": "Lập dàn ý: Phân tích đặc điểm nhân vật thầy Đuy-sen trong “Người thầy đầu tiên”.", "mau": "Mở bài: giới thiệu tác giả Ai-tơ-ma-tốp, văn bản, nhân vật thầy Đuy-sen và nhận xét chung (người thầy tận tuỵ, giàu tình thương).\nThân bài: từng đặc điểm, mỗi đặc điểm có dẫn chứng:\n- Tận tuỵ, có nghị lực: một mình mở trường trong chuồng ngựa cũ, tự sửa sang lớp học.\n- Yêu thương học trò: cõng các em qua suối giá lạnh, quan tâm An-tư-nai.\n- Mơ ước lớn lao, tin vào tương lai của học trò.\nNhận xét nghệ thuật: chi tiết miêu tả hành động, lời nói; lời kể của An-tư-nai.\nKết bài: khẳng định ý nghĩa nhân vật, bài học về lòng biết ơn thầy cô." },
+          { "loai": "viet", "h": "Viết bài văn phân tích đặc điểm một nhân vật trong truyện em đã học ở Ngữ văn 7 tập một.", "mau": "Bố cục 3 phần. Mỗi đoạn thân bài: nêu một đặc điểm → dẫn chứng (ngoại hình, hành động, lời nói, suy nghĩ, nhận xét của người khác) → phân tích ý nghĩa.\nCuối: nhận xét cách tác giả xây dựng nhân vật, bài học cho bản thân." },
+          { "loai": "viet", "h": "Viết bài văn biểu cảm về một người hoặc một sự việc để lại ấn tượng sâu sắc với em.", "mau": "Mở bài: giới thiệu người/sự việc và cảm xúc chung.\nThân bài: kể, tả những nét nổi bật gắn với kỉ niệm; bộc lộ cảm xúc ở từng ý; nêu vai trò của người/sự việc đó với em.\nKết bài: khẳng định tình cảm, mong ước." }
+        ] }
+      ]
+    },
+    "ta": {
+      "ten": "Tiếng Anh 7",
+      "phan": [
+        { "ten": "Phát âm và trọng âm (câu 1–20)", "ghi": "Đề cương có gạch chân; ở đây ghi rõ chữ cần xét. Bỏ câu 6–8 vì không thấy chỗ gạch chân.", "cau": [
+          { "h": "1. Chọn từ có phần gạch chân phát âm khác: pottery – compose – model – concert (chữ o)", "c": ["compose", "pottery", "model", "concert"] },
+          { "h": "2. Đuôi -ed phát âm khác: looked – watched – stopped – exchanged", "c": ["exchanged", "looked", "watched", "stopped"] },
+          { "h": "3. Phát âm khác (s): sugar – decision – treasure – leisure", "c": ["sugar", "decision", "treasure", "leisure"] },
+          { "h": "4. Phát âm khác (ch): chemistry – orchestra – teacher – chorus", "c": ["teacher", "chemistry", "orchestra", "chorus"] },
+          { "h": "5. Đuôi -ed phát âm khác: knocked – needed – donated – wanted", "c": ["knocked", "needed", "donated", "wanted"] },
+          { "h": "9. Phát âm khác (ou): flour – dollhouse – outdoor – country", "c": ["country", "flour", "dollhouse", "outdoor"] },
+          { "h": "10. Đuôi -s phát âm khác: bowls – noodles – biscuits – cartons", "c": ["biscuits", "bowls", "noodles", "cartons"] },
+          { "h": "11. Trọng âm khác: belong – provide – healthy – donate", "c": ["healthy", "belong", "provide", "donate"] },
+          { "h": "12. Trọng âm khác: acne – control – pimple – sunburn", "c": ["control", "acne", "pimple", "sunburn"] },
+          { "h": "13. Trọng âm khác: butter – affect – disease – avoid", "c": ["butter", "affect", "disease", "avoid"] },
+          { "h": "14. Trọng âm khác: pancake – patient – virus – collect", "c": ["collect", "pancake", "patient", "virus"] },
+          { "h": "15. Trọng âm khác: tutor – exchange – village – habit", "c": ["exchange", "tutor", "village", "habit"] },
+          { "h": "16. Trọng âm khác: noodles – omelette – allow – onion", "c": ["allow", "noodles", "omelette", "onion"] },
+          { "h": "17. Trọng âm khác: pancake – compose – pepper – litter", "c": ["compose", "pancake", "pepper", "litter"] },
+          { "h": "18. Trọng âm khác: order – portrait – perform – puppet", "c": ["perform", "order", "portrait", "puppet"] },
+          { "h": "19. Trọng âm khác: recipe – unusual – mineral – character", "c": ["unusual", "recipe", "mineral", "character"] },
+          { "h": "20. Trọng âm khác: exhibition – maturity – community – responsible", "c": ["exhibition", "maturity", "community", "responsible"] }
+        ] },
+        { "ten": "Từ vựng, ngữ pháp, giao tiếp (câu 21–45, 75–82)", "cau": [
+          { "h": "21. Bella is getting fat, so she wants to lose ___.", "c": ["weight", "balance", "health", "interest"] },
+          { "h": "22. We'll sell postcards to ___ money for disabled children.", "c": ["raise", "make", "spend", "borrow"] },
+          { "h": "23. The local authorities should provide shelter and housing for ___ people.", "c": ["homeless", "wealthy", "rich", "old"] },
+          { "h": "24. People in my country often have three ___ a day – breakfast, lunch, and dinner.", "c": ["meals", "ingredients", "recipes", "dishes"] },
+          { "h": "25. You will learn how to balance yourself when ___ a horse.", "c": ["riding", "driving", "herding", "hunting"] },
+          { "h": "26. This university has wheelchairs and toilet facilities for ___ students.", "c": ["disabled", "healthy", "elderly", "young"] },
+          { "h": "27. The community job will ___ you with invaluable experience.", "c": ["provide", "make", "keep", "give"] },
+          { "h": "28. Visitors ___ old books for trees at Ho Chi Minh City Green Festival in June 2019.", "c": ["exchanged", "bought", "donated", "volunteered"] },
+          { "h": "29. When you grow your own fruits and vegetables, you get all the fun of ___.", "c": ["gardening", "building", "cooking", "relaxing"] },
+          { "h": "30. Shall we pick ___ litter around our school this Sunday?", "c": ["up", "with", "down", "in"] },
+          { "h": "31. Our parents will help us whenever we are ___ need.", "c": ["in", "up", "with", "down"] },
+          { "h": "32. He took up ___ because he had suitable skills and talent.", "c": ["drawing", "draw", "drew", "to draw"] },
+          { "h": "33. Trinh Cong Son was one of the most well-known ___ of Viet Nam in the 20th century.", "c": ["musicians", "musical", "musician", "music"] },
+          { "h": "34. She prefers watching Korean movies ___ listening to K-pop.", "c": ["to", "with", "of", "for"] },
+          { "h": "35. If our programme is good for others, ___ us?", "c": ["will you help", "you helped", "do you help", "are you helping"] },
+          { "h": "36. You look ___ an artist although you aren't one.", "c": ["like", "different", "different from", "from"] },
+          { "h": "37. My classmates enjoy ___ chess at break time so much.", "c": ["playing", "to playing", "to play", "play"] },
+          { "h": "38. The ___ she gave last night was exciting.", "c": ["performance", "performer", "performing", "performed"] },
+          { "h": "39. The ___ is ready to begin filming for her next project.", "c": ["actress", "artist", "musician", "composer"] },
+          { "h": "40. My feelings about this song are ___ what I have imagined before.", "c": ["quite different from", "different from quite", "quite from different", "different quite from"] },
+          { "h": "41. Water puppetry ___ in the 11th century in the villages of the Red River Delta.", "c": ["originated", "originates", "original", "origin"] },
+          { "h": "42. Alan: “___” – Huan: “Pho, bun cha, bun bo, banh mi, com tam, etc.”", "c": ["What Vietnamese food should I try?", "What's your favourite drink?", "How do you cook Vietnamese food?", "How much food do you like?"] },
+          { "h": "43. Jack: “Would you like some milk in your coffee?” – Peter: “___”", "c": ["Yes, please.", "That's a great idea.", "It's nice of you to say so.", "No, let's do it."] },
+          { "h": "44. John: “We picked up a lot of rubbish to help our community last summer.” – Laura: “___”", "c": ["Sounds like great work!", "I am not interested in it.", "Yes, I'd love to.", "Great idea."] },
+          { "h": "45. Minh: “Can I have some milk, please?” – Lan: “___”", "c": ["Yes, sure. Here you are.", "Do me a favour, please.", "Let's drink!", "That's a good idea."] },
+          { "h": "75. Start your day with ___ glass of water to keep your body hydrated.", "c": ["a", "an", "the", "no article"] },
+          { "h": "76. Eat a balanced diet with lots of ___ fruits and vegetables.", "c": ["fresh", "salty", "bitter", "sweet"] },
+          { "h": "77. Exercise regularly to keep your body ___ and strong.", "c": ["active", "activity", "acting", "act"] },
+          { "h": "78. ___ eating sugary snacks and drinks.", "c": ["Avoid", "Keep", "Have", "Take"] },
+          { "h": "79. Meet us at the park ___ 9 a.m. on Saturday.", "c": ["at", "on", "in", "by"] },
+          { "h": "80. Bring gloves and a bag for picking up ___.", "c": ["litter", "old clothes", "money", "books"] },
+          { "h": "81. Work together to make our community ___ and green.", "c": ["clean", "pollute", "polluted", "cleaning"] },
+          { "h": "82. After ___ clean-up, enjoy free snacks and drinks for the volunteers.", "c": ["the", "a", "an", "no article"] }
+        ] },
+        { "ten": "Bài đọc The Beatles (câu 46–51)", "doc": "In the 1960s, the Beatles were probably the most famous pop group in the whole world. Since then, there have been a great many groups that have achieved enormous fame, so it is difficult now to imagine how sensational the Beatles were at that time. They were four boys from the north of England and none of them had any training in music. They started by performing and recording songs by black Americans and they had some success with these songs. Then they started writing their own songs and that was when they became really popular. The Beatles changed pop music. They were the first pop group to achieve great success from songs they had written themselves. After that it became common for groups and singers to write their own songs. The Beatles did not have a long career. Their first hit record was in 1963 and they split up in 1970. They stopped doing live performances in 1966 because it had become too dangerous for them – their fans were so excited that they surrounded them and tried to take their clothes as souvenirs! However, today some of their songs remain as famous as they were when they first came out. Throughout the world, many people can sing part of a Beatles song if you ask them.", "cau": [
+          { "h": "46. What is the passage mainly about?", "c": ["the Beatles' fame and success", "many people's ability to sing a Beatles song", "why the Beatles split up after 7 years", "how the Beatles became more successful than other groups"] },
+          { "h": "47. The four boys of the Beatles ___.", "c": ["came from a town in the north of England", "came from the same family", "received good training in music", "were at the same age"] },
+          { "h": "48. Which is NOT true according to the passage?", "c": ["Their first hit record was in 1970.", "They stopped doing live performances because of their fans.", "They had a short career.", "Some of their songs are still popular now."] },
+          { "h": "49. The word “achieved” is CLOSEST in meaning to ___.", "c": ["gained", "supported", "lost", "destroyed"] },
+          { "h": "50. The word “success” is OPPOSITE in meaning to ___.", "c": ["failure", "achievement", "victory", "goal"] },
+          { "h": "51. Why did The Beatles stop their live performances?", "c": ["They were afraid of being hurt by fans.", "They had earned enough money.", "They did not want to work with each other.", "They spent more time writing their own songs."] }
+        ] },
+        { "ten": "Điền từ: Listening to music (câu 52–57)", "doc": "Listening to music brings (52) ___ benefits. Firstly, music improves our mood. Whether you are feeling tired, sad, or stressed, listening to your favourite songs can (53) ___ relaxed. What is more, music can help reduce stress and anxiety. People believe that relaxing melodies calm our minds and bodies. When you are under stress, listening to gentle music can bring you peace. Nowadays, many people prefer (54) ___ musical instruments as well. Instruments like the piano, guitar, violin, and drums (55) ___ people to be more creative. (56) ___, learning to play an instrument is a great way to connect with others who have the same interests. In conclusion, music can be both mentally and socially (57) ___.", "cau": [
+          { "h": "52. Chỗ trống (52)", "c": ["lots of", "a little", "any", "a few"] },
+          { "h": "53. Chỗ trống (53)", "c": ["make you feel", "you make feel", "you feel make", "make feel you"] },
+          { "h": "54. Chỗ trống (54)", "c": ["playing", "play", "played", "plays"] },
+          { "h": "55. Chỗ trống (55)", "c": ["allow", "let", "lets", "allows"] },
+          { "h": "56. Chỗ trống (56)", "c": ["Moreover", "However", "Therefore", "Although"] },
+          { "h": "57. Chỗ trống (57)", "c": ["beneficial", "benefit", "harm", "harmful"] }
+        ] },
+        { "ten": "Biển báo, sắp xếp câu (câu 58–74)", "ghi": "Bỏ câu 64, 67 vì đề cương chỉ có hình biển báo.", "cau": [
+          { "h": "58. Notice: “No outside food or drinks allowed in this café.” What does it say?", "c": ["You can only buy food and drinks here.", "You must leave your food outside.", "You can bring your own food here.", "The café doesn't sell food."] },
+          { "h": "59. Notice: “Vegetarian options available.”", "c": ["You can find food for vegetarians here.", "Only vegetarians can eat here.", "This place sells only vegetables.", "Meat dishes are not available."] },
+          { "h": "60. Notice: “Smoking is not allowed inside this building.”", "c": ["Smoking is banned inside.", "You can smoke in this building.", "Smoking is allowed everywhere.", "Smoking is allowed in the toilet."] },
+          { "h": "61. Notice: “Please wash your hands before entering.”", "c": ["You must clean your hands before going in.", "You can enter without washing your hands.", "Hand soap is not provided here.", "You can choose to wash your hands."] },
+          { "h": "62. Notice: “Volunteers needed for park clean-up this Saturday at 9 AM.”", "c": ["People are needed to help clean the park.", "You have to pay to join the clean-up.", "The park is open to visitors on Saturday.", "You cannot volunteer this weekend."] },
+          { "h": "63. Sign: “Guitar lessons every Saturday – Beginners welcome!”", "c": ["Beginners can learn to play the guitar here.", "Only experienced players can join.", "You must bring your two guitars.", "Lessons are not available on Saturdays."] },
+          { "h": "65. Sign: “Water bottles only – No sugary drinks in the gym.”", "c": ["Sugary drinks are not allowed in the gym.", "You cannot bring water to the gym.", "Sugary drinks are sold in the gym.", "You must drink only sugary drinks here."] },
+          { "h": "66. Notice: “Music club meeting moved to Tuesday at 4 PM.”", "c": ["The music club will meet on Tuesday instead of the usual day.", "The music club will not meet this week.", "The meeting will happen earlier than usual.", "The music club never meets on Tuesdays."] },
+          { "h": "68. Notice: “Library book donation: Give your old books to help others read!”", "c": ["You can donate your books to help others.", "You must pay to donate books.", "The library is giving away books for free.", "Only new books can be donated."] },
+          { "h": "69. “Our school started a Healthy Living Week on Monday…” Sắp xếp: a. On Monday, a doctor visited… b. On Wednesday, we talked about sleep… c. On Tuesday, we joined an outdoor exercise class…", "c": ["a – c – b", "b – c – a", "a – b – c", "c – a – b"] },
+          { "h": "70. Câu kết hợp lí nhất cho đoạn Healthy Living Week:", "c": ["At the end of the week, we promised to take better care of our health.", "We found the week boring because it was all about rules.", "On Thursday, we decided to skip the activities.", "The event wasn't helpful for any of the students."] },
+          { "h": "71. “We went to a small café yesterday… things didn't go as planned.” Sắp xếp: a. The café had run out of hot chocolate. b. When we got there, the café was full. c. After waiting 20 minutes, we found a place to sit.", "c": ["b – c – a", "a – b – c", "c – a – b", "a – c – b"] },
+          { "h": "72. Câu kết hợp lí nhất cho đoạn ở quán café:", "c": ["In the end, we ordered some juice and enjoyed talking together.", "We left the restaurant without ordering anything.", "We went there by bus.", "We asked the waiter to bring more hot chocolate."] },
+          { "h": "73. “The school music club performed at the town square…” Sắp xếp: a. Many people came to watch. b. The students sang and played instruments. c. At the end, everyone clapped.", "c": ["a – b – c", "b – a – c", "c – a – b", "a – c – b"] },
+          { "h": "74. Câu kết hợp lí nhất cho đoạn câu lạc bộ âm nhạc:", "c": ["It was a wonderful event that brought the community together.", "The students didn't enjoy the performance.", "The event was moved indoors because of bad weather.", "The music club promised never to perform outside again."] }
+        ] },
+        { "ten": "Điền câu vào đoạn văn (câu 83–90)", "doc": "Everyone has hobbies that they enjoy doing in their free time. (83) ___. Some people like reading books, while others enjoy playing sports. Hobbies help people relax and take a break from their busy schedules.\nFor some, collecting items is a relaxing hobby. People collect things like (84) ___.\nMany people also enjoy outdoor activities like hiking, biking, or swimming. (85) ___. It's a great way to get exercise and enjoy the beauty of nature.\nIf you enjoy creating things, you might like hobbies like drawing, knitting, or building models. These hobbies can (86) ___.\n\nEating breakfast is an important way to start your day. (87) ___. Many people enjoy having a warm breakfast like porridge or toast with fruit. It gives them energy for school or work.\nAt lunchtime, you should try to eat something balanced. A good lunch might include chicken, rice, or a vegetable salad. Eating a healthy lunch (88) ___.\nIn the evening, dinner is the last meal of the day. Dinner should be light and healthy. It's important to eat something that's not too heavy, like soup or a small portion of pasta. This (89) ___. (90) ___. Eating regularly is important for staying healthy, so don't skip any meals!", "cau": [
+          { "h": "83. Chỗ trống (83)", "c": ["Some people play board games with their friends or family", "help you become more creative", "stamps, coins, or even toys from their childhood", "Outdoor hobbies help you enjoy the fresh air and stay fit"] },
+          { "h": "84. Chỗ trống (84)", "c": ["stamps, coins, or even toys from their childhood", "help you become more creative", "Some people play board games with their friends or family", "Outdoor hobbies help you enjoy the fresh air and stay fit"] },
+          { "h": "85. Chỗ trống (85)", "c": ["Outdoor hobbies help you enjoy the fresh air and stay fit", "help you become more creative", "stamps, coins, or even toys from their childhood", "Some people play board games with their friends or family"] },
+          { "h": "86. Chỗ trống (86)", "c": ["help you become more creative", "stamps, coins, or even toys from their childhood", "Some people play board games with their friends or family", "Outdoor hobbies help you enjoy the fresh air and stay fit"] },
+          { "h": "87. Chỗ trống (87)", "c": ["Breakfast gives you energy for the day", "helps you avoid feeling too full before bed", "helps you stay focused and feel good in the afternoon", "A healthy diet helps you stay active and feel good"] },
+          { "h": "88. Chỗ trống (88)", "c": ["helps you stay focused and feel good in the afternoon", "helps you avoid feeling too full before bed", "Breakfast gives you energy for the day", "A healthy diet helps you stay active and feel good"] },
+          { "h": "89. Chỗ trống (89)", "c": ["helps you avoid feeling too full before bed", "Breakfast gives you energy for the day", "helps you stay focused and feel good in the afternoon", "A healthy diet helps you stay active and feel good"] },
+          { "h": "90. Chỗ trống (90)", "c": ["A healthy diet helps you stay active and feel good", "helps you avoid feeling too full before bed", "Breakfast gives you energy for the day", "helps you stay focused and feel good in the afternoon"] }
+        ] },
+        { "ten": "Viết câu (câu 91–100)", "cau": [
+          { "loai": "viet", "h": "91. He / spend / whole day / complete / this / work of art / last week.", "mau": "He spent the whole day completing this work of art last week." },
+          { "loai": "viet", "h": "92. Nick / think / pop concerts / very exciting.", "mau": "Nick thinks (that) pop concerts are very exciting." },
+          { "loai": "viet", "h": "93. How many / bottle / mineral water / your students / prepare / the trip / last week?", "mau": "How many bottles of mineral water did your students prepare for the trip last week?" },
+          { "loai": "viet", "h": "94. They / volunteer / teach / English / our town / last year.", "mau": "They volunteered to teach English in our town last year." },
+          { "loai": "viet", "h": "95. There / some / empty room / left / nursing home.", "mau": "There are some empty rooms left in the nursing home." },
+          { "loai": "viet", "h": "96. Viết lại với COST: What is the price of a kilo of this pork?", "mau": "How much does a kilo of this pork cost?" },
+          { "loai": "viet", "h": "97. Viết lại với INTERESTED: They fancy drinking tea after meals.", "mau": "They are interested in drinking tea after meals." },
+          { "loai": "viet", "h": "98. Viết lại với SHOULD: It's not a good idea for children to stay up too late to listen to music.", "mau": "Children shouldn't stay up too late to listen to music." },
+          { "loai": "viet", "h": "99. Viết lại với FROM: The hotels in London weren't similar to the hotels in Paris.", "mau": "The hotels in London were different from the hotels in Paris." },
+          { "loai": "viet", "h": "100. Viết lại với IF: Eat less fast food, or you will gain a lot of weight.", "mau": "If you don't eat less fast food, you will gain a lot of weight." }
+        ] }
+      ]
+    },
+    "cn": {
+      "ten": "Công nghệ 7",
+      "phan": [
+        { "ten": "Câu gợi ý trong đề cương", "giu": true, "cau": [
+          { "h": "Câu 1 (đề cương). Người bảo tồn giống cây trồng hiện có, nghiên cứu và chọn tạo giống cây trồng mới thuộc ngành nghề nào?", "c": ["Kĩ sư chọn giống cây trồng.", "Kĩ sư bảo vệ thực vật.", "Kĩ sư chăn nuôi.", "Kĩ sư lâm nghiệp."] },
+          { "h": "Câu 2 (đề cương). Ở miền Bắc, vụ Đông Xuân thường kéo dài trong khoảng", "c": ["Từ tháng 11 đến tháng 4 năm sau.", "Từ tháng 4 đến tháng 7.", "Từ tháng 7 đến tháng 11.", "Từ tháng 1 đến tháng 5."] },
+          { "h": "Câu 3 (đề cương). Trước khi bón thúc, cần làm gì để cây hấp thụ dinh dưỡng tốt nhất, tránh tổn thất phân bón?", "c": ["Làm sạch cỏ dại xung quanh gốc cây.", "Phun thuốc hóa học nồng độ cao quanh gốc.", "Tưới ngập nước toàn bộ mặt luống.", "Cắt tỉa toàn bộ lá già và cành bánh tẻ."] },
+          { "h": "Câu 4 (đề cương). Yêu cầu nào KHÔNG đúng khi thu hoạch sản phẩm trồng trọt?", "c": ["Đợi tất cả các phần của cây khô dại hoàn toàn mới thu hoạch.", "Thu hoạch đúng lúc, nhanh chóng và gọn gàng.", "Dùng phương pháp, dụng cụ phù hợp với từng loại nông sản.", "Đảm bảo tổn thất nhỏ nhất, chất lượng tốt nhất."] },
+          { "h": "Câu 5 (đề cương). Với sản phẩm lấy củ như khoai tây, khoai lang, củ cải, phương pháp thu hoạch phổ biến là", "c": ["Đào hoặc nhổ.", "Hái.", "Cắt.", "Đập."] }
+        ] },
+        { "ten": "Trồng trọt (bài 1–6)", "cau": [
+          { "h": "Vai trò của trồng trọt:", "c": ["Cung cấp lương thực, thực phẩm, nguyên liệu cho chế biến, thức ăn chăn nuôi và hàng xuất khẩu", "Chỉ cung cấp gỗ", "Chỉ làm cảnh", "Chỉ cung cấp thịt, trứng"] },
+          { "h": "Nhóm nào gồm toàn cây lương thực?", "c": ["Lúa, ngô, khoai, sắn", "Chè, cà phê, cao su", "Cam, bưởi, xoài", "Hoa hồng, hoa cúc"] },
+          { "h": "Nhóm nào gồm toàn cây công nghiệp?", "c": ["Chè, cà phê, cao su", "Lúa, ngô", "Rau cải, su hào", "Cam, quýt"] },
+          { "h": "Các phương thức trồng trọt phổ biến ở nước ta:", "c": ["Trồng ngoài tự nhiên, trồng trong nhà có mái che, kết hợp cả hai", "Chỉ trồng trong nhà kính", "Chỉ trồng trên núi", "Chỉ trồng dưới nước"] },
+          { "h": "Trồng cây trong dung dịch dinh dưỡng, không dùng đất gọi là:", "c": ["Thuỷ canh", "Làm đất", "Bón lót", "Luân canh"] },
+          { "h": "Các công việc làm đất trồng cây gồm:", "c": ["Cày đất, bừa và đập đất, lên luống", "Hái, cắt, đào", "Bón thúc, tỉa cành", "Phun thuốc trừ sâu"] },
+          { "h": "Mục đích của làm đất:", "c": ["Làm đất tơi xốp, thoáng khí, diệt cỏ dại và mầm sâu bệnh", "Làm đất cứng lại", "Giữ cỏ dại cho cây", "Làm đất khô nứt"] },
+          { "h": "Bón lót là bón phân vào thời điểm nào?", "c": ["Trước khi gieo trồng", "Khi cây ra hoa", "Sau khi thu hoạch", "Khi cây sắp chết"] },
+          { "h": "Bón thúc là bón phân:", "c": ["Trong thời gian cây sinh trưởng, phát triển", "Trước khi làm đất", "Sau khi thu hoạch", "Chỉ khi gieo hạt"] },
+          { "h": "Công việc chăm sóc cây trồng gồm:", "c": ["Tỉa, dặm cây; làm cỏ, vun xới; tưới, tiêu nước; bón thúc", "Cày, bừa, lên luống", "Đào, nhổ, hái", "Phơi, sấy, đóng gói"] },
+          { "h": "Gieo trồng cần bảo đảm:", "c": ["Đúng thời vụ, đúng mật độ và khoảng cách", "Càng dày càng tốt", "Gieo vào bất kì lúc nào", "Không cần khoảng cách"] },
+          { "h": "Nguyên tắc phòng trừ sâu, bệnh hại cây trồng:", "c": ["Phòng là chính; trừ sớm, kịp thời, nhanh chóng, triệt để; dùng tổng hợp các biện pháp", "Chỉ phun thuốc hoá học khi cây chết", "Để sâu bệnh tự hết", "Chỉ dùng một biện pháp duy nhất"] },
+          { "h": "Dùng thiên địch (ong mắt đỏ, bọ rùa…) và chế phẩm sinh học để diệt sâu là biện pháp:", "c": ["Sinh học", "Hoá học", "Thủ công", "Canh tác"] },
+          { "h": "Bắt sâu bằng tay, ngắt bỏ lá bệnh, dùng bẫy đèn là biện pháp:", "c": ["Thủ công (cơ giới)", "Sinh học", "Hoá học", "Kiểm dịch"] },
+          { "h": "Vệ sinh đồng ruộng, luân canh, dùng giống chống chịu sâu bệnh là biện pháp:", "c": ["Canh tác", "Hoá học", "Sinh học", "Thủ công"] },
+          { "h": "Vì sao nên hạn chế biện pháp hoá học?", "c": ["Gây ô nhiễm môi trường, hại sức khoẻ con người, giết cả sinh vật có ích", "Vì thuốc hoá học quá rẻ", "Vì thuốc hoá học không diệt được sâu", "Vì cây không cần chăm sóc"] },
+          { "h": "Quả cam, bưởi thường được thu hoạch bằng phương pháp:", "c": ["Hái", "Đào", "Nhổ", "Đập"] },
+          { "h": "Khi giâm cành, nên chọn cành:", "c": ["Bánh tẻ (không quá non, không quá già), khoẻ, không sâu bệnh", "Non nhất", "Già nhất, đã khô", "Đang bị sâu"] },
+          { "h": "Trước khi cắm cành giâm, có thể nhúng gốc cành vào:", "c": ["Thuốc kích thích ra rễ", "Thuốc trừ sâu", "Nước muối", "Dầu ăn"] },
+          { "h": "Rau an toàn là rau:", "c": ["Không chứa dư lượng thuốc bảo vệ thực vật, kim loại nặng, vi sinh vật gây hại vượt mức cho phép", "Có màu xanh đậm nhất", "Được tưới nhiều phân tươi", "Phun nhiều thuốc kích thích"] }
+        ] },
+        { "ten": "Tự luận", "cau": [
+          { "loai": "viet", "h": "Tự luận câu 1: Trình bày nguyên tắc chung và các biện pháp phòng trừ sâu, bệnh hại cây trồng. Vì sao nông nghiệp hiện đại khuyến khích biện pháp sinh học, hạn chế biện pháp hoá học?", "mau": "Nguyên tắc: phòng là chính; trừ sớm, trừ kịp thời, nhanh chóng, triệt để; sử dụng tổng hợp các biện pháp.\nBiện pháp: canh tác (vệ sinh đồng ruộng, làm đất, luân canh, giống kháng bệnh); thủ công (bắt sâu, ngắt lá bệnh, bẫy); sinh học (thiên địch, chế phẩm sinh học); hoá học (thuốc, chỉ dùng khi cần, đúng thuốc, đúng liều, đúng lúc, đúng cách).\nVì sao: biện pháp sinh học an toàn cho người, không ô nhiễm môi trường, không hại sinh vật có ích, nông sản sạch; thuốc hoá học để lại dư lượng, gây ô nhiễm, sâu bệnh quen thuốc." },
+          { "loai": "viet", "h": "Tự luận câu 2: Thùng xốp rau cải mầm của An mọc quá dày, cây nhỏ yếu vọt dài; sau mưa đất đọng nước, lá vàng. Đề xuất kĩ thuật xử lí, chăm sóc ngay.", "mau": "Tỉa bớt cây: nhổ cây yếu, cây mọc chen để cây còn lại đủ khoảng cách, đủ ánh sáng.\nThoát nước: đục thêm lỗ ở đáy thùng, nghiêng thùng cho nước chảy hết; xới nhẹ đất cho thoáng; tạm ngừng tưới đến khi đất se lại.\nChe mưa khi trời mưa lớn, đặt thùng nơi đủ nắng.\nKhi cây hồi lại có thể bón thúc ít phân hữu cơ hoai mục; ngắt bỏ lá vàng." }
+        ] }
+      ]
+    },
+    "gdcd": {
+      "ten": "GDCD 7",
+      "phan": [
+        { "ten": "Đề minh hoạ: trắc nghiệm (câu 1–32)", "giu": true, "cau": [
+          { "h": "Câu 1. Hà hứa nộp áp phích thứ sáu. Thứ tư Hà bị ốm; còn làm được phần chữ, bạn có thể giúp hình nếu nhóm thống nhất. Kế hoạch nào có trách nhiệm nhất?", "c": ["Báo sớm khả năng thực tế, đề nghị phân lại phần hình và thống nhất người làm, hạn giao.", "Giữ lời báo sẽ tự làm toàn bộ, bí mật nhờ bạn rồi nhận hết công để nhóm yên tâm.", "Tự đổi hạn sang tuần sau vì hoàn cảnh bất ngờ đủ để thay mọi thỏa thuận.", "Chỉ báo bị ốm vào thứ sáu để nhóm không phải thay kế hoạch khi còn hy vọng."] },
+          { "h": "Câu 2. Em giải nghĩa lời dân ca nhưng có từ chưa hiểu. Bạn muốn đoán cho đủ phụ đề. Em nên làm gì?", "c": ["Hỏi người am hiểu, kiểm tra cách hiểu rồi hoàn thiện phụ đề.", "Giữ phần đoán, ghi chung là “tư liệu gốc” để tăng tin cậy.", "Chọn nghĩa nghe hay nhất để người xem dễ tiếp nhận.", "Bỏ toàn bộ lời gốc, tự viết lời mới rồi vẫn gọi là bản gốc."] },
+          { "h": "Câu 3. Ví dụ nào trực tiếp thể hiện di sản văn hoá phi vật thể?", "c": ["Nghệ thuật hát dân ca được cộng đồng truyền dạy.", "Công trình kiến trúc cổ đã được gìn giữ.", "Chiếc bình gốm cổ có giá trị khảo cổ được trưng bày.", "Tấm bia đá cổ có giá trị lịch sử."] },
+          { "h": "Câu 4. Vì sao “thu hút nhiều khách” chưa đủ để kết luận phát huy di sản tốt?", "c": ["Còn phải xét việc giữ giá trị, bảo vệ di sản và tôn trọng cộng đồng.", "Có nhiều khách thì mọi thông tin họ chia sẻ đều đáng tin.", "Có khách đông thì lợi ích quảng bá luôn bù được phần di sản bị hỏng.", "Muốn giữ giá trị nên phải ngừng mọi hoạt động giới thiệu cho khách."] },
+          { "h": "Câu 5. Em hứa trả sách chiều mai nhưng biết mình chưa đọc xong. Em nên làm gì?", "c": ["Hỏi bạn có đồng ý gia hạn không; nếu không, trả đúng hẹn rồi mượn lại khi phù hợp.", "Chờ bạn đòi mới giải thích để tránh làm phiền khi bạn chưa cần.", "Giữ thêm một ngày, nhắn rằng sách vẫn an toàn nên bạn không cần lo.", "Trả sách khác thay thế mà không hỏi vì giá tiền tương đương."] },
+          { "h": "Câu 6. Vì sao làm mới cách giới thiệu không nhất thiết làm mất giá trị di sản?", "c": ["Có thể đổi hình thức truyền đạt mà vẫn giữ nội dung xác thực, giá trị cốt lõi.", "Cần giữ giá trị nên hình thức trình bày nào mới cũng phải tránh.", "Đã đổi hình thức thì có thể đổi mọi nội dung cho hợp thị hiếu.", "Giới thiệu hấp dẫn thì không cần phân biệt phần gốc với phần sáng tạo thêm."] },
+          { "h": "Câu 7. Hành vi nào thể hiện thất tín?", "c": ["Nhiều lần nhận việc rồi tự bỏ mà không trao đổi với người liên quan.", "Thực hiện đúng phần việc dù không có người giám sát.", "Cân nhắc thời gian trước khi đồng ý nhận thêm nhiệm vụ.", "Từ chối lời hứa bao che việc sai và nói rõ lí do."] },
+          { "h": "Câu 8. Em mượn đồ của bạn, hứa chỉ mình sử dụng. Một bạn khác xin mượn lại. Em nên làm gì?", "c": ["Hỏi chủ đồ trước; chưa được đồng ý thì không chuyển cho người khác.", "Cho mượn trong thời gian ngắn rồi trả lại trước khi chủ đồ biết.", "Cho mượn nếu bạn ấy hứa giữ cẩn thận hơn mình.", "Nhờ bạn khác đứng ra cho mượn để mình không trực tiếp phá lời hứa."] },
+          { "h": "Câu 9. Vì sao từ chối một việc vượt khả năng có thể thể hiện trách nhiệm với chữ tín?", "c": ["Giúp tránh cam kết thiếu cơ sở và cho người khác chủ động sắp xếp.", "Từ chối càng nhiều thì người khác càng tin mình hơn.", "Chỉ cần không hứa thì không phải chịu trách nhiệm về bất cứ việc gì.", "Đã nhận ra khó khăn thì có thể bỏ luôn việc đã nhận mà không cần báo."] },
+          { "h": "Câu 10. Nam nhiều lần lỡ hẹn, nay muốn được giao việc lại. Kế hoạch nào giúp xây dựng lại lòng tin có căn cứ?", "c": ["Nhận nhiệm vụ vừa sức, chia mốc kiểm tra và thực hiện đúng những mốc đã thống nhất.", "Đề nghị nhóm bỏ mọi kiểm tra vì đã tha thứ thì phải tin ngay.", "Nhờ bạn báo thay đã hoàn thành để nhóm tạm tin rồi tranh thủ làm sau.", "Nhận việc lớn hơn để lời hứa thể hiện quyết tâm hơn những lần trước."] },
+          { "h": "Câu 11. Em nhận mang vật liệu cho nhóm, sáng nay phát hiện thiếu một phần và còn thời gian mua bổ sung. Em nên làm gì?", "c": ["Báo đúng phần thiếu, bổ sung kịp thời và xác nhận lại với nhóm.", "Đổi sang vật liệu khác mà không hỏi dù yêu cầu có thể không đáp ứng.", "Chờ buổi làm bắt đầu, nhờ cả nhóm tính cách giải quyết.", "Báo đã đủ, bổ sung sau để nhóm không mất lòng tin."] },
+          { "h": "Câu 12. Một trò chơi truyền thống dùng dụng cụ nhọn. Trường muốn cho học sinh trải nghiệm mà giữ nét riêng. Phương án nào phù hợp nhất?", "c": ["Hỏi người am hiểu, giữ luật cốt lõi, thay dụng cụ an toàn và thử dưới hướng dẫn.", "Chỉ cho bạn nhanh nhẹn dùng dụng cụ nhọn vì như vậy sẽ không có tai nạn.", "Giữ mọi dụng cụ, chỉ nhắc học sinh cẩn thận để bảo đảm tính nguyên gốc.", "Đổi toàn bộ luật, dùng dụng cụ an toàn rồi giới thiệu là nguyên bản."] },
+          { "h": "Câu 13. Vì sao bảo tồn di sản cần lắng nghe người đang gìn giữ, thực hành di sản?", "c": ["Họ có hiểu biết, kinh nghiệm và gắn bó cần được xem xét trong cách bảo tồn.", "Họ am hiểu nên học sinh không còn trách nhiệm tìm hiểu, tham gia.", "Họ gắn bó nên mọi thông tin họ kể đều không cần đối chiếu.", "Họ thực hành di sản nên ý kiến người khác đều không có giá trị."] },
+          { "h": "Câu 14. Bạn rủ em nhận thêm việc vào giờ em đã hẹn họp nhóm. Em nên nói gì?", "c": ["“Giờ đó mình đã có cam kết; mình có thể giúp vào khung giờ khác nếu phù hợp.”", "“Cứ ghi tên mình, nếu thiếu thời gian mình sẽ nhờ người khác tự xử lí.”", "“Mình nhận nhé”, rồi nhờ nhóm chờ đến khi xong việc mới.", "“Mình sẽ đến cả hai nơi đúng giờ”, dù biết không thể kịp."] },
+          { "h": "Câu 15. Vì sao giữ chữ tín giúp việc hợp tác thuận lợi?", "c": ["Mọi người có cơ sở tin cậy để phối hợp và sắp xếp công việc.", "Người có chữ tín không cần thông tin cụ thể về việc được giao.", "Đã tin nhau thì không cần kiểm tra tiến độ dù nhiệm vụ phức tạp.", "Được tin cậy thì có thể tự đổi cam kết vì người khác sẽ hiểu."] },
+          { "h": "Câu 16. Đối tượng nào thuộc di sản văn hoá vật thể?", "c": ["Một ngôi đình cổ có giá trị lịch sử, kiến trúc.", "Nghi thức lễ hội được cộng đồng gìn giữ.", "Lời kể dân gian được lưu truyền qua các thế hệ.", "Kĩ thuật trình diễn làn điệu dân ca được trao truyền."] },
+          { "h": "Câu 17. Trong bảo tàng, em thấy hiện vật có vết nứt nhưng chưa rõ nguyên nhân. Em nên làm gì?", "c": ["Báo nhân viên phụ trách, không tự chạm hay sửa hiện vật.", "Chụp gần rồi kết luận người đi trước làm vỡ để nhân viên kiểm tra họ.", "Nhấc hiện vật lên xem mặt dưới để báo thông tin đầy đủ.", "Dùng keo mang theo dán lại để tránh vết nứt lan rộng."] },
+          { "h": "Câu 18. Hai tờ giới thiệu ghi khác nhau về năm xây ngôi đình. Nhóm em nên làm gì?", "c": ["Đối chiếu nguồn đáng tin và hỏi người phụ trách trước khi khẳng định.", "Lấy năm xuất hiện nhiều trên mạng dù chưa biết nguồn.", "Chọn năm xa hơn để thể hiện di tích có lịch sử lâu đời.", "Chọn cả hai, ghép thành một mốc mới để ai cũng hài lòng."] },
+          { "h": "Câu 19. Vì sao học sinh học dân ca cũng góp phần bảo tồn di sản?", "c": ["Giúp giá trị được hiểu, thực hành và tiếp nối qua thế hệ.", "Giúp giữ bản sắc, nên phải coi âm nhạc nơi khác kém giá trị.", "Giúp trình diễn, nên chỉ cần học động tác mà không cần hiểu nội dung.", "Giúp tiếp nối, nên mọi lời hát tự sửa đều được xem là lời gốc."] },
+          { "h": "Câu 20. Nhóm muốn quay buổi tập dân ca của nghệ nhân để học. Em nên đề nghị gì?", "c": ["Hỏi ý kiến, thống nhất phạm vi ghi hình và cách dùng trước khi quay.", "Quay kín rồi chỉ xin phép khi video được nhiều người xem.", "Hỏi người trong nhóm, xem sự đồng ý của nhóm thay cho nghệ nhân.", "Ghi hình được phép, tự đăng mọi nội dung dù đã hẹn chỉ dùng nội bộ."] },
+          { "h": "Câu 21. Nhóm hứa giao bộ sách đủ số, đúng loại vào chủ nhật. Thứ sáu phát hiện có sách sai loại. Phương án nào bảo đảm chữ tín tốt nhất?", "c": ["Kiểm lại, báo bên nhận và thống nhất đổi sách đúng loại hoặc điều chỉnh rõ phần giao.", "Giao đủ số nhưng giấu sách sai loại vì số lượng là phần dễ kiểm tra nhất.", "Giao thiếu, ghi đủ vào biên bản và hứa âm thầm bổ sung sau.", "Mua loại khác cùng giá, coi như tương đương mà không cần trao đổi."] },
+          { "h": "Câu 22. Biểu hiện nào trực tiếp thể hiện giữ chữ tín?", "c": ["Hoàn thành phần việc đúng nội dung và thời hạn đã thống nhất.", "Thông báo đã hoàn thành, sau đó tranh thủ làm cho đúng lời báo.", "Nộp đúng hạn, ghi thêm phần việc chưa làm để báo cáo đầy đủ.", "Nhận việc nhanh, chờ người khác nhắc mới xem có làm được không."] },
+          { "h": "Câu 23. Vì sao báo “đã làm xong” khi thực tế chưa xong làm giảm lòng tin dù sau đó hoàn thành?", "c": ["Người khác đã phải sắp xếp dựa trên một thông tin không đúng.", "Chỉ vì chưa chọn đúng thời điểm để thông báo có lợi cho mình.", "Chỉ vì kết quả cuối cùng không còn giá trị sử dụng.", "Vì muốn giữ chữ tín thì không được thông báo tiến độ khi chưa hoàn thành."] },
+          { "h": "Câu 24. Nội dung nào nêu đúng đặc điểm của di sản văn hoá?", "c": ["Sản phẩm vật chất, tinh thần có giá trị lịch sử, văn hoá, khoa học được trao truyền.", "Chỉ công trình còn nguyên hình dáng, không gồm giá trị tinh thần được lưu truyền.", "Mọi vật cũ được giữ lâu, dù không có giá trị lịch sử, văn hoá, khoa học.", "Mọi sản phẩm được nhiều người mua, dù vừa xuất hiện theo trào lưu."] },
+          { "h": "Câu 25. Hành vi nào góp phần bảo tồn di sản văn hoá?", "c": ["Ghi lại lời hướng dẫn được phép và kiểm tra thông tin trước khi giới thiệu.", "Ghi lại lời hướng dẫn, thêm nguồn gốc tự nghĩ cho câu chuyện sinh động.", "Giữ hiện vật sạch bằng cách tự dùng chất tẩy khi chưa được hướng dẫn.", "Giới thiệu nét đẹp bằng cách tháo vật trưng bày cho khách xem gần."] },
+          { "h": "Câu 26. Nhận định nào đúng về người giữ chữ tín?", "c": ["Lời nói gắn với việc làm, có trách nhiệm với điều đã cam kết.", "Làm việc có người biết, còn cam kết riêng thì không cần thực hiện.", "Có nhiều lời hứa, nên không cần xét kết quả thực hiện.", "Được khen nhiều, nên các lần không làm đúng đều có thể bỏ qua."] },
+          { "h": "Câu 27. Video giới thiệu lễ hội dùng nhạc gốc nhưng gán sai tên nghi thức và quay nơi đã được nhắc không quay. Nhiều người khen hình đẹp. Đánh giá nào đầy đủ?", "c": ["Có phần giới thiệu giá trị, nhưng cần sửa thông tin và tôn trọng giới hạn quay.", "Nhiều lời khen đủ chứng minh mục đích bảo tồn đã đạt.", "Sửa tên nghi thức là đủ, vì cảnh quay đẹp có thể giữ dù trái hướng dẫn.", "Có nhạc gốc, nên tên nghi thức chưa đúng không ảnh hưởng giá trị giới thiệu."] },
+          { "h": "Câu 28. Bạn đã hứa giấu việc quay cóp rồi từ chối bao che. Cách giải thích nào đúng?", "c": ["Không nên thực hiện lời hứa sai trái; cần nói rõ và ứng xử trung thực.", "Đã từ chối thì không cần quan tâm cách giải quyết hậu quả.", "Giữ lời hứa luôn quan trọng hơn việc đúng sai của nội dung.", "Chỉ cần hứa lại điều khác là lời hứa cũ tự trở nên phù hợp."] },
+          { "h": "Câu 29. Bạn muốn khắc tên lên tường di tích để lưu kỉ niệm. Em nên làm gì?", "c": ["Nhắc bạn không khắc, đề nghị chụp ảnh ở nơi được phép.", "Đề nghị khắc nhỏ ở chỗ khuất để không ảnh hưởng cảnh quan.", "Khắc ngày tham quan thay tên vì đó là thông tin có ý nghĩa.", "Chụp ảnh trước, để bạn khắc sau khi đoàn đã đi qua."] },
+          { "h": "Câu 30. Nhóm có hai tuần làm video nghề gốm. Chỉ được đến xưởng chủ nhật, không dùng máy; thợ có thể hướng dẫn. Kế hoạch nào vừa có trải nghiệm vừa giới thiệu đúng?", "c": ["Phỏng vấn, thử nặn tay có hướng dẫn và nhờ kiểm tra lời giới thiệu trước khi đăng.", "Nhờ thợ quay và làm hết, nhóm chỉ ghi tên để bảo đảm chất lượng.", "Tự chạy máy để có cảnh thực hành, nhờ thợ sửa lời giới thiệu sau.", "Phỏng vấn đúng lịch, lấy cảnh mạng và nói nhóm đã tự làm toàn bộ sản phẩm."] },
+          { "h": "Câu 31. Phần việc em nhận có lỗi nên nhóm chưa dùng được. Hạn nộp còn hai ngày. Em nên làm gì?", "c": ["Báo lỗi, xin góp ý phần chưa rõ và chủ động sửa theo thời hạn thống nhất.", "Nộp nguyên bản đúng hạn, để nhóm tự sửa vì mình đã giao sản phẩm.", "Nhận đã hiểu mọi góp ý, nhờ bạn làm lại rồi báo là mình tự sửa.", "Giấu lỗi, chỉ sửa nếu nhóm phát hiện để tránh ảnh hưởng uy tín."] },
+          { "h": "Câu 32. Giữ chữ tín được hiểu là gì?", "c": ["Coi trọng lòng tin, thực hiện lời hứa và trách nhiệm đã nhận.", "Được nhiều người biết đến, dù lời nói chưa thống nhất việc làm.", "Hứa điều người khác mong muốn để tạo thiện cảm ngay lúc đó.", "Giữ kín mọi việc cho bạn, kể cả việc sai gây hại người khác."] }
+        ] },
+        { "ten": "Đề minh hoạ: đúng – sai (câu 33–34)", "giu": true, "cau": [
+          { "h": "Câu 33. Phúc hứa giao bản trình chiếu tối thứ sáu. Thứ tư máy hỏng; Phúc còn phần chữ đã lưu, có thể mượn máy thứ năm. Phúc định báo ngay, nhờ bạn hỗ trợ phần hình. Một bạn khuyên cứ báo đã xong rồi làm tiếp.\nĐúng hay sai: Giữ chữ tín không chỉ là có sản phẩm cuối cùng mà còn cần thông tin trung thực về việc thực hiện.", "c": ["Đúng", "Sai"] },
+          { "h": "Câu 33. Phúc hứa giao bản trình chiếu tối thứ sáu. Thứ tư máy hỏng; Phúc còn phần chữ đã lưu, có thể mượn máy thứ năm. Phúc định báo ngay, nhờ bạn hỗ trợ phần hình. Một bạn khuyên cứ báo đã xong rồi làm tiếp.\nĐúng hay sai: Phúc nên báo máy hỏng, nêu phần đã có và thống nhất cách hỗ trợ, thời hạn với nhóm.", "c": ["Đúng", "Sai"] },
+          { "h": "Câu 33. Phúc hứa giao bản trình chiếu tối thứ sáu. Thứ tư máy hỏng; Phúc còn phần chữ đã lưu, có thể mượn máy thứ năm. Phúc định báo ngay, nhờ bạn hỗ trợ phần hình. Một bạn khuyên cứ báo đã xong rồi làm tiếp.\nĐúng hay sai: Phúc có thể báo đã xong khi chưa xong, miễn cuối cùng kịp giao vào tối thứ sáu.", "c": ["Sai", "Đúng"] },
+          { "h": "Câu 33. Phúc hứa giao bản trình chiếu tối thứ sáu. Thứ tư máy hỏng; Phúc còn phần chữ đã lưu, có thể mượn máy thứ năm. Phúc định báo ngay, nhờ bạn hỗ trợ phần hình. Một bạn khuyên cứ báo đã xong rồi làm tiếp.\nĐúng hay sai: Nhóm chỉ cần nhận sản phẩm trước sáng thứ bảy là đủ kết luận mọi cam kết đã được thực hiện đầy đủ.", "c": ["Sai", "Đúng"] },
+          { "h": "Câu 34. Nhóm làm video làng nghề. Thợ chỉ rảnh chủ nhật, cho quay khu nặn tay nhưng không cho quay mẫu làm theo đơn riêng; chưa rõ niên đại nghề. Nhóm A muốn dùng mốc “nghìn năm” trên mạng và quay lén mẫu. Nhóm B phỏng vấn đúng lịch, kiểm tra tư liệu, quay trong phạm vi cho phép, gửi lời giới thiệu để thợ góp ý.\nĐúng hay sai: Có nhiều lượt xem là đủ để kết luận video đã bảo tồn tốt giá trị làng nghề.", "c": ["Sai", "Đúng"] },
+          { "h": "Câu 34. Nhóm làm video làng nghề. Thợ chỉ rảnh chủ nhật, cho quay khu nặn tay nhưng không cho quay mẫu làm theo đơn riêng; chưa rõ niên đại nghề. Nhóm A muốn dùng mốc “nghìn năm” trên mạng và quay lén mẫu. Nhóm B phỏng vấn đúng lịch, kiểm tra tư liệu, quay trong phạm vi cho phép, gửi lời giới thiệu để thợ góp ý.\nĐúng hay sai: Nhóm B nên đối chiếu tư liệu và không khẳng định mốc niên đại khi chưa xác minh.", "c": ["Đúng", "Sai"] },
+          { "h": "Câu 34. Nhóm làm video làng nghề. Thợ chỉ rảnh chủ nhật, cho quay khu nặn tay nhưng không cho quay mẫu làm theo đơn riêng; chưa rõ niên đại nghề. Nhóm A muốn dùng mốc “nghìn năm” trên mạng và quay lén mẫu. Nhóm B phỏng vấn đúng lịch, kiểm tra tư liệu, quay trong phạm vi cho phép, gửi lời giới thiệu để thợ góp ý.\nĐúng hay sai: Nhóm A có thể quay mẫu bị hạn chế nếu chỉ dùng vài giây để tăng sức hút.", "c": ["Sai", "Đúng"] },
+          { "h": "Câu 34. Nhóm làm video làng nghề. Thợ chỉ rảnh chủ nhật, cho quay khu nặn tay nhưng không cho quay mẫu làm theo đơn riêng; chưa rõ niên đại nghề. Nhóm A muốn dùng mốc “nghìn năm” trên mạng và quay lén mẫu. Nhóm B phỏng vấn đúng lịch, kiểm tra tư liệu, quay trong phạm vi cho phép, gửi lời giới thiệu để thợ góp ý.\nĐúng hay sai: Kế hoạch B phù hợp hơn vì lịch khả thi, thông tin có kiểm tra và tôn trọng phạm vi quay.", "c": ["Đúng", "Sai"] }
+        ] }
+      ]
+    },
+    "lsdl": {
+      "ten": "Lịch sử và Địa lí 7",
+      "phan": [
+        { "ten": "Lịch sử: Trung Quốc, Ấn Độ, phát kiến địa lí", "cau": [
+          { "h": "Năm 589, triều đại nào thống nhất Trung Quốc?", "c": ["Nhà Tuỳ", "Nhà Đường", "Nhà Tống", "Nhà Hán"] },
+          { "h": "Nhà Đường tồn tại trong khoảng thời gian nào?", "c": ["618 – 907", "960 – 1279", "1368 – 1644", "1644 – 1911"] },
+          { "h": "Triều đại phong kiến cuối cùng của Trung Quốc là:", "c": ["Nhà Thanh (1644 – 1911)", "Nhà Minh", "Nhà Nguyên", "Nhà Tống"] },
+          { "h": "Thứ tự đúng các triều đại Trung Quốc:", "c": ["Tuỳ → Đường → Tống → Nguyên → Minh → Thanh", "Đường → Tuỳ → Minh → Tống → Thanh → Nguyên", "Tống → Đường → Tuỳ → Thanh → Minh → Nguyên", "Minh → Thanh → Tuỳ → Đường → Tống → Nguyên"] },
+          { "h": "Dưới thời Đường, nhà nước tuyển chọn quan lại bằng cách nào?", "c": ["Mở khoa thi chọn người tài", "Chỉ cha truyền con nối", "Bốc thăm", "Mua quan bằng tiền"] },
+          { "h": "Tuyến đường buôn bán nổi tiếng hình thành dưới thời Đường là:", "c": ["Con đường tơ lụa", "Con đường gốm sứ", "Con đường hương liệu", "Đường Hồ Chí Minh"] },
+          { "h": "Kinh tế thời Đường phát triển nhờ chính sách nào?", "c": ["Giảm thuế, chế độ quân điền", "Tăng thuế nặng", "Cấm buôn bán", "Đóng cửa với nước ngoài"] },
+          { "h": "Điểm mới trong kinh tế thời Minh – Thanh là:", "c": ["Xuất hiện mầm mống kinh tế tư bản chủ nghĩa", "Bỏ hẳn nông nghiệp", "Không có thương cảng", "Cấm thủ công nghiệp"] },
+          { "h": "Hệ tư tưởng chính thống của chế độ phong kiến Trung Quốc là:", "c": ["Nho giáo", "Phật giáo", "Đạo giáo", "Hồi giáo"] },
+          { "h": "Phật giáo ở Trung Quốc thịnh hành nhất dưới thời:", "c": ["Nhà Đường", "Nhà Thanh", "Nhà Tuỳ", "Nhà Minh"] },
+          { "h": "Tác phẩm nào KHÔNG thuộc “tứ đại danh tác” Minh – Thanh?", "c": ["Sử kí", "Thuỷ hử", "Tây du kí", "Hồng lâu mộng"], "g": "Tứ đại danh tác: Thuỷ hử, Tam quốc diễn nghĩa, Tây du kí, Hồng lâu mộng." },
+          { "h": "Công trình kiến trúc nổi tiếng của Trung Quốc:", "c": ["Vạn lý trường thành, Cố Cung (Tử Cấm Thành)", "Kim tự tháp", "Lăng Ta-giơ Ma-han", "Chùa Hang A-gian-ta"] },
+          { "h": "Vương triều nào KHÔNG thuộc lịch sử Ấn Độ từ thế kỉ IV đến giữa thế kỉ XIX?", "c": ["Vương triều Đường", "Vương triều Gúp-ta", "Vương triều Hồi giáo Đê-li", "Vương triều Mô-gôn"] },
+          { "h": "Vị vua cải cách hành chính, đo đạc ruộng đất, thống nhất đo lường, xây dựng khối hoà hợp dân tộc ở Ấn Độ là:", "c": ["A-cơ-ba (vương triều Mô-gôn)", "A-sô-ca", "Tần Thuỷ Hoàng", "Đường Thái Tông"] },
+          { "h": "Chữ viết được hoàn thiện và dùng phổ biến trong văn học Ấn Độ là:", "c": ["Chữ Phạn", "Chữ Hán", "Chữ La-tinh", "Chữ tượng hình"] },
+          { "h": "Hai tôn giáo lớn ra đời ở Ấn Độ là:", "c": ["Ấn Độ giáo và Phật giáo", "Hồi giáo và Thiên Chúa giáo", "Nho giáo và Đạo giáo", "Thiên Chúa giáo và Phật giáo"] },
+          { "h": "Công trình kiến trúc tiêu biểu của Ấn Độ:", "c": ["Lăng Ta-giơ Ma-han, Thành Đỏ, Chùa Hang", "Vạn lý trường thành", "Kim tự tháp Kê-ốp", "Cố Cung"] },
+          { "h": "Nguyên nhân dẫn đến các cuộc phát kiến địa lí (thế kỉ XV):", "c": ["Sản xuất phát triển, cần nguyên liệu, vàng bạc, thị trường; đường buôn bán cũ bị chặn", "Châu Âu thừa lương thực", "Người châu Âu muốn đi du lịch", "Trái Đất được phát hiện là hình vuông"] },
+          { "h": "Loại tàu giúp các nhà hàng hải vượt đại dương thời phát kiến địa lí:", "c": ["Tàu Ca-ra-ven", "Tàu ngầm", "Tàu hơi nước", "Thuyền độc mộc"] },
+          { "h": "Dụng cụ giúp đi biển khi không có Mặt Trời, trăng, sao:", "c": ["La bàn", "Kính thiên văn", "Đồng hồ cát", "Bản đồ"] },
+          { "h": "Hệ quả tiêu cực của phát kiến địa lí:", "c": ["Nảy sinh cướp bóc thuộc địa và buôn bán nô lệ", "Thị trường thế giới mở rộng", "Giao lưu văn hoá tăng", "Hàng hải quốc tế phát triển"] }
+        ] },
+        { "ten": "Địa lí: châu Phi", "cau": [
+          { "h": "Châu Phi là châu lục lớn thứ mấy thế giới?", "c": ["Thứ ba", "Thứ nhất", "Thứ hai", "Thứ tư"] },
+          { "h": "Diện tích châu Phi khoảng:", "c": ["30,3 triệu km²", "44,4 triệu km²", "10 triệu km²", "8,5 triệu km²"] },
+          { "h": "Phần đất liền châu Phi kéo dài khoảng:", "c": ["Từ 37°B đến 35°N", "Từ 10°B đến 10°N", "Từ 66°B đến 23°N", "Từ 0° đến 90°B"] },
+          { "h": "Đường nào chạy qua gần chính giữa châu Phi?", "c": ["Xích đạo", "Chí tuyến Bắc", "Vòng cực Bắc", "Kinh tuyến 180°"] },
+          { "h": "Đường bờ biển châu Phi có đặc điểm:", "c": ["Ít bị chia cắt, ít vịnh, bán đảo, đảo", "Rất khúc khuỷu", "Có nhiều đảo lớn", "Nhiều vịnh sâu"] },
+          { "h": "Đặc điểm chung của khí hậu châu Phi:", "c": ["Khô nóng bậc nhất thế giới", "Lạnh quanh năm", "Ôn hoà, mưa nhiều", "Có băng tuyết quanh năm"] },
+          { "h": "Nhiệt độ trung bình năm ở châu Phi:", "c": ["Trên 20°C", "Dưới 0°C", "Khoảng 10°C", "Trên 40°C"] },
+          { "h": "Kiểu khí hậu nóng ẩm, mưa nhiều quanh năm ở châu Phi là:", "c": ["Khí hậu xích đạo", "Khí hậu nhiệt đới Bắc Phi", "Khí hậu cận nhiệt", "Khí hậu ôn đới"] },
+          { "h": "Địa hình châu Phi chủ yếu là:", "c": ["Khối cao nguyên khổng lồ, cao trung bình khoảng 750 m", "Đồng bằng thấp", "Núi cao đồ sộ", "Đầm lầy"] },
+          { "h": "Khu vực có địa hình bị nâng lên, đứt gãy, nhiều thung lũng sâu và hồ dài hẹp:", "c": ["Phía đông châu Phi", "Phía tây", "Phía bắc", "Trung tâm"] },
+          { "h": "Khoáng sản châu Phi tập trung chủ yếu ở:", "c": ["Phía bắc và phía nam lục địa", "Chỉ ở giữa lục địa", "Chỉ ở các đảo", "Phân bố đều khắp"] },
+          { "h": "Nền văn minh rực rỡ ở châu Phi khoảng 3 000 năm TCN là:", "c": ["Văn minh sông Nin (Ai Cập)", "Văn minh sông Hằng", "Văn minh Hoàng Hà", "Văn minh Lưỡng Hà"] },
+          { "h": "Di sản nào KHÔNG thuộc văn minh Ai Cập cổ đại?", "c": ["Vạn lý trường thành", "Kim tự tháp", "Giấy pa-pi-rút", "Chữ tượng hình"] }
+        ] },
+        { "ten": "Tự luận", "cau": [
+          { "loai": "viet", "h": "Vì sao Nho giáo trở thành hệ tư tưởng chính thống của các triều đại phong kiến Trung Quốc?", "mau": "Nho giáo đề cao trật tự vua – tôi, cha – con, chồng – vợ (tam cương, ngũ thường), đề cao trung hiếu; giúp nhà vua củng cố quyền lực, giữ ổn định xã hội nên được các triều đại dùng làm tư tưởng chính thống, dùng trong giáo dục, thi cử." },
+          { "loai": "viet", "h": "Câu 1. Phân tích đặc điểm khí hậu của châu Phi.", "mau": "Chung: khô nóng bậc nhất thế giới; nhiệt độ TB năm trên 20°C; mưa ít; các đới khí hậu gần đối xứng qua Xích đạo.\nCác đới: xích đạo (nóng ẩm, mưa quanh năm); cận xích đạo (gió mùa, hai mùa mưa – khô); nhiệt đới (Bắc Phi rất khô nóng, Nam Phi ẩm hơn); cận nhiệt (đông ấm ẩm, hạ khô)." },
+          { "loai": "viet", "h": "Câu 2. Phân tích đặc điểm địa hình và khoáng sản của châu Phi.", "mau": "Địa hình: khối cao nguyên khổng lồ, cao TB 750 m; sơn nguyên xen bồn địa thấp, ít núi cao, đồng bằng; phía đông nâng lên mạnh, nhiều thung lũng sâu, hồ dài hẹp.\nKhoáng sản: phong phú, trữ lượng lớn, tập trung ở phía bắc và nam; đồng, vàng, u-ra-ni-um, kim cương, dầu mỏ, phốt-pho-rít → phát triển công nghiệp khai thác, xuất khẩu." },
+          { "loai": "viet", "h": "Câu 3. Trình bày vấn đề di sản lịch sử của châu Phi.", "mau": "Châu Phi là một trong những cái nôi của loài người. Khoảng 3 000 năm TCN, người Ai Cập xây dựng văn minh sông Nin với chữ tượng hình, phép tính diện tích, giấy pa-pi-rút, kim tự tháp, tượng nhân sư. Các di sản có giá trị lịch sử, văn hoá lớn và giúp phát triển du lịch." }
+        ] }
+      ]
+    },
+    "khtn": {
+      "ten": "KHTN 7",
+      "phan": [
+        { "ten": "Nguyên tử, nguyên tố hóa học (câu 1–12)", "cau": [
+          { "h": "Câu 1. Theo mô hình Rutherford – Bohr, nguyên tử có cấu tạo như thế nào?", "c": ["Rỗng, gồm hạt nhân ở tâm mang điện tích dương và các electron mang điện tích âm chuyển động xung quanh theo từng lớp.", "Đặc khít, gồm hạt nhân ở tâm và các electron đứng yên xung quanh.", "Rỗng, gồm hạt nhân ở tâm mang điện tích âm và các proton mang điện tích dương chuyển động xung quanh.", "Đặc khít, gồm các hạt proton, neutron và electron trộn lẫn vào nhau."] },
+          { "h": "Câu 2. Hạt nhân của hầu hết các nguyên tử được tạo thành từ những loại hạt nào?", "c": ["Proton và neutron.", "Proton và electron.", "Neutron và electron.", "Proton, neutron và electron."] },
+          { "h": "Câu 3. Trong nguyên tử, loại hạt nào có khối lượng không đáng kể so với các hạt còn lại?", "c": ["Electron.", "Proton.", "Neutron.", "Cả proton và neutron."] },
+          { "h": "Câu 4. Nguyên tử luôn trung hòa về điện vì trong một nguyên tử", "c": ["số hạt proton bằng số hạt electron.", "số hạt proton bằng số hạt neutron.", "số hạt electron bằng số hạt neutron.", "tổng số hạt proton và neutron bằng số hạt electron."] },
+          { "h": "Câu 5. Theo mô hình Bohr, lớp electron thứ nhất (gần hạt nhân nhất) chứa tối đa bao nhiêu electron?", "c": ["2 electron.", "4 electron.", "8 electron.", "18 electron."] },
+          { "h": "Câu 6. Nguyên tử nitrogen có 7 proton. Số electron trên các lớp, từ trong ra ngoài, là", "c": ["2, 5.", "7.", "2, 2, 3.", "2, 4, 1."] },
+          { "h": "Câu 7. Hạt nhân nguyên tử fluorine có 9 proton và 10 neutron. Khối lượng nguyên tử fluorine xấp xỉ", "c": ["19 amu.", "9 amu.", "10 amu.", "28 amu."], "g": "Khối lượng nguyên tử ≈ số proton + số neutron (amu)." },
+          { "h": "Câu 8. Nguyên tố hóa học là tập hợp những nguyên tử cùng loại có cùng", "c": ["số proton trong hạt nhân.", "số neutron trong hạt nhân.", "khối lượng nguyên tử.", "số lớp electron."] },
+          { "h": "Câu 9. Kí hiệu hóa học nào viết đúng của nguyên tố magnesium?", "c": ["Mg.", "MG.", "mg.", "mG."], "g": "Chữ đầu viết hoa, chữ sau viết thường." },
+          { "h": "Câu 10. Kí hiệu hóa học của sodium (natri) và potassium (kali) lần lượt là", "c": ["Na và K.", "So và Po.", "Na và Ka.", "S và P."] },
+          { "h": "Câu 11. Các nguyên tử có (p, n): X(6, 6), Y(7, 7), Z(6, 7), T(8, 8). Những nguyên tử nào cùng một nguyên tố?", "c": ["X và Z.", "X và Y.", "Y và Z.", "Z và T."], "g": "Cùng số proton (6) thì cùng nguyên tố." },
+          { "h": "Câu 12. Nguyên tố chiếm phần trăm khối lượng lớn nhất trong cơ thể người (khoảng 65%) là", "c": ["Oxygen.", "Carbon.", "Hydrogen.", "Nitrogen."] }
+        ] },
+        { "ten": "Bảng tuần hoàn (câu 13–20)", "cau": [
+          { "h": "Câu 13. Các nguyên tố trong bảng tuần hoàn được sắp xếp theo", "c": ["Chiều tăng dần của điện tích hạt nhân nguyên tử.", "Chiều tăng dần của khối lượng nguyên tử.", "Chiều tăng dần số hạt neutron.", "Chiều giảm dần tính kim loại."] },
+          { "h": "Câu 14. Ô nguyên tố trong bảng tuần hoàn KHÔNG cho biết thông tin nào?", "c": ["Số hạt neutron trong hạt nhân.", "Số hiệu nguyên tử.", "Kí hiệu hóa học.", "Khối lượng nguyên tử."] },
+          { "h": "Câu 15. Bảng tuần hoàn hiện nay gồm", "c": ["7 chu kì, 8 nhóm A và 8 nhóm B.", "6 chu kì, 8 nhóm A và 8 nhóm B.", "7 chu kì và 8 nhóm.", "8 chu kì và 7 nhóm."] },
+          { "h": "Câu 16. Số thứ tự của chu kì bằng", "c": ["Số lớp electron.", "Số electron ở lớp ngoài cùng.", "Số hạt neutron.", "Khối lượng nguyên tử."] },
+          { "h": "Câu 17. Số thứ tự của nhóm A bằng (trừ He)", "c": ["Số electron ở lớp ngoài cùng.", "Số lớp electron.", "Số đơn vị điện tích hạt nhân.", "Số hạt proton."] },
+          { "h": "Câu 18. Các nguyên tố kim loại tập trung chủ yếu ở", "c": ["Góc dưới bên trái (nhóm IA, IIA, IIIA và các nhóm B).", "Góc trên bên phải bảng tuần hoàn.", "Cột cuối cùng bên phải (nhóm VIIIA).", "Hàng ngang đầu tiên (chu kì 1)."] },
+          { "h": "Câu 19. Các nguyên tố khí hiếm nằm ở nhóm", "c": ["Nhóm VIIIA.", "Nhóm IA.", "Nhóm IIA.", "Nhóm VIIA."] },
+          { "h": "Câu 20. Bảng tuần hoàn gồm những loại nguyên tố nào?", "c": ["Kim loại, phi kim và khí hiếm.", "Kim loại và phi kim.", "Phi kim và khí hiếm.", "Kim loại và khí hiếm."] }
+        ] },
+        { "ten": "Tốc độ, sóng âm", "ghi": "Bỏ câu 31–33 vì cần hình đồ thị.", "cau": [
+          { "h": "Câu 34. Vật phát ra âm khi nào?", "c": ["Khi làm vật dao động.", "Khi làm vật chuyển động.", "Khi bẻ gãy vật.", "Khi uốn cong vật."] },
+          { "h": "Câu 35. Vật nào được gọi là nguồn âm?", "c": ["Cái còi đang thổi", "Cây súng", "Cái trống", "Âm thoa"], "g": "Nguồn âm là vật đang dao động phát ra âm; trống, âm thoa chỉ là nguồn âm khi đang dao động." },
+          { "h": "Câu 36. Phát biểu KHÔNG đúng về sóng âm:", "c": ["Sóng âm chỉ truyền được trong môi trường không khí.", "Dao động từ nguồn âm lan truyền trong môi trường tạo sóng âm.", "Sóng âm được phát ra bởi các vật đang dao động.", "Sóng âm không truyền được trong chân không."], "g": "Âm truyền được trong chất rắn, lỏng, khí." },
+          { "h": "Người đi xe đạp: sau 1 giờ đi 12 km, sau 2 giờ 24 km, sau 3 giờ 36 km. Sau 2 giờ người đó đi được bao nhiêu km?", "dap": ["24"] },
+          { "h": "Cũng người đó: tốc độ là bao nhiêu km/h?", "dap": ["12"], "g": "12. Cách làm: v = s : t = 12 : 1 = 12 km/h" },
+          { "h": "Cũng người đó: đi 60 km cần bao nhiêu giờ?", "dap": ["5"], "g": "5. Cách làm: t = 60 : 12 = 5 giờ" },
+          { "h": "Cũng người đó: sau 30 phút đi được bao nhiêu km?", "dap": ["6"], "g": "6. Cách làm: 30 phút = 0,5 giờ; 12 · 0,5 = 6 km" },
+          { "h": "Xe thứ nhất: 2 giờ đi 30 km. Tốc độ xe thứ nhất (km/h)?", "dap": ["15"] },
+          { "h": "Xe thứ hai: 3 giờ đi 36 km. Tốc độ xe thứ hai (km/h)?", "dap": ["12"] },
+          { "h": "Xe thứ nhất nhanh hơn xe thứ hai bao nhiêu km/h?", "dap": ["3"] },
+          { "h": "Sau 4 giờ, xe thứ nhất đi được bao nhiêu km?", "dap": ["60"], "g": "60. Cách làm: 15 · 4 = 60 km" },
+          { "h": "Công thức tính tốc độ:", "c": ["v = s / t", "v = s · t", "v = t / s", "v = s + t"] }
+        ] },
+        { "ten": "Vật sống: nước và chất dinh dưỡng (câu 21–30)", "cau": [
+          { "h": "Câu 21. Nước có vai trò gì đối với sinh vật?", "c": ["Cả A, B và C đều đúng.", "Là thành phần cấu tạo tế bào.", "Là dung môi hòa tan và vận chuyển các chất.", "Tham gia vào nhiều quá trình trao đổi chất."] },
+          { "h": "Câu 22. Vai trò chủ yếu của chất dinh dưỡng:", "c": ["Cung cấp năng lượng và nguyên liệu xây dựng cơ thể.", "Chỉ giúp cơ thể tăng chiều cao.", "Chỉ giúp cơ thể vận động.", "Chỉ giúp cơ thể hấp thụ nước."] },
+          { "h": "Câu 23. Cây xanh hấp thụ nước và muối khoáng chủ yếu qua", "c": ["Rễ cây.", "Lá cây.", "Thân cây.", "Hoa cây."] },
+          { "h": "Câu 24. Bộ phận của rễ chủ yếu hấp thụ nước và muối khoáng:", "c": ["Lông hút.", "Chóp rễ.", "Thân rễ.", "Mạch gỗ."] },
+          { "h": "Câu 25. Nước và muối khoáng được vận chuyển từ rễ lên thân, lá chủ yếu nhờ", "c": ["Mạch gỗ.", "Mạch rây.", "Biểu bì.", "Khí khổng."], "g": "Mạch gỗ dẫn nước, muối khoáng đi lên; mạch rây dẫn chất hữu cơ." },
+          { "h": "Câu 26. Thoát hơi nước ở thực vật diễn ra chủ yếu qua", "c": ["Khí khổng ở lá.", "Rễ.", "Thân.", "Hoa."] },
+          { "h": "Câu 27. Cơ quan hấp thụ phần lớn chất dinh dưỡng ở người:", "c": ["Ruột non.", "Miệng.", "Thực quản.", "Dạ dày."] },
+          { "h": "Câu 28. Cơ quan trao đổi khí với môi trường ở người:", "c": ["Phổi.", "Tim.", "Gan.", "Dạ dày."] },
+          { "h": "Câu 29. Chất dinh dưỡng hấp thụ ở ruột non được vận chuyển đến tế bào chủ yếu nhờ", "c": ["Hệ tuần hoàn.", "Hệ hô hấp.", "Hệ bài tiết.", "Hệ thần kinh."] },
+          { "h": "Câu 30. Uống đủ nước, ăn đủ chất dinh dưỡng có ý nghĩa gì?", "c": ["Cả A, B và C đều đúng.", "Giúp cơ thể phát triển khỏe mạnh.", "Giúp duy trì các hoạt động sống.", "Tăng cường sức khỏe và sức đề kháng."] }
+        ] },
+        { "ten": "Trắc nghiệm đúng – sai", "ghi": "Bỏ hai ý có cách hiểu chưa chắc (2a amu, 4a “trên 80%”); hỏi cô nếu cần.", "cau": [
+          { "h": "Cấu tạo nguyên tử:\nĐúng hay sai: Hạt nhân của tất cả các nguyên tử đều gồm proton và neutron.", "c": ["Sai", "Đúng"], "g": "Sai: hạt nhân nguyên tử hydrogen thường chỉ có 1 proton, không có neutron." },
+          { "h": "Cấu tạo nguyên tử:\nĐúng hay sai: Proton mang điện +1, electron mang điện −1, neutron không mang điện.", "c": ["Đúng", "Sai"] },
+          { "h": "Cấu tạo nguyên tử:\nĐúng hay sai: Electron ở lớp trong cùng bị hạt nhân hút yếu nhất.", "c": ["Sai", "Đúng"], "g": "Sai: lớp trong cùng gần hạt nhân nên bị hút mạnh nhất." },
+          { "h": "Cấu tạo nguyên tử:\nĐúng hay sai: Số đơn vị điện tích hạt nhân (Z) bằng số proton.", "c": ["Đúng", "Sai"] },
+          { "h": "Khối lượng nguyên tử, nguyên tố:\nĐúng hay sai: Các nguyên tử cùng một nguyên tố luôn có cùng số proton và cùng số neutron.", "c": ["Sai", "Đúng"], "g": "Sai: cùng số proton, số neutron có thể khác (ví dụ neon 20 và 22)." },
+          { "h": "Khối lượng nguyên tử, nguyên tố:\nĐúng hay sai: Mỗi nguyên tố hóa học chỉ có một số hiệu nguyên tử.", "c": ["Đúng", "Sai"] },
+          { "h": "Khối lượng nguyên tử, nguyên tố:\nĐúng hay sai: “3H” chỉ 3 nguyên tố hydrogen.", "c": ["Sai", "Đúng"], "g": "Sai: “3H” là 3 nguyên tử hydrogen." },
+          { "h": "Bảng tuần hoàn:\nĐúng hay sai: Số hiệu nguyên tử là số thứ tự của nguyên tố trong bảng tuần hoàn.", "c": ["Đúng", "Sai"] },
+          { "h": "Bảng tuần hoàn:\nĐúng hay sai: Bảng tuần hoàn có 3 chu kì nhỏ (1, 2, 3) và 4 chu kì lớn (4, 5, 6, 7).", "c": ["Đúng", "Sai"] },
+          { "h": "Bảng tuần hoàn:\nĐúng hay sai: Các nguyên tố trong cùng một hàng ngang gọi là một nhóm.", "c": ["Sai", "Đúng"], "g": "Sai: hàng ngang là chu kì, cột là nhóm." },
+          { "h": "Bảng tuần hoàn:\nĐúng hay sai: Các nguyên tố trong cùng một nhóm A có tính chất hóa học gần giống nhau.", "c": ["Đúng", "Sai"] },
+          { "h": "Bảng tuần hoàn:\nĐúng hay sai: Phi kim tập trung chủ yếu ở góc trên bên phải bảng (nhóm VA, VIA, VIIA).", "c": ["Đúng", "Sai"] },
+          { "h": "Bảng tuần hoàn:\nĐúng hay sai: Ở điều kiện thường, tất cả kim loại đều ở thể rắn.", "c": ["Sai", "Đúng"], "g": "Sai: thuỷ ngân (Hg) ở thể lỏng." },
+          { "h": "Bảng tuần hoàn:\nĐúng hay sai: Ở điều kiện thường, tất cả khí hiếm đều ở thể khí.", "c": ["Đúng", "Sai"] },
+          { "h": "Trao đổi nước và chất dinh dưỡng:\nĐúng hay sai: Nước là thành phần cấu tạo nên tế bào và cơ thể sinh vật.", "c": ["Đúng", "Sai"] },
+          { "h": "Trao đổi nước và chất dinh dưỡng:\nĐúng hay sai: Rễ cây, đặc biệt miền lông hút, hấp thụ nước và muối khoáng.", "c": ["Đúng", "Sai"] },
+          { "h": "Trao đổi nước và chất dinh dưỡng:\nĐúng hay sai: Mạch rây vận chuyển nước và muối khoáng từ rễ lên lá.", "c": ["Sai", "Đúng"], "g": "Sai: đó là mạch gỗ." },
+          { "h": "Trao đổi nước và chất dinh dưỡng:\nĐúng hay sai: Nước không tham gia vào quá trình trao đổi chất.", "c": ["Sai", "Đúng"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Tốc độ càng lớn thì thời gian để xe phản ứng và dừng lại càng ngắn.", "c": ["Sai", "Đúng"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Khi tốc độ tăng, quãng đường phanh thường tăng.", "c": ["Đúng", "Sai"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Đi đúng tốc độ quy định góp phần giảm nguy cơ tai nạn.", "c": ["Đúng", "Sai"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Khi đường trơn, người lái nên giảm tốc độ.", "c": ["Đúng", "Sai"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Trời mưa, mặt đường trơn làm giảm ma sát giữa lốp xe và mặt đường.", "c": ["Đúng", "Sai"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Đường đông phương tiện thì có thể tăng tốc để nhanh qua khu đông đúc.", "c": ["Sai", "Đúng"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Sương mù hạn chế tầm nhìn thì cần giảm tốc độ.", "c": ["Đúng", "Sai"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Giữ khoảng cách an toàn giúp có đủ thời gian xử lí tình huống bất ngờ.", "c": ["Đúng", "Sai"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Người đi xe đạp cần giảm tốc độ khi đến gần nơi giao nhau.", "c": ["Đúng", "Sai"] },
+          { "h": "Tốc độ an toàn giao thông:\nĐúng hay sai: Không có xe đi ngược chiều thì có thể đi nhanh hơn tốc độ cho phép.", "c": ["Sai", "Đúng"] }
+        ] },
+        { "ten": "Trả lời ngắn và tự luận", "cau": [
+          { "h": "Kí hiệu hóa học của carbon?", "dap": ["C"] },
+          { "h": "Carbon có 6 proton, 6 neutron. Khối lượng nguyên tử (amu)?", "dap": ["12"] },
+          { "h": "Nguyên tố có kí hiệu Na có 11 proton, 12 neutron. Khối lượng nguyên tử (amu)?", "dap": ["23"] },
+          { "h": "Nguyên tố có 17 proton là gì? Viết kí hiệu hóa học.", "dap": ["Cl"], "g": "Cl. Cách làm: Chlorine (clo), kí hiệu Cl; có 18 neutron thì khối lượng 35 amu" },
+          { "h": "Calcium có khối lượng 40 amu, 20 proton. Số neutron?", "dap": ["20"] },
+          { "h": "Nguyên tử nhôm có tổng số hạt p, n, e là 40, số hạt không mang điện là 14. Số proton?", "dap": ["13"], "g": "13. Cách làm: p + e = 40 − 14 = 26, p = e nên p = 13" },
+          { "h": "Khối lượng nguyên tử nhôm (amu)?", "dap": ["27"], "g": "27. Cách làm: 13 + 14 = 27 amu" },
+          { "h": "Nhôm (13 electron) có mấy electron ở lớp ngoài cùng?", "dap": ["3"], "g": "3. Cách làm: Các lớp: 2, 8, 3" },
+          { "h": "Neon (Z = 10) loại có khối lượng 22 amu có bao nhiêu neutron?", "dap": ["12"] },
+          { "h": "Nguyên tố X có 8 proton, giúp duy trì sự sống và sự cháy. Kí hiệu hóa học?", "dap": ["O"], "g": "O. Cách làm: Oxygen; electron xếp 2, 6" },
+          { "loai": "viet", "h": "Câu 2a. Nguyên tố hóa học là gì? Vì sao số proton là số đặc trưng của nguyên tố?", "mau": "Nguyên tố hoá học là tập hợp những nguyên tử cùng loại, có cùng số proton trong hạt nhân.\nCác nguyên tử có cùng số proton có tính chất hoá học như nhau; số proton khác thì là nguyên tố khác, nên số proton đặc trưng cho nguyên tố." },
+          { "loai": "viet", "h": "Câu 4. Trình bày vai trò của nước đối với sinh vật.", "mau": "Nước là thành phần cấu tạo tế bào và cơ thể; là dung môi hoà tan, vận chuyển các chất; tham gia các quá trình trao đổi chất (quang hợp, tiêu hoá…); điều hoà nhiệt độ cơ thể." },
+          { "loai": "viet", "h": "Câu 5. Trình bày quá trình trao đổi nước và chất dinh dưỡng ở thực vật.", "mau": "Rễ (lông hút) hút nước và muối khoáng → mạch gỗ dẫn lên thân, lá → lá dùng nước để quang hợp, phần lớn nước thoát ra qua khí khổng → chất hữu cơ tạo ra ở lá được mạch rây dẫn đi nuôi các bộ phận." },
+          { "loai": "viet", "h": "Câu 6. Trình bày quá trình trao đổi nước và chất dinh dưỡng ở động vật (ví dụ ở người).", "mau": "Thức ăn, nước vào ống tiêu hoá → biến đổi thành chất đơn giản → hấp thụ chủ yếu ở ruột non → máu (hệ tuần hoàn) đưa đến các tế bào → chất thải, nước thừa thải ra qua thận (nước tiểu), da (mồ hôi), phổi, phân." }
+        ] }
+      ]
+    },
+    "tin": {
+      "ten": "Tin học 7",
+      "phan": [
+        { "ten": "Bảng tính, công thức, hàm", "cau": [
+          { "h": "Trong bảng tính, công thức luôn bắt đầu bằng dấu:", "c": ["=", "+", "#", "@"] },
+          { "h": "Ô nằm ở cột C, hàng 5 có địa chỉ là:", "c": ["C5", "5C", "C:5", "R5C"] },
+          { "h": "Khối ô từ A1 đến C4 viết là:", "c": ["A1:C4", "A1-C4", "A1;C4", "A1/C4"] },
+          { "h": "Hàm tính tổng là:", "c": ["SUM", "AVERAGE", "MAX", "COUNT"] },
+          { "h": "Hàm tính trung bình cộng là:", "c": ["AVERAGE", "SUM", "MIN", "COUNT"] },
+          { "h": "Hàm tìm giá trị lớn nhất là:", "c": ["MAX", "MIN", "SUM", "AVERAGE"] },
+          { "h": "Hàm tìm giá trị nhỏ nhất là:", "c": ["MIN", "MAX", "COUNT", "SUM"] },
+          { "h": "Hàm COUNT dùng để:", "c": ["Đếm số ô có chứa số", "Tính tổng", "Tìm số lớn nhất", "Đếm mọi ô kể cả ô chữ"] },
+          { "h": "Phép nhân trong công thức bảng tính dùng kí hiệu:", "c": ["*", "x", "·", ":"] },
+          { "h": "Công thức đúng để tính trung bình ba điểm ở B2, C2, D2:", "c": ["=(B2+C2+D2)/3", "=B2+C2+D2/3", "(B2+C2+D2)/3", "=B2+C2+D2:3"], "g": "Phải có dấu = và ngoặc, vì chia làm trước cộng." },
+          { "h": "Lợi ích của dùng địa chỉ ô trong công thức thay vì gõ số:", "c": ["Khi dữ liệu trong ô đổi, kết quả tự tính lại", "Bảng tính chạy chậm hơn", "Không có lợi ích gì", "Không sao chép được công thức"] },
+          { "h": "Kết quả của =SUM(2,4,6) là bao nhiêu?", "dap": ["12"] },
+          { "h": "Kết quả của =AVERAGE(4,6,8) là bao nhiêu?", "dap": ["6"] },
+          { "h": "Kết quả của =MAX(3,9,5) là bao nhiêu?", "dap": ["9"] },
+          { "h": "Kết quả của =MIN(3,9,5) là bao nhiêu?", "dap": ["3"] },
+          { "h": "A1 = 5, A2 = “An”, A3 = 7, A4 trống, A5 = 3. Kết quả của =COUNT(A1:A5)?", "dap": ["3"], "g": "3. Cách làm: COUNT chỉ đếm ô chứa số: A1, A3, A5" },
+          { "h": "A1 = 5, A3 = 7, A5 = 3 như trên. Kết quả của =SUM(A1:A5)?", "dap": ["15"] },
+          { "h": "Kết quả của =(10+5)*2 là bao nhiêu?", "dap": ["30"] }
+        ] },
+        { "ten": "Thực hành trên máy", "cau": [
+          { "loai": "lam", "h": "Nhập bảng điểm 5 bạn (Họ tên, Toán, Văn, Anh), kẻ khung, căn giữa tiêu đề, gộp ô tiêu đề.", "mau": "Gõ dữ liệu → chọn vùng → Home → Borders (kẻ khung); chọn ô tiêu đề → Merge & Center; chỉnh phông chữ, cỡ chữ." },
+          { "loai": "lam", "h": "Thêm cột Tổng và Trung bình, dùng hàm SUM và AVERAGE rồi sao chép công thức xuống các hàng.", "mau": "Ô Tổng: =SUM(B2:D2). Ô Trung bình: =AVERAGE(B2:D2). Kéo nút điền (góc dưới phải ô) xuống các hàng." },
+          { "loai": "lam", "h": "Dòng cuối: điểm cao nhất, thấp nhất mỗi môn và số bạn có điểm (MAX, MIN, COUNT).", "mau": "=MAX(B2:B6), =MIN(B2:B6), =COUNT(B2:B6); sao chép sang các cột môn khác." }
+        ] }
+      ]
+    }
+  }
+}

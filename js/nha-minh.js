@@ -164,3 +164,65 @@ export const HK1_LOP4 = { name: 'Kiểm tra học kì I', icon: '📘', last: '2
   { id: 'gdtc', subj: 'GDTC', ...HK1, content: [nhom2('Thứ Năm, Thứ Sáu'), 'Mặc đồ thể thao, đi giày'], plan: [
     ['2026-12-13', 'Chuẩn bị đồ thể thao, giày cho các buổi GDTC']] },
 ] };
+
+// ---------- kiểm tra học kì I lớp 7 (Sa) ----------
+// Lịch kiểm tra học kỳ 1 khối THCS và Hướng dẫn ôn tập các môn học kỳ I lớp 7, năm học 2026 – 2027 (bố gửi 12/12/2026). autoAdds (cờ hk1l7)
+// thêm một lần vào tab Thi của Sa, giống lịch của Su (HK1_LOP4); bộ câu hỏi ở data/on-tap/hk1-lop7.json. Các môn đánh giá theo thời khoá biểu
+// (14/12 – 25/12) ghi thứ có tiết của môn theo SAMPLE_TKBS lớp 7A.
+const theoTkb = d => `Giáo viên bộ môn đánh giá trong giờ học, từ 14/12 đến 25/12 theo thời khoá biểu (tiết của môn: ${d})`;
+export const HK1_LOP7 = { name: 'Kiểm tra học kì I', icon: '📗', last: '2026-12-25', base: ['2026-12-01', '2026-12-31'], items: [
+  { id: 'toan', subj: 'Toán', from: '2026-12-15', quiz: 'hk1-lop7/toan', content: [
+    'Thứ Ba 15/12, tiết 3, 4. Tự luận 90 phút',
+    'Đại số: các phép tính với số hữu tỉ, số thực; biểu đồ hình quạt tròn, biểu đồ đoạn thẳng',
+    'Hình học: góc ở vị trí đặc biệt, tia phân giác; hai đường thẳng song song; tổng ba góc trong tam giác; tam giác bằng nhau',
+    'Đề cương: Bài 1–14 và 3 đề tham khảo'], plan: [
+    ['2026-12-12', 'Tính, tìm x với số hữu tỉ (Bài 1–3), làm bài thử'], ['2026-12-13', 'Bài toán giảm giá, biểu đồ (Bài 4–8)'],
+    ['2026-12-13', 'Góc, tia phân giác, song song, tổng ba góc'], ['2026-12-14', 'Chứng minh tam giác bằng nhau (Bài 9–13)'],
+    ['2026-12-14', 'Làm Đề số 1 trong 90 phút, xem lại câu sai']] },
+  { id: 'van', subj: 'Ngữ văn', from: '2026-12-16', quiz: 'hk1-lop7/van', content: [
+    'Thứ Tư 16/12, tiết 1, 2. Tự luận 90 phút: Đọc hiểu 6 điểm, Viết 4 điểm',
+    'Truyện: ngôi kể, nhân vật, chi tiết, chủ đề, bài học', 'Thơ năm chữ và thơ tự do: thể thơ, vần, nhịp, biện pháp tu từ, cảm xúc',
+    'Tiếng Việt: từ láy, biện pháp tu từ, số từ, phó từ, dấu ngoặc đơn, dấu ngoặc kép, nghĩa của từ trong ngữ cảnh',
+    'Viết: bài văn phân tích đặc điểm nhân vật; bài văn biểu cảm về con người hoặc sự việc'], plan: [
+    ['2026-12-12', 'Ôn đặc trưng truyện, thơ năm chữ, thơ tự do'], ['2026-12-13', 'Ôn từ láy, biện pháp tu từ, số từ, phó từ, dấu ngoặc'],
+    ['2026-12-14', 'Lập dàn ý phân tích nhân vật (thầy Đuy-sen)'], ['2026-12-15', 'Làm Đề số 1 hoặc Đề số 2, viết bài biểu cảm']] },
+  { id: 'ta', subj: 'Tiếng Anh', from: '2026-12-17', quiz: 'hk1-lop7/ta', content: [
+    'Thứ Năm 17/12, 9h25 – 10h25. Trắc nghiệm và tự luận 60 phút',
+    'Unit 1 Hobbies (Present Simple), Unit 2 Healthy living (Simple sentences), Unit 3 Community service (Past Simple)',
+    'Unit 4 Music and arts (as … as, the same as, different from, like), Unit 5 Food and drink (some, a lot of, lots of)',
+    'Phát âm: /ə/, /ɜː/, /f/, /v/, /ɪd/, /t/, /d/, /ʃ/, /ʒ/, /ɒ/, /ɔː/; trọng âm', 'Đề cương: 100 câu luyện tập'], plan: [
+    ['2026-12-13', 'Từ vựng, ngữ pháp Unit 1–2'], ['2026-12-14', 'Từ vựng, ngữ pháp Unit 3–5'],
+    ['2026-12-15', 'Phát âm, trọng âm (câu 1–20)'], ['2026-12-16', 'Bài đọc, biển báo, viết câu (câu 46–100)']] },
+  { id: 'cn', subj: 'Công nghệ', from: '2026-12-22', quiz: 'hk1-lop7/cn', content: [
+    'Thứ Ba 22/12, 13h45 – 14h45. Trắc nghiệm và tự luận 45 phút',
+    'Trắc nghiệm: bài 1 đến bài 6',
+    'Tự luận: nguyên tắc, biện pháp phòng trừ sâu bệnh; vì sao tăng biện pháp sinh học, hạn chế hoá học',
+    'Tự luận: xử lí thùng rau cải mầm mọc dày, đọng nước, vàng lá'], plan: [
+    ['2026-12-18', 'Ôn bài 1–3, làm bài thử'], ['2026-12-19', 'Ôn bài 4–6, làm bài thử'], ['2026-12-20', 'Viết hai câu tự luận'], ['2026-12-21', 'Làm lại bài thử, xem câu sai']] },
+  { id: 'gdcd', subj: 'GDCD', from: '2026-12-23', quiz: 'hk1-lop7/gdcd', content: [
+    'Thứ Tư 23/12, 9h25 – 10h25. Trắc nghiệm 45 phút (32 câu một đáp án, 2 câu đúng – sai)',
+    'Giữ chữ tín', 'Bảo tồn di sản văn hoá'], plan: [
+    ['2026-12-19', 'Ôn Giữ chữ tín'], ['2026-12-20', 'Ôn Bảo tồn di sản văn hoá'], ['2026-12-22', 'Làm đề minh hoạ 34 câu']] },
+  { id: 'lsdl', subj: 'Lịch sử và Địa lí', from: '2026-12-24', quiz: 'hk1-lop7/lsdl', content: [
+    'Thứ Năm 24/12, 13h45 – 14h45. Trắc nghiệm và tự luận 60 phút (Lịch sử 5 điểm, Địa lí 5 điểm)',
+    'Lịch sử: Trung Quốc từ thế kỉ III TCN đến giữa thế kỉ XIX; Ấn Độ từ thế kỉ IV đến giữa thế kỉ XIX',
+    'Phát kiến địa lí: nguyên nhân, điều kiện, tác động',
+    'Địa lí châu Phi: vị trí, hình dạng; khí hậu; địa hình, khoáng sản; di sản lịch sử'], plan: [
+    ['2026-12-18', 'Ôn Trung Quốc'], ['2026-12-19', 'Ôn Ấn Độ và phát kiến địa lí'], ['2026-12-21', 'Ôn châu Phi'],
+    ['2026-12-22', 'Viết 3 câu tự luận châu Phi'], ['2026-12-23', 'Làm lại bài thử, xem câu sai']] },
+  { id: 'khtn', subj: 'KHTN', from: '2026-12-25', quiz: 'hk1-lop7/khtn', content: [
+    'Thứ Sáu 25/12, 13h45 – 14h45. Trắc nghiệm và tự luận 60 phút',
+    'Chất (25%): nguyên tử, nguyên tố hoá học, bảng tuần hoàn (bài 2–4)',
+    'Năng lượng (25%): tốc độ, đồ thị quãng đường – thời gian, tốc độ an toàn giao thông, sóng âm (bài 7, 8, 11, 12)',
+    'Vật sống (50%): vai trò của nước và chất dinh dưỡng; trao đổi nước và chất dinh dưỡng ở thực vật, động vật (bài 29–31)'], plan: [
+    ['2026-12-17', 'Nguyên tử, nguyên tố hoá học'], ['2026-12-18', 'Bảng tuần hoàn'], ['2026-12-20', 'Tốc độ, đồ thị, sóng âm'],
+    ['2026-12-21', 'Trao đổi nước và chất dinh dưỡng'], ['2026-12-23', 'Đúng – sai, trả lời ngắn'], ['2026-12-24', 'Tự luận câu 1–6']] },
+  { id: 'tin', subj: 'Tin học', ...HK1, quiz: 'hk1-lop7/tin', content: [
+    theoTkb('Thứ Ba'), 'Nhập dữ liệu, trình bày bảng tính theo mẫu', 'Lập công thức tính toán',
+    'Hàm SUM, AVERAGE, MAX, MIN, COUNT cho bài toán thực tế', 'Bài tập thực hành'], plan: [
+    ['2026-12-13', 'Ôn công thức và năm hàm, làm bài thử'], ['2026-12-14', 'Thực hành bảng điểm trên máy']] },
+  { id: 'nghe-thuat', subj: 'Nghệ thuật', ...HK1, content: [theoTkb('Âm nhạc Thứ Năm, Mĩ thuật Thứ Ba')] },
+  { id: 'gdtc', subj: 'GDTC', ...HK1, content: [theoTkb('Thứ Ba'), 'Mặc đồ thể thao, đi giày'] },
+  { id: 'hdtn', subj: 'HĐTN – HN', ...HK1, content: [theoTkb('Thứ Hai')] },
+  { id: 'gddp', subj: 'Giáo dục địa phương', ...HK1, content: [theoTkb('Thứ Năm')] },
+] };

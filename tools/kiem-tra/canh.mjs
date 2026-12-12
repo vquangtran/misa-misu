@@ -558,6 +558,37 @@ export const CANH = [
       await c.click(X);
     },
   },
+  // Kiểm tra học kì I lớp 7 của Sa (cờ hk1l7): tab Thi của Sa có lịch 15/12 – 25/12 và các môn đánh giá theo thời khoá biểu; Sa làm bài thử
+  // trên máy của Sa: Toán gõ phân số (dấu trừ gõ thường hay gõ − đều được), Ngữ văn có bài đọc.
+  {
+    ten: 'lam-bai-thu-sa',
+    gio: '2026-12-12T09:00:00+07:00',
+    async chay(c) {
+      await c.go('/#lich-hoc');
+      await c.click(act('learn-kid', { kid: 'k-sa' }));
+      await c.click(act('learn-tab', { v: 'thi' }), { label: 'tab Thi của Sa: lịch Kiểm tra học kì I lớp 7' });
+      await c.click(act('quiz-open', { id: 'hk1-2026-van-k-sa' }), { label: 'bài thử Ngữ văn 7' });
+      await c.cho(3000);
+      await c.click('#modal ' + act('quiz-part', { i: 0 }), { label: 'Đề số 1: có bài thơ để đọc' });
+      await c.click('#modal ' + act('quiz-pick'), { nth: 0 });
+      await c.click(X);
+    },
+  },
+  {
+    ten: 'lam-bai-thu-sa-con',
+    gio: '2026-12-12T09:00:00+07:00',
+    sua: (ls, { pinHash, PIN }) => { const d = data(ls); d.paid.caidat = { ...d.paid.caidat, pin: pinHash(PIN) }; ls[MAIN] = JSON.stringify(d); ls['be-cham-ngoan-role'] = JSON.stringify({ local: 'k-sa' }); return ls; },
+    async chay(c) {
+      await c.go('/');
+      await c.click(act('km-tin-close'), { optional: true });
+      await c.click('#km ' + act('quiz-open'), { nth: 0, label: 'Sa mở bài thử từ khối Ôn thi' });
+      await c.cho(3000);
+      await c.click('#modal ' + act('quiz-part', { i: 1 }), { label: 'Toán: Tìm x' });
+      await c.fill({ '#quiz-in': '−1/2' });
+      await c.click('#modal ' + act('quiz-check'), { label: 'gõ phân số' });
+      await c.click(X);
+    },
+  },
   {
     ten: 'tai-khoan',
     async chay(c) {
