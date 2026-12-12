@@ -507,7 +507,7 @@ export const CANH = [
       await c.click(X);
       await c.click('.quiz-go ' + act('quiz-open'), { nth: 0 });
       await c.cho(3000);
-      await c.click('#modal ' + act('quiz-part'), { nth: 16, label: 'phần tự luyện' });
+      await c.click('#modal ' + act('quiz-part', { i: 15 }), { label: 'phần tự luyện' });
       await c.click('#modal ' + act('quiz-hint'), { optional: true });
       await c.click('#modal ' + act('quiz-self', { v: '1' }), { optional: true, label: 'tự chấm: làm được' });
       await c.click(X);
@@ -623,6 +623,35 @@ export const CANH = [
       await c.click(act('learn-kid', { kid: 'k-sa' }));
       await c.click(act('exam-form', { id: 'hk1-2026-van-k-sa' }), { label: 'sửa lịch thi Ngữ văn' });
       await c.click('#modal ' + act('exam-save'), { label: 'lưu: việc ôn vẫn giữ phần bài thử' });
+    },
+  },
+  // Chỗ yếu và tiến độ cho bố: làm bài thử thì nhớ câu sai; tab Thi có mục Cần ôn lại và nút Làm lại câu đang sai; trang bài thử có dòng làm lại
+  // câu đang sai, phần dưới 70% ghi cần ôn lại. Hôm nay và Bản tin của bố có môn đáng lo (việc ôn trễ, bài thử thấp, chưa làm bài thử).
+  {
+    ten: 'on-thi-cho-yeu',
+    gio: '2026-12-13T17:00:00+07:00',
+    async chay(c) {
+      await c.go('/#lich-hoc');
+      await c.click(act('learn-kid', { kid: 'k-sa' }));
+      await c.click(act('learn-tab', { v: 'thi' }), { label: 'Toán có việc ôn trễ: mở sẵn' });
+      await c.click('.quiz-go ' + act('quiz-open', { id: 'hk1-2026-toan-k-sa' }));
+      await c.cho(3000);
+      await c.click('#modal ' + act('quiz-part', { i: 3 }), { label: 'Hình học' });
+      for (let i = 0; i < 12; i++) {
+        await c.click('#modal ' + act('quiz-pick'), { nth: i % 3 ? 1 : 0, optional: true });
+        if (await c.eval(() => !!document.querySelector('#quiz-in:not([disabled])'))) { await c.fill({ '#quiz-in': '1' }); await c.click('#modal ' + act('quiz-check'), { optional: true }); }
+        await c.click('#modal ' + act('quiz-next'), { optional: true });
+      }
+      await c.click('#modal ' + act('quiz-home'), { label: 'trang bài thử: Làm lại các câu đang sai, Hình học cần ôn lại' });
+      await c.click(X, { label: 'tab Thi: Toán có mục Cần ôn lại' });
+      await c.click(act('quiz-open', { id: 'hk1-2026-toan-k-sa', sai: '1' }), { label: 'Làm lại câu đang sai' });
+      await c.cho(3000);
+      await c.click('#modal ' + act('quiz-pick'), { nth: 0, optional: true });
+      await c.click(X);
+      await c.hash('#hom-nay');
+      await c.click(act('today-kid', { kid: 'k-sa' }), { label: 'Hôm nay của Sa: môn đáng lo đứng đầu khối Ôn thi' });
+      await c.click(act('today-menu'));
+      await c.click('#modal ' + act('today-mode', { v: 'tin' }), { label: 'Bản tin: mỗi kỳ thi một dòng, rồi môn đáng lo' });
     },
   },
   // Bước một lần hk1q: việc ôn của lịch thi đã thêm trước khi có phần bài thử thì gắn thêm q; việc bố mẹ đã sửa chữ thì giữ nguyên.

@@ -2,7 +2,9 @@
 // Mỗi bộ có các phần (một bài đọc, một chủ đề); mỗi câu là trắc nghiệm (c: các lựa chọn, đáp án đúng ghi đầu tiên, app tự xáo; có n thì n lựa chọn đầu
 // đều đúng, con chọn hết các ý đúng rồi bấm Kiểm tra), câu gõ đáp số
 // (dap: các đáp án được chấp nhận, so sau khi bỏ dấu cách, dấu chấm), hoặc câu tự luyện (loai: noi | viet | lam, mau: gợi ý) con tự đánh giá.
-// Làm xong một lượt thì kết quả ghi vào lịch thi (thu: [{ d, p, n, of, r }], 40 dòng gần nhất; r: số thứ tự lượt, chỉ có ở lượt nhiều phần) để bố mẹ xem ở tab Thi. Con làm được trên máy của con.
+// Làm xong một lượt thì kết quả ghi vào lịch thi, mỗi phần một dòng: thu: [{ d, p: tên phần, n, of, r: số thứ tự lượt, ok, sai: số thứ tự các câu
+// đúng, sai trong phần }], giữ 60 dòng gần nhất. Dòng cũ (trước khi có ok, sai) chỉ có điểm. Câu đang sai là câu có lần làm gần nhất sai (quizWeak):
+// tab Thi và trang bài thử có mục Cần ôn lại (phần dưới 70%) và nút Làm lại câu đang sai. Con làm được trên máy của con.
 // Việc ôn trong kế hoạch ôn tập có q (tên các phần, '*' là trộn ngẫu nhiên) thì nút Làm bài thử của việc đó mở thẳng các phần ấy; làm xong một lượt
 // thì việc ôn tự tick, mỗi phần ghi một dòng kết quả riêng. Tên trong q khớp với tên phần (ten) nếu bằng nhau, hoặc tên phần bắt đầu bằng q rồi tới dấu chấm, dấu cách và ngoặc.
 import { esc, key, norm, parse, dm, today, toast, confetti } from './chung.js';
@@ -29,6 +31,17 @@ function shuffle(a) { const x = a.slice(); for (let i = x.length - 1; i > 0; i--
 // Lần làm thử gần nhất của một lịch thi.
 // Một lượt gồm nhiều phần ghi nhiều dòng cùng r (số thứ tự lượt): gộp lại thành một kết quả.
 const thuList = e => (Array.isArray(e?.thu) ? e.thu : []).filter(t => t && t.d && Number(t.of) > 0);
+// Chỗ yếu của một lịch thi: wrong: các câu đang sai ("tên phần#số câu"); parts: điểm lần gần nhất của từng phần { p, n, of }; weak: các phần dưới 70%.
+export function quizWeak(e) {
+  const wrong = new Set(), last = new Map();
+  for (const t of thuList(e)) {
+    if (t.p && t.p !== 'Trộn ngẫu nhiên') last.set(t.p, t);
+    for (const qi of Array.isArray(t.ok) ? t.ok : []) wrong.delete(`${t.p}#${qi}`);
+    for (const qi of Array.isArray(t.sai) ? t.sai : []) wrong.add(`${t.p}#${qi}`);
+  }
+  const parts = [...last.values()].map(t => ({ p: t.p, n: Number(t.n) || 0, of: Number(t.of) }));
+  return { wrong, parts, weak: parts.filter(x => x.n / x.of < .7) };
+}
 export function quizLast(e) {
   const list = thuList(e), t = list.slice(-1)[0]; if (!t || !t.r) return t || null;
   const rows = list.filter(x => x.r === t.r);
@@ -44,11 +57,13 @@ export function quizBtn(e, cls = 'btn quiet sm') {
 // ---------- màn làm bài ----------
 // UI.quiz: { id: lịch thi, file, sub, part: số thứ tự phần (-1: trộn ngẫu nhiên), qs: các câu của lượt này, i: câu đang làm, ans: câu trả lời của từng câu }.
 // step: số thứ tự việc ôn trong kế hoạch ôn tập (bấm từ việc ôn có q) thì vào thẳng lượt làm của việc đó.
-export async function quizOpen(id, step) {
+// sai: mở thẳng lượt làm lại các câu đang sai.
+export async function quizOpen(id, step, sai) {
   const e = S.events[id], ref = quizRef(e); if (!ref) return;
   const bank = await loadBank(ref.file), sub = bank?.mon?.[ref.sub];
   if (!sub) return toast('Chưa tải được câu hỏi. Kiểm tra mạng rồi thử lại nhé.');
   UI.quiz = { id, ...ref, sub };
+  if (sai && wrongQs().length) return startRound(shuffle(wrongQs()), -3, null);
   const p = Array.isArray(e.plan) ? e.plan[step] : null, q = Array.isArray(p?.q) ? p.q : [];
   if (q.includes('*') && mixable().length) return startRound(shuffle(mixable()).slice(0, 10), -1, { step, t: p.t });
   const idx = parts().map((x, i) => (q.some(n => partIs(x.ten, n)) ? i : -1)).filter(i => i >= 0);
@@ -59,23 +74,27 @@ export async function quizOpen(id, step) {
 const parts = () => UI.quiz?.sub?.phan || [];
 const partIs = (ten, n) => ten === n || [ '.', ' (', ':' ].some(c => ten.startsWith(n + c));
 // Câu của một phần, đúng thứ tự làm: bài đọc, đề của cô (giu) và phần tự luyện giữ thứ tự; phần khác xáo. Mỗi câu nhớ phần của nó (pi).
-const partQs = i => { const p = parts()[i]; return (p.doc || p.giu || p.cau.every(isSelf) ? p.cau : shuffle(p.cau)).map(q => ({ ...q, pi: i })); };
-const mixable = () => parts().flatMap((p, i) => p.doc ? [] : p.cau.filter(q => !isSelf(q)).map(q => ({ ...q, pi: i })));
+// qi: số thứ tự câu trong phần (để nhớ câu sai).
+const partQs = i => { const p = parts()[i], qs = p.cau.map((q, qi) => ({ ...q, pi: i, qi })); return p.doc || p.giu || p.cau.every(isSelf) ? qs : shuffle(qs); };
+const mixable = () => parts().flatMap((p, i) => p.doc ? [] : p.cau.map((q, qi) => ({ ...q, pi: i, qi })).filter(q => !isSelf(q)));
+// Các câu đang sai của môn (theo quizWeak), lấy từ bộ câu hỏi; phần đổi tên hay câu không còn thì bỏ qua.
+const wrongQs = () => { const w = quizWeak(S.events[UI.quiz.id]).wrong;
+  return parts().flatMap((p, i) => p.cau.map((q, qi) => ({ ...q, pi: i, qi })).filter(q => w.has(`${p.ten}#${q.qi}`))); };
 // more: nút thêm ở chân (đang làm bài thì có Chọn phần khác để về danh sách các phần).
 function draw(html, keep, more = '') { openModal(`<h2>${esc(UI.quiz.sub.ten)}</h2><div class="quiz">${html}</div><div class="foot">${more}<button class="btn quiet" data-act="close">Đóng</button></div>`, false, keep); setModalDirty(false); }
 
 function quizHome() {
-  const e = S.events[UI.quiz.id], ps = parts(), mix = mixable().length;
-  const done = p => (Array.isArray(e?.thu) ? e.thu : []).filter(t => t.p === p.ten).slice(-1)[0];
+  const e = S.events[UI.quiz.id], ps = parts(), mix = mixable().length, nw = wrongQs().length, low = t => t && t.n / t.of < .7;
+  const done = p => thuList(e).filter(t => t.p === p.ten).slice(-1)[0];
   const row = (i, ic, t, sub) => `<button class="item nav" data-act="quiz-part" data-i="${i}"><span class="ico">${ic}</span><span class="txt"><span class="t">${esc(t)}</span><span class="s">${sub}</span></span></button>`;
   draw(`<p class="quiz-intro">Chọn một phần để làm. Làm sai thì xem lời giải rồi làm lại câu sai.</p>
-    <div class="list menu">${mix > 10 ? row(-1, '🎲', 'Trộn ngẫu nhiên 10 câu', 'Câu trắc nghiệm và tính toán của mọi phần') : ''}
+    <div class="list menu">${nw ? row(-3, '🔁', `Làm lại ${nw} câu đang sai`, 'Những câu lần gần nhất con làm sai, ở mọi phần') : ''}${mix > 10 ? row(-1, '🎲', 'Trộn ngẫu nhiên 10 câu', 'Câu trắc nghiệm và tính toán của mọi phần') : ''}
     ${ps.map((p, i) => { const t = done(p), self = p.cau.every(isSelf);
       return row(i, p.doc ? '📄' : self ? (p.cau[0].loai === 'viet' ? '✏️' : p.cau[0].loai === 'lam' ? '🖱️' : '🗣️') : '📝', p.ten,
-        `${p.cau.length} ${self ? 'đề' : 'câu'}${p.sgk ? ` · ${esc(p.sgk)}` : ''}${t ? ` · lần trước ${t.n}/${t.of}` : ''}`); }).join('')}</div>`);
+        `${p.cau.length} ${self ? 'đề' : 'câu'}${p.sgk ? ` · ${esc(p.sgk)}` : ''}${t ? ` · <span class="${low(t) ? 'late' : ''}">lần trước ${t.n}/${t.of}${low(t) ? ', cần ôn lại' : ''}</span>` : ''}`); }).join('')}</div>`);
 }
 
-// part: số thứ tự phần, -1 trộn ngẫu nhiên, -2 nhiều phần của một việc ôn. from: { step, t } khi lượt này mở từ một việc ôn (làm xong thì tick việc đó).
+// part: số thứ tự phần, -1 trộn ngẫu nhiên, -2 nhiều phần của một việc ôn, -3 làm lại câu đang sai. from: { step, t } khi lượt này mở từ một việc ôn (làm xong thì tick việc đó).
 function startRound(qs, part, from = UI.quiz.from) {
   // Mỗi câu trắc nghiệm: xáo lựa chọn, nhớ vị trí đáp án đúng (đáp án đúng là c[0] trong file).
   UI.quiz.part = part; UI.quiz.from = from || null;
@@ -83,7 +102,7 @@ function startRound(qs, part, from = UI.quiz.from) {
   UI.quiz.i = 0; UI.quiz.ans = [];
   quizStep();
 }
-const partName = () => UI.quiz.part >= 0 ? parts()[UI.quiz.part]?.ten || '' : UI.quiz.part === -2 ? UI.quiz.from?.t || '' : 'Trộn ngẫu nhiên';
+const partName = () => UI.quiz.part >= 0 ? parts()[UI.quiz.part]?.ten || '' : UI.quiz.part === -2 ? UI.quiz.from?.t || '' : UI.quiz.part === -3 ? 'Làm lại câu đang sai' : 'Trộn ngẫu nhiên';
 
 function quizStep(keep) {
   const z = UI.quiz, q = z.qs[z.i], a = z.ans[z.i], n = z.qs.length, doc = parts()[q.pi]?.doc || '';
@@ -116,16 +135,17 @@ function quizStep(keep) {
 function quizEnd() {
   const z = UI.quiz, n = z.qs.length, right = z.ans.filter(a => a?.ok).length, self = z.qs.every(isSelf);
   const wrong = z.qs.map((q, i) => ({ q, a: z.ans[i] })).filter(x => !x.a?.ok);
-  // Ghi kết quả vào lịch thi (bố mẹ xem ở tab Thi). Giữ 40 lần gần nhất. Lượt gồm nhiều phần của một việc ôn: mỗi phần một dòng.
+  // Ghi kết quả vào lịch thi (bố mẹ xem ở tab Thi), mỗi phần một dòng, giữ 60 dòng gần nhất.
   // Lượt mở từ một việc ôn thì tick việc đó.
   const e = S.events[z.id], dk = key(today());
   if (e) {
     const r = Math.max(0, ...thuList(e).map(t => Number(t.r) || 0)) + 1;
-    const rows = z.part !== -2 ? [{ d: dk, p: partName(), n: right, of: n }] : [...new Set(z.qs.map(q => q.pi))].map(pi => {
-      const ix = z.qs.map((q, i) => i).filter(i => z.qs[i].pi === pi); return { d: dk, p: parts()[pi]?.ten || '', n: ix.filter(i => z.ans[i]?.ok).length, of: ix.length, r }; });
+    const rows = [...new Set(z.qs.map(q => q.pi))].map(pi => {
+      const ix = z.qs.map((q, i) => i).filter(i => z.qs[i].pi === pi), ok = ix.filter(i => z.ans[i]?.ok);
+      return { d: dk, p: parts()[pi]?.ten || '', n: ok.length, of: ix.length, r, ok: ok.map(i => z.qs[i].qi), sai: ix.filter(i => !z.ans[i]?.ok).map(i => z.qs[i].qi) }; });
     const plan = Array.isArray(e.plan) ? e.plan.slice() : [], st = z.from?.step;
     if (plan[st] && !plan[st].done) plan[st] = { ...plan[st], done: true };
-    put('events', z.id, { ...e, ...(plan.length ? { plan } : {}), thu: [...(Array.isArray(e.thu) ? e.thu : []), ...rows].slice(-40) });
+    put('events', z.id, { ...e, ...(plan.length ? { plan } : {}), thu: [...(Array.isArray(e.thu) ? e.thu : []), ...rows].slice(-60) });
   }
   if (right === n) confetti();
   const pct = right / n, stars = pct === 1 ? '🌟🌟🌟' : pct >= .8 ? '⭐⭐⭐' : pct >= .5 ? '⭐⭐' : '⭐';
@@ -137,11 +157,12 @@ function quizEnd() {
 
 // ---------- nút bấm (gọi từ thao-tac.js) ----------
 export function quizAct(a, b) {
-  if (a === 'quiz-open') return quizOpen(b.dataset.id, b.dataset.i === undefined ? undefined : Number(b.dataset.i));
+  if (a === 'quiz-open') return quizOpen(b.dataset.id, b.dataset.i === undefined ? undefined : Number(b.dataset.i), !!b.dataset.sai);
   const z = UI.quiz; if (!z?.sub) return;
   if (a === 'quiz-home') return quizHome();
   if (a === 'quiz-part') {
     const i = Number(b.dataset.i);
+    if (i === -3) return wrongQs().length ? startRound(shuffle(wrongQs()), -3, null) : quizHome();
     if (i < 0) return startRound(shuffle(mixable()).slice(0, 10), -1, null);
     if (!parts()[i]) return;
     return startRound(partQs(i), i, null);

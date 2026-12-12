@@ -1114,6 +1114,9 @@ textarea.input.ft-input.ft-long{resize:none;overflow:hidden;min-height:0;margin:
 .item.exam-it .s.exam-due{color:var(--accent);font-weight:500}
 .item.exam-it.open .s.exam-due{display:none}
 .pstep{display:flex;flex-direction:column;align-items:flex-start}
+.sb-f.weak .btn{margin-top:6px}
+.item.exam-watch .t{font-weight:500}
+.item.exam-watch .s.late{color:var(--bad)}
 .pstep .linkbtn.quiz-mini{margin:0 0 6px 30px}
 .minor-it+.minor-it{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .minor-it>.t{font-weight:600;margin-bottom:2px}

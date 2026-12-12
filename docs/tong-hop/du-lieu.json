@@ -2643,7 +2643,7 @@
         },
         {
           "ten": "Bản tin: Bài cần nộp và lịch thi",
-          "mo-ta": "Bài của các con đã quá hạn, hạn hôm nay, ngày mai (kèm số bước đã làm, cô nào giao, ngày nghỉ thì ghi chưa phải nộp). Lịch thi trong 14 ngày tới: còn mấy ngày, đã ôn bao nhiêu, hôm nay ôn gì. Bấm một dòng để sang Bài tập, Học thêm hoặc tab Thi. Không có bài và lịch thi thì phần này không hiện."
+          "mo-ta": "Bài của các con đã quá hạn, hạn hôm nay, ngày mai (kèm số bước đã làm, cô nào giao, ngày nghỉ thì ghi chưa phải nộp). Lịch thi trong 14 ngày tới mỗi kỳ một dòng: còn mấy ngày, đã ôn bao nhiêu, mấy việc trễ, hôm nay ôn gì; rồi tối đa ba môn đáng lo của mỗi con (việc ôn trễ, bài thử dưới 70%, còn 3 ngày mà chưa làm bài thử). Bấm một dòng để sang Bài tập, Học thêm hoặc tab Thi. Không có bài và lịch thi thì phần này không hiện."
         },
         {
           "ten": "Bản tin: Sổ học của cô",
@@ -4095,7 +4095,7 @@
         },
         {
           "ten": "Làm bài thử",
-          "mo-ta": "Lịch thi có bộ câu hỏi ôn tập (trường quiz, file data/on-tap/*.json) thì có nút Làm bài thử ở tab Thi và ở việc ôn của khối Ôn thi, cả trên máy của con. Chọn một phần (một bài đọc, một chủ đề) hoặc trộn ngẫu nhiên 10 câu; câu trắc nghiệm, câu gõ đáp số, câu tự luyện nói, viết, thực hành có gợi ý để con tự chấm. Làm xong hiện điểm, các câu sai kèm đáp án, làm lại câu sai; kết quả ghi vào lịch thi (Lần gần nhất). Việc ôn có q (tên các phần bài thử) thì có nút Làm bài thử phần này, mở thẳng các phần đó; làm hết một lượt thì việc ôn tự tick (cờ hk1q gắn q vào các việc ôn đã thêm). Có sẵn bộ Kiểm tra học kì I lớp 4 (2026 – 2027) cho Su và lớp 7 cho Sa, app tự thêm một lần (cờ hk1l4, hk1l7)."
+          "mo-ta": "Lịch thi có bộ câu hỏi ôn tập (trường quiz, file data/on-tap/*.json) thì có nút Làm bài thử ở tab Thi và ở việc ôn của khối Ôn thi, cả trên máy của con. Chọn một phần (một bài đọc, một chủ đề) hoặc trộn ngẫu nhiên 10 câu; câu trắc nghiệm, câu gõ đáp số, câu tự luyện nói, viết, thực hành có gợi ý để con tự chấm. Làm xong hiện điểm, các câu sai kèm đáp án, làm lại câu sai; kết quả ghi vào lịch thi (Lần gần nhất); app nhớ câu đang sai: trang bài thử và tab Thi có Làm lại câu đang sai, mục Cần ôn lại cho phần dưới 70%. Việc ôn có q (tên các phần bài thử) thì có nút Làm bài thử phần này, mở thẳng các phần đó; làm hết một lượt thì việc ôn tự tick (cờ hk1q gắn q vào các việc ôn đã thêm). Có sẵn bộ Kiểm tra học kì I lớp 4 (2026 – 2027) cho Su và lớp 7 cho Sa, app tự thêm một lần (cờ hk1l4, hk1l7)."
         }
       ],
       "thiet-ke": {
