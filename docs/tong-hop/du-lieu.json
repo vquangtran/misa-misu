@@ -1,7 +1,7 @@
 {
   "phien-ban": 2,
-  "cap-nhat": "2026-12-10",
-  "ghi-chu-ban": "Bản 2: đã dùng thử app để tìm vấn đề và xét thiết kế từng tính năng. Hướng ghi trên mỗi thẻ là đề xuất của Claude kèm lý do; bố chọn ở Bố quyết hoặc comment thì lần cập nhật sau sẽ theo ý bố.",
+  "cap-nhat": "2026-12-13",
+  "ghi-chu-ban": "Bản 2: đã dùng thử app để tìm vấn đề và xét thiết kế từng tính năng. Hướng ghi trên mỗi thẻ là đề xuất của Claude kèm lý do; bố chọn ở Bố quyết hoặc comment thì lần cập nhật sau sẽ theo ý bố. Cập nhật 13/12/2026: đã làm theo Bố quyết của 10 mục HN-01 tới HN-10 (thẻ nào có ô Ghi chú màu xanh là bố đã quyết).",
   "nhom": [
     "Hôm nay",
     "Học tập",
@@ -25,11 +25,14 @@
       "ai-dung": [
         "bố mẹ"
       ],
-      "huong": "Giữ nguyên",
+      "huong": "Sửa ở app này",
       "lien-quan": [
-        "TK-01"
+        "TK-01",
+        "YT-25",
+        "HN-02",
+        "VD-75"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 12/12/2026: Sửa ở app này. Bố ghi hai ý. (1) Dải ngày dưới chữ Hôm nay hơi thừa: thêm nút mở rộng ở chỗ ngày tháng (Thứ Hai…), bấm vào mới hiện dải ngày cho gọn; sửa như vậy ở các màn khác có dải ngày. Chưa làm: Claude đang hỏi lại bố nút mở rộng đặt thế nào và sửa ở những màn nào. (2) Khi nhà chưa thêm con hay lịch thì cần một quy trình bắt đầu chi tiết hơn: đã ghi thành mục YT-25 để làm riêng, chưa làm.",
       "cho-trong-app": "#hom-nay › hàng trên cùng",
       "ma-nguon": [
         "js/hom-nay.js: todayTop, viewToday",
@@ -89,7 +92,7 @@
         "can-them": [],
         "da-xet": "có dữ liệu: có ảnh HN-01 (390, 1280); trống (nhà chưa có con): app có lời mời Thêm con và Nạp lịch gia đình, chụp HN-01-trong; rất nhiều: thử 5 con ở khổ 390, hàng tên cuộn ngang, không tràn, không cần ảnh riêng; sau khi bấm: màn đổi sang con đó, máy nhớ; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ; form, xoá, bản in: không áp dụng"
       },
-      "ly-do-huong": "Đang dùng tốt, app mới làm y như vậy."
+      "ly-do-huong": "Bố quyết sửa: dải 7 ngày dưới chữ Hôm nay gập lại sau một nút mở rộng; chọn con giữ nguyên."
     },
     {
       "ma": "HN-02",
@@ -109,7 +112,7 @@
         "VD-38",
         "VD-40"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 13/12/2026: Sửa ở app này, không ghi chú thêm. Đã sửa hai vấn đề của thẻ (13/12/2026, PR #31): VD-38 (xem ngày khác thì dòng nhắc chỉ còn mốc và lịch thi của đúng ngày đó, ghi \"Hôm đó: …\") và VD-40 (xem ngày đã qua thì không còn nút + góc trên). Dải 7 ngày gập hay mở: theo ghi chú của bố ở HN-01.",
       "cho-trong-app": "#hom-nay › dải 7 ngày dưới tên ngày",
       "ma-nguon": [
         "js/hom-nay.js: weekStrip",
@@ -120,7 +123,9 @@
         "js/hom-nay.js: viewToday (ô #day-pick)",
         "js/thao-tac.js: sự kiện change của #day-pick, click .day-pick input (showPicker)",
         "js/hom-nay.js: viewToday (isT, future, canAdd)",
-        "js/thao-tac.js: tick, step (dùng UI.date)"
+        "js/thao-tac.js: tick, step (dùng UI.date)",
+        "js/hoc-tap.js: eventLines, eventsOn (mốc và lịch thi của ngày đang xem)",
+        "js/hom-nay.js: todayTop (ngày đã qua không có nút +)"
       ],
       "thao-tac": [
         "day-set",
@@ -141,7 +146,7 @@
         },
         {
           "ten": "Xem ngày đã qua và ngày chưa tới",
-          "mo-ta": "Xem ngày đã qua thì bố mẹ vẫn đóng dấu, bỏ dấu được cho đúng ngày đó. Ngày chưa tới thì xem trước và thêm việc được, nhưng chưa đóng dấu được, có dòng Ngày này chưa tới nên chưa đánh dấu được. Bài cần nộp, Ôn thi, thẻ Sổ học của cô và nhận xét của cô chỉ hiện khi xem hôm nay. Ngày đã qua không có ô trống và nút + để thêm việc."
+          "mo-ta": "Xem ngày đã qua thì bố mẹ vẫn đóng dấu, bỏ dấu được cho đúng ngày đó. Ngày chưa tới thì xem trước và thêm việc được, nhưng chưa đóng dấu được, có dòng Ngày này chưa tới nên chưa đánh dấu được. Bài cần nộp, Ôn thi, thẻ Sổ học của cô và nhận xét của cô chỉ hiện khi xem hôm nay. Khối nhắc khi xem ngày khác chỉ còn mốc và lịch thi rơi đúng vào ngày đó, ghi \"Hôm đó: Kiểm tra giữa kì Toán\"; các dòng đếm ngày (Còn 3 ngày, Ngày mai) chỉ có khi xem hôm nay. Ngày đã qua không có ô trống, không có dấu + ở các buổi và không có nút + góc trên, vì việc mới chỉ tính từ hôm nay."
         }
       ],
       "thiet-ke": {
@@ -164,6 +169,15 @@
             "man": "Hôm nay xem ngày chưa tới (thứ Ba 24/11)",
             "rong": 2560,
             "cao": 5872
+          },
+          {
+            "file": "anh/HN-02-390-ngay-thi.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "ngày khác, có lịch thi",
+            "man": "Hôm nay xem ngày thi (thứ Năm 26/11): dòng nhắc chỉ còn mốc của đúng ngày đó",
+            "rong": 780,
+            "cao": 7022
           },
           {
             "file": "anh/HN-01-390.webp",
@@ -205,7 +219,7 @@
         "can-them": [
           "Lịch của máy mở ra khi bấm ngày tháng ở góc phải, khổ 390, máy bố mẹ: chưa chụp được vì là lịch của trình duyệt"
         ],
-        "da-xet": "có dữ liệu: ảnh HN-01; ngày chưa tới: app khoá ngôi sao và ghi \"Ngày này chưa tới nên chưa đánh dấu được\", chụp HN-02-ngay-mai; ngày đã qua: đóng dấu được, có nút Về hôm nay, ảnh HN-11-phieu-nghi (Sa, 19/11); chọn ngày bất kỳ: thử đặt 5/1/2027 và xoá trống ô ngày, app không lỗi; vuốt ngang: không thử được bằng bộ dùng thử (chỉ bấm mũi tên); 1280: có mũi tên hai đầu, có ảnh; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
+        "da-xet": "có dữ liệu: ảnh HN-01; ngày chưa tới: app khoá ngôi sao và ghi \"Ngày này chưa tới nên chưa đánh dấu được\", chụp HN-02-ngay-mai; ngày đã qua: đóng dấu được, có nút Về hôm nay, ảnh HN-11-phieu-nghi (Sa, 19/11); xem ngày thi 26/11 (sau khi sửa VD-38): khối nhắc ghi \"Hôm đó: Kiểm tra giữa kì Toán\", không còn \"Còn 3 ngày\", chụp HN-02-ngay-thi; ngày đã qua (sau khi sửa VD-40): không còn nút + góc trên, thấy ở ảnh HN-11-phieu-nghi; chọn ngày bất kỳ: thử đặt 5/1/2027 và xoá trống ô ngày, app không lỗi; vuốt ngang: không thử được bằng bộ dùng thử (chỉ bấm mũi tên); 1280: có mũi tên hai đầu, có ảnh; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
       },
       "ly-do-huong": "Dải 7 ngày giữ nguyên; sửa hai chỗ nhỏ khi xem ngày khác (dòng nhắc đếm từ hôm nay, nút + ở ngày đã qua)."
     },
@@ -218,7 +232,7 @@
       "ai-dung": [
         "bố mẹ"
       ],
-      "huong": "Giữ nguyên",
+      "huong": "Sửa ở app này",
       "lien-quan": [
         "TK-16",
         "HN-25",
@@ -227,7 +241,7 @@
         "HN-11",
         "HN-34"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 13/12/2026: Sửa ở app này, không ghi chú thêm. Thẻ không có vấn đề nào và không có phần app chưa có, nên app không đổi. Đã chụp hai trạng thái còn thiếu: xong hết việc phải làm (HN-03-xong, khổ 390 và 1280) và đúng ngày sinh nhật (HN-03-sinh-nhat, khổ 390, dùng ngày sinh bịa 23/11/2016 chỉ đặt lúc chụp).",
       "cho-trong-app": "#hom-nay › thẻ ngay dưới dải 7 ngày",
       "ma-nguon": [
         "js/hom-nay.js: viewToday (sum)",
@@ -256,8 +270,35 @@
         }
       ],
       "thiet-ke": {
-        "trang-thai": "Thiếu trạng thái",
+        "trang-thai": "Đã có màn",
         "anh": [
+          {
+            "file": "anh/HN-03-390-xong.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "xong hết việc phải làm",
+            "man": "Hôm nay của Su khi đã xong hết việc phải làm",
+            "rong": 780,
+            "cao": 6776
+          },
+          {
+            "file": "anh/HN-03-1280-xong.webp",
+            "kho": 1280,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "xong hết việc phải làm",
+            "man": "Hôm nay của Su khi đã xong hết việc phải làm",
+            "rong": 2560,
+            "cao": 4074
+          },
+          {
+            "file": "anh/HN-03-390-sinh-nhat.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "sinh nhật của con",
+            "man": "Hôm nay đúng ngày sinh nhật của Su",
+            "rong": 780,
+            "cao": 1688
+          },
           {
             "file": "anh/HN-01-390.webp",
             "kho": 390,
@@ -313,13 +354,10 @@
             "cao": 6088
           }
         ],
-        "can-them": [
-          "Thẻ tiến độ khi đã xong hết việc phải làm, khổ 390 và 1280, máy bố mẹ: app có, chưa chụp",
-          "Thẻ tiến độ đúng ngày sinh nhật của con (🎂 Sinh nhật 10 tuổi), khổ 390, máy bố mẹ: app có, chưa chụp vì dữ liệu thử không ghi ngày sinh"
-        ],
-        "da-xet": "có dữ liệu: ảnh HN-01 (Còn 9 việc phải làm, số dư, chuỗi 3 ngày); không có việc phải làm: ảnh HN-15-trong và HN-11-phieu-nghi; xong hết: app ghi \"Xong hết việc phải làm 🎉\", thấy mờ dưới màn chúc mừng ở HN-25, chưa có ảnh riêng; sinh nhật: thử đặt ngày sinh, thẻ hiện \"🎂 Sinh nhật 10 tuổi\"; số dư âm (Sa −40.000đ): app hiện đúng; bấm số dư sang Tài khoản của con đó: đúng; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
+        "can-them": [],
+        "da-xet": "có dữ liệu: ảnh HN-01 (Còn 9 việc phải làm, số dư, chuỗi 3 ngày); không có việc phải làm: ảnh HN-15-trong và HN-11-phieu-nghi; xong hết: app ghi \"Xong hết việc phải làm 🎉\", chụp HN-03-xong (390, 1280); sinh nhật: đặt ngày sinh bịa 23/11/2016 lúc chụp, thẻ hiện \"🎂 Sinh nhật 10 tuổi\", chụp HN-03-sinh-nhat (390); số dư âm (Sa −40.000đ): app hiện đúng; bấm số dư sang Tài khoản của con đó: đúng; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
       },
-      "ly-do-huong": "Đang dùng tốt, app mới làm y như vậy."
+      "ly-do-huong": "Tính năng đang dùng tốt, không có vấn đề nào; việc phải làm ở thẻ này là chụp đủ hai trạng thái còn thiếu."
     },
     {
       "ma": "HN-04",
@@ -330,7 +368,7 @@
       "ai-dung": [
         "bố mẹ"
       ],
-      "huong": "Giữ nguyên",
+      "huong": "Sửa ở app này",
       "lien-quan": [
         "TK-12",
         "HN-30",
@@ -339,14 +377,18 @@
         "HN-07",
         "HN-06"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 13/12/2026: Sửa ở app này, không ghi chú thêm. Đã thêm vào app phần còn thiếu ghi ở Cần thêm thiết kế (13/12/2026, PR #31): thẻ có hơn 5 mục thì chỉ hiện 5 mục đầu, nút \"Xem thêm N mục\" mở hết, \"Thu gọn\" gập lại; con số trên tiêu đề vẫn đếm đủ. Đã chụp ba trạng thái: không có gì chờ duyệt (HN-04-trong), 17 mục đang gập (HN-04-nhieu), 17 mục mở hết (HN-04-nhieu-mo). Vấn đề VD-68 (hai thẻ Chờ bố duyệt ở Hôm nay và Tài khoản đếm khác nhau) không nằm trên thẻ này, chưa sửa, chờ bố quyết ở TK-12.",
       "cho-trong-app": "#hom-nay › đầu màn (xem từng ngày) › thẻ Chờ bố duyệt",
       "ma-nguon": [
         "js/tai-khoan.js: pendingCard, pendingList, funAsks, extraAsks, lateAsks",
         "js/hom-nay.js: viewToday",
-        "js/hom-nay.js: viewToday (pendingCard('', true))"
+        "js/hom-nay.js: viewToday (pendingCard('', true))",
+        "js/tai-khoan.js: PEND_MAX (gập khi hơn 5 mục)",
+        "js/thao-tac.js: pend-all"
       ],
-      "thao-tac": [],
+      "thao-tac": [
+        "pend-all"
+      ],
       "chi-tiet": [
         {
           "ten": "Thẻ Chờ bố duyệt đầu màn Hôm nay",
@@ -355,10 +397,14 @@
         {
           "ten": "Thẻ Chờ bố duyệt ở đầu màn Hôm nay",
           "mo-ta": "Đầu màn Hôm nay có thẻ Chờ bố duyệt gom mọi thứ các con đang chờ: thành tích con báo, việc tự do con báo đã làm, việc ngày cũ con xin đóng dấu, việc thích làm con xin thêm hay xin sửa, việc làm thêm con xin thêm. Thẻ gồm của tất cả các con, không riêng con đang xem. Mỗi dòng có nút Duyệt và Không."
+        },
+        {
+          "ten": "Gập bớt khi thẻ có nhiều mục",
+          "mo-ta": "Thẻ Chờ bố duyệt có hơn 5 mục thì chỉ hiện 5 mục đầu (việc ngày cũ con xin đóng dấu đứng trước, rồi thành tích và việc tự do, việc thích làm, việc làm thêm), bên dưới có nút \"Xem thêm 12 mục\". Bấm thì mở hết và nút đổi thành \"Thu gọn\". Con số trên tiêu đề vẫn là tổng số mục đang chờ. Duyệt hay bấm Không một mục thì mục kế tiếp hiện lên. Thẻ Chờ bố duyệt ở Tài khoản gập cùng cách. Thẻ Hãy thêm thời gian không gập."
         }
       ],
       "thiet-ke": {
-        "trang-thai": "Thiếu trạng thái",
+        "trang-thai": "Đã có màn",
         "anh": [
           {
             "file": "anh/HN-04-390.webp",
@@ -377,6 +423,51 @@
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 2560,
             "cao": 4774
+          },
+          {
+            "file": "anh/HN-04-390-trong.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "trống",
+            "man": "Hôm nay khi không có gì chờ bố duyệt (thẻ không hiện)",
+            "rong": 780,
+            "cao": 1688
+          },
+          {
+            "file": "anh/HN-04-1280-trong.webp",
+            "kho": 1280,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "trống",
+            "man": "Hôm nay khi không có gì chờ bố duyệt (thẻ không hiện)",
+            "rong": 2560,
+            "cao": 1720
+          },
+          {
+            "file": "anh/HN-04-390-nhieu.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "rất nhiều, đang gập",
+            "man": "Thẻ Chờ bố duyệt khi có 17 mục: hiện 5 mục đầu, còn lại sau nút Xem thêm",
+            "rong": 780,
+            "cao": 7838
+          },
+          {
+            "file": "anh/HN-04-1280-nhieu.webp",
+            "kho": 1280,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "rất nhiều, đang gập",
+            "man": "Thẻ Chờ bố duyệt khi có 17 mục: hiện 5 mục đầu, còn lại sau nút Xem thêm",
+            "rong": 2560,
+            "cao": 4774
+          },
+          {
+            "file": "anh/HN-04-390-nhieu-mo.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "rất nhiều, mở hết",
+            "man": "Thẻ Chờ bố duyệt khi có 17 mục, sau khi bấm Xem thêm",
+            "rong": 780,
+            "cao": 9950
           },
           {
             "file": "anh/HN-01-390.webp",
@@ -415,13 +506,10 @@
             "cao": 1720
           }
         ],
-        "can-them": [
-          "Hôm nay khi không có gì chờ duyệt (thẻ không hiện), khổ 390 và 1280, máy bố mẹ: app có, chưa chụp",
-          "Thẻ Chờ bố duyệt khi có rất nhiều mục (17 mục), khổ 390, máy bố mẹ: app có, chưa chụp; app chưa có cách gập bớt"
-        ],
-        "da-xet": "có dữ liệu: ảnh HN-01 (3 mục), HN-04 (6 mục kèm Hãy thêm thời gian); trống: thẻ không hiện khi không có gì chờ (đã thử duyệt hết); rất nhiều: thử 17 mục ở 390 và 1280, không tràn nhưng thẻ đẩy các buổi xuống rất sâu, không có nút gập; đã duyệt: thông báo có Hoàn tác, chụp HN-05-da-duyet; con xin ở máy của con rồi bố thấy: đã thử đủ năm loại (ngày cũ, thành tích, việc tự do, việc thích làm thêm và sửa, việc làm thêm); 1280: thẻ ở cột phải, có ảnh; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
+        "can-them": [],
+        "da-xet": "có dữ liệu: ảnh HN-01 (3 mục), HN-04 (6 mục kèm Hãy thêm thời gian); trống: thẻ không hiện khi không có gì chờ, chụp HN-04-trong (390, 1280); rất nhiều: 17 mục thì hiện 5 mục đầu và nút \"Xem thêm 12 mục\", chụp HN-04-nhieu (390, 1280); bấm Xem thêm thì mở hết, có nút Thu gọn, chụp HN-04-nhieu-mo (390); đã duyệt: thông báo có Hoàn tác, chụp HN-05-da-duyet; con xin ở máy của con rồi bố thấy: đã thử đủ năm loại (ngày cũ, thành tích, việc tự do, việc thích làm thêm và sửa, việc làm thêm); 1280: thẻ ở cột phải, có ảnh; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
       },
-      "ly-do-huong": "Gom mọi thứ chờ bố vào một thẻ ở đầu màn đang dùng tốt; app mới nên thêm cách gập khi quá dài."
+      "ly-do-huong": "Gom mọi thứ chờ bố vào một thẻ ở đầu màn đang dùng tốt; chỉ thêm cách gập khi thẻ quá dài."
     },
     {
       "ma": "HN-05",
@@ -441,7 +529,7 @@
         "GC-07",
         "HN-25"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 13/12/2026: Giữ nguyên, không ghi chú thêm. Không sửa gì ở tính năng này.",
       "cho-trong-app": "#hom-nay › thẻ Chờ bố duyệt đầu màn là nơi chính (của mọi con); cũng duyệt được ở #tai-khoan › thẻ Chờ bố duyệt của con đang chọn",
       "ma-nguon": [
         "js/tai-khoan.js: pendingCard, pendingList",
@@ -538,7 +626,7 @@
         "TK-12",
         "QD-05"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 13/12/2026: Giữ nguyên, không ghi chú thêm. Không sửa gì ở tính năng này.",
       "cho-trong-app": "#hom-nay › thẻ Chờ bố duyệt › Duyệt › form Duyệt việc con đã làm là nơi chính; cũng duyệt được ở #tai-khoan của con đang chọn",
       "ma-nguon": [
         "js/tai-khoan.js: jobReview, jobList, pendingCard, extraVnd",
@@ -610,14 +698,14 @@
       "ai-dung": [
         "bố mẹ"
       ],
-      "huong": "Giữ nguyên",
+      "huong": "Sửa ở app này",
       "lien-quan": [
         "CN-19",
         "QD-06",
         "HN-04",
         "GC-07"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 13/12/2026: Sửa ở app này, không ghi chú thêm. Thẻ không có vấn đề nào và không có phần app chưa có, nên app không đổi. Đã chụp trạng thái còn thiếu: dòng con xin sửa việc thích làm (\"15 phút → 45 phút · chỉ đổi cho Su\"), ảnh HN-07-xin-sua ở khổ 390 và 1280.",
       "cho-trong-app": "#hom-nay › thẻ Chờ bố duyệt đầu màn › Duyệt hoặc Không",
       "ma-nguon": [
         "js/tai-khoan.js: pendingCard, funAsks, funDiff, funLine",
@@ -634,8 +722,26 @@
         }
       ],
       "thiet-ke": {
-        "trang-thai": "Thiếu trạng thái",
+        "trang-thai": "Đã có màn",
         "anh": [
+          {
+            "file": "anh/HN-07-390-xin-sua.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "con xin sửa",
+            "man": "Thẻ Chờ bố duyệt: con xin sửa việc thích làm",
+            "rong": 780,
+            "cao": 1688
+          },
+          {
+            "file": "anh/HN-07-1280-xin-sua.webp",
+            "kho": 1280,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "con xin sửa",
+            "man": "Thẻ Chờ bố duyệt: con xin sửa việc thích làm",
+            "rong": 2560,
+            "cao": 1720
+          },
           {
             "file": "anh/HN-01-390.webp",
             "kho": 390,
@@ -673,12 +779,10 @@
             "cao": 4774
           }
         ],
-        "can-them": [
-          "Dòng con xin sửa việc thích làm (\"15 phút → 45 phút · chỉ đổi cho Su\") trong thẻ Chờ bố duyệt, khổ 390 và 1280, máy bố mẹ: app có, chưa chụp"
-        ],
-        "da-xet": "có dữ liệu (xin thêm): ảnh HN-01, HN-04; xin sửa: đã thử con sửa 15 phút thành 45 phút ở máy của con, thẻ ghi \"Su xin sửa việc thích làm · 15 phút → 45 phút · chỉ đổi cho Su\", duyệt thì app tách việc riêng cho Su; đã duyệt: thông báo có Hoàn tác, cùng kiểu HN-05-da-duyet; 1280: có ảnh; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
+        "can-them": [],
+        "da-xet": "có dữ liệu (xin thêm): ảnh HN-01, HN-04; xin sửa: đã thử con sửa 15 phút thành 45 phút ở máy của con, thẻ ghi \"Su xin sửa việc thích làm · 15 phút → 45 phút · chỉ đổi cho Su\", duyệt thì app tách việc riêng cho Su, chụp HN-07-xin-sua (390, 1280); đã duyệt: thông báo có Hoàn tác, cùng kiểu HN-05-da-duyet; 1280: có ảnh; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
       },
-      "ly-do-huong": "Đang dùng tốt, app mới làm y như vậy."
+      "ly-do-huong": "Tính năng đang dùng tốt, không có vấn đề nào trên thẻ; việc phải làm là chụp trạng thái con xin sửa."
     },
     {
       "ma": "HN-08",
@@ -695,7 +799,7 @@
         "QD-05",
         "GC-07"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 13/12/2026: Giữ nguyên, không ghi chú thêm. Không sửa gì ở tính năng này.",
       "cho-trong-app": "#hom-nay › thẻ Chờ bố duyệt đầu màn › Duyệt › form Duyệt việc làm thêm",
       "ma-nguon": [
         "js/tai-khoan.js: extraReview, extraAsks, extraVnd, pendingCard",
@@ -776,7 +880,7 @@
         "HN-19",
         "HN-03"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 13/12/2026: Giữ nguyên, không ghi chú thêm. Không sửa gì ở tính năng này.",
       "cho-trong-app": "#hom-nay › thẻ Chờ bố duyệt đầu màn › Duyệt hoặc Không",
       "ma-nguon": [
         "js/tai-khoan.js: pendingCard, lateAsks, lateGain",
@@ -834,7 +938,7 @@
       "ai-dung": [
         "bố mẹ"
       ],
-      "huong": "Giữ nguyên",
+      "huong": "Sửa ở app này",
       "lien-quan": [
         "CN-29",
         "TK-05",
@@ -843,7 +947,7 @@
         "HN-30",
         "HN-31"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết 13/12/2026: Sửa ở app này, không ghi chú thêm. Thẻ không có vấn đề nào và không có phần app chưa có, nên app không đổi. Đã chụp trạng thái còn thiếu: nút Huỷ sau lần bấm đầu đổi thành \"Chắc chưa?\", ảnh HN-10-huy ở khổ 390.",
       "cho-trong-app": "#hom-nay › thẻ Hãy thêm thời gian đầu màn là nơi chính; cũng có ở #tai-khoan của con đang chọn",
       "ma-nguon": [
         "js/tai-khoan.js: buyCard, buyList, buyName, buyWhen, pendingCard",
@@ -866,7 +970,7 @@
         }
       ],
       "thiet-ke": {
-        "trang-thai": "Thiếu trạng thái",
+        "trang-thai": "Đã có màn",
         "anh": [
           {
             "file": "anh/HN-10-390-da-them.webp",
@@ -887,6 +991,15 @@
             "cao": 1720
           },
           {
+            "file": "anh/HN-10-390-huy.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "xác nhận huỷ",
+            "man": "Thẻ Hãy thêm thời gian: bấm Huỷ lần đầu, nút đổi thành Chắc chưa?",
+            "rong": 780,
+            "cao": 1688
+          },
+          {
             "file": "anh/HN-04-390.webp",
             "kho": 390,
             "vai": "máy bố mẹ",
@@ -905,12 +1018,10 @@
             "cao": 4774
           }
         ],
-        "can-them": [
-          "Nút Huỷ của thẻ Hãy thêm thời gian sau lần bấm đầu (\"Chắc chưa?\"), khổ 390, máy bố mẹ: app có, chưa chụp"
-        ],
-        "da-xet": "có dữ liệu: ảnh HN-04 (thẻ Hãy thêm thời gian); đã thêm: thông báo \"Đã báo cho Su: bố đã thêm thời gian\", chụp HN-10-da-them; con thấy \"Bố đã thêm thời gian · Chơi game 1 giờ\" ở tab Hôm nay và \"Bố đã thêm lúc 18:30\" ở tab Tài khoản (đã thử); Huỷ: đã thử, bấm lần đầu nút đổi thành \"Chắc chưa?\", bấm lần nữa thì xoá lần mua, số dư của Su từ 80.000đ về 130.000đ, thông báo \"Đã huỷ mục này\" (không có Hoàn tác); trống: thẻ không hiện; 1280: có ảnh; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
+        "can-them": [],
+        "da-xet": "có dữ liệu: ảnh HN-04 (thẻ Hãy thêm thời gian); đã thêm: thông báo \"Đã báo cho Su: bố đã thêm thời gian\", chụp HN-10-da-them; con thấy \"Bố đã thêm thời gian · Chơi game 1 giờ\" ở tab Hôm nay và \"Bố đã thêm lúc 18:30\" ở tab Tài khoản (đã thử); Huỷ: đã thử, bấm lần đầu nút đổi thành \"Chắc chưa?\" (chụp HN-10-huy, 390), bấm lần nữa thì xoá lần mua, số dư của Su từ 80.000đ về 130.000đ, thông báo \"Đã huỷ mục này\" (không có Hoàn tác); trống: thẻ không hiện; 1280: có ảnh; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
       },
-      "ly-do-huong": "Đang dùng tốt, app mới làm y như vậy."
+      "ly-do-huong": "Tính năng đang dùng tốt, không có vấn đề nào trên thẻ; việc phải làm là chụp trạng thái xác nhận huỷ."
     },
     {
       "ma": "HN-11",
@@ -1032,6 +1143,15 @@
             "man": "Hôm nay của Su",
             "rong": 2560,
             "cao": 4774
+          },
+          {
+            "file": "anh/HN-02-390-ngay-thi.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "ngày khác, có lịch thi",
+            "man": "Hôm nay xem ngày thi (thứ Năm 26/11): dòng nhắc chỉ còn mốc của đúng ngày đó",
+            "rong": 780,
+            "cao": 7022
           }
         ],
         "can-them": [
@@ -6713,12 +6833,13 @@
         "merit-no",
         "job-review",
         "buy-added",
-        "ledger-undo"
+        "ledger-undo",
+        "pend-all"
       ],
       "chi-tiet": [
         {
           "ten": "Thẻ Chờ bố duyệt và Hãy thêm thời gian ở Tài khoản",
-          "mo-ta": "Đầu màn Tài khoản, trên Ghi cho con, hiện lại hai thẻ của màn Hôm nay nhưng chỉ của con đang chọn: Hãy thêm thời gian (con vừa mua) và Chờ bố duyệt. Ở đây thẻ Chờ bố duyệt chỉ có thành tích và việc tự do con báo; việc thích làm, việc làm thêm con xin và việc ngày cũ chỉ duyệt được ở màn Hôm nay."
+          "mo-ta": "Đầu màn Tài khoản, trên Ghi cho con, hiện lại hai thẻ của màn Hôm nay nhưng chỉ của con đang chọn: Hãy thêm thời gian (con vừa mua) và Chờ bố duyệt. Ở đây thẻ Chờ bố duyệt chỉ có thành tích và việc tự do con báo; việc thích làm, việc làm thêm con xin và việc ngày cũ chỉ duyệt được ở màn Hôm nay. Thẻ có hơn 5 mục thì chỉ hiện 5 mục đầu, bấm Xem thêm để mở hết (cùng cách với thẻ ở màn Hôm nay)."
         }
       ],
       "thiet-ke": {
@@ -10580,7 +10701,8 @@
         "GD-14",
         "DL-04",
         "QD-20",
-        "VD-88"
+        "VD-88",
+        "YT-25"
       ],
       "ghi-chu": "",
       "cho-trong-app": "#hom-nay, #lich-hoc, #tai-khoan khi nhà chưa có con",
@@ -18251,6 +18373,42 @@
       }
     },
     {
+      "ma": "YT-25",
+      "loai": "y-tuong",
+      "nhom": "Hôm nay",
+      "ten": "Quy trình bắt đầu chi tiết khi nhà chưa thêm con hay lịch",
+      "mo-ta": "Nhà mới mở app lần đầu (chưa thêm con, chưa có lịch) được dẫn qua từng bước: thêm các con, thêm lịch học và lịch học thêm, chọn việc nhà và mức thưởng phạt, rồi mới vào màn Hôm nay. Hiện app chỉ có một lời mời Thêm con ở màn trống.",
+      "ai-dung": [
+        "bố mẹ"
+      ],
+      "huong": "Chưa quyết",
+      "ly-do-huong": "Bố muốn làm kỹ riêng phần này; chưa nói làm ở app này hay để dành cho app mới, và chưa có thiết kế các bước.",
+      "lien-quan": [
+        "HN-01",
+        "GD-15",
+        "DL-04",
+        "QD-20",
+        "GD-14",
+        "VD-75"
+      ],
+      "ghi-chu": "",
+      "tu": "bố",
+      "nguon": [
+        "Ghi chú của bố ở thẻ HN-01 trên trang bản tổng hợp, 12/12/2026: \"Khi chưa thêm con hay lịch thì cần 1 quy trình on board chi tiết hơn, note lại để làm kỹ riêng phần này\". Ghi lại thành mục riêng, chưa làm"
+      ],
+      "da-co-gi": "Màn trống của Hôm nay, Học tập, Tài khoản có lời mời \"Bắt đầu với các con\" với nút Thêm con và Nạp lịch gia đình (GD-15, ảnh HN-01-trong). Nhà dùng Firebase có màn mở đầu Tạo gia đình mới hoặc vào bằng link mời (DL-04). Thêm con đầu tiên xong app tự thêm hai việc BTVN và một việc thích làm; gợi ý Dùng bảng mẫu có trong mã nhưng nhà mới không thấy (VD-75), phải tự vào Quy định mới gặp nút Thêm vào.",
+      "con-thieu": "Chưa có chuỗi bước dẫn từ đầu tới cuối: sau khi thêm con, app không dẫn sang thêm thời khoá biểu, buổi học thêm, chọn việc từ bảng mẫu, đặt thưởng ngày đủ việc, đặt mã PIN và máy của con. Chưa có dòng cho biết còn bước nào chưa làm. Cần bố quyết làm ở app nào và gồm những bước nào trước khi thiết kế.",
+      "thiet-ke": {
+        "trang-thai": "Chưa có màn",
+        "anh": [],
+        "can-them": [
+          "Màn chào nhà mới và danh sách các bước bắt đầu (thêm con, lịch học, việc nhà, máy của con), khổ 390 và 1280, máy bố mẹ: app chưa có",
+          "Từng bước của quy trình bắt đầu (thêm con, thêm thời khoá biểu và buổi học thêm, chọn việc từ bảng mẫu, đặt mức thưởng), khổ 390, máy bố mẹ: app chưa có",
+          "Màn Hôm nay khi quy trình bắt đầu còn dở (còn bước chưa làm), khổ 390, máy bố mẹ: app chưa có"
+        ]
+      }
+    },
+    {
       "ma": "VD-01",
       "loai": "van-de",
       "nhom": "Gia đình",
@@ -19516,13 +19674,14 @@
         "HN-11",
         "HN-02"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết Sửa ở app này ở thẻ HN-02 (13/12/2026). Đã sửa theo đề xuất: xem ngày khác thì chỉ hiện mốc và lịch thi của đúng ngày đó (\"Hôm đó: …\"), xem hôm nay vẫn đếm ngày như cũ.",
       "muc-do": "Nhỏ",
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Máy bố mẹ, khổ 390, hôm nay 23/11: Hôm nay của Su › bấm ô T5 26 (ngày thi); khối nhắc ghi \"Về nhà B4 · Ở trường 08:00 – 16:15 … · Còn 3 ngày: Kiểm tra giữa kì Toán (T5 26/11) · Còn 5 ngày: Họp phụ huynh (T7 28/11)\"",
         "Sa, xem 19/11: \"Ngày mai: Hội diễn văn nghệ (24/11 – 25/11)\"",
-        "js/hom-nay.js:238 (eventLines(k) không nhận ngày đang xem)"
+        "js/hom-nay.js:238 (eventLines(k) không nhận ngày đang xem)",
+        "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-38.mjs. Trước khi sửa: 6 dòng đếm từ hôm nay khi xem 26/11, 24/11 và 19/11. Sau khi sửa: xem 26/11 chỉ còn \"Hôm đó: Kiểm tra giữa kì Toán\", hai ngày kia không còn dòng nào."
       ],
       "de-xuat": "Xem ngày khác thì chỉ hiện mốc và lịch thi của đúng ngày đó (\"Hôm đó: …\"), hoặc ẩn các dòng đếm ngày như đã ẩn Bài cần nộp.",
       "nguon": "rà soát",
@@ -19530,7 +19689,8 @@
         "trang-thai": "Không cần màn",
         "anh": [],
         "can-them": []
-      }
+      },
+      "da-sua": "13/12/2026, PR #31"
     },
     {
       "ma": "VD-39",
@@ -19589,13 +19749,14 @@
         "HN-26",
         "HN-02"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Bố quyết Sửa ở app này ở thẻ HN-02 (13/12/2026). Đã sửa theo đề xuất: xem ngày đã qua thì ẩn nút + góc trên.",
       "muc-do": "Nhỏ",
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Máy bố mẹ, khổ 390: Hôm nay › lùi về 17/11 › nút + góc trên › gõ \"Việc thử ngày cũ\" › thêm; thông báo \"Đã thêm “Việc thử ngày cũ” vào mục lúc nào cũng được.\", màn ngày 17/11 không có việc này; bấm Về hôm nay thì có",
         "js/hom-nay.js:212 (nút + không xét ngày), js/thao-tac.js:583 (since = hôm nay)",
-        "README.md mục Hôm nay: \"Ngày đã qua không có ô trống và nút + để thêm việc\""
+        "README.md mục Hôm nay: \"Ngày đã qua không có ô trống và nút + để thêm việc\"",
+        "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-40.mjs. Trước khi sửa: xem 17/11 vẫn có nút + góc trên, thêm xong không thấy việc. Sau khi sửa: xem 17/11 không còn nút +; hôm nay và ngày chưa tới vẫn có."
       ],
       "de-xuat": "Ngày đã qua thì ẩn nút + góc trên, hoặc thông báo ghi rõ \"tính từ hôm nay\".",
       "nguon": "rà soát",
@@ -19603,7 +19764,8 @@
         "trang-thai": "Không cần màn",
         "anh": [],
         "can-them": []
-      }
+      },
+      "da-sua": "13/12/2026, PR #31"
     },
     {
       "ma": "VD-41",
@@ -20919,7 +21081,8 @@
         "QD-20",
         "HN-01",
         "DL-14",
-        "HN-15"
+        "HN-15",
+        "YT-25"
       ],
       "ghi-chu": "",
       "muc-do": "Nhỏ",

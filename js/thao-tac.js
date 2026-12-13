@@ -624,6 +624,7 @@ document.addEventListener('click', e => {
   if (a === 'num-step') { const i = $('#' + b.dataset.t), min = b.dataset.min != null ? Number(b.dataset.min) : 1, max = b.dataset.max != null ? Number(b.dataset.max) : Infinity; i.value = Math.min(max, Math.max(min, Math.round(((Number(i.value) || 0) + Number(b.dataset.n)) * 100) / 100)); return; }
   if (a === 'acct-go') { UI.acctKid = b.dataset.kid; UI.histAll = false; return; }
   if (a === 'hist-all') { UI.histAll = true; return render(); }
+  if (a === 'pend-all') { UI.pendAll = !UI.pendAll; return render(); }
   if (a === 'ico-toggle') { const pk = $('#modal .ico-pick'), open = pk.hidden; pk.hidden = !open; b.setAttribute('aria-expanded', open); if (open) pk.querySelector('input:checked')?.focus({ preventScroll: true }); return; }
   if (a === 'export') return exportBackup();
   if (a === 'copy-invite') {

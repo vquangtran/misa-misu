@@ -54,8 +54,21 @@ const examLine = (g, cls, kid) => {
   const next = subs.filter(x => x.from === x.to && x.from >= tk).sort(examOrder), pick = (next.length ? next : subs.filter(x => !examMinor(x) && x.to >= tk).sort(examOrder)).slice(0, 2);
   const more = subs.length - pick.length;
   return `<a class="${cls} exam" href="#lich-hoc" data-act="tkb-go" data-tab="thi" data-kid="${kid}"><b>${esc(g[0].icon || '📌')} ${esc(eventWhen(e).txt)}:</b> ${esc(e.name)} ${eventDay(e, cls)}${pick.length ? ` · thi ${pick.map(x => `${esc(x.subj)} ${eventDay(x, cls)}`).join(', ')}${more > 0 ? ` và ${more} môn khác` : ''}` : ''}</a>`; };
+// Đang xem một ngày khác hôm nay: chỉ nhắc mốc và lịch thi rơi đúng vào ngày đó ("Hôm đó: …"), không đếm ngày từ hôm nay.
+function eventsOn(k, d, cls) {
+  const dk = key(d), every = eventsOf(k.id), list = every.filter(e => e.from <= dk && dk <= e.to), seen = new Set();
+  const line = (e, tab, more = '') => `<a class="${cls} ${esc(e.kind)}" href="#lich-hoc" data-act="tkb-go" data-tab="${tab}" data-kid="${k.id}"><b>${esc(e.icon || '📌')} Hôm đó:</b> ${esc(e.name)}${e.from === e.to ? '' : ` ${eventDay(e, cls)}`}${more}</a>`;
+  return list.map(e => {
+    if (e.kind !== 'exam') return line(e, 'moc');
+    const g = examKey(e); if (seen.has(g)) return ''; seen.add(g);
+    const all = every.filter(x => x.kind === 'exam' && examKey(x) === g), subs = all.filter(x => x.subj && x.from === dk && x.to === dk);
+    return line({ ...e, from: all.map(x => x.from).sort()[0], to: all.map(x => x.to).sort().slice(-1)[0] }, 'thi', subs.length ? ` · thi ${subs.map(x => esc(x.subj)).join(', ')}` : '');
+  }).join('');
+}
 // own: chỉ lấy mốc ghi riêng cho con này (mốc chung cả nhà đã hiện một lần ở đầu màn Hôm nay).
-export function eventLines(k, cls = 'event-line', own = false) {
+// on: ngày đang xem ở màn Hôm nay; khác hôm nay thì chỉ hiện mốc và lịch thi của đúng ngày đó (eventsOn).
+export function eventLines(k, cls = 'event-line', own = false, on = null) {
+  if (on && key(on) !== key(today())) return eventsOn(k, on, cls);
   const list = eventsSoon(k.id).filter(e => !own || (e.kids || []).length), seen = new Set();
   return list.map(e => {
     if (e.kind !== 'exam') return eventLine(e, cls, k.id);

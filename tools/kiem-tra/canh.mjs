@@ -1184,4 +1184,37 @@ export const CANH = [
       await c.click(act('acct-kid', { kid: 'k-sa' }));
     },
   },
+
+  // Xem ngày khác ở màn Hôm nay: dòng nhắc chỉ còn mốc và lịch thi của đúng ngày đó ("Hôm đó: …"), không đếm ngày từ hôm nay;
+  // ngày đã qua không có nút + góc trên (việc mới chỉ tính từ hôm nay), ngày chưa tới và hôm nay vẫn có.
+  {
+    ten: 'xem-ngay-khac',
+    async chay(c) {
+      await c.go('/#hom-nay');
+      await c.click(act('day-set', { d: '2026-11-26' }), { label: 'xem ngày thi 26/11: Hôm đó: Kiểm tra giữa kì Toán' });
+      await c.click(act('day-set', { d: '2026-11-28' }), { label: 'xem 28/11: Hôm đó: Họp phụ huynh' });
+      await c.click('.tbar ' + act('quick-add'), { label: 'ngày chưa tới: nút + góc trên vẫn có' });
+      await c.key('#qname', 'Escape');
+      await c.click(act('today-kid', { kid: 'k-sa' }));
+      await c.click(act('day-set', { d: '2026-11-24' }), { label: 'Sa xem 24/11: Hôm đó: Hội diễn văn nghệ' });
+      await c.click(act('day', { n: '-7' }));
+      await c.click(act('day-set', { d: '2026-11-19' }), { label: 'ngày đã qua: không còn dòng đếm ngày, không có nút + góc trên' });
+      if (await c.eval(() => !!document.querySelector('#app .tbar [data-act="quick-add"]'))) throw new Error('ngày đã qua vẫn còn nút + góc trên');
+      await c.click(act('day', { n: '0' }), { label: 'Về hôm nay: nút + và các dòng Còn mấy ngày trở lại' });
+    },
+  },
+
+  // Thẻ Chờ bố duyệt có 17 mục: chỉ hiện 5 mục đầu, nút Xem thêm 12 mục mở hết, Thu gọn gập lại; duyệt một mục thì mục kế tiếp hiện lên.
+  {
+    ten: 'cho-duyet-nhieu',
+    sua: sua(d => { for (let i = 0; i < 14; i++) d.ledger['l-nhieu' + String(i).padStart(2, '0')] = { kid: i % 2 ? 'k-sa' : 'k-su', amount: 0, ask: 5000, kind: 'bonus', note: 'Thành tích thử ' + (i + 1), icon: '⭐', at: `2026-11-${17 + Math.floor(i / 2)}T${10 + i % 2}:00:00.000Z`, pending: true }; }),
+    async chay(c) {
+      await c.go('/#hom-nay');
+      await c.click(act('pend-all'), { label: 'Xem thêm 12 mục' });
+      await c.click(act('pend-all'), { label: 'Thu gọn' });
+      await c.click(act('merit-ok', { id: 'l-nhieu00' }), { label: 'duyệt mục đầu: mục thứ sáu hiện lên, còn Xem thêm 11 mục' });
+      await c.hash('#tai-khoan');
+      await c.click(act('pend-all'), { label: 'Tài khoản của Su: thẻ Chờ bố duyệt cũng gập' });
+    },
+  },
 ];

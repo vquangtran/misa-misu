@@ -42,6 +42,20 @@ const mayCon = sua((d, ls, x) => { mayCuaSu(d, ls, x); coOnThi(d); coBaiCo(d, ls
 const mayConNgayCu = sua((d, ls, x) => { mayCuaSu(d, ls, x); const su = d.done['2026-11-22']['k-su']; delete su['mau-doc-sach-30-phut']; delete su['mau-doc-sach-30-phut~r']; });
 // Mai (24/11) nghỉ cả học chính lẫn học thêm.
 const maiNghi = sua(d => { d.events['ev-nghi'] = { name: 'Nghỉ học', icon: '🏖️', kind: 'holiday', off: 'both', from: '2026-11-24', kids: [] }; });
+// Su đã đóng dấu hết việc phải làm của hôm nay (thứ Hai 23/11).
+const suXongHet = d => { const su = (d.done['2026-11-23'] ||= {})['k-su'] ||= {};
+  for (const id of ['hw-lesson', 'hw-school', 'mau-tu-giac-hoan-thanh-bai-tap', 'mau-hoan-thanh-bai-tap-o-lop', 'mau-tu-chuan-bi-cat-cap', 'mau-don-ban-hoc', 'mau-chuan-bi-sach-vo-cho-buoi-hoc-them-hom-sau', 'mau-khong-ken-an', 'mau-gap-chan-don-giuong', 'mau-danh-rang-rua-mat']) su[id] = 0.5; };
+// Ngày sinh bịa để chụp thẻ sinh nhật (trùng ngày chụp 23/11). Không phải ngày sinh thật của ai.
+const SINH_NHAT_BIA = '2016-11-23';
+// Không còn gì chờ bố duyệt.
+const khongChoDuyet = d => { for (const [id, l] of Object.entries(d.ledger)) if (l.pending) delete d.ledger[id]; for (const id of Object.keys(d.paid)) if (id.startsWith('xin-')) delete d.paid[id]; };
+// Thêm 14 thành tích con báo để thẻ Chờ bố duyệt có 17 mục.
+const choDuyetNhieu = d => { const ten = [['Được 10', '⭐', 20000], ['Được 9', '⭐', 10000], ['Được cô khen', '👏', 5000], ['Giúp bà nấu cơm', '🍚', 5000], ['Tự dọn phòng', '🧹', 5000], ['Phát biểu trong lớp', '🙋', 5000], ['Đọc xong một cuốn sách', '📚', 10000]];
+  for (let i = 0; i < 14; i++) { const [note, icon, ask] = ten[i % ten.length];
+    d.ledger['l-nhieu' + String(i).padStart(2, '0')] = { kid: i % 2 ? 'k-sa' : 'k-su', amount: 0, ask, kind: 'bonus', note, icon, at: `2026-11-${17 + Math.floor(i / 2)}T${10 + i % 2}:00:00.000Z`, pending: true }; } };
+// Su xin sửa việc thích làm đang giao cho cả hai con: 15 phút thành 45 phút.
+const suXinSua = d => { const [id, c] = Object.entries(d.chores).find(([, c]) => c.kind === 'fun');
+  d.paid['xin-sua1'] = { xin: 'fun', kid: 'k-su', chore: id, name: c.name, icon: c.icon, minutes: 45, slot: c.slot, days: c.days, at: '2026-11-23T04:00:00.000Z' }; };
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 const trang = n => ({ name: `trang${n}.png`, mimeType: 'image/png', buffer: png });
 
@@ -344,6 +358,22 @@ export const ANH = [
     async buoc(c) { await c.go('/#hom-nay'); await c.click(act('day-set', { d: '2026-11-24' })); await c.click(act('today-menu')); await c.click(M + act('dayoff-form')); await c.click(M + act('event-del')); await coChu(c, 'Bấm lần nữa để xoá'); } },
   { file: 'HN-11', tt: 'phieu-nghi', ma: ['HN-11', 'HN-02', 'HN-03'], vai: BM, man: 'Hôm nay của Sa, xem ngày đã qua 19/11 (ngày dùng phiếu nghỉ)', trangThai: 'ngày đã qua, dùng phiếu nghỉ', tam: 'dùng phiếu',
     async buoc(c) { await c.go('/#hom-nay'); await c.click(act('today-kid', { kid: 'k-sa' })); await c.click(act('day', { n: '-7' })); await c.click(act('day-set', { d: '2026-11-19' })); await coChu(c, 'dùng phiếu'); } },
+  { file: 'HN-02', tt: 'ngay-thi', ma: ['HN-02', 'HN-11'], vai: BM, man: 'Hôm nay xem ngày thi (thứ Năm 26/11): dòng nhắc chỉ còn mốc của đúng ngày đó', trangThai: 'ngày khác, có lịch thi', kho: [390], tam: 'Hôm đó',
+    async buoc(c) { await c.go('/#hom-nay'); await c.click(act('day-set', { d: '2026-11-26' })); await coChu(c, 'Hôm đó: Kiểm tra giữa kì Toán'); } },
+  { file: 'HN-03', tt: 'xong', ma: ['HN-03'], vai: BM, man: 'Hôm nay của Su khi đã xong hết việc phải làm', trangThai: 'xong hết việc phải làm', tam: 'Xong hết việc phải làm', sua: sua(suXongHet),
+    async buoc(c) { await c.go('/#hom-nay'); await coChu(c, 'Xong hết việc phải làm'); } },
+  { file: 'HN-03', tt: 'sinh-nhat', ma: ['HN-03'], vai: BM, man: 'Hôm nay đúng ngày sinh nhật của Su', trangThai: 'sinh nhật của con', kho: [390], cao: 'man', sua: sua(d => { d.kids['k-su'].birthday = SINH_NHAT_BIA; }),
+    async buoc(c) { await c.go('/#hom-nay'); await coChu(c, 'Sinh nhật 10 tuổi'); } },
+  { file: 'HN-04', tt: 'trong', ma: ['HN-04'], vai: BM, man: 'Hôm nay khi không có gì chờ bố duyệt (thẻ không hiện)', trangThai: 'trống', cao: 'man', sua: sua(khongChoDuyet),
+    async buoc(c) { await c.go('/#hom-nay'); if (await c.eval(() => document.querySelector('#app').innerText.includes('Chờ bố duyệt'))) c.st.errs.push('vẫn còn thẻ Chờ bố duyệt'); } },
+  { file: 'HN-04', tt: 'nhieu', ma: ['HN-04'], vai: BM, man: 'Thẻ Chờ bố duyệt khi có 17 mục: hiện 5 mục đầu, còn lại sau nút Xem thêm', trangThai: 'rất nhiều, đang gập', sua: sua(choDuyetNhieu),
+    async buoc(c) { await c.go('/#hom-nay'); await coChu(c, 'Xem thêm 12 mục'); } },
+  { file: 'HN-04', tt: 'nhieu-mo', ma: ['HN-04'], vai: BM, man: 'Thẻ Chờ bố duyệt khi có 17 mục, sau khi bấm Xem thêm', trangThai: 'rất nhiều, mở hết', kho: [390], sua: sua(choDuyetNhieu),
+    async buoc(c) { await c.go('/#hom-nay'); await c.click(act('pend-all')); await coChu(c, 'Thu gọn'); } },
+  { file: 'HN-07', tt: 'xin-sua', ma: ['HN-07'], vai: BM, man: 'Thẻ Chờ bố duyệt: con xin sửa việc thích làm', trangThai: 'con xin sửa', cao: 'man', sua: sua(suXinSua),
+    async buoc(c) { await c.go('/#hom-nay'); await coChu(c, 'Su xin sửa việc thích làm'); await coChu(c, '15 phút → 45 phút'); await coChu(c, 'chỉ đổi cho Su'); } },
+  { file: 'HN-10', tt: 'huy', ma: ['HN-10'], vai: BM, man: 'Thẻ Hãy thêm thời gian: bấm Huỷ lần đầu, nút đổi thành Chắc chưa?', trangThai: 'xác nhận huỷ', kho: [390], cao: 'man', sua: mayConNgayCu,
+    async buoc(c) { await conXinRoiBoMo(c); await c.click('.tn2 ' + act('ledger-undo')); await coChu(c, 'Chắc chưa?'); } },
   { file: 'HN-30', tt: 'trong', ma: ['HN-30', 'HN-31', 'HN-34'], vai: BM, man: 'Bản tin sáng khi không có gì cần bố làm', trangThai: 'trống', gio: '2026-11-24T07:15:00+07:00',
     sua: sua(d => { for (const [id, l] of Object.entries(d.ledger)) if (l.pending) delete d.ledger[id]; for (const id of Object.keys(d.paid)) if (id.startsWith('xin-')) delete d.paid[id];
       for (const [id, e] of Object.entries(d.events)) if (e.kind === 'exam') delete d.events[id]; }),
