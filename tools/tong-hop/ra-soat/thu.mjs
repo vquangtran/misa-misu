@@ -40,6 +40,8 @@ export const diem = () => JSON.parse(readFileSync(join(ROOT, 'tools/kiem-tra/die
 export const mayCuaCon = (kid = 'k-su', them) => (d, ls) => { d.paid.caidat = { ...d.paid.caidat, pin: pinHash(PIN) }; ls['be-cham-ngoan-role'] = JSON.stringify({ local: kid }); if (them) them(d, ls); };
 export const coPin = (d) => { d.paid.caidat = { ...d.paid.caidat, pin: pinHash(PIN) }; };
 export const moCheDoBe = async (c, kid = 'k-su') => { await c.go('/#hom-nay'); await c.click(act('today-menu')); await c.click(M + act('km-open')); if (kid) await c.click(act('km-kid', { kid }), { optional: true }); };
+// Dải 7 ngày ở màn Hôm nay (của bố mẹ và của con) gập sẵn: mở ra trước khi bấm một ngày. km: dải trên màn của con.
+export const moDai = (c, km) => c.click((km ? '#km ' : '#app ') + act('wk-toggle') + '[aria-expanded="false"]', { optional: true });
 export const tabCon = (c, v) => c.check(`#km input[name="kmtab"][value="${v}"]`); // v: today | learn | acct (xem trong #km)
 
 let srv = null, browser = null;

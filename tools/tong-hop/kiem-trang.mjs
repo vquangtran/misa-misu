@@ -86,16 +86,18 @@ for (const [w, h] of [[390, 844], [1280, 860]]) {
   await ctx.close();
 }
 // Bộ lọc Bố chưa quyết: chỉ có trên trang artifact (cần kho dữ liệu của trang). Ở đây giả kho đó trong trang, có sẵn hai mục bố đã chọn.
+// Thử trên bốn tính năng du-lieu.json chưa ghi ý bố (mục đã có ghi-chu thì trang tính sẵn là đã quyết).
 {
+  const [A, B, C, E] = D.muc.filter(m => m.loai === 'tinh-nang' && !m['ghi-chu']).map(m => m.ma);
   console.log('--- bộ lọc Bố quyết (kho dữ liệu giả) ---');
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'vi-VN' });
   await ctx.route('**/*', r => { const u = new URL(r.request().url()); if (u.origin === origin) return r.fallback(); if (u.hostname === 'fonts.googleapis.com') return r.fulfill({ status: 200, contentType: 'text/css', body: '' }); return r.abort(); });
-  await ctx.addInitScript(() => {
-    const kho = { 'HN-01': { ma: 'HN-01', quyet: 'Sửa ở app này', ghiChu: 'thử' }, 'HN-05': { ma: 'HN-05', quyet: 'Giữ nguyên', ghiChu: '' }, 'HN-06': { ma: 'HN-06', quyet: '', ghiChu: 'mới ghi chú, chưa chọn' } };
+  await ctx.addInitScript(([A, B, C]) => {
+    const kho = { [A]: { ma: A, quyet: 'Sửa ở app này', ghiChu: 'thử' }, [B]: { ma: B, quyet: 'Giữ nguyên', ghiChu: '' }, [C]: { ma: C, quyet: '', ghiChu: 'mới ghi chú, chưa chọn' } };
     let nghe = null; const bao = () => nghe && nghe({ metadata: { fromCache: false }, docs: Object.entries(kho).map(([id, v]) => ({ id, data: () => v })) });
     const db = { collection: () => ({ onSnapshot: f => { nghe = f; setTimeout(bao, 50); } }), doc: p => ({ set: async v => { kho[p.split('/')[1]] = v; setTimeout(bao, 10); }, delete: async () => { delete kho[p.split('/')[1]]; setTimeout(bao, 10); } }) };
     window.claude = { use: async n => n === 'db' ? db : null };
-  });
+  }, [A, B, C]);
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   await page.goto(origin + '/index.html'); await page.waitForSelector('#v-theo-man .card'); await sleep(500);
@@ -105,10 +107,12 @@ for (const [w, h] of [[390, 844], [1280, 860]]) {
   bao((await hang()) === `Bố quyết: Chưa quyết ${tong - 2 - daGhi} Đã quyết ${2 + daGhi}`, `hàng đếm ở đầu trang: "${await hang()}"`);
   await page.click('[data-stat-bo="chua"]'); await sleep(300);
   bao((await soThe()) === tong - 2 - daGhi, `bấm Chưa quyết: ${await soThe()} thẻ (cần ${tong - 2 - daGhi})`);
-  bao(await page.evaluate(() => !document.querySelector('#v-theo-man [data-ma="HN-01"]').getClientRects().length && !!document.querySelector('#v-theo-man [data-ma="HN-06"]').getClientRects().length), 'mục đã chọn (HN-01) ẩn, mục mới có ghi chú mà chưa chọn (HN-06) vẫn hiện');
-  await page.selectOption('#v-theo-man [data-ma="HN-02"] [data-quyet]', 'Giữ nguyên'); await sleep(400);
-  bao((await hang()).endsWith(`Đã quyết ${3 + daGhi}`), `chọn thêm HN-02: con số đổi thành "${await hang()}"`);
-  bao(await page.evaluate(() => !!document.querySelector('#v-theo-man [data-ma="HN-02"]').getClientRects().length), 'thẻ HN-02 vừa chọn vẫn nằm đó (để gõ ghi chú)');
+  bao(await page.evaluate(([A, C]) => !document.querySelector(`#v-theo-man [data-ma="${A}"]`).getClientRects().length && !!document.querySelector(`#v-theo-man [data-ma="${C}"]`).getClientRects().length, [A, C]), `mục đã chọn (${A}) ẩn, mục mới có ghi chú mà chưa chọn (${C}) vẫn hiện`);
+  const G = D.muc.find(m => m.loai === 'tinh-nang' && m['ghi-chu'])?.ma;
+  if (G) bao(await page.evaluate(G => !document.querySelector(`#v-theo-man [data-ma="${G}"]`).getClientRects().length, G), `mục du-lieu.json đã ghi ý bố (${G}) ẩn khi lọc Chưa quyết`);
+  await page.selectOption(`#v-theo-man [data-ma="${E}"] [data-quyet]`, 'Giữ nguyên'); await sleep(400);
+  bao((await hang()).endsWith(`Đã quyết ${3 + daGhi}`), `chọn thêm ${E}: con số đổi thành "${await hang()}"`);
+  bao(await page.evaluate(E => !!document.querySelector(`#v-theo-man [data-ma="${E}"]`).getClientRects().length, E), `thẻ ${E} vừa chọn vẫn nằm đó (để gõ ghi chú)`);
   await page.click('#loc'); await sleep(150);
   await page.evaluate(() => { for (const c of document.querySelectorAll('#filters .chip[data-f="bo"]')) if (c.dataset.v === 'chua') c.click(); }); await sleep(200);
   await page.evaluate(() => { for (const c of document.querySelectorAll('#filters .chip[data-f="bo"]')) if (c.dataset.v === 'da') c.click(); }); await sleep(300);

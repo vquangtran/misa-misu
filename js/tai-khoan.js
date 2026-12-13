@@ -220,8 +220,9 @@ export function pendingCard(kidId, withFun) {
       <div class="acts"><button class="linkbtn undo" data-act="fun-no" data-id="${x.id}">Không</button><button class="btn primary sm" data-act="fun-ok" data-id="${x.id}">Duyệt</button></div></div>`;
   }), ...ex.map(x => `<div class="item pend"><span class="ico">${esc(x.icon || '💪')}</span><div class="txt"><div class="t">${esc(x.name)}</div><div class="s">${esc(kidName(x.kid))} xin thêm việc làm thêm · ${extraLine(x)}</div></div>
       <div class="acts"><button class="linkbtn undo" data-act="extra-no" data-id="${x.id}">Không</button><button class="btn primary sm" data-act="extra-review" data-id="${x.id}">Duyệt</button></div></div>`)];
-  // Nhiều hơn PEND_MAX mục thì chỉ hiện PEND_MAX mục đầu, còn lại gập sau nút Xem thêm (UI.pendAll), để thẻ không đẩy các buổi trong ngày xuống quá sâu.
-  const shown = UI.pendAll ? rows : rows.slice(0, PEND_MAX), more = rows.length - PEND_MAX;
+  // Thẻ quá dài (hơn PEND_MAX + 2 mục) thì chỉ hiện PEND_MAX mục đầu, còn lại gập sau nút Xem thêm (UI.pendAll), để thẻ không đẩy các buổi
+  // trong ngày xuống quá sâu. Chỉ dư một hai mục thì hiện hết, khỏi phải bấm thêm.
+  const more = rows.length > PEND_MAX + 2 ? rows.length - PEND_MAX : 0, shown = more && !UI.pendAll ? rows.slice(0, PEND_MAX) : rows;
   return buyCard(kidId) + `<section class="slot tn3">${secHead(list.some(l => !l.free) ? '🏅' : list.length || ex.length ? '💪' : lates.length ? '⭐' : '🎈', 'Chờ bố duyệt', { cnt: rows.length })}<div class="slot-list list">${shown.join('')}</div>${more > 0 ? `<div class="row"><button class="btn quiet sm" data-act="pend-all" aria-expanded="${!!UI.pendAll}">${UI.pendAll ? 'Thu gọn' : `Xem thêm ${more} mục`}</button></div>` : ''}</section>`;
 }
 

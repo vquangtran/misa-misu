@@ -1,10 +1,10 @@
 // Hôm nay 23/11. Xem một ngày khác ở màn Hôm nay: các dòng nhắc mốc và lịch thi phải theo ngày đang xem, không đếm ngày từ hôm nay.
-import { mo, act, dong } from '../thu.mjs';
+import { mo, act, dong, moDai } from '../thu.mjs';
 const m = await mo({ kho: 390 }), c = m.c;
 const nhac = () => m.page.evaluate(() => [...document.querySelectorAll('#app .notes .event-line')].map(x => x.innerText.replace(/\s+/g, ' ').trim()));
 await c.go('/#hom-nay');
 console.log('Su, hôm nay 23/11:', JSON.stringify(await nhac()));
-await c.click(act('day-set', { d: '2026-11-26' }));
+await moDai(c); await c.click(act('day-set', { d: '2026-11-26' }));
 const thi = await nhac();
 console.log('Su, xem thứ Năm 26/11 (ngày thi):', JSON.stringify(thi));
 await c.click(act('day-set', { d: '2026-11-24' }));

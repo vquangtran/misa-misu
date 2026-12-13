@@ -1,8 +1,8 @@
 // Hai thẻ cùng tên "Chờ bố duyệt" (đầu màn Hôm nay và màn Tài khoản) đếm khác nhau; duyệt thành tích, việc tự do và bấm Đã thêm làm được ở cả hai nơi.
-import { mo, act, M, dong, mayCuaCon, tabCon } from './lib-tai-khoan.mjs';
+import { mo, act, M, dong, mayCuaCon, tabCon, moDai } from './lib-tai-khoan.mjs';
 const k = await mo({ kho: 390, sua: mayCuaCon('k-su') }), c = k.c;
 await c.go('/');
-await c.click('#km ' + act('km-day', { d: '2026-11-22' })); await c.click('#km ' + act('late-ask'), { nth: 0 }); await c.click('#km ' + act('km-day', { d: '2026-11-23' }));   // xin đóng dấu ngày cũ
+await moDai(c, true); await c.click('#km ' + act('km-day', { d: '2026-11-22' })); await c.click('#km ' + act('late-ask'), { nth: 0 }); await c.click('#km ' + act('km-day', { d: '2026-11-23' }));   // xin đóng dấu ngày cũ
 await c.click('#km .slot-blank' + act('extra-form', { kid: 'k-su' })); await c.fill({ '#ename': 'Rửa xe đạp', '#emoney': '8000' }); await c.click(M + act('extra-ask'));         // xin việc làm thêm
 await c.click('#km ' + act('job-form', { kid: 'k-su' })); await c.fill({ '#jname': 'Rửa xe giúp bố', '#jmoney': '15000' }); await c.click(M + act('job-ask'));                   // báo việc tự do
 await tabCon(c, 'acct'); await c.click('#km ' + act('buy-form', { id: 'gia-xem-tv' })); await c.click(M + act('buy-ok')); await c.click(M + act('close'));                      // mua thời gian

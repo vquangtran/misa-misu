@@ -1,10 +1,10 @@
 // Xem một ngày đã qua (17/11) ở màn Hôm nay: nút + góc trên không được còn, vì việc thêm mới chỉ tính từ hôm nay nên thêm xong không thấy ở ngày đó.
-import { mo, act, M, dong } from '../thu.mjs';
+import { mo, act, M, dong, moDai } from '../thu.mjs';
 const m = await mo({ kho: 390 }), c = m.c;
 const coNut = () => m.page.evaluate(() => !!document.querySelector('#app .tbar [data-act="quick-add"]'));
 await c.go('/#hom-nay');
 console.log('Hôm nay 23/11, nút + góc trên:', await coNut() ? 'có' : 'không có');
-await c.click(act('day-set', { d: '2026-11-24' }));
+await moDai(c); await c.click(act('day-set', { d: '2026-11-24' }));
 console.log('Xem thứ Ba 24/11 (chưa tới), nút + góc trên:', await coNut() ? 'có' : 'không có');
 await c.click(act('day', { n: '0' })); await c.click(act('day', { n: '-7' })); await c.click(act('day-set', { d: '2026-11-17' }));
 const cu = await coNut();

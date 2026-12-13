@@ -30,9 +30,10 @@
         "TK-01",
         "YT-25",
         "HN-02",
-        "VD-75"
+        "VD-75",
+        "CN-07"
       ],
-      "ghi-chu": "Bố quyết 12/12/2026: Sửa ở app này. Bố ghi hai ý. (1) Dải ngày dưới chữ Hôm nay hơi thừa: thêm nút mở rộng ở chỗ ngày tháng (Thứ Hai…), bấm vào mới hiện dải ngày cho gọn; sửa như vậy ở các màn khác có dải ngày. Chưa làm: Claude đang hỏi lại bố nút mở rộng đặt thế nào và sửa ở những màn nào. (2) Khi nhà chưa thêm con hay lịch thì cần một quy trình bắt đầu chi tiết hơn: đã ghi thành mục YT-25 để làm riêng, chưa làm.",
+      "ghi-chu": "Bố quyết 12/12/2026: Sửa ở app này. Bố ghi hai ý. (1) Dải ngày dưới chữ Hôm nay hơi thừa: thêm nút mở rộng ở chỗ ngày tháng (Thứ Hai…), bấm vào mới hiện dải ngày cho gọn; sửa như vậy ở các màn khác có dải ngày. Claude hỏi lại hai chỗ chưa rõ, bố trả lời 13/12/2026: dòng ngày tháng thành nút mở, gập dải; gập ở Hôm nay của bố mẹ và tab Hôm nay của con, mục Xem lại ngày cũ ở tab Tài khoản của con giữ nguyên. Đã làm (13/12/2026, PR #31): dải 7 ngày gập sẵn, bấm dòng ngày tháng để mở, bấm lần nữa để gập; chọn ngày bất kỳ chuyển thành dòng Chọn ngày khác dưới dải đang mở (chi tiết ở HN-02 và CN-07). (2) Khi nhà chưa thêm con hay lịch thì cần một quy trình bắt đầu chi tiết hơn: đã ghi thành mục YT-25 để làm riêng, chưa làm.",
       "cho-trong-app": "#hom-nay › hàng trên cùng",
       "ma-nguon": [
         "js/hom-nay.js: todayTop, viewToday",
@@ -59,7 +60,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -68,7 +69,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HN-01-390-trong.webp",
@@ -87,10 +88,28 @@
             "man": "Hôm nay khi nhà chưa có con",
             "rong": 2560,
             "cao": 1720
+          },
+          {
+            "file": "anh/HN-02-390-mo-dai.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "dải 7 ngày đang mở",
+            "man": "Hôm nay sau khi bấm dòng ngày tháng: dải 7 ngày mở, có dòng Chọn ngày khác",
+            "rong": 780,
+            "cao": 1688
+          },
+          {
+            "file": "anh/HN-02-1280-mo-dai.webp",
+            "kho": 1280,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "dải 7 ngày đang mở",
+            "man": "Hôm nay sau khi bấm dòng ngày tháng: dải 7 ngày mở, có dòng Chọn ngày khác",
+            "rong": 2560,
+            "cao": 1720
           }
         ],
         "can-them": [],
-        "da-xet": "có dữ liệu: có ảnh HN-01 (390, 1280); trống (nhà chưa có con): app có lời mời Thêm con và Nạp lịch gia đình, chụp HN-01-trong; rất nhiều: thử 5 con ở khổ 390, hàng tên cuộn ngang, không tràn, không cần ảnh riêng; sau khi bấm: màn đổi sang con đó, máy nhớ; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ; form, xoá, bản in: không áp dụng"
+        "da-xet": "có dữ liệu: có ảnh HN-01 (390, 1280), dải 7 ngày đang gập; dải đang mở: ảnh HN-02-mo-dai; trống (nhà chưa có con): app có lời mời Thêm con và Nạp lịch gia đình, chụp HN-01-trong; rất nhiều: thử 5 con ở khổ 390, hàng tên cuộn ngang, không tràn, không cần ảnh riêng; sau khi bấm: màn đổi sang con đó, máy nhớ; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ; form, xoá, bản in: không áp dụng"
       },
       "ly-do-huong": "Bố quyết sửa: dải 7 ngày dưới chữ Hôm nay gập lại sau một nút mở rộng; chọn con giữ nguyên."
     },
@@ -98,8 +117,8 @@
       "ma": "HN-02",
       "loai": "tinh-nang",
       "nhom": "Hôm nay",
-      "ten": "Dải 7 ngày, sang tuần khác, chọn ngày bất kỳ",
-      "mo-ta": "Dưới tên ngày là dải 7 ngày: ✓ làm đủ, ✕ còn thiếu, vòng tiến độ cho hôm nay. Bấm một ngày để xem ngày đó, vuốt ngang để sang tuần khác, bấm ngày tháng để chọn ngày bất kỳ; ngày chưa tới thì chưa đánh dấu được.",
+      "ten": "Dải 7 ngày (gập sẵn), sang tuần khác, chọn ngày bất kỳ",
+      "mo-ta": "Dải 7 ngày gập sẵn cho gọn: bấm dòng ngày tháng ở góc phải tên ngày để mở, bấm lần nữa để gập. Trong dải: ✓ làm đủ, ✕ còn thiếu, vòng tiến độ cho hôm nay. Bấm một ngày để xem ngày đó, vuốt ngang để sang tuần khác, bấm Chọn ngày khác dưới dải để chọn ngày bất kỳ; ngày chưa tới thì chưa đánh dấu được.",
       "ai-dung": [
         "bố mẹ"
       ],
@@ -112,8 +131,8 @@
         "VD-38",
         "VD-40"
       ],
-      "ghi-chu": "Bố quyết 13/12/2026: Sửa ở app này, không ghi chú thêm. Đã sửa hai vấn đề của thẻ (13/12/2026, PR #31): VD-38 (xem ngày khác thì dòng nhắc chỉ còn mốc và lịch thi của đúng ngày đó, ghi \"Hôm đó: …\") và VD-40 (xem ngày đã qua thì không còn nút + góc trên). Dải 7 ngày gập hay mở: theo ghi chú của bố ở HN-01.",
-      "cho-trong-app": "#hom-nay › dải 7 ngày dưới tên ngày",
+      "ghi-chu": "Bố quyết 13/12/2026: Sửa ở app này, không ghi chú thêm. Đã sửa hai vấn đề của thẻ (13/12/2026, PR #31): VD-38 (xem ngày khác thì dòng nhắc chỉ còn mốc và lịch thi của đúng ngày đó, ghi \"Hôm đó: …\") và VD-40 (xem ngày đã qua thì không còn nút + góc trên). Dải 7 ngày gập hay mở: theo ghi chú của bố ở HN-01. Đã làm theo ghi chú đó: dải gập sẵn, dòng ngày tháng là nút mở, gập; lịch của máy chuyển sang dòng Chọn ngày khác dưới dải.",
+      "cho-trong-app": "#hom-nay › bấm dòng ngày tháng ở góc phải tên ngày › dải 7 ngày",
       "ma-nguon": [
         "js/hom-nay.js: weekStrip",
         "js/du-lieu.js: mustFor, kidSince",
@@ -125,24 +144,26 @@
         "js/hom-nay.js: viewToday (isT, future, canAdd)",
         "js/thao-tac.js: tick, step (dùng UI.date)",
         "js/hoc-tap.js: eventLines, eventsOn (mốc và lịch thi của ngày đang xem)",
-        "js/hom-nay.js: todayTop (ngày đã qua không có nút +)"
+        "js/hom-nay.js: todayTop (ngày đã qua không có nút +)",
+        "js/thao-tac.js: wk-toggle (UI.wkOpen)"
       ],
       "thao-tac": [
         "day-set",
-        "day"
+        "day",
+        "wk-toggle"
       ],
       "chi-tiet": [
         {
           "ten": "Dải 7 ngày của tuần",
-          "mo-ta": "Dưới tên ngày là 7 ô của tuần đang xem, tính cho con đang chọn: ✓ ngày làm đủ việc phải làm, ✕ ngày còn thiếu, vòng tiến độ cho hôm nay. Bấm một ô để xem ngày đó. Những ngày trước khi con bắt đầu dùng app không tính là thiếu."
+          "mo-ta": "Dải 7 ngày gập sẵn: màn Hôm nay mở ra chỉ có tên ngày và dòng ngày tháng ở góc phải (Thứ Hai, 23 tháng 11) kèm mũi tên nhỏ. Bấm dòng đó thì dải 7 ngày hiện ra ngay bên dưới, bấm lần nữa thì gập; máy nhớ tới khi đóng app. Trong dải là 7 ô của tuần đang xem, tính cho con đang chọn: ✓ ngày làm đủ việc phải làm, ✕ ngày còn thiếu, vòng tiến độ cho hôm nay. Bấm một ô để xem ngày đó. Những ngày trước khi con bắt đầu dùng app không tính là thiếu."
         },
         {
           "ten": "Sang tuần khác và Về hôm nay",
-          "mo-ta": "Vuốt ngang trên dải 7 ngày (điện thoại) hoặc bấm mũi tên ở hai đầu (máy tính có chuột) để lùi hay tiến một tuần. Đang xem ngày khác thì có nút Về hôm nay."
+          "mo-ta": "Khi dải đang mở: vuốt ngang trên dải (điện thoại) hoặc bấm mũi tên ở hai đầu (máy tính có chuột) để lùi hay tiến một tuần. Đang xem ngày khác thì có nút Về hôm nay, kể cả khi dải đang gập."
         },
         {
           "ten": "Chọn ngày bất kỳ",
-          "mo-ta": "Bấm vào ngày tháng ở góc phải tên ngày để mở lịch của máy và chọn một ngày bất kỳ, kể cả ngày đã qua lâu hay ngày chưa tới."
+          "mo-ta": "Dải đang mở thì bên dưới có dòng Chọn ngày khác: bấm để mở lịch của máy và chọn một ngày bất kỳ, kể cả ngày đã qua lâu hay ngày chưa tới. Trước 13/12/2026 lịch này mở khi bấm dòng ngày tháng; nay dòng ngày tháng là nút mở, gập dải."
         },
         {
           "ten": "Xem ngày đã qua và ngày chưa tới",
@@ -159,7 +180,7 @@
             "trang-thai-man": "ngày chưa tới",
             "man": "Hôm nay xem ngày chưa tới (thứ Ba 24/11)",
             "rong": 780,
-            "cao": 7188
+            "cao": 7026
           },
           {
             "file": "anh/HN-02-1280-ngay-mai.webp",
@@ -168,7 +189,7 @@
             "trang-thai-man": "ngày chưa tới",
             "man": "Hôm nay xem ngày chưa tới (thứ Ba 24/11)",
             "rong": 2560,
-            "cao": 5872
+            "cao": 5920
           },
           {
             "file": "anh/HN-02-390-ngay-thi.webp",
@@ -177,7 +198,25 @@
             "trang-thai-man": "ngày khác, có lịch thi",
             "man": "Hôm nay xem ngày thi (thứ Năm 26/11): dòng nhắc chỉ còn mốc của đúng ngày đó",
             "rong": 780,
-            "cao": 7022
+            "cao": 7070
+          },
+          {
+            "file": "anh/HN-02-390-mo-dai.webp",
+            "kho": 390,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "dải 7 ngày đang mở",
+            "man": "Hôm nay sau khi bấm dòng ngày tháng: dải 7 ngày mở, có dòng Chọn ngày khác",
+            "rong": 780,
+            "cao": 1688
+          },
+          {
+            "file": "anh/HN-02-1280-mo-dai.webp",
+            "kho": 1280,
+            "vai": "máy bố mẹ",
+            "trang-thai-man": "dải 7 ngày đang mở",
+            "man": "Hôm nay sau khi bấm dòng ngày tháng: dải 7 ngày mở, có dòng Chọn ngày khác",
+            "rong": 2560,
+            "cao": 1720
           },
           {
             "file": "anh/HN-01-390.webp",
@@ -186,7 +225,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -195,7 +234,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HN-11-390-phieu-nghi.webp",
@@ -204,7 +243,7 @@
             "trang-thai-man": "ngày đã qua, dùng phiếu nghỉ",
             "man": "Hôm nay của Sa, xem ngày đã qua 19/11 (ngày dùng phiếu nghỉ)",
             "rong": 780,
-            "cao": 7744
+            "cao": 7582
           },
           {
             "file": "anh/HN-11-1280-phieu-nghi.webp",
@@ -213,13 +252,13 @@
             "trang-thai-man": "ngày đã qua, dùng phiếu nghỉ",
             "man": "Hôm nay của Sa, xem ngày đã qua 19/11 (ngày dùng phiếu nghỉ)",
             "rong": 2560,
-            "cao": 6088
+            "cao": 6136
           }
         ],
         "can-them": [
-          "Lịch của máy mở ra khi bấm ngày tháng ở góc phải, khổ 390, máy bố mẹ: chưa chụp được vì là lịch của trình duyệt"
+          "Lịch của máy mở ra khi bấm Chọn ngày khác dưới dải 7 ngày, khổ 390, máy bố mẹ: chưa chụp được vì là lịch của trình duyệt"
         ],
-        "da-xet": "có dữ liệu: ảnh HN-01; ngày chưa tới: app khoá ngôi sao và ghi \"Ngày này chưa tới nên chưa đánh dấu được\", chụp HN-02-ngay-mai; ngày đã qua: đóng dấu được, có nút Về hôm nay, ảnh HN-11-phieu-nghi (Sa, 19/11); xem ngày thi 26/11 (sau khi sửa VD-38): khối nhắc ghi \"Hôm đó: Kiểm tra giữa kì Toán\", không còn \"Còn 3 ngày\", chụp HN-02-ngay-thi; ngày đã qua (sau khi sửa VD-40): không còn nút + góc trên, thấy ở ảnh HN-11-phieu-nghi; chọn ngày bất kỳ: thử đặt 5/1/2027 và xoá trống ô ngày, app không lỗi; vuốt ngang: không thử được bằng bộ dùng thử (chỉ bấm mũi tên); 1280: có mũi tên hai đầu, có ảnh; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
+        "da-xet": "có dữ liệu: ảnh HN-01 (dải đang gập); dải đang mở: bấm dòng ngày tháng, có dòng Chọn ngày khác, chụp HN-02-mo-dai (390, 1280); ngày chưa tới: app khoá ngôi sao và ghi \"Ngày này chưa tới nên chưa đánh dấu được\", chụp HN-02-ngay-mai; ngày đã qua: đóng dấu được, có nút Về hôm nay, ảnh HN-11-phieu-nghi (Sa, 19/11); xem ngày thi 26/11 (sau khi sửa VD-38): khối nhắc ghi \"Hôm đó: Kiểm tra giữa kì Toán\", không còn \"Còn 3 ngày\", chụp HN-02-ngay-thi; ngày đã qua (sau khi sửa VD-40): không còn nút + góc trên, thấy ở ảnh HN-11-phieu-nghi; xem ngày thi 26/11 (sau khi sửa VD-38): khối nhắc ghi \"Hôm đó: Kiểm tra giữa kì Toán\", không còn \"Còn 3 ngày\", chụp HN-02-ngay-thi; ngày đã qua (sau khi sửa VD-40): không còn nút + góc trên, thấy ở ảnh HN-11-phieu-nghi; xem ngày thi 26/11 (sau khi sửa VD-38): khối nhắc ghi \"Hôm đó: Kiểm tra giữa kì Toán\", không còn \"Còn 3 ngày\", chụp HN-02-ngay-thi; ngày đã qua (sau khi sửa VD-40): không còn nút + góc trên, thấy ở ảnh HN-11-phieu-nghi; chọn ngày bất kỳ: thử đặt 5/1/2027 và xoá trống ô ngày, app không lỗi; vuốt ngang: không thử được bằng bộ dùng thử (chỉ bấm mũi tên); 1280: có mũi tên hai đầu, có ảnh; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
       },
       "ly-do-huong": "Dải 7 ngày giữ nguyên; sửa hai chỗ nhỏ khi xem ngày khác (dòng nhắc đếm từ hôm nay, nút + ở ngày đã qua)."
     },
@@ -242,7 +281,7 @@
         "HN-34"
       ],
       "ghi-chu": "Bố quyết 13/12/2026: Sửa ở app này, không ghi chú thêm. Thẻ không có vấn đề nào và không có phần app chưa có, nên app không đổi. Đã chụp hai trạng thái còn thiếu: xong hết việc phải làm (HN-03-xong, khổ 390 và 1280) và đúng ngày sinh nhật (HN-03-sinh-nhat, khổ 390, dùng ngày sinh bịa 23/11/2016 chỉ đặt lúc chụp).",
-      "cho-trong-app": "#hom-nay › thẻ ngay dưới dải 7 ngày",
+      "cho-trong-app": "#hom-nay › thẻ ngay dưới tên ngày (dưới dải 7 ngày khi dải đang mở)",
       "ma-nguon": [
         "js/hom-nay.js: viewToday (sum)",
         "js/giao-dien.js: barCount, moneyChip",
@@ -279,7 +318,7 @@
             "trang-thai-man": "xong hết việc phải làm",
             "man": "Hôm nay của Su khi đã xong hết việc phải làm",
             "rong": 780,
-            "cao": 6776
+            "cao": 6612
           },
           {
             "file": "anh/HN-03-1280-xong.webp",
@@ -288,7 +327,7 @@
             "trang-thai-man": "xong hết việc phải làm",
             "man": "Hôm nay của Su khi đã xong hết việc phải làm",
             "rong": 2560,
-            "cao": 4074
+            "cao": 3910
           },
           {
             "file": "anh/HN-03-390-sinh-nhat.webp",
@@ -306,7 +345,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -315,7 +354,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HN-15-390-trong.webp",
@@ -324,7 +363,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý bảng mẫu, buổi trống có dấu +",
             "rong": 780,
-            "cao": 4368
+            "cao": 4204
           },
           {
             "file": "anh/HN-15-1280-trong.webp",
@@ -333,7 +372,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý bảng mẫu, buổi trống có dấu +",
             "rong": 2560,
-            "cao": 2980
+            "cao": 2816
           },
           {
             "file": "anh/HN-11-390-phieu-nghi.webp",
@@ -342,7 +381,7 @@
             "trang-thai-man": "ngày đã qua, dùng phiếu nghỉ",
             "man": "Hôm nay của Sa, xem ngày đã qua 19/11 (ngày dùng phiếu nghỉ)",
             "rong": 780,
-            "cao": 7744
+            "cao": 7582
           },
           {
             "file": "anh/HN-11-1280-phieu-nghi.webp",
@@ -351,7 +390,7 @@
             "trang-thai-man": "ngày đã qua, dùng phiếu nghỉ",
             "man": "Hôm nay của Sa, xem ngày đã qua 19/11 (ngày dùng phiếu nghỉ)",
             "rong": 2560,
-            "cao": 6088
+            "cao": 6136
           }
         ],
         "can-them": [],
@@ -413,7 +452,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 780,
-            "cao": 8366
+            "cao": 8202
           },
           {
             "file": "anh/HN-04-1280.webp",
@@ -422,7 +461,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HN-04-390-trong.webp",
@@ -449,7 +488,7 @@
             "trang-thai-man": "rất nhiều, đang gập",
             "man": "Thẻ Chờ bố duyệt khi có 17 mục: hiện 5 mục đầu, còn lại sau nút Xem thêm",
             "rong": 780,
-            "cao": 7838
+            "cao": 7674
           },
           {
             "file": "anh/HN-04-1280-nhieu.webp",
@@ -458,7 +497,7 @@
             "trang-thai-man": "rất nhiều, đang gập",
             "man": "Thẻ Chờ bố duyệt khi có 17 mục: hiện 5 mục đầu, còn lại sau nút Xem thêm",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HN-04-390-nhieu-mo.webp",
@@ -467,7 +506,7 @@
             "trang-thai-man": "rất nhiều, mở hết",
             "man": "Thẻ Chờ bố duyệt khi có 17 mục, sau khi bấm Xem thêm",
             "rong": 780,
-            "cao": 9950
+            "cao": 9786
           },
           {
             "file": "anh/HN-01-390.webp",
@@ -476,7 +515,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -485,7 +524,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HN-05-390-da-duyet.webp",
@@ -573,7 +612,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -582,7 +621,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HN-04-390.webp",
@@ -591,7 +630,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 780,
-            "cao": 8366
+            "cao": 8202
           },
           {
             "file": "anh/HN-04-1280.webp",
@@ -600,7 +639,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -672,7 +711,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 780,
-            "cao": 8366
+            "cao": 8202
           },
           {
             "file": "anh/HN-04-1280.webp",
@@ -681,7 +720,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -749,7 +788,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -758,7 +797,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HN-04-390.webp",
@@ -767,7 +806,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 780,
-            "cao": 8366
+            "cao": 8202
           },
           {
             "file": "anh/HN-04-1280.webp",
@@ -776,7 +815,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -845,7 +884,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 780,
-            "cao": 8366
+            "cao": 8202
           },
           {
             "file": "anh/HN-04-1280.webp",
@@ -854,7 +893,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -912,7 +951,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 780,
-            "cao": 8366
+            "cao": 8202
           },
           {
             "file": "anh/HN-04-1280.webp",
@@ -921,7 +960,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -1006,7 +1045,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 780,
-            "cao": 8366
+            "cao": 8202
           },
           {
             "file": "anh/HN-04-1280.webp",
@@ -1015,7 +1054,7 @@
             "trang-thai-man": "con vừa xin, vừa báo, vừa mua",
             "man": "Hôm nay: Hãy thêm thời gian và Chờ bố duyệt",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -1115,7 +1154,7 @@
             "trang-thai-man": "ngày đã qua, dùng phiếu nghỉ",
             "man": "Hôm nay của Sa, xem ngày đã qua 19/11 (ngày dùng phiếu nghỉ)",
             "rong": 780,
-            "cao": 7744
+            "cao": 7582
           },
           {
             "file": "anh/HN-11-1280-phieu-nghi.webp",
@@ -1124,7 +1163,7 @@
             "trang-thai-man": "ngày đã qua, dùng phiếu nghỉ",
             "man": "Hôm nay của Sa, xem ngày đã qua 19/11 (ngày dùng phiếu nghỉ)",
             "rong": 2560,
-            "cao": 6088
+            "cao": 6136
           },
           {
             "file": "anh/HN-01-390.webp",
@@ -1133,7 +1172,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -1142,7 +1181,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HN-02-390-ngay-thi.webp",
@@ -1151,7 +1190,7 @@
             "trang-thai-man": "ngày khác, có lịch thi",
             "man": "Hôm nay xem ngày thi (thứ Năm 26/11): dòng nhắc chỉ còn mốc của đúng ngày đó",
             "rong": 780,
-            "cao": 7022
+            "cao": 7070
           }
         ],
         "can-them": [
@@ -1206,7 +1245,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -1215,7 +1254,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [
@@ -1279,7 +1318,7 @@
             "trang-thai-man": "có việc ôn tới ngày",
             "man": "Hôm nay của Su có khối Ôn thi",
             "rong": 780,
-            "cao": 7752
+            "cao": 7588
           },
           {
             "file": "anh/HN-13-1280.webp",
@@ -1288,7 +1327,7 @@
             "trang-thai-man": "có việc ôn tới ngày",
             "man": "Hôm nay của Su có khối Ôn thi",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -1341,7 +1380,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -1350,7 +1389,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [
@@ -1423,7 +1462,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 780,
-            "cao": 9272
+            "cao": 9108
           },
           {
             "file": "anh/HN-15-1280.webp",
@@ -1432,7 +1471,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 2560,
-            "cao": 6546
+            "cao": 6382
           },
           {
             "file": "anh/HN-15-390-trong.webp",
@@ -1441,7 +1480,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý bảng mẫu, buổi trống có dấu +",
             "rong": 780,
-            "cao": 4368
+            "cao": 4204
           },
           {
             "file": "anh/HN-15-1280-trong.webp",
@@ -1450,7 +1489,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý bảng mẫu, buổi trống có dấu +",
             "rong": 2560,
-            "cao": 2980
+            "cao": 2816
           }
         ],
         "can-them": [],
@@ -1488,7 +1527,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 780,
-            "cao": 9272
+            "cao": 9108
           },
           {
             "file": "anh/HN-15-1280.webp",
@@ -1497,7 +1536,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 2560,
-            "cao": 6546
+            "cao": 6382
           }
         ],
         "can-them": [
@@ -1558,7 +1597,7 @@
             "trang-thai-man": "mai nghỉ cả hai",
             "man": "Hôm nay, tối trước ngày nghỉ",
             "rong": 780,
-            "cao": 7628
+            "cao": 7464
           },
           {
             "file": "anh/HN-17-1280.webp",
@@ -1567,7 +1606,7 @@
             "trang-thai-man": "mai nghỉ cả hai",
             "man": "Hôm nay, tối trước ngày nghỉ",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/CN-14-390-khong-can-lam.webp",
@@ -1649,7 +1688,7 @@
             "trang-thai-man": "ngày nghỉ cả hai",
             "man": "Hôm nay xem ngày nghỉ 24/11",
             "rong": 780,
-            "cao": 6842
+            "cao": 6680
           },
           {
             "file": "anh/HN-18-1280.webp",
@@ -1658,7 +1697,7 @@
             "trang-thai-man": "ngày nghỉ cả hai",
             "man": "Hôm nay xem ngày nghỉ 24/11",
             "rong": 2560,
-            "cao": 5568
+            "cao": 5616
           }
         ],
         "can-them": [],
@@ -1744,7 +1783,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 780,
-            "cao": 9272
+            "cao": 9108
           },
           {
             "file": "anh/HN-15-1280.webp",
@@ -1753,7 +1792,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 2560,
-            "cao": 6546
+            "cao": 6382
           },
           {
             "file": "anh/HN-02-390-ngay-mai.webp",
@@ -1762,7 +1801,7 @@
             "trang-thai-man": "ngày chưa tới",
             "man": "Hôm nay xem ngày chưa tới (thứ Ba 24/11)",
             "rong": 780,
-            "cao": 7188
+            "cao": 7026
           },
           {
             "file": "anh/HN-02-1280-ngay-mai.webp",
@@ -1771,7 +1810,7 @@
             "trang-thai-man": "ngày chưa tới",
             "man": "Hôm nay xem ngày chưa tới (thứ Ba 24/11)",
             "rong": 2560,
-            "cao": 5872
+            "cao": 5920
           }
         ],
         "can-them": [],
@@ -1903,7 +1942,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 780,
-            "cao": 9272
+            "cao": 9108
           },
           {
             "file": "anh/HN-15-1280.webp",
@@ -1912,7 +1951,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 2560,
-            "cao": 6546
+            "cao": 6382
           }
         ],
         "can-them": [
@@ -1966,7 +2005,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 780,
-            "cao": 9272
+            "cao": 9108
           },
           {
             "file": "anh/HN-15-1280.webp",
@@ -1975,7 +2014,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 2560,
-            "cao": 6546
+            "cao": 6382
           }
         ],
         "can-them": [
@@ -2027,7 +2066,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 780,
-            "cao": 9272
+            "cao": 9108
           },
           {
             "file": "anh/HN-15-1280.webp",
@@ -2036,7 +2075,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 2560,
-            "cao": 6546
+            "cao": 6382
           }
         ],
         "can-them": [],
@@ -2085,7 +2124,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -2094,7 +2133,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -2238,7 +2277,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý bảng mẫu, buổi trống có dấu +",
             "rong": 780,
-            "cao": 4368
+            "cao": 4204
           },
           {
             "file": "anh/HN-15-1280-trong.webp",
@@ -2247,7 +2286,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý bảng mẫu, buổi trống có dấu +",
             "rong": 2560,
-            "cao": 2980
+            "cao": 2816
           }
         ],
         "can-them": [],
@@ -4132,7 +4171,7 @@
             "trang-thai-man": "mở Kỳ thi khác",
             "man": "Tab Thi của Su, mở mục Kỳ thi khác",
             "rong": 780,
-            "cao": 2304
+            "cao": 3636
           },
           {
             "file": "anh/HT-15-1280.webp",
@@ -4141,7 +4180,7 @@
             "trang-thai-man": "mở Kỳ thi khác",
             "man": "Tab Thi của Su, mở mục Kỳ thi khác",
             "rong": 2560,
-            "cao": 2202
+            "cao": 3352
           }
         ],
         "can-them": [],
@@ -4341,7 +4380,7 @@
             "trang-thai-man": "mở Kỳ thi khác",
             "man": "Tab Thi của Su, mở mục Kỳ thi khác",
             "rong": 780,
-            "cao": 2304
+            "cao": 3636
           },
           {
             "file": "anh/HT-15-1280.webp",
@@ -4350,7 +4389,7 @@
             "trang-thai-man": "mở Kỳ thi khác",
             "man": "Tab Thi của Su, mở mục Kỳ thi khác",
             "rong": 2560,
-            "cao": 2202
+            "cao": 3352
           }
         ],
         "can-them": [
@@ -4399,7 +4438,7 @@
             "trang-thai-man": "mở Kỳ thi khác",
             "man": "Tab Thi của Su, mở mục Kỳ thi khác",
             "rong": 780,
-            "cao": 2304
+            "cao": 3636
           },
           {
             "file": "anh/HT-15-1280.webp",
@@ -4408,7 +4447,7 @@
             "trang-thai-man": "mở Kỳ thi khác",
             "man": "Tab Thi của Su, mở mục Kỳ thi khác",
             "rong": 2560,
-            "cao": 2202
+            "cao": 3352
           },
           {
             "file": "anh/HT-12-390.webp",
@@ -7163,7 +7202,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -7172,7 +7211,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [
@@ -7232,7 +7271,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 780,
-            "cao": 9272
+            "cao": 9108
           },
           {
             "file": "anh/HN-15-1280.webp",
@@ -7241,7 +7280,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 2560,
-            "cao": 6546
+            "cao": 6382
           }
         ],
         "can-them": [
@@ -7644,7 +7683,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 780,
-            "cao": 9272
+            "cao": 9108
           },
           {
             "file": "anh/HN-15-1280.webp",
@@ -7653,7 +7692,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 2560,
-            "cao": 6546
+            "cao": 6382
           },
           {
             "file": "anh/QD-01-390.webp",
@@ -9164,7 +9203,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý Dùng bảng mẫu",
             "rong": 780,
-            "cao": 4368
+            "cao": 4204
           },
           {
             "file": "anh/QD-20-1280-trong.webp",
@@ -9173,7 +9212,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý Dùng bảng mẫu",
             "rong": 2560,
-            "cao": 2980
+            "cao": 2816
           },
           {
             "file": "anh/HN-15-390-trong.webp",
@@ -9182,7 +9221,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý bảng mẫu, buổi trống có dấu +",
             "rong": 780,
-            "cao": 4368
+            "cao": 4204
           },
           {
             "file": "anh/HN-15-1280-trong.webp",
@@ -9191,7 +9230,7 @@
             "trang-thai-man": "trống",
             "man": "Hôm nay khi nhà chưa có việc nào: gợi ý bảng mẫu, buổi trống có dấu +",
             "rong": 2560,
-            "cao": 2980
+            "cao": 2816
           },
           {
             "file": "anh/QD-01-390-trong.webp",
@@ -11051,7 +11090,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -11060,7 +11099,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           },
           {
             "file": "anh/CN-06-390-sa.webp",
@@ -11194,7 +11233,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -11203,7 +11242,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           },
           {
             "file": "anh/CN-06-390-be.webp",
@@ -11262,7 +11301,7 @@
       "chi-tiet": [
         {
           "ten": "Thẻ đầu tab Hôm nay của con",
-          "mo-ta": "Thẻ đầu tab Hôm nay có hình của con, ngày hôm nay, một lời chào đổi theo tình hình (còn việc, xong hết, ngày không có việc, sinh nhật), tiền đang có (đỏ khi âm), chuỗi ngày 🔥 làm đủ việc, con đang ở nhà nào và tối về đâu, và nút 🌅 Bản tin."
+          "mo-ta": "Thẻ đầu tab Hôm nay có hình của con, ngày hôm nay, một lời chào đổi theo tình hình (còn việc, xong hết, ngày không có việc, sinh nhật), tiền đang có (đỏ khi âm), chuỗi ngày 🔥 làm đủ việc, con đang ở nhà nào và tối về đâu, và nút 🌅 Bản tin. Dòng ngày hôm nay trên thẻ là nút: bấm để mở dải 7 ngày xem lại ngày cũ, bấm lần nữa để gập (xem CN-07)."
         },
         {
           "ten": "Dòng Hôm nay còn mấy việc và thưởng ngày đủ việc",
@@ -11279,7 +11318,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -11288,7 +11327,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           },
           {
             "file": "anh/CN-06-390-be.webp",
@@ -11343,6 +11382,15 @@
             "man": "Tab Hôm nay của con khi chưa có việc nào",
             "rong": 2560,
             "cao": 1720
+          },
+          {
+            "file": "anh/CN-07-390-mo-dai.webp",
+            "kho": 390,
+            "vai": "máy của con",
+            "trang-thai-man": "dải 7 ngày đang mở",
+            "man": "Tab Hôm nay của con sau khi bấm dòng ngày tháng: dải 7 ngày mở",
+            "rong": 780,
+            "cao": 1688
           }
         ],
         "can-them": [
@@ -11357,8 +11405,8 @@
       "ma": "CN-07",
       "loai": "tinh-nang",
       "nhom": "Màn của con",
-      "ten": "Dải 7 ngày, xem lại ngày cũ",
-      "mo-ta": "Con bấm một ngày trong dải 7 ngày gần nhất (✓ đủ việc, ✕ còn thiếu, chấm xanh là có việc chờ bố duyệt) để xem ngày đó xong bao nhiêu việc. Việc ngày cũ đã đóng dấu thì chỉ xem.",
+      "ten": "Dải 7 ngày (gập sẵn), xem lại ngày cũ",
+      "mo-ta": "Dải 7 ngày ở tab Hôm nay của con gập sẵn: con bấm dòng ngày tháng trên thẻ đầu để mở. Bấm một ngày trong dải (✓ đủ việc, ✕ còn thiếu, chấm xanh là có việc chờ bố duyệt) để xem ngày đó xong bao nhiêu việc. Việc ngày cũ đã đóng dấu thì chỉ xem.",
       "ai-dung": [
         "con"
       ],
@@ -11367,7 +11415,9 @@
         "CN-08",
         "HN-09",
         "CN-31",
-        "VD-32"
+        "VD-32",
+        "HN-01",
+        "HN-02"
       ],
       "ghi-chu": "",
       "cho-trong-app": "Màn của con › tab Hôm nay › dải ngày dưới thẻ đầu; tab Tài khoản › mục Xem lại ngày cũ",
@@ -11377,17 +11427,19 @@
         "js/thao-tac.js: km-day",
         "js/man-con.js: kmPast, kmStrip, drawKidMode",
         "js/hom-nay.js: dayPlan, choreMeta",
-        "js/tai-khoan.js: lateAsks, lateGain, KM_BACK"
+        "js/tai-khoan.js: lateAsks, lateGain, KM_BACK",
+        "js/thao-tac.js: wk-toggle (UI.kmWkOpen)"
       ],
       "thao-tac": [
         "km-day",
         "late-ask",
-        "late-cancel"
+        "late-cancel",
+        "wk-toggle"
       ],
       "chi-tiet": [
         {
           "ten": "Dải 7 ngày của con",
-          "mo-ta": "Dưới thẻ đầu là dải 7 ngày: 6 ngày trước và hôm nay. Mỗi ngày có dấu ✓ đủ việc, ✕ còn thiếu, vòng tiến độ cho hôm nay, chấm xanh nếu ngày đó có việc đang chờ bố duyệt. Con bấm một ngày để xem lại ngày đó. Dải này cũng nằm ở mục Xem lại ngày cũ của tab Tài khoản; bấm ở đó thì sang tab Hôm nay."
+          "mo-ta": "Dải 7 ngày của con (6 ngày trước và hôm nay) gập sẵn cho gọn: con bấm dòng ngày tháng trên thẻ đầu (Thứ Hai, 23 tháng 11, có mũi tên nhỏ) thì dải hiện ra dưới thẻ đầu, bấm lần nữa thì gập. Mỗi ngày có dấu ✓ đủ việc, ✕ còn thiếu, vòng tiến độ cho hôm nay, chấm xanh nếu ngày đó có việc đang chờ bố duyệt. Con bấm một ngày để xem lại ngày đó; đang xem một ngày cũ thì dải luôn hiện. Dải này cũng nằm ở mục Xem lại ngày cũ của tab Tài khoản (ở đó luôn hiện, không gập); bấm ở đó thì sang tab Hôm nay."
         },
         {
           "ten": "Xem lại một ngày cũ",
@@ -11416,13 +11468,22 @@
             "cao": 5718
           },
           {
+            "file": "anh/CN-07-390-mo-dai.webp",
+            "kho": 390,
+            "vai": "máy của con",
+            "trang-thai-man": "dải 7 ngày đang mở",
+            "man": "Tab Hôm nay của con sau khi bấm dòng ngày tháng: dải 7 ngày mở",
+            "rong": 780,
+            "cao": 1688
+          },
+          {
             "file": "anh/CN-06-390.webp",
             "kho": 390,
             "vai": "máy của con",
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -11431,13 +11492,13 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           }
         ],
         "can-them": [
           "Một ngày cũ không có việc nào (Ngày này con không có việc nhà nào), khổ 390, máy của con: app có, chưa chụp"
         ],
-        "da-xet": "có dữ liệu: có ảnh (CN-06 dải ngày, CN-07 xem lại 22/11 có chấm chờ duyệt, CN-28 mục Xem lại ngày cũ); ngày không có việc: app ghi Ngày này con không có việc nhà nào; ngày trước khi con có trong app: ô để trống; chỉ xem lại được 6 ngày; 1280: có ảnh"
+        "da-xet": "có dữ liệu: có ảnh (CN-06 dải ngày, CN-07 xem lại 22/11 có chấm chờ duyệt, CN-28 mục Xem lại ngày cũ); ngày không có việc: app ghi Ngày này con không có việc nhà nào; ngày trước khi con có trong app: ô để trống; chỉ xem lại được 6 ngày; 1280: có ảnh; dải gập sẵn (từ 13/12/2026): ảnh CN-06 là lúc gập, ảnh CN-07-mo-dai là sau khi con bấm dòng ngày tháng"
       },
       "ly-do-huong": "Con tự xem lại và tự thấy ngày nào thiếu."
     },
@@ -11458,7 +11519,7 @@
         "VD-80"
       ],
       "ghi-chu": "",
-      "cho-trong-app": "Màn của con › dải 7 ngày (tab Hôm nay, hoặc mục Xem lại ngày cũ ở tab Tài khoản) › bấm một ngày đã qua › bấm việc chưa đóng dấu",
+      "cho-trong-app": "Màn của con › bấm dòng ngày tháng trên thẻ đầu tab Hôm nay để mở dải 7 ngày (hoặc mục Xem lại ngày cũ ở tab Tài khoản) › bấm một ngày đã qua › bấm việc chưa đóng dấu",
       "ma-nguon": [
         "js/man-con.js: kmPast, kmStrip",
         "js/hom-nay.js: readForm",
@@ -11661,7 +11722,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -11670,7 +11731,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           }
         ],
         "can-them": [],
@@ -11720,7 +11781,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -11729,7 +11790,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           }
         ],
         "can-them": [],
@@ -11787,7 +11848,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -11796,7 +11857,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           }
         ],
         "can-them": [],
@@ -11850,7 +11911,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -11859,7 +11920,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           }
         ],
         "can-them": [
@@ -11940,7 +12001,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -11949,7 +12010,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           },
           {
             "file": "anh/CN-06-390-be.webp",
@@ -12037,7 +12098,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -12046,7 +12107,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           }
         ],
         "can-them": [
@@ -12131,7 +12192,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -12140,7 +12201,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           },
           {
             "file": "anh/CN-17-390-cho-duyet.webp",
@@ -12358,7 +12419,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -12367,7 +12428,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           },
           {
             "file": "anh/CN-06-390-trong.webp",
@@ -12486,7 +12547,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -12495,7 +12556,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           },
           {
             "file": "anh/CN-06-390-trong.webp",
@@ -12588,7 +12649,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/CN-06-1280.webp",
@@ -12597,7 +12658,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Tab Hôm nay của con (Su)",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           },
           {
             "file": "anh/CN-28-390.webp",
@@ -14851,7 +14912,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -14860,7 +14921,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -14988,7 +15049,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -14997,7 +15058,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -15191,7 +15252,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 780,
-            "cao": 9272
+            "cao": 9108
           },
           {
             "file": "anh/HN-15-1280.webp",
@@ -15200,7 +15261,7 @@
             "trang-thai-man": "mở hết các buổi",
             "man": "Hôm nay của Su, mở hết các buổi",
             "rong": 2560,
-            "cao": 6546
+            "cao": 6382
           }
         ],
         "can-them": [],
@@ -15473,7 +15534,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -15482,7 +15543,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [
@@ -15553,7 +15614,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -15562,7 +15623,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/HT-05-390.webp",
@@ -15639,7 +15700,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -15648,7 +15709,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -15700,7 +15761,7 @@
             "trang-thai-man": "giao diện tối",
             "man": "Hôm nay ở giao diện tối",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/GC-12-1280.webp",
@@ -15709,7 +15770,7 @@
             "trang-thai-man": "giao diện tối",
             "man": "Hôm nay ở giao diện tối",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           },
           {
             "file": "anh/GC-12-390-tai-khoan.webp",
@@ -15736,7 +15797,7 @@
             "trang-thai-man": "giao diện tối",
             "man": "Màn của con ở giao diện tối",
             "rong": 780,
-            "cao": 11474
+            "cao": 11326
           },
           {
             "file": "anh/GC-12-1280-con.webp",
@@ -15745,7 +15806,7 @@
             "trang-thai-man": "giao diện tối",
             "man": "Màn của con ở giao diện tối",
             "rong": 2560,
-            "cao": 10252
+            "cao": 10104
           }
         ],
         "can-them": [],
@@ -15786,7 +15847,7 @@
       "chi-tiet": [
         {
           "ten": "Bố cục máy tính màn rộng",
-          "mo-ta": "Màn rộng từ 900px: thanh điều hướng chuyển sang bên trái kèm logo Misa Misu, thời khoá biểu cả tuần xếp thành lưới. Từ 1200px: màn Hôm nay chia hai cột (các buổi bên trái, phần cần chú ý bên phải) và Bản tin sáng chia hai cột. Từ 600px form nằm giữa màn. Máy có chuột thì dải 7 ngày có mũi tên đổi tuần."
+          "mo-ta": "Màn rộng từ 900px: thanh điều hướng chuyển sang bên trái kèm logo Misa Misu, thời khoá biểu cả tuần xếp thành lưới. Từ 1200px: màn Hôm nay chia hai cột (các buổi bên trái, phần cần chú ý bên phải) và Bản tin sáng chia hai cột. Từ 600px form nằm giữa màn. Máy có chuột thì dải 7 ngày (khi đang mở) có mũi tên đổi tuần."
         },
         {
           "ten": "Hai cột trên máy tính màn rộng",
@@ -15803,7 +15864,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -15812,7 +15873,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -15825,7 +15886,7 @@
       "loai": "tinh-nang",
       "nhom": "Giao diện chung",
       "ten": "Vuốt ngang, phím tắt và giữ nút",
-      "mo-ta": "Vuốt ngang trên dải 7 ngày để sang tuần khác; trên máy tính bấm mũi tên. Có vài phím tắt: Enter để lưu ô gõ nhanh, Esc để đóng form.",
+      "mo-ta": "Vuốt ngang trên dải 7 ngày (khi dải đang mở) để sang tuần khác; trên máy tính bấm mũi tên. Có vài phím tắt: Enter để lưu ô gõ nhanh, Esc để đóng form.",
       "ai-dung": [
         "bố mẹ",
         "con"
@@ -15840,7 +15901,7 @@
         "VD-32"
       ],
       "ghi-chu": "",
-      "cho-trong-app": "#hom-nay › dải 7 ngày dưới tên ngày",
+      "cho-trong-app": "#hom-nay › bấm dòng ngày tháng để mở dải 7 ngày",
       "ma-nguon": [
         "js/thao-tac.js: swipe, addDays",
         "js/hom-nay.js: data-swipe",
@@ -15851,7 +15912,7 @@
       "chi-tiet": [
         {
           "ten": "Vuốt ngang đổi tuần",
-          "mo-ta": "Ở dải 7 ngày của màn Hôm nay, vuốt ngang sang trái là sang tuần sau, sang phải là về tuần trước. Vuốt chéo hay vuốt ngắn thì không đổi, để không lẫn với cuộn dọc."
+          "mo-ta": "Dải 7 ngày của màn Hôm nay gập sẵn; bấm dòng ngày tháng để mở. Trên dải đang mở, vuốt ngang sang trái là sang tuần sau, sang phải là về tuần trước. Vuốt chéo hay vuốt ngắn thì không đổi, để không lẫn với cuộn dọc."
         },
         {
           "ten": "Phím tắt và bàn phím",
@@ -15868,7 +15929,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 780,
-            "cao": 7470
+            "cao": 7306
           },
           {
             "file": "anh/HN-01-1280.webp",
@@ -15877,7 +15938,7 @@
             "trang-thai-man": "có dữ liệu",
             "man": "Hôm nay của Su",
             "rong": 2560,
-            "cao": 4774
+            "cao": 4610
           }
         ],
         "can-them": [],
@@ -19105,7 +19166,7 @@
         "README.md:42",
         "js/mot-lan.js:236",
         "js/mot-lan.js:237",
-        "js/hoc-tap.js:359"
+        "js/hoc-tap.js:372"
       ],
       "de-xuat": "Mở tab Thi của từng con một lượt, xoá bản không đúng.",
       "nguon": "repo",
@@ -19410,18 +19471,18 @@
         "README.md:9",
         "README.md:11",
         "README.md:166",
-        "js/hom-nay.js:307",
         "js/hom-nay.js:311",
+        "js/hom-nay.js:315",
         "README.md:11 (không có \"Hãy thêm thời gian\", \"Ôn thi\"); app có cả hai ở đầu màn Hôm nay (ảnh HN-04, HN-13)",
         "README.md:13 \"buổi đã xong hết tự gập\"; js/hom-nay.js:35 (slotOpenDefault: hôm nay thì buổi đang diễn ra luôn mở)",
         "README.md:9 liệt kê menu ⋯ bốn dòng; menu thật sáu dòng",
         "Mở /#bai-tap, /#tkb, /#moc: tiêu đề màn là Hôm nay. Mở /#lich-hoc/tkb: Học tập, thanh gạt ở Bài tập.",
         "Học tập › Cả nhà › Bài tập: có nhóm \"Chưa có hạn\" (bài con tự thêm).",
-        "README.md:27, README.md:31; js/app.js:59-63 (parseHash), js/hoc-tap.js:307, js/mot-lan.js:255",
+        "README.md:27, README.md:31; js/app.js:59-63 (parseHash), js/hoc-tap.js:320, js/mot-lan.js:255",
         "README.md:66",
         "README.md:70",
         "README.md:91",
-        "js/thao-tac.js:560",
+        "js/thao-tac.js:561",
         "js/tai-khoan.js:104",
         "README (mục Bảng mẫu, dòng 99) không nói tới gợi ý \"Bảng mẫu còn N mục chưa có ở đây\" và nút Thêm vào (đã thấy ở Quy định khi thiếu một mục mẫu).",
         "README không nói tới gợi ý \"Chuyển sang việc phải làm?\" (đã thấy khi nhà chưa có việc phải làm).",
@@ -19429,25 +19490,25 @@
         "README dòng 101 ghi Dùng bảng mẫu ở màn Hôm nay: nhà mới không thấy (xem VD-75).",
         "CLAUDE.md và README dòng 83 ghi Việc quan trọng là việc phải làm; form cho bật với mọi loại việc (xem VD-74).",
         "CLAUDE.md và README dòng 80 ghi Quy định là nơi duy nhất thêm, sửa, xoá việc nhà; cùng file CLAUDE.md ghi ở Hôm nay bấm vào việc để sửa (xem VD-78).",
-        "Chế độ cho bé, khổ 390: giữ nút Giữ để thoát 1.000 ms rồi thả thì chưa thoát, giữ 1.300 ms thì thoát (js/thao-tac.js:1035 đặt 1200 ms; styles.css:710; README.md:122 ghi 1 giây)",
+        "Chế độ cho bé, khổ 390: giữ nút Giữ để thoát 1.000 ms rồi thả thì chưa thoát, giữ 1.300 ms thì thoát (js/thao-tac.js:1037 đặt 1200 ms; styles.css:717; README.md:122 ghi 1 giây)",
         "js/gia-dinh.js:85 (chữ trên form Máy của ...: Không thêm, sửa, xoá được gì), js/du-lieu.js:384",
-        "js/man-con.js:72 (chấm cam) so với styles.css:1133 và README.md:116 (chấm xanh)",
+        "js/man-con.js:72 (chấm cam) so với styles.css:1142 và README.md:116 (chấm xanh)",
         "js/thao-tac.js:52 (chú thích trên KID_ACTS)",
-        "Chế độ cho bé: giữ nút 'Giữ để thoát' 1,0 giây rồi thả: vẫn ở Chế độ cho bé; giữ 1,3 giây: thoát (js/thao-tac.js:1035 đặt 1200 ms; README.md:122).",
+        "Chế độ cho bé: giữ nút 'Giữ để thoát' 1,0 giây rồi thả: vẫn ở Chế độ cho bé; giữ 1,3 giây: thoát (js/thao-tac.js:1037 đặt 1200 ms; README.md:122).",
         "Mở form bất kỳ: thẻ .dialog không có lớp 'in' (js/form.js:38) nên hiệu ứng sheetIn ở styles.css:316 không chạy.",
-        "Hôm nay, đóng dấu Đọc sách 30 phút, gõ 999 trang rồi bấm +: ô hiện 1000; bấm Xong: lưu 999 (js/thao-tac.js:615 chỉ đọc data-max, js/form.js:13 không ghi data-max).",
+        "Hôm nay, đóng dấu Đọc sách 30 phút, gõ 999 trang rồi bấm +: ô hiện 1000; bấm Xong: lưu 999 (js/thao-tac.js:616 chỉ đọc data-max, js/form.js:13 không ghi data-max).",
         "README.md:13 “buổi đã xong hết tự gập”: khi xem hôm nay, buổi đang diễn ra luôn mở dù đã xong hết (js/hom-nay.js:35, slotOpenDefault)",
-        "README.md:27 liệt kê nhóm bài tới “Sau đó”; app còn nhóm “Chưa có hạn” (js/hoc-tap.js:307)",
-        "README.md:31 “Link cũ trỏ tới Bài tập, Thời khoá biểu, Mốc năm học mở đúng phần của tab Trên lớp”: địa chỉ #hash không mang tên tab, parseHash chỉ nhận #lich-hoc/so/<mã sổ> (js/app.js:60 tới :64); tên cũ bai-tap, tkb, moc chỉ còn trên nút trong app (js/hoc-tap.js:229)",
-        "README.md:66 menu ⋯ của Tài khoản chỉ ghi Khớp số dư; app còn dòng “Sửa quy định” (js/thao-tac.js:561)",
+        "README.md:27 liệt kê nhóm bài tới “Sau đó”; app còn nhóm “Chưa có hạn” (js/hoc-tap.js:320)",
+        "README.md:31 “Link cũ trỏ tới Bài tập, Thời khoá biểu, Mốc năm học mở đúng phần của tab Trên lớp”: địa chỉ #hash không mang tên tab, parseHash chỉ nhận #lich-hoc/so/<mã sổ> (js/app.js:60 tới :64); tên cũ bai-tap, tkb, moc chỉ còn trên nút trong app (js/hoc-tap.js:242)",
+        "README.md:66 menu ⋯ của Tài khoản chỉ ghi Khớp số dư; app còn dòng “Sửa quy định” (js/thao-tac.js:562)",
         "README.md:80 chỉ nhắc link cũ #bang-gia; app còn nhận #phan-thuong và #tien-tieu-vat (js/app.js:32)",
         "README.md:101 mục Bảng mẫu không nhắc gợi ý “Bảng mẫu còn N mục chưa có ở đây” (nút Thêm vào, js/quy-dinh.js:259), gợi ý “Chuyển sang việc phải làm?” (js/quy-dinh.js:266) và hai nút Không dùng bản này, Để sau (js/quy-dinh.js:215)",
-        "README.md:27 không nhắc ô Loại của form bài tập (Bài tập, Ôn kiểm tra, Dự án; js/hoc-tap.js:263)",
-        "README.md:117 “luôn mở ở Trên lớp › Bài tập”: máy của Su, khổ 390, vào Học tập, bấm tab Thi, sang Hôm nay rồi quay lại Học tập thì vẫn ở tab Thi (chạy lam/thu-kmlearn.mjs). App nhớ tab riêng của con (UI.kmLearn, js/man-con.js:143), đúng như CLAUDE.md ghi; chỉ lần mở đầu là Trên lớp › Bài tập",
-        "README.md:122 “muốn thoát thì giữ nút 1 giây”: mã giữ 1,2 giây (js/thao-tac.js:1035 đặt 1200 ms; styles.css:710 chạy thanh 1.2s)",
+        "README.md:27 không nhắc ô Loại của form bài tập (Bài tập, Ôn kiểm tra, Dự án; js/hoc-tap.js:276)",
+        "README.md:117 “luôn mở ở Trên lớp › Bài tập”: máy của Su, khổ 390, vào Học tập, bấm tab Thi, sang Hôm nay rồi quay lại Học tập thì vẫn ở tab Thi (chạy lam/thu-kmlearn.mjs). App nhớ tab riêng của con (UI.kmLearn, js/man-con.js:144), đúng như CLAUDE.md ghi; chỉ lần mở đầu là Trên lớp › Bài tập",
+        "README.md:122 “muốn thoát thì giữ nút 1 giây”: mã giữ 1,2 giây (js/thao-tac.js:1037 đặt 1200 ms; styles.css:717 chạy thanh 1.2s)",
         "README.md:274 lệnh mã hoá dùng file misa-misu-sao-luu.json; app tải về file tên misa-misu-sao-luu-<ngày>.json (js/gia-dinh.js:165)",
         "README.md:156 “Form mở từ dưới lên như sheet của iOS”: hiệu ứng trượt .dialog.in (styles.css:316) không bao giờ chạy vì không chỗ nào trong js gắn lớp in cho form; form hiện ra ngay",
-        "README.md:253 “xoá sổ (nội dung sổ và file bị xoá theo)”: mã chỉ xoá file cô đính kèm (x.files) của buổi và bài, cùng ba mục info lop, bank, paid (js/thao-tac.js:398 tới :400); file bài con nộp (x.sub) và info/off, info/fixes không bị xoá",
+        "README.md:253 “xoá sổ (nội dung sổ và file bị xoá theo)”: mã chỉ xoá file cô đính kèm (x.files) của buổi và bài, cùng ba mục info lop, bank, paid (js/thao-tac.js:399 tới :401); file bài con nộp (x.sub) và info/off, info/fixes không bị xoá",
         "README.md:251 và :253 “mã ngẫu nhiên 23 ký tự”: đúng nếu tính cả 3 dấu gạch (js/chung.js:55 ghi 20 ký tự ngẫu nhiên chia 4 nhóm). Không phải lỗi, ghi để khỏi kiểm lại",
         "README.md:166 tới :199 (bảng Cấu trúc mã): không có js/ban-tin.js và docs/y-tuong/ (đã ghi ở VD-32); cũng không có manifest.webmanifest và thư mục icons/",
         "CLAUDE.md bảng Mã (mục Mã): không có js/config.js, js/avatars.js, js/icons.js, js/xlsx.js (README có đủ bốn file này)",
@@ -19486,7 +19547,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Màn Hôm nay của Su, máy bố mẹ, khổ 390: đóng dấu 8 việc phải làm, rồi đóng dấu Đánh răng, rửa mặt; thông báo ghi \"Su: còn 0 việc nữa là đủ việc hôm nay, thưởng 15.000đ\", ngay sau đó màn chúc mừng hiện \"Giỏi quá! Su đã xong hết việc hôm nay\"",
-        "js/hom-nay.js:400-413: nhánh xong hết của hôm nay không đặt msg, nên rơi xuống nhánh \"còn ${left} việc nữa\" với left = 0. Xảy ra mỗi khi việc cuối không có tiền, không riêng trường hợp Sa làm trước",
+        "js/hom-nay.js:404-417: nhánh xong hết của hôm nay không đặt msg, nên rơi xuống nhánh \"còn ${left} việc nữa\" với left = 0. Xảy ra mỗi khi việc cuối không có tiền, không riêng trường hợp Sa làm trước",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-33.mjs"
       ],
       "de-xuat": "Ở nhánh \"còn … việc nữa\" bỏ qua khi left = 0.",
@@ -19536,7 +19597,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Máy bố mẹ, khổ 390: Hôm nay › ⋯ › Xem cả tuần › bấm ô Đọc sách 30 phút của Su ngày 23/11; không có form hỏi, thông báo \"Su +10.000đ\", dữ liệu ngày 23/11 của Su chỉ có {\"mau-doc-sach-30-phut\":10000}, không có mục ~r (đã đọc gì)",
-        "js/thao-tac.js:171 (grid-tick gọi thẳng markChore) so với js/thao-tac.js:142 (tick mở readForm)",
+        "js/thao-tac.js:172 (grid-tick gọi thẳng markChore) so với js/thao-tac.js:143 (tick mở readForm)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-34.mjs"
       ],
       "de-xuat": "grid-tick gặp việc bật hỏi đã đọc gì thì mở form hỏi như nút ngôi sao.",
@@ -19608,7 +19669,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Máy bố mẹ, khổ 390, 24/11 07:15, sổ Tiếng Việt của Su đặt học phí 0đ và chưa xác nhận tháng 10: Bản tin › Sổ học của cô và Hôm nay › Sổ học của cô đều có nhãn \"Chưa đóng HP tháng 10\"; Bản tin › Cần bố làm không có dòng \"Học phí tháng 10 chưa đóng\"; Học tập › Học thêm › Học phí ghi \"Không có tháng nào chưa đóng\"; trang sổ ghi \"Tháng 10, 2026 · 6 buổi · Chưa đóng\"",
-        "js/hom-nay.js:295 (owe không xét mức học phí và số tiền) so với js/ban-tin.js:51-52 (bỏ qua sổ không có mức học phí và tháng 0đ)",
+        "js/hom-nay.js:299 (owe không xét mức học phí và số tiền) so với js/ban-tin.js:51-52 (bỏ qua sổ không có mức học phí và tháng 0đ)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-36.mjs"
       ],
       "de-xuat": "Chọn một quy tắc cho cả bốn chỗ: sổ chưa ghi mức học phí thì hoặc đều nhắc (không kèm số tiền), hoặc đều không nhắc.",
@@ -19623,7 +19684,7 @@
             "trang-thai-man": "sổ chưa ghi mức học phí",
             "man": "Thẻ Sổ học của cô: sổ chưa ghi mức học phí vẫn có nhãn \"Chưa đóng HP tháng 10\"",
             "rong": 780,
-            "cao": 7530
+            "cao": 7366
           }
         ],
         "can-them": []
@@ -19680,7 +19741,7 @@
       "bang-chung": [
         "Máy bố mẹ, khổ 390, hôm nay 23/11: Hôm nay của Su › bấm ô T5 26 (ngày thi); khối nhắc ghi \"Về nhà B4 · Ở trường 08:00 – 16:15 … · Còn 3 ngày: Kiểm tra giữa kì Toán (T5 26/11) · Còn 5 ngày: Họp phụ huynh (T7 28/11)\"",
         "Sa, xem 19/11: \"Ngày mai: Hội diễn văn nghệ (24/11 – 25/11)\"",
-        "js/hom-nay.js:238 (eventLines(k) không nhận ngày đang xem)",
+        "js/hom-nay.js:242 (eventLines(k) không nhận ngày đang xem)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-38.mjs. Trước khi sửa: 6 dòng đếm từ hôm nay khi xem 26/11, 24/11 và 19/11. Sau khi sửa: xem 26/11 chỉ còn \"Hôm đó: Kiểm tra giữa kì Toán\", hai ngày kia không còn dòng nào."
       ],
       "de-xuat": "Xem ngày khác thì chỉ hiện mốc và lịch thi của đúng ngày đó (\"Hôm đó: …\"), hoặc ẩn các dòng đếm ngày như đã ẩn Bài cần nộp.",
@@ -19728,7 +19789,7 @@
             "trang-thai-man": "tối trước buổi Bóng rổ",
             "man": "Tối thứ Sáu: \"Nộp BTVN cho buổi học thêm hôm sau · mai học Bóng rổ\"",
             "rong": 780,
-            "cao": 7154
+            "cao": 6990
           }
         ],
         "can-them": []
@@ -19754,7 +19815,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Máy bố mẹ, khổ 390: Hôm nay › lùi về 17/11 › nút + góc trên › gõ \"Việc thử ngày cũ\" › thêm; thông báo \"Đã thêm “Việc thử ngày cũ” vào mục lúc nào cũng được.\", màn ngày 17/11 không có việc này; bấm Về hôm nay thì có",
-        "js/hom-nay.js:212 (nút + không xét ngày), js/thao-tac.js:583 (since = hôm nay)",
+        "js/hom-nay.js:213 (nút + không xét ngày), js/thao-tac.js:584 (since = hôm nay)",
         "README.md mục Hôm nay: \"Ngày đã qua không có ô trống và nút + để thêm việc\"",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-40.mjs. Trước khi sửa: xem 17/11 vẫn có nút + góc trên, thêm xong không thấy việc. Sau khi sửa: xem 17/11 không còn nút +; hôm nay và ngày chưa tới vẫn có."
       ],
@@ -19788,9 +19849,9 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Lệch tên",
       "bang-chung": [
-        "js/hom-nay.js:212 (moreBtn nhãn \"Xem cả tuần, chế độ cho bé, in\"); menu thật có 6 dòng",
+        "js/hom-nay.js:213 (moreBtn nhãn \"Xem cả tuần, chế độ cho bé, in\"); menu thật có 6 dòng",
         "js/ban-tin.js:142-143 (cộng mọi khoản kind bonus đã duyệt) và :151 (chú thích)",
-        "Hôm nay của Su có buổi Toán hôm nay cô ghi nhận xét dài: dòng nhắc \"📒 Cô Trang nhận xét buổi Toán hôm nay: …\" dừng giữa chữ \"R\", không có \"…\" (js/hom-nay.js:241)",
+        "Hôm nay của Su có buổi Toán hôm nay cô ghi nhận xét dài: dòng nhắc \"📒 Cô Trang nhận xét buổi Toán hôm nay: …\" dừng giữa chữ \"R\", không có \"…\" (js/hom-nay.js:245)",
         "Hôm nay của Su, khổ 390, dữ liệu thử: cạnh tên \"Su 0/9\", nhãn \"Buổi sáng 1/2\" (Gấp chăn Sa đã làm), \"Buổi tối 0/7\", \"Lúc nào cũng được 0/1\""
       ],
       "de-xuat": "Sửa bốn chỗ chữ cho khớp.",
@@ -19825,12 +19886,12 @@
         "Hôm nay, khổ 390, máy bố mẹ: chọn Thứ 4 25/11, menu ⋯, \"Thứ 4 25/11 nghỉ học\", bấm Lưu (không ghi lý do). Mốc được lưu tên \"Nghỉ học, nghỉ học thêm\" (off: both).",
         "Học tập › Su › Trên lớp › Thời khoá biểu › Thứ 4: dòng đầu ghi \"Nghỉ học: Nghỉ học, nghỉ học thêm\".",
         "Mốc năm học và dòng nhắc ở Hôm nay cũng ghi \"Nghỉ học, nghỉ học thêm\".",
-        "js/du-lieu.js:307 (offLabel), js/hoc-tap.js:145, js/thao-tac.js:477",
+        "js/du-lieu.js:307 (offLabel), js/hoc-tap.js:158, js/thao-tac.js:478",
         "Form mốc loại Nghỉ học, dòng Nghỉ gì: “Nghỉ học chính / Nghỉ học thêm / Nghỉ cả hai” (lần chạy bộ kiểm tra, cảnh hoc-tap [390] bước 019, modal); js/du-lieu.js:305 (OFF_KINDS)",
         "Khối nhắc ở Hôm nay sau khi thêm ngày nghỉ không ghi lý do: “Còn 3 ngày: Nghỉ học thêm (T5 26/11) Còn 4 ngày: Nghỉ học (T6 27/11)” (lần chạy bộ kiểm tra, cảnh ngay-nghi [390] bước 050, app; màn của con bước 054); js/du-lieu.js:307 (offLabel)",
         "Loại mốc cũng tên “Nghỉ học”: js/hoc-tap.js:28 (EVENT_KINDS)",
-        "Thời khoá biểu ngày nghỉ ghi “Nghỉ học: <tên mốc>”, với mốc không lý do thành “Nghỉ học: Nghỉ học, nghỉ học thêm”: js/hoc-tap.js:145 (đọc mã, không thấy trong lần chạy bộ kiểm tra)",
-        "Bản in kế hoạch tuần dùng cùng nhãn: js/hom-nay.js:354"
+        "Thời khoá biểu ngày nghỉ ghi “Nghỉ học: <tên mốc>”, với mốc không lý do thành “Nghỉ học: Nghỉ học, nghỉ học thêm”: js/hoc-tap.js:158 (đọc mã, không thấy trong lần chạy bộ kiểm tra)",
+        "Bản in kế hoạch tuần dùng cùng nhãn: js/hom-nay.js:358"
       ],
       "de-xuat": "offLabel trả về đúng tên trong bảng Tên gọi (Nghỉ học chính, Nghỉ học thêm, Nghỉ cả hai); thời khoá biểu dùng offWhy để khỏi lặp.",
       "nguon": "rà soát",
@@ -19860,7 +19921,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Dữ liệu thử thêm mốc Nghỉ học \"Sa nghỉ ốm\" 26/11 chỉ của Sa. Hôm nay của Su, khổ 390: chọn Thứ 5 26/11, menu ⋯, \"Thứ 5 26/11 nghỉ học\": form mở ra là \"Sửa mốc\", tên \"Sa nghỉ ốm\", ô Của con nào đang chọn Sa.",
-        "js/hom-nay.js:311 (data-kid luôn rỗng), js/hoc-tap.js:98-103 (dayOffForm)",
+        "js/hom-nay.js:315 (data-kid luôn rỗng), js/hoc-tap.js:111-116 (dayOffForm)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-43.mjs"
       ],
       "de-xuat": "Gửi kèm con đang xem; ngày đã có ngày nghỉ của con khác thì mở form thêm mới cho con này.",
@@ -19891,7 +19952,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Học tập › Bài tập › nút +, khổ 390: gõ 18 dòng ở Các bước rồi Lưu. Thông báo \"Đã lưu. Hạn nộp: ngày mai.\"; dòng bài ghi \"0/15 bước\", dữ liệu chỉ còn 15 bước.",
-        "js/thao-tac.js:199 (.slice(0, 15))"
+        "js/thao-tac.js:200 (.slice(0, 15))"
       ],
       "de-xuat": "Ghi \"tối đa 15 bước\" dưới ô, hoặc báo khi cắt.",
       "nguon": "rà soát",
@@ -19925,7 +19986,7 @@
         "Thứ 2 23/11, Học tập › Sa › Trên lớp › Bài tập › nút +, chọn viên môn Toán: app báo \"Buổi Toán tới: Thứ 3 24/11.\" và đặt hạn 24/11. Thứ 3 Sa không có tiết Toán ở trường (Toán ở trường: Thứ 2, 4, 5); Thứ 3 17:30 là buổi học thêm tên Toán.",
         "Thêm mốc Nghỉ học chính 25/11 của Sa: bài Toán hạn 25/11 vẫn ghi \"hạn ngày mai\" như thường, còn bài Sử thì ghi \"nghỉ học, chưa phải nộp\".",
         "Thêm mốc Nghỉ học thêm 25/11 của Sa, bài Toán hạn 25/11: tối 24/11 dòng bài ghi \"Toán · hạn ngày mai · nghỉ học thêm, chưa phải nộp\", hiện mờ; ở Hôm nay › Bài cần nộp bài này xếp cuối. Bài Sử cùng hạn thì hiện bình thường.",
-        "js/hoc-tap.js:273 (isExtraTask so tên môn với tên buổi học thêm), js/hoc-tap.js:278-285 (nextSubjectDay lấy ngày sớm nhất của trường hoặc học thêm)",
+        "js/hoc-tap.js:286 (isExtraTask so tên môn với tên buổi học thêm), js/hoc-tap.js:291-298 (nextSubjectDay lấy ngày sớm nhất của trường hoặc học thêm)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-45.mjs"
       ],
       "de-xuat": "Bài ở tab Trên lớp (không phải bài cô giao trong sổ) thì ưu tiên thời khoá biểu ở trường: chỉ khi trường không có môn đó mới tính theo buổi học thêm cùng tên.",
@@ -19940,7 +20001,7 @@
             "trang-thai-man": "bằng chứng vấn đề",
             "man": "Hôm nay của Sa tối 24/11: bài Toán ở trường bị ghi nghỉ học thêm, chưa phải nộp",
             "rong": 780,
-            "cao": 7380
+            "cao": 7216
           }
         ],
         "can-them": []
@@ -19966,7 +20027,7 @@
       "loai-van-de": "Sai chỗ",
       "bang-chung": [
         "Học tập › Sa › Trên lớp › Mốc năm học, khổ 390: có dòng gợi ý; bấm Xem và thêm, ô Cho con nào chọn sẵn Su; bấm Thêm 10 mốc: thông báo \"Đã thêm 10 mốc năm học 2026 – 2027.\" nhưng danh sách của Sa vẫn chỉ có Hội diễn văn nghệ, Họp phụ huynh. Sang Su: Đã qua tăng từ 1 lên 3.",
-        "js/hoc-tap.js:61-64 (missingYear), js/hoc-tap.js:74, js/hoc-tap.js:105-107 (yearForm)"
+        "js/hoc-tap.js:74-77 (missingYear), js/hoc-tap.js:87, js/hoc-tap.js:118-120 (yearForm)"
       ],
       "de-xuat": "Chỉ gợi ý khi đang xem Cả nhà hoặc con học khối 4; chỉ tính các mốc chưa qua.",
       "nguon": "rà soát",
@@ -19997,7 +20058,7 @@
       "loai-van-de": "Trùng chỗ",
       "bang-chung": [
         "Học tập › Bài tập › nút +: ô Loại có ba lựa chọn; dữ liệu thử có bài \"Ôn tập Văn\" loại Ôn kiểm tra hiện ở nhóm Hôm nay với hình 📖, còn lại giống bài thường.",
-        "js/hoc-tap.js:263 (TASK_KINDS), js/hoc-tap.js:286 (chỉ dùng để lấy hình)"
+        "js/hoc-tap.js:276 (TASK_KINDS), js/hoc-tap.js:299 (chỉ dùng để lấy hình)"
       ],
       "de-xuat": "Bỏ lựa chọn Ôn kiểm tra (hoặc bỏ cả ô Loại); việc ôn thi ghi ở Kế hoạch ôn tập.",
       "nguon": "rà soát",
@@ -20027,7 +20088,7 @@
       "bang-chung": [
         "Học tập chọn Su rồi tải lại trang: viên đang chọn là Cả nhà.",
         "Hôm nay chọn Sa, bấm sang Học tập: viên đang chọn là Cả nhà (bấm một dòng nhắc ở Hôm nay thì sang đúng con).",
-        "js/thao-tac.js:556-557"
+        "js/thao-tac.js:557-558"
       ],
       "de-xuat": "Giữ Cả nhà là mặc định, nhưng nhớ lựa chọn trong máy như Hôm nay.",
       "nguon": "rà soát",
@@ -20167,7 +20228,7 @@
       "bang-chung": [
         "Su nộp 2 trang cho bài cô Trang giao; máy bố mẹ mở trang sổ Toán của Su, ⋯ › Sửa sổ › Xoá sổ (bấm hai lần): thông báo \"Đã xoá sổ học\", kho vẫn còn 2 file misa-misu-tep:… và nhánh sổ còn {\"info\":{\"fixes\":…,\"off\":…}}.",
         "Màn của cô: mở bài đó, bấm Xoá hai lần: bài mất, 2 file con nộp vẫn còn trong kho.",
-        "js/thao-tac.js:398-400 (chỉ xoá x.files và info lop, bank, paid), js/thao-tac.js:339-341",
+        "js/thao-tac.js:399-401 (chỉ xoá x.files và info lop, bank, paid), js/thao-tac.js:340-342",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-52.mjs"
       ],
       "de-xuat": "Khi xoá sổ và xoá bài, xoá thêm file trong x.sub và các mục info còn lại.",
@@ -20278,7 +20339,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Hôm nay là 23/11. Màn của cô (sổ Toán của Su): ghi buổi Đã học ngày 24/12/2026, lưu được; tab Báo cáo có \"Tháng 12, 2026 · 1 buổi · 220.000đ\"; tab Học thêm của bố mẹ hiện \"Buổi vừa qua · Thứ 5 24/12\", thẻ ở Hôm nay hiện \"Gần nhất Thứ 5 24/12\".",
-        "js/thao-tac.js:271-283 (sess-save không so ngày với hôm nay)",
+        "js/thao-tac.js:272-284 (sess-save không so ngày với hôm nay)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-55.mjs"
       ],
       "de-xuat": "Ngày học sau hôm nay mà chọn Đã học thì nhắc \"Buổi chưa tới ngày, để Chưa học nhé\" và không lưu.",
@@ -20370,7 +20431,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Máy bố mẹ, Hôm nay của Su, khổ 390, cô Trang giao bài hạn ngày mai có 1 file: dòng \"Bài tập trang 12, 13 · Gia sư Toán · hạn ngày mai · Cô Trang giao · 📎 1\" chỉ có nút task-done. Chế độ cho bé: cùng dòng có thêm nút \"Xem cô dặn gì · 📎 1 file\".",
-        "js/hoc-tap.js:292 (mode mini không có nút), js/hoc-tap.js:296 (nút Xem cô dặn gì chỉ có khi big)"
+        "js/hoc-tap.js:305 (mode mini không có nút), js/hoc-tap.js:309 (nút Xem cô dặn gì chỉ có khi big)"
       ],
       "de-xuat": "Thêm mũi tên mở bài (hw-view) cho bài cô giao ở Bài cần nộp của bố mẹ.",
       "nguon": "rà soát",
@@ -20455,7 +20516,7 @@
         "Máy bố mẹ: trang sổ ghi \"4/6 · 2 bài đang làm\"; thẻ sổ ở tab Học thêm không có mục bài tập nào (cả 4 bài cô đã nhận cũng không hiện); thẻ ở Hôm nay không ghi bài đang làm.",
         "Máy của Su: không thấy bài \"Kể chuyện yêu thích\" ở đâu.",
         "Form Sửa sổ chỉ có: Con, Tên cô, Tên sổ, Học phí, Buổi Online, Tính theo, Hiện phần học phí.",
-        "js/so-hoc.js:179 (classTasks lọc theo hwFrom), js/hom-nay.js:297",
+        "js/so-hoc.js:179 (classTasks lọc theo hwFrom), js/hom-nay.js:301",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-60.mjs"
       ],
       "de-xuat": "Cho ngày này hiện trong form Sửa sổ (\"Chỉ nhắc con các bài có hạn từ ngày…\") để bố mẹ thấy và sửa; trang sổ và màn của cô đánh dấu bài đã ẩn với con là \"bài cũ, không nhắc con\".",
@@ -20488,7 +20549,7 @@
       "loai-van-de": "Lệch tên",
       "bang-chung": [
         "Máy của Su, Hôm nay, thẻ Cô mới giao bài, bài \"Phiếu tổng hiệu số 1\" (cô đính kèm phieu.pdf và dán 1 link Google Drive): \"Xem cô dặn gì · 📎 2 file\".",
-        "js/hoc-tap.js:287 (natt = số file + số link), js/hoc-tap.js:296"
+        "js/hoc-tap.js:300 (natt = số file + số link), js/hoc-tap.js:309"
       ],
       "de-xuat": "Ghi \"📎 2 đính kèm\", hoặc chỉ đếm file.",
       "nguon": "rà soát",
@@ -20521,7 +20582,7 @@
       "bang-chung": [
         "Cô Trang cho bài \"Phiếu tổng hiệu số 1\" 8/10 kèm nhận xét. Máy của Su, Hôm nay: không có dòng nào về điểm; tab Học thêm: bài nằm trong \"Bài đã xong 2\" (gập), mở ra mới thấy \"cô đã nhận · 8/10\".",
         "Máy bố mẹ, Hôm nay: thẻ Sổ học của cô chỉ ghi nhận xét buổi học và số bài đang làm.",
-        "js/man-con.js:156-158 (chỉ có thẻ Cô mới giao bài), js/hom-nay.js:293-299"
+        "js/man-con.js:157-159 (chỉ có thẻ Cô mới giao bài), js/hom-nay.js:297-303"
       ],
       "de-xuat": "Thêm một dòng \"Cô đã chấm: tên bài, điểm\" trong hai ngày đầu, cùng kiểu thẻ Cô mới giao bài.",
       "nguon": "rà soát",
@@ -20550,7 +20611,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Tài khoản của Sa (đang −40.000đ), máy bố mẹ, khổ 390: Ghi cho Sa › Chi tiêu, bấm phiếu \"Mời bạn đến chơi\" (Miễn phí); thấy thông báo \"Sa còn thiếu 40.000đ để đổi “Mời bạn đến chơi”.\" và không có khoản nào được ghi",
-        "js/thao-tac.js:767",
+        "js/thao-tac.js:769",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-63.mjs"
       ],
       "de-xuat": "Phiếu giá 0đ thì bỏ qua bước kiểm tra số dư.",
@@ -20728,8 +20789,8 @@
       "bang-chung": [
         "Tài khoản của Su (140.000đ, Bộ Lego 100.000đ), máy bố mẹ, khổ 390: bấm \"Mua Bộ Lego\" hai lần; thông báo \"Su đã đạt mục tiêu “Bộ Lego”!\" không có Hoàn tác (các thao tác ghi tiền khác đều có)",
         "Lịch sử: Huỷ khoản \"Mua Bộ Lego (mục tiêu tiết kiệm)\"; Đang có về 140.000đ nhưng phần Mục tiêu tiết kiệm hiện ô trống \"Con muốn để dành mua gì?\", nhóm Đã đạt vẫn có \"Bộ Lego · 100.000đ · mua ngày 23/11 · Đã đạt 🎉\", không có nút nào",
-        "js/thao-tac.js:607",
-        "js/tai-khoan.js:398",
+        "js/thao-tac.js:608",
+        "js/tai-khoan.js:404",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-67.mjs"
       ],
       "de-xuat": "Thêm Hoàn tác vào thông báo sau khi Mua (xoá khoản chi và bỏ cờ Đã đạt), và cho mục trong nhóm Đã đạt một nút mở form để xoá hoặc đưa về đang để dành.",
@@ -20774,9 +20835,9 @@
       "bang-chung": [
         "Su xin đóng dấu ngày cũ, xin một việc làm thêm, báo một việc tự do, mua Xem TV 30 phút (cộng các mục chờ có sẵn). Máy bố mẹ, khổ 390: đầu màn Hôm nay \"Chờ bố duyệt 6\" (có cả \"Được 9\" của Sa dù đang xem Su); Tài khoản của Su \"Chờ bố duyệt 2\"; Tài khoản của Sa \"Chờ bố duyệt 1\"",
         "Thẻ \"Hãy thêm thời gian\" (nút Đã thêm, Huỷ) hiện y hệt ở cả hai màn",
-        "js/tai-khoan.js:203",
+        "js/tai-khoan.js:204",
         "js/tai-khoan.js:104",
-        "js/hom-nay.js:286",
+        "js/hom-nay.js:290",
         "CLAUDE.md: quy tắc \"Mỗi thứ chỉ thêm, sửa, xoá ở một chỗ\"",
         "README.md:136",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-68.mjs"
@@ -20830,10 +20891,10 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Tài khoản của Sa (−40.000đ), Chi tiêu: bấm Xem TV 30 phút, Chơi game 1 giờ, Điện thoại 1 giờ đều được ghi, Sa còn −165.000đ; ngay sau đó gõ khoản chi 5.000đ thì app báo \"Sa chỉ còn −165.000đ, chưa đủ để chi 5.000đ.\"",
-        "js/thao-tac.js:761",
-        "js/thao-tac.js:767",
-        "js/thao-tac.js:781",
-        "js/thao-tac.js:814"
+        "js/thao-tac.js:763",
+        "js/thao-tac.js:769",
+        "js/thao-tac.js:783",
+        "js/thao-tac.js:816"
       ],
       "de-xuat": "Chọn một cách cho cả phần Chi tiêu: hoặc đều chặn, hoặc đều cho âm kèm một dòng cảnh báo.",
       "nguon": "rà soát",
@@ -20863,8 +20924,8 @@
       "bang-chung": [
         "Su đã đủ việc hôm nay (155.000đ): Chi tiêu › phiếu Một ngày không làm việc nhà › Đổi phiếu cho hôm nay; thông báo \"Còn 135.000đ\" nhưng ô Đang có là 120.000đ, dòng Thưởng ngày đủ việc Thứ 2 23/11 biến mất",
         "Gõ ngày 22/11 (đã qua) vào ô Nghỉ ngày nào: app nhận, thông báo \"Còn 120.000đ\", thật ra còn 105.000đ",
-        "js/thao-tac.js:769",
-        "js/tai-khoan.js:333"
+        "js/thao-tac.js:771",
+        "js/tai-khoan.js:339"
       ],
       "de-xuat": "Tính số dư sau khi ghi rồi mới báo; hỏi lại khi ngày chọn đã đủ việc; kiểm tra ngày trong mã.",
       "nguon": "rà soát",
@@ -20901,8 +20962,8 @@
         "Sa đang −40.000đ, mục tiêu 150.000đ: \"Còn thiếu 150.000đ\" (thật ra phải kiếm 190.000đ)",
         "Ảnh TK-01-390-trong: con thứ ba (Na) đang chọn nhưng viên bị che",
         "js/tai-khoan.js:146",
-        "js/tai-khoan.js:380",
-        "js/tai-khoan.js:351",
+        "js/tai-khoan.js:386",
+        "js/tai-khoan.js:357",
         "styles.css:392"
       ],
       "de-xuat": "Cho bấm vào dòng lịch sử để xem đủ chữ; làm tròn lên số xu đã tô khi đủ tiền; tính phần đang âm vào Còn thiếu; cuộn hàng chọn con tới con đang chọn.",
@@ -20973,7 +21034,7 @@
         "Quy định, máy bố mẹ, khổ 390: bấm + ở nhóm Việc được thưởng, gõ tên, bật cả bốn công tắc Ai làm trước thì tính, Việc chung, Chỉ khi hôm sau có học thêm, Chỉ khi hôm sau đi học, bấm Lưu: thông báo \"Đã lưu việc.\". Dữ liệu chỉ có claim và prep \"school\". Mở lại form: Việc chung và Chỉ khi hôm sau có học thêm đã tắt.",
         "Bấm + ở nhóm Việc thích làm, gõ tên, bật Hỏi con đã đọc gì, bao nhiêu trang và Xong việc này mới mở khoá việc thích làm, Lưu: \"Đã lưu việc.\". Mở lại: cả hai công tắc đã tắt.",
         "Mục giá Phạt cũng vậy: bật cả Mất hết tiền được thưởng trong tuần lẫn Mất hết tiền trong tài khoản và ghi Từ lần 2 trong tuần, lưu xong chỉ còn Mất hết tiền trong tài khoản.",
-        "js/thao-tac.js:718, 719, 721, 722, 732 đến 734",
+        "js/thao-tac.js:720, 719, 721, 722, 732 đến 736",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-72.mjs"
       ],
       "de-xuat": "Bật một công tắc thì tự tắt công tắc loại trừ với nó ngay trong form; ẩn công tắc không dùng cho loại việc đang chọn.",
@@ -21008,7 +21069,7 @@
         "Bấm Thêm vào: thông báo \"Đã thêm 2 mục mẫu. Sửa lại tuỳ ý nhé.\", không có nút Hoàn tác. Danh sách có lại Đổ rác và có thêm Lau bàn bên cạnh Lau bàn ăn, cả hai xếp cuối nhóm, tính từ hôm nay.",
         "Mục thêm bằng nút này có mã ngẫu nhiên (js/quy-dinh.js:132 đến 137), khác đường Cập nhật theo bảng mẫu đặt mã cố định theo tên (dòng 141). Chưa thử trường hợp hai máy cùng bấm Thêm vào trên Firebase (theo mã thì sẽ ra hai bản).",
         "README (mục Bảng mẫu) ghi bố mẹ xoá việc nào thì việc đó không tự quay lại; gợi ý này thì vẫn mời thêm lại.",
-        "js/quy-dinh.js:259, js/thao-tac.js:652",
+        "js/quy-dinh.js:259, js/thao-tac.js:654",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-73.mjs"
       ],
       "de-xuat": "Thêm nút Không cần (ghi nhớ như Không dùng bản này), liệt kê tên các mục sẽ thêm trước khi thêm, thêm Hoàn tác, và dùng chung hàm sampleAdds để mã cố định, đúng thứ tự.",
@@ -21091,10 +21152,10 @@
         "Nhà mới trên Firestore giả, khổ 390: Tạo gia đình mới, Thêm con tên Bin, Lưu. Màn Hôm nay: \"Còn 1 việc phải làm\", buổi tối có Hoàn thành BTVN trên lớp và Chơi game hoặc dùng iPad/điện thoại 15 phút, thông báo \"Đã thêm 2 việc quan trọng về BTVN và mục phạt Thiếu BTVN\". Không có khối \"Chưa biết bắt đầu từ đâu?\" và nút Dùng bảng mẫu.",
         "Sang Quy định mới thấy \"Bảng mẫu còn 36 mục chưa có ở đây · 23 việc, 13 mục phạt, phí và phiếu thưởng · Thêm vào\".",
         "Nút Dùng bảng mẫu (data-act seed) chỉ hiện khi nhà có con mà không còn việc nào, tức là sau khi xoá hết việc: đã thấy khi xoá hết việc trong dữ liệu thử.",
-        "js/hom-nay.js:243, js/mot-lan.js:74 đến 80 (cờ hw), README.md:101",
+        "js/hom-nay.js:247, js/mot-lan.js:74 đến 80 (cờ hw), README.md:101",
         "Nhà mới trên Firestore giả, khổ 390: Tạo gia đình › Thêm con \"Bin\" › Hôm nay: có sẵn \"Hoàn thành BTVN trên lớp\" và \"Chơi game hoặc dùng iPad/điện thoại 15 phút\", không có nút Dùng bảng mẫu; trang Quy định có \"Bảng mẫu còn 36 mục chưa có ở đây · Thêm vào\"",
         "Dữ liệu thử xoá hết việc (d.chores = {}) thì gợi ý mới hiện",
-        "js/hom-nay.js:243 (điều kiện Object.keys(S.chores).length)",
+        "js/hom-nay.js:247 (điều kiện Object.keys(S.chores).length)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-75.mjs"
       ],
       "de-xuat": "Hiện gợi ý ở Hôm nay khi nhà chưa có việc nào ngoài các việc app tự thêm (hoặc khi bảng mẫu còn thiếu phần lớn), và gộp hai nút Dùng bảng mẫu, Thêm vào thành một.",
@@ -21109,7 +21170,7 @@
             "trang-thai-man": "bằng chứng vấn đề",
             "man": "Hôm nay của nhà mới vừa thêm con đầu tiên: không có gợi ý Dùng bảng mẫu",
             "rong": 780,
-            "cao": 2006
+            "cao": 1842
           }
         ],
         "can-them": []
@@ -21135,7 +21196,7 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Dữ liệu thử sửa: mọi việc phải làm có tiền 2.000đ, Sa còn thưởng đủ tuần 50.000đ. Quy định: dòng \"Làm đủ tất cả các ngày trong tuần · Sa +50.000đ\". Bấm Chuyển 8 việc: thông báo \"Đã chuyển 8 việc sang việc phải làm. Làm đủ cả tuần thưởng 35.000đ.\", không có nút Hoàn tác. Dòng của Sa thành \"+35.000đ\"; dữ liệu weekBonus 35000, wbLog ghi từ 23/11 mức 35000, trước đó 50000.",
-        "js/thao-tac.js:635 đến 643",
+        "js/thao-tac.js:637 đến 645",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-76.mjs"
       ],
       "de-xuat": "Giữ nguyên mức thưởng tuần bố đã đặt (chỉ đặt 35.000đ khi con chưa có mức nào), và thêm Hoàn tác cho thông báo.",
@@ -21212,7 +21273,7 @@
         "Bấm + góc phải: ô thêm nhanh \"Thêm một việc thôi\" với các lựa chọn Buổi tối, Mỗi ngày, Su, Được thưởng +5.000đ. Gõ tên, bấm +: \"Đã thêm … vào buổi tối.\" có Hoàn tác; việc lưu là Việc được thưởng 5.000đ của riêng Su.",
         "Bấm ⋯ trong ô thêm nhanh: mở form \"Thêm việc\" đầy đủ, điền sẵn tên và lựa chọn. Nút + của nhóm Việc làm thêm ở cuối Hôm nay: mở form \"Thêm việc\", Loại việc là Việc làm thêm.",
         "Ngoài ra bố duyệt việc thích làm, việc làm thêm con xin ở thẻ Chờ bố duyệt cũng tạo ra việc mới (form duyệt riêng). Menu ⋯ của Hôm nay có dòng Sửa danh sách việc nhà dẫn sang Quy định.",
-        "js/hom-nay.js:139, 212, 265 đến 279, 331; js/thao-tac.js:571 đến 585"
+        "js/hom-nay.js:139, 212, 265 đến 283, 331; js/thao-tac.js:572 đến 586"
       ],
       "de-xuat": "Giữ cách làm này, sửa câu \"nơi duy nhất\" trong CLAUDE.md và README thành \"form việc nhà chỉ có một, mở được từ Quy định và từ Hôm nay; Hôm nay có thêm ô thêm việc nhanh\".",
       "nguon": "rà soát",
@@ -21243,7 +21304,7 @@
       "bang-chung": [
         "Máy của Su, 07:15 ngày 24/11, khổ 390: bản tin tự mở; bấm 🔒 Bố mẹ; bấm Huỷ; bấm ‹ Hôm nay rồi Bắt đầu ngày mới: bản tin vẫn hiện (đáng lẽ về tab Hôm nay)",
         "js/thao-tac.js:105 (tắt UI.kmTin nhưng không vẽ lại khi nút mở form)",
-        "js/man-con.js:138 (nút 🔒 Bố mẹ nằm trong khung .km-tin)",
+        "js/man-con.js:139 (nút 🔒 Bố mẹ nằm trong khung .km-tin)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-79.mjs"
       ],
       "de-xuat": "Khi bấm một nút mở form trong bản tin thì vẫn vẽ lại màn (đóng bản tin) trước khi mở form, hoặc cho km-tin-close luôn vẽ lại.",
@@ -21291,8 +21352,8 @@
         "Chạy khác: bố Duyệt việc làm thêm Rửa xe đạp và đổi 8.000đ thành 6.000đ: màn của con chỉ đổi số ở nhãn Việc làm thêm từ 4 thành 5, không có thẻ Bố đã duyệt",
         "js/man-con.js:23 (kmNews chỉ lấy khoản trong sổ tài khoản có okAt và khoản mua có added)",
         "Máy của Su: báo việc tự do \"Nhặt lá ngoài sân\", mua Xem TV 30 phút (số dư 115.000đ, thẻ \"Chờ bố thêm thời gian\"). Máy bố mẹ, Tài khoản của Su: bấm Không ở \"Nhặt lá ngoài sân\", bấm Huỷ hai lần ở lần mua. Máy của Su sau đó: số dư 140.000đ, tab Hôm nay và tab Tài khoản không còn nhắc tới hai mục này, không có chữ nào về không duyệt hay huỷ",
-        "js/thao-tac.js:937",
-        "js/thao-tac.js:943",
+        "js/thao-tac.js:939",
+        "js/thao-tac.js:945",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-80-b.mjs, tools/tong-hop/ra-soat/kb/VD-80.mjs"
       ],
       "de-xuat": "Giữ lại yêu cầu bị từ chối một hai ngày với trạng thái Bố không duyệt (và Bố đã huỷ, trả lại tiền), hiện ở thẻ tin mới và bản tin của con; thêm tin Bố đã duyệt cho việc thích làm, việc làm thêm, việc ngày cũ.",
@@ -21400,14 +21461,14 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Lệch tên",
       "bang-chung": [
-        "Máy của Su, tab Hôm nay, cuối màn, mục Việc con thích làm: ô ghi Con thích làm gì nữa? Bấm để xin bố mẹ thêm (js/tai-khoan.js:233)",
+        "Máy của Su, tab Hôm nay, cuối màn, mục Việc con thích làm: ô ghi Con thích làm gì nữa? Bấm để xin bố mẹ thêm (js/tai-khoan.js:239)",
         "Tab Tài khoản › Thưởng phạt: Được khen, được điểm tốt thì con bấm Báo thành tích để báo bố (js/man-con.js:40)",
         "Form Con đạt được gì? sau khi chọn mục: Không bắt buộc, ghi để bố mẹ dễ xem (js/tai-khoan.js: meritForm)",
         "js/so-hoc.js:829 (lời nhắn Mẹ in hộ con với ạ)",
         "Tab Tài khoản › Lịch sử: khoản Thưởng thêm và thành tích được duyệt đều mang nhãn Thưởng, bảng Tên gọi ghi Thưởng thêm (js/tai-khoan.js:56)",
-        "Màn của con, tab Hôm nay, mục Việc con thích làm: “Con thích làm gì nữa? Bấm để xin bố mẹ thêm” (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 003, km; 36 khối); js/tai-khoan.js:233 (cả hai câu của ô)",
-        "Cùng màn, mục Việc làm thêm con xin: “Bấm để báo bố”, “Bấm để xin bố thêm”; js/tai-khoan.js:265, js/tai-khoan.js:266",
-        "Form Con đạt được gì?, dòng nhỏ dưới ô ghi chú: “Không bắt buộc, ghi để bố mẹ dễ xem” (lần chạy bộ kiểm tra, cảnh may-con [390] bước 032, modal); js/tai-khoan.js:325"
+        "Màn của con, tab Hôm nay, mục Việc con thích làm: “Con thích làm gì nữa? Bấm để xin bố mẹ thêm” (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 003, km; 36 khối); js/tai-khoan.js:239 (cả hai câu của ô)",
+        "Cùng màn, mục Việc làm thêm con xin: “Bấm để báo bố”, “Bấm để xin bố thêm”; js/tai-khoan.js:271, js/tai-khoan.js:272",
+        "Form Con đạt được gì?, dòng nhỏ dưới ô ghi chú: “Không bắt buộc, ghi để bố mẹ dễ xem” (lần chạy bộ kiểm tra, cảnh may-con [390] bước 032, modal); js/tai-khoan.js:331"
       ],
       "de-xuat": "Đổi thành Bấm để xin bố thêm, ghi để bố dễ xem, con bấm ô Bấm để báo bố ở mục Thành tích học tập; lời nhắn in đổi thành Bố mẹ in hộ con với ạ.",
       "nguon": "rà soát",
@@ -21437,7 +21498,7 @@
       "loai-van-de": "Lỗi hiển thị",
       "bang-chung": [
         "Máy bố mẹ, dữ liệu thử bỏ Sa (nhà một con), 07:15: mở Chế độ cho bé, bấm Bản tin, giữ nút thoát, mở lại Chế độ cho bé: màn hiện ngay bản tin. Với hai con: vào lại hiện tab Hôm nay",
-        "js/thao-tac.js:1035 (chỉ đặt lại UI.km)"
+        "js/thao-tac.js:1037 (chỉ đặt lại UI.km)"
       ],
       "de-xuat": "Khi thoát Chế độ cho bé thì tắt luôn UI.kmTin và UI.kmDate.",
       "nguon": "rà soát",
@@ -21556,7 +21617,7 @@
         "Máy bố mẹ, khổ 390: Gia đình › Su › Xoá › bấm lần nữa. Thông báo chỉ ghi \"Đã xoá.\"",
         "Sau đó màn Hôm nay của Sa có dòng \"Còn 3 ngày: Kiểm tra giữa kì Toán (T5 26/11)\" và Học tập › Thi của Sa hiện lịch thi này (trước đó là lịch thi của Su; dữ liệu: kids từ [\"k-su\"] thành [])",
         "Dữ liệu sau khi xoá: 5 khoản sổ tài khoản và 4 ngày đóng dấu của k-su vẫn còn; 4 khoá misa-misu-so:lop-… (nội dung sổ) vẫn còn nguyên dù 2 sổ của Su đã bị gỡ khỏi nhà",
-        "js/thao-tac.js:685-695: không đụng ledger, done; dòng 692 chỉ xoá mục lop- trong paid, không xoá nội dung sổ như khi xoá sổ (dòng 396-401); dòng 693 gỡ con khỏi kids của mọi mốc kể cả lịch thi",
+        "js/thao-tac.js:687-697: không đụng ledger, done; dòng 692 chỉ xoá mục lop- trong paid, không xoá nội dung sổ như khi xoá sổ (dòng 396-401); dòng 693 gỡ con khỏi kids của mọi mốc kể cả lịch thi",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-87.mjs"
       ],
       "de-xuat": "Xoá con thì xoá luôn lịch thi, sổ tài khoản, dấu và nội dung sổ của con đó; trước khi xoá ghi rõ sẽ xoá những gì và cho Hoàn tác.",
@@ -21847,7 +21908,7 @@
       "bang-chung": [
         "Máy bố mẹ, khổ 390: Gia đình › + › gõ \"Sa\" › Lưu khi nhà đã có Sa: \"Đã thêm Sa.\", danh sách có hai Sa, con mới có hình gà (avatar set:ga)",
         "Form của con chỉ có: tên, ngày sinh, thưởng, ảnh, hình đại diện",
-        "js/gia-dinh.js:136, js/thao-tac.js:662, js/giao-dien.js:13, README.md:107"
+        "js/gia-dinh.js:136, js/thao-tac.js:664, js/giao-dien.js:13, README.md:107"
       ],
       "de-xuat": "Nhắc khi trùng tên; chọn sẵn bộ hình theo tên; thêm chỗ kéo đổi thứ tự các con.",
       "nguon": "rà soát",
@@ -21909,7 +21970,7 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Nợ kỹ thuật ảnh hưởng tới app mới",
       "bang-chung": [
-        "js/gia-dinh.js:219-221 (khoá be-cham-ngoan-seed chứa { pass, ver }), js/thao-tac.js:462",
+        "js/gia-dinh.js:219-221 (khoá be-cham-ngoan-seed chứa { pass, ver }), js/thao-tac.js:463",
         "Đã chạy: đặt sẵn khoá này thì mục Sao lưu hiện \"Máy này đã nhớ mật khẩu lịch gia đình\"; bấm Quên mật khẩu thì khoá bị xoá"
       ],
       "de-xuat": "Lưu khoá đã dẫn xuất thay cho mật khẩu, hoặc tắt sẵn công tắc Nhớ.",
@@ -21955,11 +22016,11 @@
         "js/thao-tac.js:92-98 (armed: khoá là data-act + data-id, cờ tự xoá sau 4 giây, không xoá khi làm xong, không đổi lại chữ trên nút)",
         "node tools/tong-hop/ra-soat/kb/VD-97-c.mjs",
         "Máy của Su, khổ 390, bài cô Trang giao, tải 3 trang: bấm × ở trang 1, thông báo \"Bấm lần nữa để bỏ file này\"; bấm × ở trang 2 một lần: dữ liệu còn trang 1 và trang 3.",
-        "js/thao-tac.js:265, js/thao-tac.js:95 (khoá ghép data-act với data-id, không có mã file)",
+        "js/thao-tac.js:266, js/thao-tac.js:95 (khoá ghép data-act với data-id, không có mã file)",
         "Tài khoản của Su: bấm \"Đánh nhau\" (nút đổi thành \"Bấm lần nữa: Su mất 30.000đ\"); bấm viên Sa; bấm \"Đánh nhau\" một lần: thông báo \"Đã trừ 90.000đ của Sa (Đánh nhau (mất tiền thưởng của tuần)). Còn −40.000đ.\"",
         "js/thao-tac.js:94",
-        "js/thao-tac.js:751",
-        "js/thao-tac.js:756",
+        "js/thao-tac.js:753",
+        "js/thao-tac.js:758",
         "Quy định, khổ 390: mở việc Phơi quần áo, bấm Xoá việc này (nút thành \"Bấm lần nữa để xoá\"), bấm Huỷ, mở lại ngay việc đó: nút ghi \"Xoá việc này\", bấm một lần: \"Đã xoá việc.\", việc mất.",
         "js/thao-tac.js:92 đến 97 (cờ confirmArm giữ 4 giây, không xoá khi đóng form hay khi đã làm xong)",
         "Máy bố mẹ nhà có mã PIN, khổ 390: bấm Bỏ mã PIN, chờ 5 giây: dòng vẫn ghi \"Bấm lần nữa để bỏ mã PIN\"; bấm tiếp một lần: mã PIN vẫn còn",
@@ -21996,7 +22057,7 @@
       "bang-chung": [
         "Hôm nay › ⋯ › In kế hoạch tuần › In 2 trang, máy bố mẹ, dữ liệu thử Su, Sa: in ra PDF bằng Chromium được 4 trang A4 (lề 0 và lề 10mm đều 4 trang). Trang 2 của Su bắt đầu bằng phần còn lại của lưới Việc mỗi ngày (Xếp bát vào máy, Lau bàn...).",
         "Nhà 4 con, mỗi con 41 việc (dữ liệu căng): 12 trang, cột Buổi tối bị cắt ngang giữa hai trang.",
-        "styles.css:923 (.wp-print .wp chỉ có break-after:page, không giới hạn chiều cao, không co chữ); js/hom-nay.js:377 (nút ghi số trang bằng số con)",
+        "styles.css:932 (.wp-print .wp chỉ có break-after:page, không giới hạn chiều cao, không co chữ); js/hom-nay.js:381 (nút ghi số trang bằng số con)",
         "node tools/tong-hop/ra-soat/kb/VD-98.mjs",
         "Ảnh IN-01-A4 đã có là ảnh chụp liền cả tờ: tờ của Su cao hơn một trang A4 (1123px ở chiều rộng 794px).",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-98.mjs"
@@ -22031,10 +22092,10 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Tuần 23/11 của Su (thêm ngày nghỉ cả hai vào thứ Năm 26/11): giấy có ô mà màn Hôm nay không giao ở 5/7 ngày. Thứ Ba 24/11: Nộp BTVN cho buổi học thêm hôm sau, Chuẩn bị sách vở cho buổi học thêm hôm sau (thứ Tư không học thêm). Thứ Tư 25/11: ba việc hiện mờ 'không cần làm' trên màn nhưng giấy vẫn có ô. Thứ Sáu, thứ Bảy: Hoàn thành BTVN trên lớp.",
-        "js/hom-nay.js:366 (ô theo c.days; không gọi prepFor, mustFor như màn Hôm nay)",
+        "js/hom-nay.js:370 (ô theo c.days; không gọi prepFor, mustFor như màn Hôm nay)",
         "node tools/tong-hop/ra-soat/kb/VD-99-b.mjs",
         "Máy bố mẹ: Hôm nay › ⋯ › In kế hoạch tuần, trang của Su, tuần 23/11 – 29/11: ba việc trên có 7 ô; Xem cả tuần cùng tuần ghi 0/5 cho cả ba",
-        "js/hom-nay.js:366 (chỉ dùng c.days) so với js/hom-nay.js:175 (count dùng onDay, prepFor, phiếu nghỉ)",
+        "js/hom-nay.js:370 (chỉ dùng c.days) so với js/hom-nay.js:175 (count dùng onDay, prepFor, phiếu nghỉ)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-99-b.mjs, tools/tong-hop/ra-soat/kb/VD-99.mjs"
       ],
       "de-xuat": "Dùng đúng danh sách việc của từng ngày như màn Hôm nay (mustFor) để quyết định ngày nào có ô.",
@@ -22065,7 +22126,7 @@
       "bang-chung": [
         "Học tập › Su › Trên lớp › Thời khoá biểu › In: PDF 2 trang, trang hai chỉ có dòng '09:00 – 11:00 Tiếng Việt'.",
         "Thêm 3 tiết và Thứ Bảy cho thời khoá biểu của Su: PDF 3 trang, trang một chỉ có 'Thời khoá biểu · Su · Lớp 4A'.",
-        "styles.css:854 (.print-lessons 4 cột, ngày thứ năm xuống hàng), styles.css:914 (.tbl-wrap break-inside:avoid), styles.css:916 (ô cao 52px)",
+        "styles.css:863 (.print-lessons 4 cột, ngày thứ năm xuống hàng), styles.css:923 (.tbl-wrap break-inside:avoid), styles.css:925 (ô cao 52px)",
         "node tools/tong-hop/ra-soat/kb/VD-98.mjs"
       ],
       "de-xuat": "Cho phần Học thêm xếp 7 cột một hàng và co chiều cao ô theo số tiết để vừa một trang.",
@@ -22107,12 +22168,12 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Lệch tên",
       "bang-chung": [
-        "Tờ kế hoạch tuần của Su: tiêu đề '💪 Việc làm thêm được thưởng' (js/hom-nay.js:368); dòng lịch tuần 'Nghỉ học, nghỉ học thêm' (js/hom-nay.js:354).",
+        "Tờ kế hoạch tuần của Su: tiêu đề '💪 Việc làm thêm được thưởng' (js/hom-nay.js:372); dòng lịch tuần 'Nghỉ học, nghỉ học thêm' (js/hom-nay.js:358).",
         "Tờ bảng giá: nhóm 'THƯỞNG' gồm 15 việc (11 Việc được thưởng và 4 Việc làm thêm), trong khi màn Quy định chia hai nhóm đúng tên (js/quy-dinh.js:295).",
         "Tờ bảng giá khi một con có mức thưởng ngày khác: 'VIỆC PHẢI LÀM: NGÀY NÀO LÀM ĐỦ VIỆC THÌ THƯỞNG 15.000Đ / NGÀY NÀO LÀM ĐỦ VIỆC THÌ THƯỞNG 9.999.999Đ', không có tên con (js/du-lieu.js:106).",
         "Nhà có con nhưng chưa có việc, chưa có mục giá: Quy định › ⋯ › In bảng giá không bị khoá, tờ in chỉ có 'Tiền tiêu vặt của Su, Sa' và một dòng thưởng ngày (In phiếu thưởng thì bị khoá đúng).",
         "Hôm nay › ⋯ › In kế hoạch tuần: tiêu đề các phần của trang Su là \"Việc mỗi ngày | Lịch tuần | Việc làm thêm được thưởng\"",
-        "js/hom-nay.js:368"
+        "js/hom-nay.js:372"
       ],
       "de-xuat": "Đổi tiêu đề thành 'Việc làm thêm', chia nhóm trên bảng giá theo đúng bốn loại việc, ghi tên con cạnh mức thưởng ngày, khoá In bảng giá khi chưa có gì.",
       "nguon": "rà soát",
@@ -22173,7 +22234,7 @@
       "bang-chung": [
         "Quy định, bấm việc 'Chuẩn bị sách vở cho buổi học thêm hôm sau', khổ 390: ô tên cần 534px, ô chỉ rộng 268px. Khổ 1280 ô rộng 398px vẫn cắt.",
         "Cũng gặp ở form lịch thi ('Kiểm tra giữa kì Toá'), form mục giá, form con (tên 29 ký tự), form việc thích làm con xin.",
-        "styles.css:947 (.input.ft-input 24px, một dòng); js/form.js:15 (titleCard dùng input, không phải ô nhiều dòng như form của cô)",
+        "styles.css:956 (.input.ft-input 24px, một dòng); js/form.js:15 (titleCard dùng input, không phải ô nhiều dòng như form của cô)",
         "Quy định, khổ 390: mở phiếu Một ngày không làm việc nhà: ô tên hiện \"Một ngày không làm vi\", ô Mô tả trên phiếu hiện \"Nghỉ hết việc phải làm trong một ngày, kh\" (ảnh QD-15-390-sua.webp); Số tiền ghi \"20000 đ\".",
         "Form thêm việc: Tiền mỗi lần ghi \"5000 đ\" (ảnh QD-07-390-form.webp). Sửa dữ liệu thử cho việc Đổ rác tên 40 chữ: ô tên chỉ hiện \"Đổ rác phân loại rác hữ\".",
         "Đã thử tên 40 chữ, tên không có dấu cách và số tiền 999.999.999đ ở danh sách Quy định, khổ 390 và 1280: chữ xuống dòng, không có phần tử nào tràn ngang."
@@ -22260,7 +22321,7 @@
       "bang-chung": [
         "Bản tin sáng, khổ 390, số dư của Su 10.094.999đ: chữ kết thúc ở 145px, cột Tuần này bắt đầu ở 143px. Số dư 9.999.999đ còn vừa.",
         "Quét cả app với dữ liệu căng (tên con 29 ký tự, tên việc 60 ký tự, 9.999.999đ, nhà 4 con, 15 việc một buổi, tên môn dài) ở hai khổ, bốn vai: không màn nào tràn ngang, đây là chỗ duy nhất chữ chồng lên nhau.",
-        "styles.css:1159 (.tin-nums ba cột minmax(0,1fr))"
+        "styles.css:1168 (.tin-nums ba cột minmax(0,1fr))"
       ],
       "de-xuat": "Cho số dư ở Bản tin viết gọn (10,1tr) hoặc cho cột đầu rộng theo nội dung.",
       "nguon": "rà soát",
@@ -22300,7 +22361,7 @@
       "loai-van-de": "Lỗi hiển thị",
       "bang-chung": [
         "Khổ 1280: Quy định cao hơn 6 màn hình, Lịch sử ở Tài khoản và lưới Xem cả tuần cũng nằm trong cột 640px (ảnh QD-01-1280, TK-01-1280 đã có).",
-        "styles.css:75 (.wrap max-width:640px), styles.css:469 (chỉ .wrap.wide của Hôm nay và Bản tin được rộng 1040px)"
+        "styles.css:75 (.wrap max-width:640px), styles.css:476 (chỉ .wrap.wide của Hôm nay và Bản tin được rộng 1040px)"
       ],
       "de-xuat": "App mới: thiết kế riêng bố cục hai cột cho Quy định, Tài khoản, Học tập trên máy tính.",
       "nguon": "rà soát",
@@ -22332,10 +22393,10 @@
       "loai-van-de": "Làm dở",
       "bang-chung": [
         "Mở app 18:30 thứ Hai 23/11 trên máy bố mẹ và máy của Su, đổi giờ máy sang 07:00 thứ Ba 24/11, chờ một phút: cả hai máy hiện 'Thứ Ba, 24 tháng 11' nhưng vẫn là màn Hôm nay thường. Tải lại trang thì máy bố mẹ mở 'Chào buổi sáng', máy của con mở bản tin.",
-        "js/app.js:36 và js/app.js:151 (UI.tinAuto chỉ đặt một lần lúc khởi động), js/app.js:68-74 (lúc sang ngày chỉ gọi render), js/man-con.js:136 (UI.kmTinAuto)",
+        "js/app.js:36 và js/app.js:151 (UI.tinAuto chỉ đặt một lần lúc khởi động), js/app.js:68-74 (lúc sang ngày chỉ gọi render), js/man-con.js:137 (UI.kmTinAuto)",
         "node tools/tong-hop/ra-soat/kb/VD-106.mjs (chạy khoảng 70 giây)",
         "Máy của Su mở app 21:00 ngày 23/11; đổi giờ máy sang 07:00 ngày 24/11 và chờ hơn 1 phút: thẻ đầu đổi sang Thứ Ba, 24 tháng 11 nhưng bản tin không mở; tải lại app thì bản tin mở",
-        "js/man-con.js:136 (UI.kmTinAuto chỉ xét một lần)",
+        "js/man-con.js:137 (UI.kmTinAuto chỉ xét một lần)",
         "js/app.js:71 (sang ngày mới không đặt lại cờ)",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-106.mjs"
       ],
@@ -22369,7 +22430,7 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Lỗi hiển thị",
       "bang-chung": [
-        "styles.css:905 (@page landscape) và styles.css:911 (#print-area.landscape{page:landscape}): chỉ kiểm được trên Chromium của bộ thử, PDF ra 841,92 x 594,96 pt"
+        "styles.css:914 (@page landscape) và styles.css:920 (#print-area.landscape{page:landscape}): chỉ kiểm được trên Chromium của bộ thử, PDF ra 841,92 x 594,96 pt"
       ],
       "de-xuat": "In thử một tờ thời khoá biểu từ iPhone; nếu ra dọc thì thêm dòng nhắc chọn Khổ ngang trong hộp thoại in.",
       "nguon": "rà soát",
@@ -22409,14 +22470,14 @@
       "loai-van-de": "Lỗ hổng kiểm tra",
       "bang-chung": [
         "Chạy mọi cảnh của tools/kiem-tra/canh.mjs ở khổ 390 với bộ ghi thao tác: 11/11 thao tác không được bấm lần nào trong 26 cảnh",
-        "js/thao-tac.js:207 task-del (xoá bài tập; con cũng xoá được bài của mình)",
-        "js/thao-tac.js:487 event-del (xoá mốc, ngày nghỉ)",
-        "js/thao-tac.js:547 lesson-del (xoá buổi học thêm)",
-        "js/thao-tac.js:437 tkb-del (xoá thời khoá biểu)",
-        "js/thao-tac.js:404 tkb-form, :405 tkb-sample, :406 tkb-print, :407 tkb-row-del",
-        "js/thao-tac.js:546 who-fill (nút điền nhanh Ai đưa đi, Ai đón về)",
-        "js/thao-tac.js:617 hist-all: canh.mjs có bấm nhưng để optional, dữ liệu thử không đủ dòng nên nút không hiện",
-        "js/thao-tac.js:978: đổi #tsat, #tlunch, name=tday trong form thời khoá biểu không có bước nào",
+        "js/thao-tac.js:208 task-del (xoá bài tập; con cũng xoá được bài của mình)",
+        "js/thao-tac.js:488 event-del (xoá mốc, ngày nghỉ)",
+        "js/thao-tac.js:548 lesson-del (xoá buổi học thêm)",
+        "js/thao-tac.js:438 tkb-del (xoá thời khoá biểu)",
+        "js/thao-tac.js:405 tkb-form, :405 tkb-sample, :406 tkb-print, :407 tkb-row-del",
+        "js/thao-tac.js:547 who-fill (nút điền nhanh Ai đưa đi, Ai đón về)",
+        "js/thao-tac.js:618 hist-all: canh.mjs có bấm nhưng để optional, dữ liệu thử không đủ dòng nên nút không hiện",
+        "js/thao-tac.js:980: đổi #tsat, #tlunch, name=tday trong form thời khoá biểu không có bước nào",
         "Form thời khoá biểu chỉ được mở qua nút + (page-add) rồi Lưu; exam-del là nút xoá duy nhất của Học tập có bước"
       ],
       "de-xuat": "Thêm vào cảnh hoc-tap: mở từng form sửa rồi bấm Xoá hai lần; với thời khoá biểu thêm bước Điền sẵn, bớt tiết, bật Thứ Bảy, in.",
@@ -22459,14 +22520,14 @@
       "loai-van-de": "Lỗ hổng kiểm tra",
       "bang-chung": [
         "Chạy mọi cảnh của tools/kiem-tra/canh.mjs ở khổ 390 với bộ ghi thao tác: 16/16 thao tác không được bấm lần nào",
-        "js/thao-tac.js:392 cls-del (xoá sổ kèm nội dung và file)",
-        "js/thao-tac.js:318 sess-del, :337 hw-del",
-        "js/thao-tac.js:249 att-del, :250 sub-dl, :270 file-open, :269 print-ask",
-        "js/thao-tac.js:311 so-import, :312 so-import-go (nhập Excel; js/xlsx.js cũng không được chạy)",
-        "js/thao-tac.js:374 cls-copy, :243 hw-due",
-        "js/thao-tac.js:236 so-off (bấm Nghỉ ở mục Cần điền): canh.mjs có bấm nhưng optional, dữ liệu thử không có dòng nào nên nút không hiện",
-        "js/thao-tac.js:980 đổi #att-file (cô chọn file) và :987 gõ #shdue không có bước nào; chỉ #sub-file (con nộp bài) có",
-        "js/thao-tac.js:303 sess-view: canh.mjs bấm optional một nút mà app không còn phát ra (mã chết, xem VD-120)"
+        "js/thao-tac.js:393 cls-del (xoá sổ kèm nội dung và file)",
+        "js/thao-tac.js:319 sess-del, :337 hw-del",
+        "js/thao-tac.js:250 att-del, :250 sub-dl, :270 file-open, :269 print-ask",
+        "js/thao-tac.js:312 so-import, :312 so-import-go (nhập Excel; js/xlsx.js cũng không được chạy)",
+        "js/thao-tac.js:375 cls-copy, :243 hw-due",
+        "js/thao-tac.js:237 so-off (bấm Nghỉ ở mục Cần điền): canh.mjs có bấm nhưng optional, dữ liệu thử không có dòng nào nên nút không hiện",
+        "js/thao-tac.js:982 đổi #att-file (cô chọn file) và :987 gõ #shdue không có bước nào; chỉ #sub-file (con nộp bài) có",
+        "js/thao-tac.js:304 sess-view: canh.mjs bấm optional một nút mà app không còn phát ra (mã chết, xem VD-120)"
       ],
       "de-xuat": "Thêm vào cảnh man-co và hoc-tap: cô đính kèm một file rồi bỏ, xoá một bài, xoá một buổi; bố mẹ xoá một sổ, nhập một file .xlsx nhỏ; sửa dữ liệu thử để mục Cần điền có dòng cho nút Nghỉ.",
       "nguon": "rà soát",
@@ -22500,13 +22561,13 @@
       "loai-van-de": "Lỗ hổng kiểm tra",
       "bang-chung": [
         "Chạy mọi cảnh của tools/kiem-tra/canh.mjs ở khổ 390 với bộ ghi thao tác: 10/10 thao tác không được bấm lần nào",
-        "js/thao-tac.js:740 price-del",
-        "js/thao-tac.js:635 weekly-convert (đổi việc thành việc phải làm, đặt thưởng đủ tuần)",
-        "js/thao-tac.js:652 seed-prices (nút Thêm vào của gợi ý Bảng mẫu còn N mục)",
-        "js/thao-tac.js:630 seed (Dùng bảng mẫu): cảnh firebase-nha-moi bấm optional nhưng nút không hiện vì nhà mới đã có sẵn việc BTVN",
-        "js/thao-tac.js:646 table-skip (Không dùng bản này)",
-        "js/thao-tac.js:618 ico-toggle và chọn hình trong .ico-pick (js/thao-tac.js:964): không form nào được thử đổi biểu tượng",
-        "js/thao-tac.js:965 đổi #pkind (loại mục giá), :960 #cslot, :962 #cdays: không có bước"
+        "js/thao-tac.js:742 price-del",
+        "js/thao-tac.js:637 weekly-convert (đổi việc thành việc phải làm, đặt thưởng đủ tuần)",
+        "js/thao-tac.js:654 seed-prices (nút Thêm vào của gợi ý Bảng mẫu còn N mục)",
+        "js/thao-tac.js:632 seed (Dùng bảng mẫu): cảnh firebase-nha-moi bấm optional nhưng nút không hiện vì nhà mới đã có sẵn việc BTVN",
+        "js/thao-tac.js:648 table-skip (Không dùng bản này)",
+        "js/thao-tac.js:619 ico-toggle và chọn hình trong .ico-pick (js/thao-tac.js:966): không form nào được thử đổi biểu tượng",
+        "js/thao-tac.js:967 đổi #pkind (loại mục giá), :960 #cslot, :962 #cdays: không có bước"
       ],
       "de-xuat": "Thêm vào cảnh quy-dinh: xoá một mục giá, đổi loại mục giá trong form, chọn một hình; thêm một cảnh nhà có việc trùng tên bảng mẫu để bấm Chuyển sang việc phải làm, và một cảnh nhà chưa có việc nào để bấm Dùng bảng mẫu.",
       "nguon": "rà soát",
@@ -22540,10 +22601,10 @@
       "loai-van-de": "Lỗ hổng kiểm tra",
       "bang-chung": [
         "Chạy mọi cảnh của tools/kiem-tra/canh.mjs ở khổ 390 với bộ ghi thao tác: 8/8 thao tác không được bấm lần nào",
-        "js/thao-tac.js:619 export",
-        "js/thao-tac.js:979 đổi #import-file gọi importBackup (js/gia-dinh.js:193)",
-        "js/thao-tac.js:458 seed-load, :457 seed-forget, :1026 Enter ở #seedpass",
-        "js/thao-tac.js:982 đổi #kphoto, :988 kéo #pzoom, #px, #py, :553 photo-del",
+        "js/thao-tac.js:620 export",
+        "js/thao-tac.js:981 đổi #import-file gọi importBackup (js/gia-dinh.js:193)",
+        "js/thao-tac.js:459 seed-load, :457 seed-forget, :1026 Enter ở #seedpass",
+        "js/thao-tac.js:984 đổi #kphoto, :988 kéo #pzoom, #px, #py, :553 photo-del",
         "tools/kiem-tra/canh.mjs: tìm act(…) không có kid-del, photo-del, export, seed-load, seed-forget; không có #import-file, #kphoto, data-setup=\"paste\"",
         "tools/kiem-tra/firebase-gia.mjs: fromCache luôn false, setDoc không bao giờ lỗi"
       ],
@@ -22579,12 +22640,12 @@
       "loai-van-de": "Lỗ hổng kiểm tra",
       "bang-chung": [
         "Chạy mọi cảnh của tools/kiem-tra/canh.mjs ở khổ 390 với bộ ghi thao tác: 4/4 thao tác không được bấm lần nào",
-        "js/thao-tac.js:600 goal-del",
-        "js/thao-tac.js:842 fun-no",
-        "js/thao-tac.js:838 fun-cancel",
-        "js/thao-tac.js:617 hist-all: hai cảnh tai-khoan và che-do-be bấm optional, nút không hiện",
-        "tools/kiem-tra/canh.mjs:479 (cảnh tai-khoan): không có goal-del",
-        "tools/kiem-tra/canh.mjs:725 (cảnh viec-con-xin): không có fun-no"
+        "js/thao-tac.js:601 goal-del",
+        "js/thao-tac.js:844 fun-no",
+        "js/thao-tac.js:840 fun-cancel",
+        "js/thao-tac.js:618 hist-all: hai cảnh tai-khoan và che-do-be bấm optional, nút không hiện",
+        "tools/kiem-tra/canh.mjs:492 (cảnh tai-khoan): không có goal-del",
+        "tools/kiem-tra/canh.mjs:738 (cảnh viec-con-xin): không có fun-no"
       ],
       "de-xuat": "Thêm bước xoá mục tiêu, bấm Không và Huỷ yêu cầu ở cảnh viec-con-xin; thêm một cảnh có hơn 30 dòng lịch sử để bấm Xem thêm.",
       "nguon": "rà soát",
@@ -22618,11 +22679,12 @@
       "loai-van-de": "Lỗ hổng kiểm tra",
       "bang-chung": [
         "Chạy mọi cảnh của tools/kiem-tra/canh.mjs ở khổ 390 với bộ ghi thao tác: 0 sự kiện keydown, touchstart, touchend, mousedown, change #day-pick trong cả lần chạy",
-        "js/thao-tac.js:1010 Enter ở #qname",
-        "js/thao-tac.js:1025 Escape, :1026 Enter ở #seedpass, :1027 Enter ở #pin",
-        "js/thao-tac.js:1013 tới :1018 vuốt [data-swipe]",
-        "js/thao-tac.js:952 #day-pick",
-        "Chỉ giữ nút thoát Chế độ cho bé (pointerdown, js/thao-tac.js:1033) là có bước"
+        "js/thao-tac.js:1012 Enter ở #qname",
+        "js/thao-tac.js:1027 Escape, :1026 Enter ở #seedpass, :1027 Enter ở #pin",
+        "js/thao-tac.js:1015 tới :1020 vuốt [data-swipe]",
+        "js/thao-tac.js:954 #day-pick",
+        "Chỉ giữ nút thoát Chế độ cho bé (pointerdown, js/thao-tac.js:1035) là có bước",
+        "13/12/2026: cảnh dai-ngay của tools/kiem-tra/canh.mjs đã có một bước đổi ô #day-pick (Chọn ngày khác) và các bước bấm nút mở, gập dải 7 ngày; cảnh xem-ngay-khac có một bước phím Escape. Enter ở ô thêm nhanh, Enter ở ô PIN và vuốt ngang vẫn chưa có bước."
       ],
       "de-xuat": "Thêm ba bước c.key (Enter ở ô thêm nhanh, Enter ở ô PIN, Escape) và một bước đổi #day-pick; vuốt thì phát touchstart, touchend bằng c.eval.",
       "nguon": "rà soát",
@@ -22657,7 +22719,7 @@
         "Màn của con, tab Tài khoản, mục Thưởng phạt: “Mất thưởng tuần” (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 005, km); js/man-con.js:41",
         "Trang Quy định, nhóm Phạt và Tài khoản › Phạt: “Đánh nhau · Mất tiền thưởng tuần” (lần chạy bộ kiểm tra, cảnh quy-dinh [390] bước 001; ban-tin [390] bước 009); js/quy-dinh.js:123",
         "Form mục giá, công tắc: “Mất hết tiền được thưởng trong tuần” (lần chạy bộ kiểm tra, cảnh quy-dinh [390] bước 020, modal); js/quy-dinh.js:374",
-        "Bản in bảng giá: “Đánh nhau: mất tiền thưởng của tuần” (lần chạy bộ kiểm tra, cảnh quy-dinh [390] bước 055, print); js/quy-dinh.js:299; ghi chú trong lịch sử js/thao-tac.js:757"
+        "Bản in bảng giá: “Đánh nhau: mất tiền thưởng của tuần” (lần chạy bộ kiểm tra, cảnh quy-dinh [390] bước 055, print); js/quy-dinh.js:299; ghi chú trong lịch sử js/thao-tac.js:759"
       ],
       "de-xuat": "Chọn một tên (ví dụ “Mất tiền kiếm được trong tuần”) và dùng ở cả bốn chỗ; thêm vào bảng Tên gọi.",
       "nguon": "rà soát",
@@ -22734,15 +22796,15 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Lệch tên",
       "bang-chung": [
-        "Thông báo khi lưu buổi học thêm chưa gõ tên: “Nhập tên lớp học thêm nhé.”, form tên là buổi học thêm; js/thao-tac.js:440 (không có trong lần chạy bộ kiểm tra, cảnh bộ kiểm tra không thử lưu thiếu tên)",
-        "Bản in kế hoạch tuần: tiêu đề “💪 Việc làm thêm được thưởng” (lần chạy bộ kiểm tra, cảnh hom-nay [390] bước 058, modal), dễ lẫn với Việc được thưởng; js/hom-nay.js:368",
-        "Form bài tập, ô Loại: “Ôn kiểm tra” (lần chạy bộ kiểm tra, cảnh hoc-tap [390] bước 004, modal), trong khi việc ôn thi là Kế hoạch ôn tập ở tab Thi; js/hoc-tap.js:263. Dòng ở Mốc năm học: “1 lịch thi, kiểm tra nằm ở tab Thi”; js/hoc-tap.js:78",
+        "Thông báo khi lưu buổi học thêm chưa gõ tên: “Nhập tên lớp học thêm nhé.”, form tên là buổi học thêm; js/thao-tac.js:441 (không có trong lần chạy bộ kiểm tra, cảnh bộ kiểm tra không thử lưu thiếu tên)",
+        "Bản in kế hoạch tuần: tiêu đề “💪 Việc làm thêm được thưởng” (lần chạy bộ kiểm tra, cảnh hom-nay [390] bước 058, modal), dễ lẫn với Việc được thưởng; js/hom-nay.js:372",
+        "Form bài tập, ô Loại: “Ôn kiểm tra” (lần chạy bộ kiểm tra, cảnh hoc-tap [390] bước 004, modal), trong khi việc ôn thi là Kế hoạch ôn tập ở tab Thi; js/hoc-tap.js:276. Dòng ở Mốc năm học: “1 lịch thi, kiểm tra nằm ở tab Thi”; js/hoc-tap.js:91",
         "“thưởng làm đủ việc” và “Thưởng ngày đủ việc” cho cùng khoản thưởng: “không tính vào thưởng làm đủ việc” (lần chạy bộ kiểm tra, cảnh hom-nay [390] bước 018, modal; 22 khối) so với “Thưởng ngày đủ việc” (120 khối); js/quy-dinh.js:277, js/quy-dinh.js:318, js/tai-khoan.js:118",
         "Thứ trong tuần hai kiểu trên cùng app: “Thứ Hai, 16 tháng 11” (tiêu đề ngày, dải tuần) và “Thứ 2 23/11” (sổ học, hạn nộp, biểu đồ); js/chung.js:13 (WD), js/chung.js:49 (WDN)",
         "Màn của con, mục Thưởng phạt: “con bấm Báo thành tích để báo bố” (lần chạy bộ kiểm tra, cảnh ban-tin-con [390] bước 005, km) nhưng không nút nào tên Báo thành tích, ô thật ghi “Bấm để báo bố”; js/man-con.js:40, js/man-con.js:19",
         "Ô đóng dấu: màn từng ngày đọc là “Đóng dấu: …”, lưới Xem cả tuần đọc là “Đánh dấu: …” (nhãn đọc màn hình) (lần chạy bộ kiểm tra, cảnh hom-nay [390] bước 052, app); js/hom-nay.js:170",
         "Học tập › Su › Học thêm › nút + của Lịch học thêm, bấm Lưu ngay: thông báo \"Nhập tên lớp học thêm nhé.\"",
-        "js/thao-tac.js:440"
+        "js/thao-tac.js:441"
       ],
       "de-xuat": "Sửa từng chuỗi theo bảng Tên gọi; thêm “Thưởng ngày đủ việc” vào bảng để khỏi viết thành “thưởng làm đủ việc”.",
       "nguon": "rà soát",
@@ -22812,7 +22874,7 @@
         "js/quy-dinh.js:19 “phí sử dụng theo giờ”; :25 “việc BẮT BUỘC”; :244 “có tiền từng lần”",
         "js/du-lieu.js:69 “(phải làm, có tiền)”; :175 “(bắt buộc)”; :384 máy của con “không thêm, sửa, xoá được gì”; :385 paid “nhóm cũ không còn dùng”",
         "js/hom-nay.js:39 “bắt buộc”, :90 “(có tiền, không bắt buộc)”",
-        "js/man-con.js:72 “chấm cam” (styles.css:1133 tô màu --accent xanh, README.md:116 ghi chấm xanh)",
+        "js/man-con.js:72 “chấm cam” (styles.css:1142 tô màu --accent xanh, README.md:116 ghi chấm xanh)",
         "js/giao-dien.js:60 “ô nét đứt” (styles.css:5 ghi không dùng khung nét đứt); :13 “theo màu đã chọn” (form của con không có chỗ chọn màu)",
         "js/thao-tac.js:52 chú thích trên KID_ACTS thiếu: báo thành tích, việc tự do, xin đóng dấu ngày cũ, mua thời gian, bản tin, xem bài cô giao, nhờ in",
         "js/hoc-tap.js:52 tả tham số own “mốc chung cả nhà đã hiện một lần ở đầu màn Hôm nay”, không nơi nào truyền own",
@@ -22858,9 +22920,9 @@
       "loai-van-de": "Nợ kỹ thuật ảnh hưởng tới app mới",
       "bang-chung": [
         "js/quy-dinh.js:61 SAMPLE_CHORES: { name: 'Hút bụi', …, place: '6th Element' } (bảng mẫu dùng cho mọi nhà)",
-        "Chữ trên form: js/quy-dinh.js:350 “Ví dụ: hút bụi chỉ ở 6th Element”; js/hoc-tap.js:629 placeholder “Ví dụ: 6th Element, CLB bóng rổ”; js/gia-dinh.js:33 “Ghi ngày nào các con ở nhà B4, 6th Element hay nhà ông bà”; js/hoc-tap.js:571 placeholder “Lớp 4A”",
+        "Chữ trên form: js/quy-dinh.js:350 “Ví dụ: hút bụi chỉ ở 6th Element”; js/hoc-tap.js:642 placeholder “Ví dụ: 6th Element, CLB bóng rổ”; js/gia-dinh.js:33 “Ghi ngày nào các con ở nhà B4, 6th Element hay nhà ông bà”; js/hoc-tap.js:584 placeholder “Lớp 4A”",
         "js/mot-lan.js:147 place: '6th Element'; :193 giờ '17:45', '19:45' (cô Trang); :204 tên môn thể thao /bóng rổ|bóng đá|nhảy|dance/ và :217 người đưa đón 'Bố'; :231 mã mốc 'nghi-2026-11-24'; :250 tên mục phí và giá 25000; :315 '2026-10', '2026-11-01'; :323 '2026-11-15'; :331 '2026-11-17'; :355 'kế hoạch Toán của cô Trang', :356 'sổ Tiếng Việt của cô Ngân'",
-        "Chú thích nhắc tên riêng: js/thao-tac.js:995 (cô Thảo), js/so-hoc.js:46 và :178 (sổ Tiếng Việt của Su), js/store.js:30, js/giao-dien.js:13 (Su vàng, Sa be), js/du-lieu.js:75, :332, :356",
+        "Chú thích nhắc tên riêng: js/thao-tac.js:997 (cô Thảo), js/so-hoc.js:46 và :178 (sổ Tiếng Việt của Su), js/store.js:30, js/giao-dien.js:13 (Su vàng, Sa be), js/du-lieu.js:75, :332, :356",
         "Đúng quy tắc (không tính): các file khác chỉ dùng hằng số import từ nha-minh.js (SU, SA, isSu, isSa, FIXED_SCHED, SAMPLE_CLASSES, TABLE_BALANCES…): 21 chỗ ở mot-lan.js, 6 ở hoc-tap.js, 4 ở so-hoc.js, 3 ở du-lieu.js, 3 ở quy-dinh.js, 2 ở giao-dien.js, 2 ở thao-tac.js. index.html, styles.css, manifest.webmanifest không có tên riêng nào",
         "Bảng mẫu SAMPLE_CHORES, SAMPLE_PRICES (js/quy-dinh.js) cũng là việc và mức tiền của nhà mình (ví dụ Uống đủ 1200ml nước lọc, hai chai 600ml), nằm ngoài nha-minh.js theo chủ ý của CLAUDE.md",
         "Nhà mới trên Firestore giả (con tên Bin): Quy định, bấm Thêm vào; dòng Hút bụi ghi \"+10.000đ · Bin · mỗi ngày · ai làm trước thì tính · chỉ ở 6th Element\" (js/quy-dinh.js:62). Form việc nhà, ô Chỉ làm ở: \"Ví dụ: hút bụi chỉ ở 6th Element\" (dòng 350).",
@@ -22905,36 +22967,36 @@
       "muc-do": "Nhỏ",
       "loai-van-de": "Nợ kỹ thuật ảnh hưởng tới app mới",
       "bang-chung": [
-        "Thao tác không nút nào phát ra: sess-view (js/thao-tac.js:303, có trong TEACH_ACTS ở :57, import ở :16) và hàm sessView (js/so-hoc.js:540); bộ kiểm tra vẫn bấm optional (tools/kiem-tra/canh.mjs:837). Cả 181 thao tác khác đều có nút phát ra",
-        "Nhánh giao bài mới của form bài tập: hwForm(id, sessPre) (js/so-hoc.js:679, tiêu đề “Giao bài tập” ở :684) không mở được từ đâu: hw-form không có mã bài thì mở form buổi học (js/thao-tac.js:241), chỗ gọi còn lại luôn truyền mã bài đã có (js/thao-tac.js:300); kéo theo thông báo “Đã giao bài” (js/thao-tac.js:335)",
-        "radioVal('akid') (js/thao-tac.js:742): không còn ô nào tên akid trong mã",
-        "Export không ai dùng: ICON_NAMES (js/icons.js:211). Hằng không ai đọc: lessonChips (js/hoc-tap.js:219)",
-        "Biến, tham số thừa: js/hoc-tap.js:100 (d), :471 (wd), :53 (tham số own không nơi nào truyền); js/hom-nay.js:164 (tham số ri); js/so-hoc.js:306 (hwLine không dùng code và mode), :317 (field chỉ là tên khác của sbField), :645 (last); js/tai-khoan.js:96 (ws, và t chỉ để tính ws); js/thao-tac.js:604 (rest); js/mot-lan.js:193 (o)",
-        "Trường không ai đọc: ver: 2 ở hai mục bảng mẫu (js/quy-dinh.js:43, :77), chỉ bị bỏ đi khi thêm (js/quy-dinh.js:134, :135, :158); dayAgenda trả về tasks (js/hoc-tap.js:465) nhưng bản in tự lọc lại từ tasksList (js/hom-nay.js:352 trở đi); EVENT_KINDS còn nhãn 'Kiểm tra' của exam (js/hoc-tap.js:28) không hiện ở đâu",
+        "Thao tác không nút nào phát ra: sess-view (js/thao-tac.js:304, có trong TEACH_ACTS ở :57, import ở :16) và hàm sessView (js/so-hoc.js:540); bộ kiểm tra vẫn bấm optional (tools/kiem-tra/canh.mjs:850). Cả 181 thao tác khác đều có nút phát ra",
+        "Nhánh giao bài mới của form bài tập: hwForm(id, sessPre) (js/so-hoc.js:679, tiêu đề “Giao bài tập” ở :684) không mở được từ đâu: hw-form không có mã bài thì mở form buổi học (js/thao-tac.js:242), chỗ gọi còn lại luôn truyền mã bài đã có (js/thao-tac.js:301); kéo theo thông báo “Đã giao bài” (js/thao-tac.js:336)",
+        "radioVal('akid') (js/thao-tac.js:744): không còn ô nào tên akid trong mã",
+        "Export không ai dùng: ICON_NAMES (js/icons.js:211). Hằng không ai đọc: lessonChips (js/hoc-tap.js:232)",
+        "Biến, tham số thừa: js/hoc-tap.js:113 (d), :471 (wd), :53 (tham số own không nơi nào truyền); js/hom-nay.js:164 (tham số ri); js/so-hoc.js:306 (hwLine không dùng code và mode), :317 (field chỉ là tên khác của sbField), :645 (last); js/tai-khoan.js:96 (ws, và t chỉ để tính ws); js/thao-tac.js:605 (rest); js/mot-lan.js:193 (o)",
+        "Trường không ai đọc: ver: 2 ở hai mục bảng mẫu (js/quy-dinh.js:43, :77), chỉ bị bỏ đi khi thêm (js/quy-dinh.js:134, :135, :158); dayAgenda trả về tasks (js/hoc-tap.js:478) nhưng bản in tự lọc lại từ tasksList (js/hom-nay.js:356 trở đi); EVENT_KINDS còn nhãn 'Kiểm tra' của exam (js/hoc-tap.js:28) không hiện ở đâu",
         "Export chỉ dùng trong chính file (bỏ chữ export được): schoolBreak, lessonBreak (js/du-lieu.js:144, :146), iconName, iconDefs (js/icons.js:218, :222), CLASS_COLS (js/store.js:154), EXTRA_MAX, jobList (js/tai-khoan.js:21, :25)",
         "Lớp CSS không có trong js hay index.html: .head-row (styles.css:87), .sec-title (93), .sec-row (95), .grp-title (97), .grp-h (169), .big-num (228), .ws-day (421), .week-strip (574), .ws-head (575), .ws-days (577), .buy-mins (1119)",
         "Hiệu ứng mở form .dialog.in và @keyframes sheetIn (styles.css:316, :317) không bao giờ chạy: không chỗ nào gắn lớp in",
         "Khối :root[data-theme=\"dark\"] (styles.css:37) và :not([data-theme=\"light\"]) (styles.css:25): không chỗ nào đặt data-theme; bộ màu tối chép hai lần",
-        "Điều kiện !RO ở js/hom-nay.js:253 luôn đúng: RO chỉ bật quanh phần Học tập, Tài khoản của màn con (js/man-con.js:143, :144)",
+        "Điều kiện !RO ở js/hom-nay.js:257 luôn đúng: RO chỉ bật quanh phần Học tập, Tài khoản của màn con (js/man-con.js:144, :145)",
         "Tên cũ be-cham-ngoan còn trong khoá lưu và file sao lưu: js/store.js:43, js/du-lieu.js:30, :34, js/gia-dinh.js:161, :219, js/app.js:155, tools/ma-hoa.mjs:22; khoá mới dùng misa-misu (js/ban-tin.js:17, :198, js/du-lieu.js:376, js/so-hoc.js:21, js/store.js:215). Đổi tên khoá thì máy đang dùng mất dữ liệu lưu trên trình duyệt, nên chỉ đổi ở app mới",
-        "js/hom-nay.js:139, 141, 253 (!RO); js/man-con.js:143-144 là nơi duy nhất gọi setRO",
-        "js/hom-nay.js:219 (const dateTxt) và :299 (dateTxt(last.date))",
+        "js/hom-nay.js:139, 141, 253 (!RO); js/man-con.js:144-145 là nơi duy nhất gọi setRO",
+        "js/hom-nay.js:220 (const dateTxt) và :299 (dateTxt(last.date))",
         "js/hom-nay.js:164 (cell = (c, d, ri))",
         "Dữ liệu thử thêm 61 bài đã xong: Học tập › Đã xong hiện 40, bấm Xem thêm thành 61; sang Tài khoản rồi quay lại vẫn 61 (cờ không đặt lại), đổi tab của Học tập mới về 40.",
         "js/hoc-tap.js:53, 465, 471, 28, 320; js/tai-khoan.js:139; js/hom-nay.js (không có chỗ nào đọc a.tasks)",
         "Tìm trong js/: không nút nào có data-act=\"sess-view\" (chỉ còn trong TEACH_ACTS js/thao-tac.js:57 và bộ xử lý dòng 303; hàm sessView js/so-hoc.js:540).",
-        "js/thao-tac.js:241: hw-form không có mã bài thì mở form buổi học; js/thao-tac.js:300 luôn mở một bài đã có, nên nhánh !t của hwForm (js/so-hoc.js:684, 699) và thông báo ở js/thao-tac.js:335 không chạy tới.",
+        "js/thao-tac.js:242: hw-form không có mã bài thì mở form buổi học; js/thao-tac.js:301 luôn mở một bài đã có, nên nhánh !t của hwForm (js/so-hoc.js:684, 699) và thông báo ở js/thao-tac.js:336 không chạy tới.",
         "js/so-hoc.js:306, 317",
-        "tools/kiem-tra/canh.mjs:837 vẫn bấm sess-view với optional.",
-        "js/thao-tac.js:742: radioVal('akid') nhưng không còn ô nào tên akid",
+        "tools/kiem-tra/canh.mjs:850 vẫn bấm sess-view với optional.",
+        "js/thao-tac.js:744: radioVal('akid') nhưng không còn ô nào tên akid",
         "js/tai-khoan.js:96: biến t, ws khai báo mà không dùng",
-        "js/thao-tac.js:604: biến rest không dùng",
-        "js/man-con.js:72: chú thích ghi \"chấm cam\", styles.css:1133 tô màu --accent (xanh), README.md:116 ghi \"chấm xanh\"",
-        "js/thao-tac.js:838: fun-cancel chỉ kiểm mã bắt đầu bằng \"xin-\", không kiểm loại yêu cầu như extra-cancel (dòng 870), late-cancel (dòng 902); máy của con đã được chặn ở kidMay (dòng 79) nên chưa thấy hậu quả",
+        "js/thao-tac.js:605: biến rest không dùng",
+        "js/man-con.js:72: chú thích ghi \"chấm cam\", styles.css:1142 tô màu --accent (xanh), README.md:116 ghi \"chấm xanh\"",
+        "js/thao-tac.js:840: fun-cancel chỉ kiểm mã bắt đầu bằng \"xin-\", không kiểm loại yêu cầu như extra-cancel (dòng 870), late-cancel (dòng 902); máy của con đã được chặn ở kidMay (dòng 79) nên chưa thấy hậu quả",
         "js/tai-khoan.js:122: chú thích \"tính theo thời gian dùng\", lệch quy tắc gọi là mua thời gian",
         "styles.css:25 và styles.css:37 (data-theme: tìm trong js/ và index.html không có chỗ nào đặt)",
         "styles.css:316 (.dialog.in), js/icons.js:211 (ICON_NAMES chỉ có dòng khai báo)",
-        "styles.css:3 (việc đã đóng dấu thật ra là ô xanh lá, sao vàng: styles.css:200), styles.css:256, styles.css:738, js/giao-dien.js:60 (.slot-blank không có viền, styles.css:507), js/giao-dien.js:13 (tint gán theo thứ tự thêm con, js/thao-tac.js:662)",
+        "styles.css:3 (việc đã đóng dấu thật ra là ô xanh lá, sao vàng: styles.css:200), styles.css:256, styles.css:747, js/giao-dien.js:60 (.slot-blank không có viền, styles.css:514), js/giao-dien.js:13 (tint gán theo thứ tự thêm con, js/thao-tac.js:664)",
         "Khoá localStorage 'be-cham-ngoan-v1', 'be-cham-ngoan-role' nằm cạnh 'misa-misu-so:…' (thấy trong dữ liệu của bộ thử; js/gia-dinh.js:161)"
       ],
       "de-xuat": "Một commit dọn mã: bỏ sess-view và sessView, nhánh Giao bài tập, biến thừa, 11 lớp CSS, khối data-theme; chạy bộ kiểm tra phải giống hệt.",

@@ -188,7 +188,7 @@ function viewWeekGrid() {
 }
 
 // Dải 7 ngày trong tuần của con đang xem: ✓ làm đủ, ✗ còn thiếu, vòng tiến độ cho hôm nay. Những ngày trước khi con bắt đầu dùng app không tính là thiếu.
-// Điện thoại: vuốt ngang để sang tuần khác. Máy tính: hai mũi tên ở hai đầu.
+// Điện thoại: vuốt ngang để sang tuần khác. Máy tính: hai mũi tên ở hai đầu. Dải gập sẵn, chỉ hiện khi bấm dòng ngày tháng (xem viewToday).
 function weekStrip(sel, kid) {
   const t = today(), ws = weekStart(sel), kids = kid ? [kid] : kidsList();
   const cells = Array.from({ length: 7 }, (_, i) => addDays(ws, i)).map(d => {
@@ -218,9 +218,12 @@ export function viewToday() {
   const d = UI.date, t = today(), isT = key(d) === key(t), future = d > t;
   const kids = kidsList(), k = todayKid(kids);
   const dateTxt = `${isT ? WD[d.getDay()] + ', ' : ''}${d.getDate()} tháng ${d.getMonth() + 1}${d.getFullYear() !== t.getFullYear() ? ' ' + d.getFullYear() : ''}`;
+  // Dải 7 ngày gập sẵn cho gọn: bấm dòng ngày tháng ở góc phải để mở, bấm lần nữa để gập (UI.wkOpen, mỗi lần mở app là gập).
+  // Dải đang mở thì bên dưới có dòng Chọn ngày khác (lịch của máy) để tới một ngày bất kỳ.
+  const wk = !!k && !!UI.wkOpen;
   let h = `${todayTop(kids, k, d)}
-  <div class="day-head"><h1>${isT ? 'Hôm nay' : WD[d.getDay()]}</h1><div class="day-side"><label class="day-pick"><span>${dateTxt}</span>${CHEV}<input type="date" id="day-pick" value="${key(d)}" aria-label="Chọn ngày"></label>${isT ? '' : '<button class="linkbtn" data-act="day" data-n="0">Về hôm nay</button>'}</div></div>
-  ${k ? weekStrip(d, k) : ''}`;
+  <div class="day-head ${wk ? '' : 'shut'}"><h1>${isT ? 'Hôm nay' : WD[d.getDay()]}</h1><div class="day-side">${k ? `<button class="day-pick" data-act="wk-toggle" aria-expanded="${wk}" aria-label="${dateTxt}: ${wk ? 'gập' : 'mở'} dải 7 ngày"><span>${dateTxt}</span>${DOWN}</button>` : `<span class="day-pick"><span>${dateTxt}</span></span>`}${isT ? '' : '<button class="linkbtn" data-act="day" data-n="0">Về hôm nay</button>'}</div></div>
+  ${wk ? `${weekStrip(d, k)}<div class="wk-more"><label class="day-pick"><span>Chọn ngày khác</span>${CHEV}<input type="date" id="day-pick" value="${key(d)}" aria-label="Chọn ngày khác"></label></div>` : ''}`;
   UI.todayTwo = false;
   if (!k) return h + noKids();
   // Mỗi khối mang một thứ tự (order): điện thoại một cột, thứ tự như cũ. Máy tính rộng chia hai cột: các buổi trong ngày bên trái;

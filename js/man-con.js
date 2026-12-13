@@ -70,6 +70,7 @@ function kidAcct(k) {
 // ---------- xem lại ngày cũ ----------
 // Dải KM_BACK ngày trước và hôm nay trên màn của con (tab Hôm nay, và mục Xem lại ngày cũ ở tab Tài khoản): ✓ đủ việc, ✕ còn thiếu,
 // chấm cam là ngày có việc đang chờ bố duyệt. Bấm một ngày để xem ngày đó ở tab Hôm nay (UI.kmDate).
+// Ở tab Hôm nay dải gập sẵn cho gọn: con bấm dòng ngày tháng trên thẻ đầu để mở, gập (UI.kmWkOpen). Đang xem một ngày cũ thì dải luôn hiện.
 function kmStrip(k, sel) {
   const t = today(), since = kidSince(k.id), lates = lateAsks(k.id);
   return `<div class="wk km-wk" role="group" aria-label="Xem lại các ngày trước">${Array.from({ length: KM_BACK + 1 }, (_, i) => addDays(t, i - KM_BACK)).map(d => {
@@ -188,9 +189,9 @@ export function drawKidMode() {
   const bubble = isBirthday(k, t) ? `Chúc mừng sinh nhật ${esc(k.name)}! 🎂` : !list.length ? `Chào ${esc(k.name)}! Hôm nay thảnh thơi nhé!` : left ? `Chào ${esc(k.name)}! Cùng làm việc nào!` : `${esc(k.name)} giỏi quá! 🎉`;
   // Đầu màn gọn trong một thẻ: hình của con, lời chào, rồi tiền đang có, chuỗi ngày và con đang ở đâu.
   el.innerHTML = `<div class="wrap">${top}
-  <div class="km-hero" style="--tint:${tintOf(k)}">${ava(k)}<div class="km-hi"><div class="km-date">${WD[t.getDay()]}, ${t.getDate()} tháng ${t.getMonth() + 1}</div><div class="km-bubble">${bubble}</div>
+  <div class="km-hero" style="--tint:${tintOf(k)}">${ava(k)}<div class="km-hi"><button class="km-date" data-act="wk-toggle" data-km="1" aria-expanded="${!!UI.kmWkOpen}" aria-label="${WD[t.getDay()]}, ${t.getDate()} tháng ${t.getMonth() + 1}: ${UI.kmWkOpen ? 'gập' : 'mở'} dải 7 ngày để xem lại ngày cũ">${WD[t.getDay()]}, ${t.getDate()} tháng ${t.getMonth() + 1}${DOWN}</button><div class="km-bubble">${bubble}</div>
     <div class="km-chips"><span class="km-chip num ${balance(k.id) < 0 ? 'minus' : ''}">💰 ${money(balance(k.id))}</span>${stk ? `<span class="km-chip num">🔥 ${stk} ngày</span>` : ''}${kst ? `<span class="km-chip ${kst.next ? 'moved' : ''}">📍 ${esc(shortPlace(kst.here))}${kst.next ? ` · tối về ${esc(placeLow(kst.next))}` : ''}</span>` : ''}<button class="km-chip tin-open" data-act="km-tin">🌅 Bản tin</button></div></div></div>
-  ${kmStrip(k, t)}
+  ${UI.kmWkOpen ? kmStrip(k, t) : ''}
   ${list.length ? `<section class="kid-sum km-sum"><div class="kid-sum-row"><b class="kid-sum-t">${left ? `Hôm nay còn ${left} việc` : 'Xong hết việc hôm nay 🎉'}</b><span class="lv num ${left ? '' : 'full'}">${n}/${list.length}</span></div>
     ${barCount(n, list.length)}${weekLine}</section>` : ''}
   ${kmNews(k, t)}${skipNote(k, t)}
