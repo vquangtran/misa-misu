@@ -85,5 +85,38 @@ for (const [w, h] of [[390, 844], [1280, 860]]) {
   await page.screenshot({ path: join(TAM, `trang-${w}-thiet-ke.png`) });
   await ctx.close();
 }
+// Bộ lọc Bố chưa quyết: chỉ có trên trang artifact (cần kho dữ liệu của trang). Ở đây giả kho đó trong trang, có sẵn hai mục bố đã chọn.
+{
+  console.log('--- bộ lọc Bố quyết (kho dữ liệu giả) ---');
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'vi-VN' });
+  await ctx.route('**/*', r => { const u = new URL(r.request().url()); if (u.origin === origin) return r.fallback(); if (u.hostname === 'fonts.googleapis.com') return r.fulfill({ status: 200, contentType: 'text/css', body: '' }); return r.abort(); });
+  await ctx.addInitScript(() => {
+    const kho = { 'HN-01': { ma: 'HN-01', quyet: 'Sửa ở app này', ghiChu: 'thử' }, 'HN-05': { ma: 'HN-05', quyet: 'Giữ nguyên', ghiChu: '' }, 'HN-06': { ma: 'HN-06', quyet: '', ghiChu: 'mới ghi chú, chưa chọn' } };
+    let nghe = null; const bao = () => nghe && nghe({ metadata: { fromCache: false }, docs: Object.entries(kho).map(([id, v]) => ({ id, data: () => v })) });
+    const db = { collection: () => ({ onSnapshot: f => { nghe = f; setTimeout(bao, 50); } }), doc: p => ({ set: async v => { kho[p.split('/')[1]] = v; setTimeout(bao, 10); }, delete: async () => { delete kho[p.split('/')[1]]; setTimeout(bao, 10); } }) };
+    window.claude = { use: async n => n === 'db' ? db : null };
+  });
+  const page = await ctx.newPage(); const errs = [];
+  page.on('pageerror', e => errs.push(e.message));
+  await page.goto(origin + '/index.html'); await page.waitForSelector('#v-theo-man .card'); await sleep(500);
+  const soThe = () => page.evaluate(() => [...document.querySelectorAll('#v-theo-man .card')].filter(c => c.getClientRects().length).length);
+  const hang = () => page.evaluate(() => document.getElementById('bo-row').hidden ? '' : document.getElementById('bo-row').innerText.replace(/\s+/g, ' ').trim());
+  const tong = D.muc.length, daGhi = D.muc.filter(m => m['ghi-chu']).length;
+  bao((await hang()) === `Bố quyết: Chưa quyết ${tong - 2 - daGhi} Đã quyết ${2 + daGhi}`, `hàng đếm ở đầu trang: "${await hang()}"`);
+  await page.click('[data-stat-bo="chua"]'); await sleep(300);
+  bao((await soThe()) === tong - 2 - daGhi, `bấm Chưa quyết: ${await soThe()} thẻ (cần ${tong - 2 - daGhi})`);
+  bao(await page.evaluate(() => !document.querySelector('#v-theo-man [data-ma="HN-01"]').getClientRects().length && !!document.querySelector('#v-theo-man [data-ma="HN-06"]').getClientRects().length), 'mục đã chọn (HN-01) ẩn, mục mới có ghi chú mà chưa chọn (HN-06) vẫn hiện');
+  await page.selectOption('#v-theo-man [data-ma="HN-02"] [data-quyet]', 'Giữ nguyên'); await sleep(400);
+  bao((await hang()).endsWith(`Đã quyết ${3 + daGhi}`), `chọn thêm HN-02: con số đổi thành "${await hang()}"`);
+  bao(await page.evaluate(() => !!document.querySelector('#v-theo-man [data-ma="HN-02"]').getClientRects().length), 'thẻ HN-02 vừa chọn vẫn nằm đó (để gõ ghi chú)');
+  await page.click('#loc'); await sleep(150);
+  await page.evaluate(() => { for (const c of document.querySelectorAll('#filters .chip[data-f="bo"]')) if (c.dataset.v === 'chua') c.click(); }); await sleep(200);
+  await page.evaluate(() => { for (const c of document.querySelectorAll('#filters .chip[data-f="bo"]')) if (c.dataset.v === 'da') c.click(); }); await sleep(300);
+  bao((await soThe()) === 3 + daGhi, `lọc Bố đã quyết trong bảng lọc: ${await soThe()} thẻ (cần ${3 + daGhi})`);
+  bao((await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1, 'không tràn ngang');
+  bao(!errs.length, 'không có lỗi JS' + (errs.length ? ': ' + errs.join(' | ') : ''));
+  await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: join(TAM, 'trang-390-bo-quyet.png') });
+  await ctx.close();
+}
 await browser.close(); proc.kill();
 console.log(loi ? `${loi} LỖI` : `Trang ổn. Ảnh chụp trang ở ${TAM}.`); process.exitCode = loi ? 1 : 0;

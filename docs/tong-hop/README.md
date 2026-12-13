@@ -17,6 +17,8 @@ Repo này công khai, nên mọi thứ trong `docs/tong-hop/` cũng công khai (
 
 Trang có bốn cách xem, mỗi cách một `#hash`: `#theo-man`, `#van-de`, `#y-tuong`, `#thiet-ke`. Thêm `#<mã>` (ví dụ `#HN-03`) thì nhảy thẳng tới thẻ đó.
 
+Trên trang artifact, dưới dòng Thiết kế có dòng Bố quyết đếm số mục bố chưa quyết và đã quyết; bấm vào để lọc (bảng Lọc cũng có nhóm Bố quyết). Một mục tính là đã quyết khi bố đã chọn ở Bố quyết trên thẻ, hoặc khi `ghi-chu` của mục đã ghi ý bố. Bản trên GitHub Pages không có kho dữ liệu của trang nên không có dòng này.
+
 ## Các file
 
 | File | Là gì |
