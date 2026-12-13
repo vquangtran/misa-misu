@@ -213,12 +213,13 @@ dl{margin:0}
   <p class="first" id="ban-dau" hidden></p>
   <div class="stats" id="stats" aria-label="Số mục theo loại"></div>
   <div class="tk-row" id="tk-row" aria-label="Số mục theo trạng thái thiết kế"></div>
+  <div class="tk-row" id="bo-row" aria-label="Số mục bố đã quyết và chưa quyết" hidden></div>
   <details class="howto" id="howto">
     <summary>Cách comment để Claude sửa tiếp</summary>
     <ol>
       <li>Kênh chính là comment của trang này. Bấm nút <b>Comment mục này</b> ở thẻ, hoặc bật chế độ comment của trang rồi bấm vào thẻ muốn nói.</li>
       <li>Ghi kèm <b>mã mục</b> trong comment, ví dụ <code>HN-03</code>, để Claude biết bố nói mục nào. Mã không bao giờ đổi.</li>
-      <li id="howto-bo" hidden>Mỗi thẻ có phần <b>Bố quyết</b> và ô <b>Ghi chú của bố</b>. Chọn hoặc gõ xong là tự lưu, phiên Claude sau đọc lại được.</li>
+      <li id="howto-bo" hidden>Mỗi thẻ có phần <b>Bố quyết</b> và ô <b>Ghi chú của bố</b>. Chọn hoặc gõ xong là tự lưu, phiên Claude sau đọc lại được. Bấm <b>Chưa quyết</b> ở dòng Bố quyết đầu trang để chỉ xem các mục bố chưa chọn.</li>
       <li>Ý tưởng chưa có trong danh sách: comment ở mục <b>Ý tưởng bố thêm</b> (cách xem Ý tưởng), mỗi ý một comment.</li>
     </ol>
   </details>
@@ -275,7 +276,7 @@ const QUYET = ['Giữ nguyên', 'Sửa ở app này', 'Để dành cho app mới
 const VIEWS = ['theo-man', 'van-de', 'y-tuong', 'thiet-ke'];
 
 let D = null, BY = {}, view = 'theo-man';
-const F = { loai: new Set(), nhom: new Set(), ai: new Set(), tk: new Set(), huong: new Set(), md: new Set() };
+const F = { loai: new Set(), nhom: new Set(), ai: new Set(), tk: new Set(), huong: new Set(), md: new Set(), bo: new Set() };
 let Q = '';
 const tkOf = m => (m['thiet-ke'] || {})['trang-thai'] || '';
 const canThem = m => ((m['thiet-ke'] || {})['can-them'] || []).map(x => typeof x === 'string' ? x : (x.viec || x['mo-ta'] || JSON.stringify(x)));
@@ -435,11 +436,16 @@ function filterUi() {
     ['huong', 'Hướng', [...new Set([...HUONG_ORDER, ...muc.map(m => m.huong).filter(Boolean)])].map(h => [h, h]), m => [m.huong]],
     ['md', 'Mức độ (vấn đề)', MD_ORDER.map(x => [x, x]), m => [m['muc-do']]],
   ];
-  $('#filters').innerHTML = groups.map(([k, t, opts, f]) => `<div class="fgroup"><span>${t}</span><div class="chips">${opts.map(([v, lab]) => `<button class="chip" type="button" aria-pressed="false" data-f="${k}" data-v="${esc(v)}">${esc(lab)}<i>${cnt(f, v)}</i></button>`).join('')}</div></div>`).join('')
+  $('#filters').innerHTML = `<div class="fgroup" id="fg-bo" hidden><span>Bố quyết</span><div class="chips">${BO.map(([v, lab]) => `<button class="chip" type="button" aria-pressed="false" data-f="bo" data-v="${v}">${lab}<i data-bo-n="${v}"></i></button>`).join('')}</div></div>`
+    + groups.map(([k, t, opts, f]) => `<div class="fgroup"><span>${t}</span><div class="chips">${opts.map(([v, lab]) => `<button class="chip" type="button" aria-pressed="false" data-f="${k}" data-v="${esc(v)}">${esc(lab)}<i>${cnt(f, v)}</i></button>`).join('')}</div></div>`).join('')
     + '<div><button class="linkbtn" type="button" id="xoa-loc">Xoá hết bộ lọc</button></div>';
 }
 const TEXT = {};
+// Bố đã quyết một mục khi đã chọn ở Bố quyết trên thẻ (lưu trong kho dữ liệu của trang), hoặc khi du-lieu.json đã ghi ý bố vào ghi-chu.
+const BO = [['chua', 'Bố chưa quyết'], ['da', 'Bố đã quyết']];
+const boDa = m => !!((SAVED[m.ma] || {}).quyet || m['ghi-chu']);
 function match(m) {
+  if (F.bo.size && !F.bo.has(boDa(m) ? 'da' : 'chua')) return false;
   if (F.loai.size && !F.loai.has(m.loai)) return false;
   if (F.nhom.size && !F.nhom.has(m.nhom)) return false;
   if (F.ai.size && !arr(m['ai-dung']).some(a => F.ai.has(a))) return false;
@@ -550,6 +556,7 @@ document.addEventListener('click', e => {
     return $('.bar').scrollIntoView({ block: 'start' });
   }
   const st = t.closest('[data-stat-tk]'); if (st) { clearFilters(); F.tk.add(st.dataset.statTk); apply(); location.hash = 'theo-man'; show('theo-man'); return $('.bar').scrollIntoView({ block: 'start' }); }
+  const sb = t.closest('[data-stat-bo]'); if (sb) { clearFilters(); F.bo.add(sb.dataset.statBo); apply(); location.hash = 'theo-man'; show('theo-man'); return $('.bar').scrollIntoView({ block: 'start' }); }
   const cm = t.closest('[data-cmt]'); if (cm) return comment(cm.closest('.card'));
 });
 let qT = 0;
@@ -584,23 +591,31 @@ async function boSave(ma, patch) {
     boStatus(ma, 'Đang lưu…');
     try {
       if (!doc.quyet && !doc.ghiChu) await DB.doc('quyet/' + ma).delete(); else await DB.doc('quyet/' + ma).set(doc);
-      SAVED[ma] = doc; boStatus(ma, 'Đã lưu');
+      SAVED[ma] = doc; boStatus(ma, 'Đã lưu'); boDem();
     } catch (e) { boStatus(ma, 'Chưa lưu được. Thử lại sau, hoặc comment vào thẻ.', true); break; }
   }
   BUSY[ma] = false;
   for (const box of $$(`[data-bo="${ma}"]`)) delete $('[data-ghi]', box).dataset.dirty;
   boFill(ma);
 }
+// Số mục bố đã quyết và chưa quyết: hàng đếm ở đầu trang (bấm để lọc) và hai lựa chọn trong bảng lọc.
+// Chọn xong một mục thì chỉ con số đổi; thẻ vẫn nằm đó cho bố gõ ghi chú, lần lọc sau mới ẩn.
+function boDem() {
+  const da = D.muc.filter(boDa).length, n = { chua: D.muc.length - da, da };
+  for (const i of $$('[data-bo-n]')) i.textContent = n[i.dataset.boN];
+  $('#bo-row').innerHTML = '<span>Bố quyết:</span>' + [['chua', 'Chưa quyết'], ['da', 'Đã quyết']].map(([v, lab]) => `<button class="tk-chip" type="button" data-stat-bo="${v}">${lab} <b>${n[v]}</b></button>`).join('');
+}
 function boStart() {
   for (const box of $$('[data-bo]')) box.hidden = false;
   $('#howto-bo').hidden = false;
+  $('#fg-bo').hidden = false; $('#bo-row').hidden = false; boDem();
   document.addEventListener('change', e => {
     const box = e.target.closest('[data-bo]'); if (!box) return;
     if (e.target.matches('[data-quyet]')) boSave(box.dataset.bo, { quyet: e.target.value });
     if (e.target.matches('[data-ghi]')) boSave(box.dataset.bo, { ghiChu: e.target.value.trim() });
   });
   document.addEventListener('input', e => { if (e.target.matches('[data-ghi]')) e.target.dataset.dirty = '1'; });
-  let first = true;
+  let first = true, dau = true;
   const slow = setTimeout(() => { for (const box of $$('[data-bo]')) $('.st', box).textContent = 'Chưa tải được ghi chú đã lưu'; }, 10000);
   DB.collection('quyet').onSnapshot(snap => {
     if (!snap.metadata.fromCache || !first) { clearTimeout(slow); if (first) for (const box of $$('[data-bo]')) $('.st', box).textContent = ''; }
@@ -608,6 +623,7 @@ function boStart() {
     const seen = new Set();
     for (const d of snap.docs) { const v = d.data() || {}; seen.add(d.id); if (!BUSY[d.id]) { SAVED[d.id] = { ...v }; boFill(d.id); } }
     for (const ma of Object.keys(SAVED)) if (!seen.has(ma) && !BUSY[ma] && !snap.metadata.fromCache) { delete SAVED[ma]; boFill(ma); }
+    boDem(); if (dau) { dau = false; if (F.bo.size) apply(); }
   }, () => { clearTimeout(slow); for (const box of $$('[data-bo]')) { const s = $('.st', box); s.textContent = 'Không đọc được ghi chú đã lưu'; s.classList.add('err'); } });
 }
 function capabilities() {
