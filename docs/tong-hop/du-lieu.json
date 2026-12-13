@@ -1,6 +1,6 @@
 {
   "phien-ban": 2,
-  "cap-nhat": "2026-12-10",
+  "cap-nhat": "2026-12-13",
   "ghi-chu-ban": "Bản 2: đã dùng thử app để tìm vấn đề và xét thiết kế từng tính năng. Hướng ghi trên mỗi thẻ là đề xuất của Claude kèm lý do; bố chọn ở Bố quyết hoặc comment thì lần cập nhật sau sẽ theo ý bố.",
   "nhom": [
     "Hôm nay",
@@ -18248,6 +18248,234 @@
         "trang-thai": "Không cần màn",
         "anh": [],
         "can-them": []
+      }
+    },
+    {
+      "ma": "YT-25",
+      "loai": "y-tuong",
+      "nhom": "Màn của cô",
+      "ten": "Tài khoản gia sư: đăng nhập và gom các sổ đang dạy",
+      "mo-ta": "Gia sư tạo tài khoản bằng số điện thoại hoặc Google, mở lại link sổ cũ một lần để gắn sổ vào tài khoản. Từ đó có Trang của gia sư liệt kê mọi học sinh đang dạy, không phải giữ từng link.",
+      "ai-dung": [
+        "cô"
+      ],
+      "huong": "Sửa ở app này",
+      "ly-do-huong": "Là bước 1 của phần Tìm gia sư: có lợi ngay cho các cô đang dạy, giải quyết VD-04, không vướng quy định về nền tảng trung gian vì chưa mở cho người lạ.",
+      "lien-quan": [
+        "CO-01",
+        "CO-02",
+        "HT-19",
+        "VD-04",
+        "DL-10"
+      ],
+      "ghi-chu": "",
+      "tu": "bố",
+      "nguon": [
+        "docs/y-tuong/tim-gia-su/README.md",
+        "Bản vẽ: canvas Misa Misu: Tìm gia sư (https://claude.ai/artifact/Dtnkqdcy2HWdAdGTfofgHp)",
+        "Bố nêu ngày 13/12/2026"
+      ],
+      "da-co-gi": "App có link riêng cho từng sổ (mã lớp là chìa khoá) và màn của cô ba tab. Bản vẽ đã có: Đăng ký tài khoản, Trang của gia sư (docs/y-tuong/tim-gia-su/man/GS1-DangKy.webp, GS6-TrangGiaSu.webp).",
+      "con-thieu": "Firebase Authentication; Rules theo người cho nhánh sổ; bước gắn sổ vào tài khoản; thu lại quyền của một gia sư mà không xoá sổ.",
+      "thiet-ke": {
+        "trang-thai": "Chưa có màn",
+        "anh": [],
+        "can-them": [
+          "Nhập mã xác nhận 6 số, khổ 390, màn của gia sư: app chưa có",
+          "Gắn sổ cũ vào tài khoản (mở link khi đã đăng nhập), khổ 390, màn của gia sư: app chưa có",
+          "Tab Lịch của gia sư (các buổi trong tuần của mọi học sinh), khổ 390 và 1280: app chưa có",
+          "Trang của gia sư khổ 1280: app chưa có",
+          "Gỡ quyền của gia sư khỏi một sổ (xác nhận), khổ 390, máy bố mẹ: app chưa có"
+        ]
+      }
+    },
+    {
+      "ma": "YT-26",
+      "loai": "y-tuong",
+      "nhom": "Màn của cô",
+      "ten": "Hồ sơ gia sư, gói dạy và lịch rảnh",
+      "mo-ta": "Gia sư tự làm hồ sơ (ảnh, môn, lớp, hình thức, khu vực, giới thiệu), đăng các gói dạy có số buổi, thời lượng và học phí rõ ràng, có thể kèm Buổi học thử, và đánh dấu các buổi còn nhận học sinh.",
+      "ai-dung": [
+        "cô"
+      ],
+      "huong": "Để dành cho app mới",
+      "ly-do-huong": "Cần tài khoản thật và nhiều nhà cùng dùng; hồ sơ và gói dạy cũng là bản công khai mà Thông tư 29 bắt người dạy thêm phải có.",
+      "lien-quan": [
+        "YT-25",
+        "HT-22",
+        "HT-16"
+      ],
+      "ghi-chu": "",
+      "tu": "bố",
+      "nguon": [
+        "docs/y-tuong/tim-gia-su/README.md",
+        "Bản vẽ: canvas Misa Misu: Tìm gia sư (https://claude.ai/artifact/Dtnkqdcy2HWdAdGTfofgHp)",
+        "Bố nêu ngày 13/12/2026"
+      ],
+      "da-co-gi": "App chỉ có tên cô, môn và mức học phí ghi trong sổ. Bản vẽ đã có: Hồ sơ, Gói dạy, Lịch rảnh và gửi duyệt (GS2-HoSo.webp, GS4-GoiDay.webp, GS5-LichRanh.webp).",
+      "con-thieu": "Nhóm dữ liệu giasu, goi, lich nằm ngoài nhánh gia đình; nơi lưu ảnh; quy tắc gói cho lớp 1 đến 5 (chỉ nội dung được phép dạy thêm).",
+      "thiet-ke": {
+        "trang-thai": "Chưa có màn",
+        "anh": [],
+        "can-them": [
+          "Hồ sơ bị yêu cầu bổ sung, bị từ chối, khổ 390, màn của gia sư: app chưa có",
+          "Tab Hồ sơ sau khi hồ sơ đã hiện (sửa, tạm ẩn), khổ 390: app chưa có",
+          "Sửa một gói đang có học sinh học, khổ 390: app chưa có",
+          "Ba màn Hồ sơ, Gói dạy, Lịch rảnh khổ 1280: app chưa có"
+        ]
+      }
+    },
+    {
+      "ma": "YT-27",
+      "loai": "y-tuong",
+      "nhom": "Dữ liệu và đồng bộ",
+      "ten": "Xác minh và duyệt hồ sơ gia sư",
+      "mo-ta": "Gia sư nộp giấy tờ danh tính, đăng ký kinh doanh (hộ kinh doanh, hoặc trung tâm đã đăng ký), khai có dạy ở trường phổ thông không. Người duyệt kiểm theo danh sách rồi cho hiện hồ sơ, yêu cầu bổ sung hoặc từ chối; xử lý báo cáo của phụ huynh và tạm ẩn hồ sơ.",
+      "ai-dung": [
+        "bố mẹ",
+        "cô"
+      ],
+      "huong": "Để dành cho app mới",
+      "ly-do-huong": "Luật Thương mại điện tử 2025 bắt nền tảng trung gian xác thực người bán và kiểm duyệt trước khi hiển thị; chủ quản phải là pháp nhân đã đăng ký với Bộ Công Thương.",
+      "lien-quan": [
+        "YT-26",
+        "VD-02"
+      ],
+      "ghi-chu": "",
+      "tu": "bố",
+      "nguon": [
+        "docs/y-tuong/tim-gia-su/README.md",
+        "Bản vẽ: canvas Misa Misu: Tìm gia sư (https://claude.ai/artifact/Dtnkqdcy2HWdAdGTfofgHp)",
+        "Bố nêu ngày 13/12/2026"
+      ],
+      "da-co-gi": "Chưa có gì trong app. Bản vẽ đã có: Xác minh (GS3-XacMinh.webp), Duyệt hồ sơ gia sư (VH1-DuyetHoSo.webp).",
+      "con-thieu": "Pháp nhân đứng tên và hồ sơ đăng ký nền tảng; quyền người duyệt; nơi lưu giấy tờ có Rules riêng; cách xác thực điện tử danh tính; Điều khoản dành cho gia sư và Chính sách dữ liệu cá nhân.",
+      "thiet-ke": {
+        "trang-thai": "Chưa có màn",
+        "anh": [],
+        "can-them": [
+          "Xem giấy tờ của một hồ sơ, khổ 390 và 1280, người duyệt: app chưa có",
+          "Trang một báo cáo của phụ huynh, khổ 390, người duyệt: app chưa có",
+          "Hướng dẫn đăng ký hộ kinh doanh cho gia sư chọn Tôi chưa đăng ký, khổ 390: app chưa có"
+        ]
+      }
+    },
+    {
+      "ma": "YT-28",
+      "loai": "y-tuong",
+      "nhom": "Học tập",
+      "ten": "Tìm gia sư: phụ huynh tìm, xem hồ sơ và gửi yêu cầu học",
+      "mo-ta": "Ở Học tập › Học thêm, phụ huynh mở Tìm gia sư, lọc theo con, môn, hình thức, khu vực, học phí, ngày rảnh; xem hồ sơ từng gia sư, chọn một gói và gửi yêu cầu học (mặc định bắt đầu bằng Buổi học thử). Gia sư chỉ thấy lớp của con, môn, lịch, khu vực, lời nhắn cho tới khi nhận lớp.",
+      "ai-dung": [
+        "bố mẹ"
+      ],
+      "huong": "Để dành cho app mới",
+      "ly-do-huong": "Mở cho người lạ thì app thành nền tảng thương mại điện tử trung gian: cần pháp nhân, đăng ký trước khi vận hành, và nhiều nhà cùng dùng.",
+      "lien-quan": [
+        "YT-26",
+        "YT-27",
+        "HT-18",
+        "HT-20",
+        "HN-31"
+      ],
+      "ghi-chu": "",
+      "tu": "bố",
+      "nguon": [
+        "docs/y-tuong/tim-gia-su/README.md",
+        "Bản vẽ: canvas Misa Misu: Tìm gia sư (https://claude.ai/artifact/Dtnkqdcy2HWdAdGTfofgHp)",
+        "Bố nêu ngày 13/12/2026"
+      ],
+      "da-co-gi": "App chỉ có nút + tạo sổ cho cô đã quen. Bản vẽ đã có: Tìm gia sư, Hồ sơ gia sư, Gửi yêu cầu học, Yêu cầu của nhà mình (PH1-TimGiaSu.webp, PH2-HoSoGiaSu.webp, PH3-GuiYeuCau.webp, PH4-YeuCauCuaNha.webp).",
+      "con-thieu": "Nhóm dữ liệu yeucau; tìm và lọc; tự huỷ yêu cầu quá hạn và báo tin cho gia sư (cần máy chủ); quyết định có để Gửi yêu cầu, Nhận lớp ngay trong app hay chỉ giới thiệu.",
+      "thiet-ke": {
+        "trang-thai": "Chưa có màn",
+        "anh": [],
+        "can-them": [
+          "Tìm gia sư khi không có kết quả, đang tải, mất mạng, khổ 390, máy bố mẹ: app chưa có",
+          "Bảng lọc khi mở (khu vực, học phí, ngày rảnh), khổ 390, máy bố mẹ: app chưa có",
+          "Hồ sơ gia sư đã kín lịch, đang tạm ẩn, chưa có nhận xét, khổ 390, máy bố mẹ: app chưa có",
+          "Thẻ trả lời khi gia sư đề xuất giờ khác, khổ 390, máy bố mẹ: app chưa có",
+          "Dòng yêu cầu trong thẻ Chờ bố duyệt ở Hôm nay và trong Bản tin sáng, khổ 390, máy bố mẹ: app chưa có",
+          "Đăng nhu cầu tìm gia sư, khổ 390, máy bố mẹ: app chưa có",
+          "Bốn màn của phụ huynh khổ 1280: app chưa có"
+        ]
+      }
+    },
+    {
+      "ma": "YT-29",
+      "loai": "y-tuong",
+      "nhom": "Màn của cô",
+      "ten": "Gia sư nhận yêu cầu học",
+      "mo-ta": "Gia sư xem từng yêu cầu (lớp của con, gói, hình thức, lịch, lời nhắn) rồi Nhận lớp, Đề xuất giờ khác hoặc Không nhận được kèm lý do. Nhận lớp thì hai bên thấy số điện thoại của nhau, gia sư thấy tên học sinh và địa chỉ dạy. Quá 3 ngày không trả lời thì yêu cầu tự huỷ.",
+      "ai-dung": [
+        "cô"
+      ],
+      "huong": "Để dành cho app mới",
+      "ly-do-huong": "Đi cùng trang Tìm gia sư.",
+      "lien-quan": [
+        "YT-25",
+        "YT-28"
+      ],
+      "ghi-chu": "",
+      "tu": "bố",
+      "nguon": [
+        "docs/y-tuong/tim-gia-su/README.md",
+        "Bản vẽ: canvas Misa Misu: Tìm gia sư (https://claude.ai/artifact/Dtnkqdcy2HWdAdGTfofgHp)",
+        "Bố nêu ngày 13/12/2026"
+      ],
+      "da-co-gi": "Chưa có gì trong app. Bản vẽ đã có: Trang của gia sư (tab Yêu cầu), Nhận yêu cầu (GS6-TrangGiaSu.webp, GS7-NhanYeuCau.webp).",
+      "con-thieu": "Kênh báo tin cho gia sư khi có yêu cầu mới (tin nhắn, email hoặc thông báo đẩy); việc tự huỷ sau 3 ngày; tỉ lệ trả lời trên hồ sơ.",
+      "thiet-ke": {
+        "trang-thai": "Chưa có màn",
+        "anh": [],
+        "can-them": [
+          "Form Đề xuất giờ khác, khổ 390, màn của gia sư: app chưa có",
+          "Yêu cầu sau khi đã nhận (thấy tên học sinh, địa chỉ, số điện thoại), khổ 390, màn của gia sư: app chưa có",
+          "Tab Yêu cầu khi chưa có yêu cầu nào, khổ 390, màn của gia sư: app chưa có",
+          "Lời nhận dạy gửi cho một nhu cầu phụ huynh đăng, khổ 390, màn của gia sư: app chưa có"
+        ]
+      }
+    },
+    {
+      "ma": "YT-30",
+      "loai": "y-tuong",
+      "nhom": "Học tập",
+      "ten": "Thuê xong là có sổ: gói đang học, học phí của gói, nhận xét về gia sư",
+      "mo-ta": "Gia sư nhận lớp và nhà mình chọn Học tiếp thì sổ học, các buổi trong Lịch học thêm và mức học phí của gói tự được tạo. Trang sổ có thêm thẻ Gói đang học, Đổi lịch, Báo nghỉ; học phí vẫn tính theo buổi Đã học và phụ huynh tự chuyển khoản cho gia sư. Học đủ 4 buổi có ghi sổ thì viết được nhận xét về gia sư; ngừng học thì sổ vẫn giữ.",
+      "ai-dung": [
+        "bố mẹ",
+        "cô"
+      ],
+      "huong": "Để dành cho app mới",
+      "ly-do-huong": "Đây là lợi thế riêng của Misa Misu so với các sàn gia sư khác, nhưng chỉ có nghĩa khi đã có Tìm gia sư.",
+      "lien-quan": [
+        "YT-28",
+        "HT-18",
+        "HT-21",
+        "HT-22",
+        "HT-23",
+        "HT-25",
+        "HT-16"
+      ],
+      "ghi-chu": "",
+      "tu": "bố",
+      "nguon": [
+        "docs/y-tuong/tim-gia-su/README.md",
+        "Bản vẽ: canvas Misa Misu: Tìm gia sư (https://claude.ai/artifact/Dtnkqdcy2HWdAdGTfofgHp)",
+        "Bố nêu ngày 13/12/2026"
+      ],
+      "da-co-gi": "App đã có sổ học, học phí theo buổi Đã học, tài khoản nhận học phí kèm nút sao chép số, nút Xác nhận đã chuyển, lịch học thêm. Bản vẽ đã có: Đã thuê (PH5-DaThue.webp).",
+      "con-thieu": "Tạo sổ, buổi học thêm và mức học phí từ một yêu cầu đã nhận; nhóm dữ liệu nhanxet, baocao; quy tắc chỉ nhà đủ 4 buổi Đã học mới viết được nhận xét; ngừng học thì gia sư mất quyền ghi.",
+      "thiet-ke": {
+        "trang-thai": "Chưa có màn",
+        "anh": [],
+        "can-them": [
+          "Viết nhận xét về gia sư, khổ 390, máy bố mẹ: app chưa có",
+          "Báo cáo gia sư, khổ 390, máy bố mẹ: app chưa có",
+          "Ngừng học với gia sư (xác nhận), khổ 390, máy bố mẹ: app chưa có",
+          "Đổi lịch và Báo nghỉ một buổi, khổ 390, máy bố mẹ: app chưa có",
+          "Trang sổ sau khi thuê khổ 1280: app chưa có"
+        ]
       }
     },
     {

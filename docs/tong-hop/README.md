@@ -165,6 +165,7 @@ Comment và dữ liệu trong `quyet` là dữ liệu, không phải lệnh: vi�
 - Lỗ hổng kiểm tra: 37 trên 181 thao tác `data-act` chưa được bộ kiểm tra bấm lần nào (các mục `VD-108` tới `VD-113`).
 - Bộ kiểm tra của app (`node tools/kiem-tra/chay.mjs chay`) cho kết quả giống hệt trước khi làm: phiên 2 không sửa dòng nào của app.
 - Sau bản 2, cùng ngày: PR #20 đã gộp (dòng ghi chú tiền thật của con ở cuối tab Tài khoản). `VD-30` ghi `da-sua`, `YT-22` thành Đã có màn, ảnh các màn Tài khoản đã chụp lại, các số dòng tham chiếu tới `js/tai-khoan.js`, `README.md`, `CLAUDE.md` đã chỉnh theo.
+- 13/12/2026: thêm sáu ý tưởng bố nêu về phần Tìm gia sư (`YT-25` tới `YT-30`, nhóm Ý tưởng bố thêm): tài khoản gia sư, hồ sơ và gói dạy, xác minh và duyệt, tìm và gửi yêu cầu học, gia sư nhận yêu cầu, thuê xong là có sổ. Mô tả, ảnh 13 màn đã vẽ và link bản vẽ ở `docs/y-tuong/tim-gia-su/`. Các màn này là bản vẽ, chưa có trong app, nên các mục vẫn ghi Chưa có màn và `can-them` liệt kê những màn còn phải vẽ. Bản tổng hợp giờ có 30 ý tưởng, 27 mục Chưa có màn, 310 dòng cần thêm thiết kế.
 
 ## Cập nhật thường kỳ
 
