@@ -412,6 +412,13 @@ textarea.hw-in{resize:none;overflow:hidden;min-height:44px}
 .day-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
 .day-pick:focus-within{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}
 .day-side .linkbtn{font-size:13px;padding:0 0 2px}
+/* Dòng ngày tháng là nút mở, gập dải 7 ngày; dải đang gập thì tiêu đề ngày không kéo phần dưới lên. */
+button.day-pick{border:0;background:none;padding:0;font-family:inherit}
+.day-pick .chev.down{width:14px;height:14px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.day-pick[aria-expanded="true"] .chev.down{transform:rotate(180deg)}
+.day-head.shut{margin-bottom:0}
+.wk-more{display:flex;justify-content:flex-end;margin:-14px 0 -6px}
+.wk-more .day-pick{font-size:13px;min-height:28px}
 /* dải 7 ngày, không khung: thứ, ngày thật to, dấu trạng thái bên dưới; ngày đang xem nằm trong ô nổi */
 .wk-row{display:flex;align-items:center;margin:0 -6px}
 .wk{flex:1;display:grid;grid-template-columns:repeat(7,1fr);touch-action:pan-y}
@@ -720,7 +727,9 @@ button.fun-badge{border:0;font:inherit;font-size:12px;cursor:pointer}
   background:var(--tint,var(--fill))}
 .km-hero .ava{width:88px;height:88px;font-size:52px;border:4px solid var(--surface);background:var(--surface)!important;animation:bob 2.6s ease-in-out infinite}
 .km-hi{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.km-date{font-size:13px;font-weight:500;color:var(--ink);opacity:.75}
+.km-date{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;font-family:inherit;font-size:13px;font-weight:500;color:var(--ink);opacity:.75}
+.km-date .chev{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.km-date[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .km-bubble{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2;text-wrap:balance}
 .km-chips{display:flex;flex-wrap:wrap;gap:6px}
 .km-chip{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:2px 11px;border-radius:999px;background:var(--surface);font-family:var(--display);font-size:14px;font-weight:600;line-height:1.2}

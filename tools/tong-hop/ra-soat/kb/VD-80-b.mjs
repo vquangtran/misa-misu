@@ -1,5 +1,5 @@
 // Bố bấm Không (hoặc Duyệt việc thích làm, việc làm thêm, việc ngày cũ; hoặc Huỷ lần mua thời gian): màn của con không báo gì, yêu cầu chỉ lặng lẽ biến mất.
-import { mo, mayCuaCon, tabCon, act, M, dong } from '../thu.mjs';
+import { mo, mayCuaCon, tabCon, act, M, dong, moDai } from '../thu.mjs';
 const sua0 = d => { delete d.done['2026-11-22']['k-su']['mau-don-ban-hoc']; };
 const m = await mo({ kho: 390, sua: mayCuaCon('k-su', sua0) }); const c = m.c;
 await c.go('/');
@@ -7,7 +7,7 @@ await c.click('#km ' + act('merit-open', { kid: 'k-su' })); await c.click(M + ac
 await c.click('#km ' + act('job-form', { kid: 'k-su' })); await c.fill({ '#jname': 'Nhặt lá ngoài sân', '#jmoney': '5000' }); await c.click(M + act('job-ask')); // báo việc tự do
 await c.click('#km .slot-blank' + act('extra-form', { kid: 'k-su' })); await c.fill({ '#ename': 'Tưới cây', '#emoney': '2000' }); await c.click(M + act('extra-ask')); // xin việc làm thêm
 await c.click('#km .slot-blank' + act('fun-form', { kid: 'k-su' })); await c.fill({ '#fname': 'Vẽ tranh' }); await c.click(M + act('fun-ask'));              // xin việc thích làm
-await c.click('#km ' + act('km-day', { d: '2026-11-22' })); await c.click('#km ' + act('late-ask', { chore: 'mau-don-ban-hoc' }));                              // xin đóng dấu ngày cũ
+await moDai(c, true); await c.click('#km ' + act('km-day', { d: '2026-11-22' })); await c.click('#km ' + act('late-ask', { chore: 'mau-don-ban-hoc' }));                              // xin đóng dấu ngày cũ
 await c.click('#km ' + act('km-day', { d: '2026-11-23' }));
 await tabCon(c, 'acct'); await c.click('#km ' + act('buy-form', { id: 'gia-xem-tv' })); await c.click(M + act('buy-ok')); await c.click(M + act('close'));     // mua Xem TV 30 phút
 await tabCon(c, 'today');

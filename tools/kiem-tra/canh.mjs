@@ -14,6 +14,10 @@ const X = '#modal [data-act="close"]';
 // Mã gia đình của Firestore giả (các cảnh firebase-…).
 const FAM = 'gia01-gia01-gia01-gia01';
 const act = (a, attrs = {}) => `[data-act="${a}"]` + Object.entries(attrs).map(([k, v]) => `[data-${k}="${v}"]`).join('');
+// Dải 7 ngày ở màn Hôm nay (của bố mẹ và của con) gập sẵn: mở ra trước khi bấm một ngày. Không tính là một bước, để số bước của các cảnh
+// có từ trước không đổi; cảnh dai-ngay thử riêng nút mở, gập. km: dải trên màn của con.
+const moDai = (c, km) => c.eval(km => new Promise(ok => { const b = document.querySelector((km ? '#km ' : '#app ') + '[data-act="wk-toggle"][aria-expanded="false"]');
+  if (!b) return ok(); b.click(); requestAnimationFrame(() => setTimeout(ok, 0)); }), !!km); // chờ app vẽ lại màn (render chạy ở khung hình kế tiếp)
 
 export const CANH = [
   // Lần mở đầu từ dữ liệu thử: app tự thêm việc mẫu, mục giá, sổ học và tự nhập sổ. Kết quả phải đúng bằng điểm xuất phát.
@@ -128,8 +132,11 @@ export const CANH = [
       await c.click(act('chore-save'));
       await c.click('.item.edit-row' + act('lesson-form'));
       await c.click(X);
+      await moDai(c);
       await c.click(act('day-set', { d: '2026-11-24' }));
+      await moDai(c);
       await c.click(act('day', { n: '-7' }));
+      await moDai(c);
       await c.click(act('day-set', { d: '2026-11-17' }));
       await c.click(act('day', { n: '0' }));
       await c.click(act('merit-ok', { id: 'l4' }));
@@ -373,6 +380,7 @@ export const CANH = [
       await c.click(act('slot-toggle'), { text: 'Buổi tối' });
       await c.click(act('today-kid', { kid: 'k-su' }));
       await c.click(act('slot-toggle'), { text: 'Buổi tối' });
+      await moDai(c);
       await c.click(act('day-set', { d: '2026-11-24' }));
       await c.hash('#lich-hoc');
       await c.click(act('learn-tab', { v: 'tren-lop' }));
@@ -384,6 +392,7 @@ export const CANH = [
       // Thêm ngày nghỉ từ menu ⋯ của Hôm nay: Thứ Năm 26/11 Sa chỉ nghỉ học thêm, tối Thứ Tư việc chuẩn bị cho buổi học thêm hiện mờ.
       await c.hash('#hom-nay');
       await c.click(act('today-kid', { kid: 'k-sa' }));
+      await moDai(c);
       await c.click(act('day-set', { d: '2026-11-26' }));
       await c.click(act('today-menu'));
       await c.click('#modal ' + act('dayoff-form'));
@@ -399,19 +408,23 @@ export const CANH = [
       await c.click(act('learn-kid', { kid: 'all' }));
       await c.hash('#hom-nay');
       await c.click(act('today-kid', { kid: 'k-sa' }));
+      await moDai(c);
       await c.click(act('day-set', { d: '2026-11-25' }));
       await c.click(act('slot-toggle'), { text: 'Buổi tối' });
+      await moDai(c);
       await c.click(act('day-set', { d: '2026-11-26' }));
       // Menu ⋯ của Hôm nay: ngày đang xem đã có ngày nghỉ thì mở ngày nghỉ đó.
       await c.click(act('today-menu'));
       await c.click('#modal ' + act('dayoff-form'));
       await c.click(X);
+      await moDai(c);
       await c.click(act('day-set', { d: '2026-11-27' }));
       await c.click(act('today-menu'));
       await c.click('#modal ' + act('dayoff-form'));
       await c.fill({ '#eoff': 'school' });
       await c.click('#modal ' + act('event-save'));
       // Chế độ cho bé tối nay (mai 24/11 nghỉ cả hai): việc chuẩn bị và mục con "(mai đi học)" hiện mờ.
+      await moDai(c);
       await c.click(act('day-set', { d: '2026-11-23' }));
       await c.click(act('today-menu'));
       await c.click('#modal ' + act('km-open'));
@@ -975,6 +988,7 @@ export const CANH = [
     sua: (ls, { pinHash, PIN }) => { const d = data(ls); d.paid.caidat = { ...d.paid.caidat, pin: pinHash(PIN) }; const su = d.done['2026-11-22']['k-su']; delete su['mau-doc-sach-30-phut']; delete su['mau-doc-sach-30-phut~r']; ls[MAIN] = JSON.stringify(d); ls['be-cham-ngoan-role'] = JSON.stringify({ local: 'k-su' }); return ls; },
     async chay(c) {
       await c.go('/');
+      await moDai(c, true);
       await c.click('#km ' + act('km-day', { d: '2026-11-22' }));
       await c.click('#km ' + act('late-ask'), { nth: 0 });
       await c.click('#km ' + act('late-ask'), { nth: 0 });
@@ -996,7 +1010,9 @@ export const CANH = [
       await c.click('#modal ' + act('pin-ok'));
       await c.click(act('late-ok'), { nth: 0 });
       await c.click(act('late-no'), { nth: 0 });
+      await moDai(c);
       await c.click(act('day', { n: '-7' }));
+      await moDai(c);
       await c.click(act('day-set', { d: '2026-11-22' }));
       await c.click('#app ' + act('tick', { kid: 'k-su', chore: 'mau-sap-xep-giay-dep' }), { label: 'bố tự đóng dấu một việc đang chờ duyệt: bỏ yêu cầu' });
       await c.click('#app ' + act('tick', { kid: 'k-su', chore: 'mau-sap-xep-giay-dep' }), { label: 'bỏ dấu: yêu cầu không hiện lại' });
@@ -1182,6 +1198,68 @@ export const CANH = [
       await c.click('#modal ' + act('table-apply'));
       await c.hash('#tai-khoan');
       await c.click(act('acct-kid', { kid: 'k-sa' }));
+    },
+  },
+
+  // Xem ngày khác ở màn Hôm nay: dòng nhắc chỉ còn mốc và lịch thi của đúng ngày đó ("Hôm đó: …"), không đếm ngày từ hôm nay;
+  // ngày đã qua không có nút + góc trên (việc mới chỉ tính từ hôm nay), ngày chưa tới và hôm nay vẫn có.
+  {
+    ten: 'xem-ngay-khac',
+    async chay(c) {
+      await c.go('/#hom-nay');
+      await moDai(c);
+      await c.click(act('day-set', { d: '2026-11-26' }), { label: 'xem ngày thi 26/11: Hôm đó: Kiểm tra giữa kì Toán' });
+      await moDai(c);
+      await c.click(act('day-set', { d: '2026-11-28' }), { label: 'xem 28/11: Hôm đó: Họp phụ huynh' });
+      await c.click('.tbar ' + act('quick-add'), { label: 'ngày chưa tới: nút + góc trên vẫn có' });
+      await c.key('#qname', 'Escape');
+      await c.click(act('today-kid', { kid: 'k-sa' }));
+      await moDai(c);
+      await c.click(act('day-set', { d: '2026-11-24' }), { label: 'Sa xem 24/11: Hôm đó: Hội diễn văn nghệ' });
+      await moDai(c);
+      await c.click(act('day', { n: '-7' }));
+      await moDai(c);
+      await c.click(act('day-set', { d: '2026-11-19' }), { label: 'ngày đã qua: không còn dòng đếm ngày, không có nút + góc trên' });
+      if (await c.eval(() => !!document.querySelector('#app .tbar [data-act="quick-add"]'))) throw new Error('ngày đã qua vẫn còn nút + góc trên');
+      await c.click(act('day', { n: '0' }), { label: 'Về hôm nay: nút + và các dòng Còn mấy ngày trở lại' });
+    },
+  },
+
+  // Dải 7 ngày gập sẵn: bấm dòng ngày tháng để mở, bấm lần nữa để gập. Dải đang mở có dòng Chọn ngày khác (lịch của máy).
+  // Màn của con: bấm dòng ngày tháng trên thẻ đầu để mở dải; đang xem ngày cũ thì dải luôn hiện.
+  {
+    ten: 'dai-ngay',
+    sua: (ls, { pinHash, PIN }) => { const d = data(ls); d.paid.caidat = { ...d.paid.caidat, pin: pinHash(PIN) }; ls[MAIN] = JSON.stringify(d); ls['be-cham-ngoan-role'] = JSON.stringify({ local: 'k-su' }); return ls; },
+    async chay(c) {
+      await c.go('/', 'máy của Su: dải 7 ngày đang gập');
+      await c.click('#km ' + act('wk-toggle'), { label: 'con bấm ngày tháng: mở dải 7 ngày' });
+      await c.click('#km ' + act('km-day', { d: '2026-11-21' }), { label: 'xem ngày cũ: dải vẫn hiện' });
+      await c.click('#km .day-side ' + act('km-day'), { label: 'Về hôm nay: dải vẫn mở' });
+      await c.click('#km ' + act('wk-toggle'), { label: 'con bấm lần nữa: gập dải' });
+      await c.click('#km ' + act('role-parent'));
+      await c.fill({ '#pin': '1234' });
+      await c.click('#modal ' + act('pin-ok'), { label: 'máy bố mẹ: dải 7 ngày đang gập' });
+      await c.click('#app ' + act('wk-toggle'), { label: 'bố bấm ngày tháng: mở dải 7 ngày' });
+      await c.click(act('day-set', { d: '2026-11-25' }));
+      await c.fill({ '#day-pick': '2026-12-05' });
+      await c.snap('Chọn ngày khác: tới 5/12');
+      await c.click('#app ' + act('wk-toggle'), { label: 'gập dải khi đang xem ngày khác: còn nút Về hôm nay' });
+      await c.click(act('day', { n: '0' }), { label: 'Về hôm nay' });
+    },
+  },
+
+  // Thẻ Chờ bố duyệt có 23 mục: chỉ hiện 5 mục đầu, nút Xem thêm 18 mục mở hết, Thu gọn gập lại; duyệt một mục thì mục kế tiếp hiện lên.
+  // Thẻ chỉ dư một hai mục (tới 7 mục) thì hiện hết, không có nút. Thẻ ở Tài khoản (chỉ của con đang chọn) gập cùng cách.
+  {
+    ten: 'cho-duyet-nhieu',
+    sua: sua(d => { for (let i = 0; i < 20; i++) d.ledger['l-nhieu' + String(i).padStart(2, '0')] = { kid: i % 2 ? 'k-sa' : 'k-su', amount: 0, ask: 5000, kind: 'bonus', note: 'Thành tích thử ' + (i + 1), icon: '⭐', at: `2026-11-${13 + Math.floor(i / 2)}T${10 + i % 2}:00:00.000Z`, pending: true }; }),
+    async chay(c) {
+      await c.go('/#hom-nay');
+      await c.click(act('pend-all'), { label: 'Xem thêm 18 mục' });
+      await c.click(act('pend-all'), { label: 'Thu gọn' });
+      await c.click(act('merit-ok', { id: 'l-nhieu00' }), { label: 'duyệt mục đầu: mục thứ sáu hiện lên, còn Xem thêm 17 mục' });
+      await c.hash('#tai-khoan');
+      await c.click(act('pend-all'), { label: 'Tài khoản của Su (10 mục): thẻ Chờ bố duyệt cũng gập, bấm Xem thêm 5 mục' });
     },
   },
 ];
