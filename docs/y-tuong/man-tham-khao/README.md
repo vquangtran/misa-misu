@@ -6,7 +6,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 
 | Mã | Màn tham khảo | Ý lấy được | Áp dụng vào đâu | Kết luận | PR |
 | --- | --- | --- | --- | --- | --- |
-| `TK-APP-01` | Cài đặt iCloud+ (iOS) | Mỗi mục một dòng, trạng thái ở bên phải; thẻ gợi ý một chữ bấm; lưới ô hai cột trong một thẻ | Gia đình › Chia sẻ và máy của con, Sao lưu; Tài khoản › Ghi cho con | Làm ngay (xong) | [PR #37](https://github.com/vquangtran/misa-misu/pull/37), [PR #38](https://github.com/vquangtran/misa-misu/pull/38), [PR #39](https://github.com/vquangtran/misa-misu/pull/39), [PR #40](https://github.com/vquangtran/misa-misu/pull/40) |
+| `TK-APP-01` | Cài đặt iCloud+ (iOS) | Mỗi mục một dòng, trạng thái ở bên phải; thẻ gợi ý một chữ bấm; lưới ô hai cột trong một thẻ | Gia đình › Chia sẻ và máy của con, Sao lưu; Tài khoản › Ghi cho con | Làm ngay (xong) | [PR #37](https://github.com/vquangtran/misa-misu/pull/37), [PR #38](https://github.com/vquangtran/misa-misu/pull/38), [PR #39](https://github.com/vquangtran/misa-misu/pull/39), [PR #40](https://github.com/vquangtran/misa-misu/pull/40), [PR #41](https://github.com/vquangtran/misa-misu/pull/41) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -25,6 +25,7 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 - **Bố duyệt, đã làm** ([PR #38](https://github.com/vquangtran/misa-misu/pull/38)): dòng Tải bản sao lưu ghi lần tải gần nhất ("3 ngày trước"). Ngày chỉ nhớ trên máy đã tải (`be-cham-ngoan-sao-luu` trong localStorage), không ghi vào dữ liệu chung.
 - **Bố gửi thêm ảnh phóng to phần lưới ô, đã làm** ([PR #39](https://github.com/vquangtran/misa-misu/pull/39)): Tài khoản › Ghi cho con (Phạt, Thưởng thêm, Chi tiêu). Mỗi nhóm một thẻ trắng có tên nhóm, ô xám đều nhau, hình bên trái, tên và số tiền bên cạnh, ô lẻ cuối kéo hết hàng. Lưới ô hợp với nút bấm nhanh chỉ cần tên và một con số; danh sách cài đặt và việc nhà có mô tả dài thì giữ dạng dòng.
 - **Bố nhắc phải đúng từng chi tiết, đã làm lại theo số đo trên ảnh** ([PR #40](https://github.com/vquangtran/misa-misu/pull/40)), màn rộng 430: thẻ đệm 20, bo góc 26; ô cách ô 16, cao 72, viền mảnh, bo góc 16; hình 28 có nền trắng bo góc, cách mép trái ô 8, thẳng hàng với tên; tên 15 bán đậm đen, dòng dưới 15 xám, hai dòng cách nhau 24. Thẻ gợi ý: hình 40, tên 17 bán đậm, giải thích 15 cách dòng 22, đường kẻ chạy tới mép thẻ. Khác ảnh gốc một chỗ: chữ xám đậm hơn (#6A6A6F, gốc #8A8A8E) để đạt tương phản 4,5:1. Lần sau có ảnh tham khảo thì đo trên ảnh trước khi sửa.
+- **Bố duyệt, đã làm** ([PR #41](https://github.com/vquangtran/misa-misu/pull/41)): mọi thẻ trong app bo góc 26 (`--r`, trước là 16; màn của con trước là 20 và 24).
 - **Bỏ:** huy hiệu vòng tròn, nút × trên thẻ gợi ý.
 
 ## Sửa kèm, không đến từ ảnh
@@ -38,6 +39,6 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 
 ## Làm tiếp
 
-- Chờ bố trả lời: đổi bo góc của mọi thẻ trong app từ 16 thành 26 cho khớp lưới ô (đổi `--r`). Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #40: bộ kiểm tra 1012 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Chưa có ý nào chờ bố trả lời. Không có nhánh hay PR nào còn dở.
+- Mốc để so là main sau PR #41: bộ kiểm tra 1012 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
