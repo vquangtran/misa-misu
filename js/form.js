@@ -2,7 +2,7 @@
 import { icon } from './icons.js';
 import { $, CHEV, esc, toast } from './chung.js';
 import { kidsList, UI } from './du-lieu.js';
-import { mini } from './giao-dien.js';
+import { ava, mini } from './giao-dien.js';
 
 // ---------- form dạng nhóm thẻ: mỗi dòng một nhãn bên trái và giá trị bên phải ----------
 // Một dòng: nhãn (kèm dòng giải thích nhỏ) bên trái, giá trị bên phải. cls 'col': giá trị nằm dưới nhãn, rộng hết dòng.
@@ -27,7 +27,8 @@ export const formFoot = (delAct, id, saveAct, saveLabel = 'Lưu', delLabel = 'Xo
 
 // ---------- sheet: menu ⋯ và nút + ----------
 // Sheet liệt kê vài lựa chọn (menu ⋯ và nút + của các màn).
-export const menuRow = (attr, ic, t, sub = '', off = false) => `<button class="item nav" ${attr} ${off ? 'disabled' : ''}><span class="ico">${ic}</span><span class="txt"><span class="t">${t}</span>${sub ? `<span class="s">${sub}</span>` : ''}</span>${CHEV}</button>`;
+// Dòng bấm được có mũi tên. ic: emoji, hoặc một con (hiện hình của con). val: trạng thái hiện tại, chữ xám cạnh mũi tên. off: chưa dùng được.
+export const menuRow = (attr, ic, t, sub = '', off = false, val = '') => `<button class="item nav" ${attr} ${off ? 'disabled' : ''}>${ic?.id ? ava(ic, 'sm') : `<span class="ico">${ic}</span>`}<span class="txt"><span class="t">${t}</span>${sub ? `<span class="s">${sub}</span>` : ''}</span>${val ? `<span class="val">${val}</span>` : ''}${CHEV}</button>`;
 export const menuSheet = (title, rows) => openModal(`<h2>${title}</h2><div class="fg"><div class="list menu">${rows.join('')}</div></div><div class="foot"><button class="btn quiet" data-act="close">Đóng</button></div>`);
 
 // ---------- modal: mở, đóng form ----------

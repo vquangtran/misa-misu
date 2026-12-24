@@ -108,7 +108,7 @@ Phần cài đặt ít khi đụng tới; nút + thêm con. Việc nhà và thư
 
 - **Các con:** tên, ngày sinh, thưởng ngày đủ việc (con cũ: thưởng đủ tuần, có nút chuyển sang thưởng theo ngày), ảnh hoặc hình đại diện. Ảnh: bấm *Chọn ảnh*, kéo thanh Phóng to / Lên xuống / Trái phải để căn mặt vào khung tròn; ảnh được cắt vuông, thu về 320px, lưu trong dữ liệu của gia đình, không đưa lên repo. Hình đại diện: emoji, hoặc bộ 12 kiểu gà tông vàng (Su) và 12 kiểu ngựa tông be, nâu (Sa), chọn một kiểu cố định hoặc *Mỗi ngày một kiểu*; Su mặc định bộ gà, Sa bộ ngựa. Thẻ của con dùng màu nền theo bộ hình.
 - **Các con ở đâu:** mỗi thứ trong tuần, ban ngày và buổi tối các con ở nhà nào (nhà B4, 6th Element, nhà ông bà...). Màn Hôm nay báo con đang ở đâu ("📍 Đang ở 6th Element · tối nay về nhà ông bà"), lịch đưa đón ghi nhà các con ở mỗi ngày, màn của con cũng thấy. Nhà gọi theo tên toà nhà: tên cũ "Nhà mẹ" (hay "bên mẹ", "Mẹ") được đổi thành 6th Element, "Nhà bố" thành Nhà B4, gõ tên cũ vào ô cũng được lưu bằng tên mới.
-- **Chia sẻ và máy của con:** link mời người nhà, mã PIN bố mẹ, link riêng cho máy của từng con, rời gia đình để vào gia đình khác (xem Màn của con).
+- **Chia sẻ và máy của con:** link mời người nhà, mã PIN bố mẹ, link riêng cho máy của từng con, rời gia đình để vào gia đình khác (xem Màn của con). Mỗi thứ một dòng, trạng thái ở bên phải (*Mã PIN bố mẹ · Đã đặt*); chưa đặt mã PIN thì có một thẻ gợi ý ở đầu mục.
 - **Sao lưu:** nạp lịch gia đình, tải và nhập bản sao lưu (xem phần Sao lưu bên dưới).
 
 ## Màn của con
@@ -125,7 +125,7 @@ Con không thêm hay sửa việc ở đây. **Chế độ cho bé** mở từ m
 
 **Máy của con:** ở *Gia đình → Chia sẻ và máy của con*, bố mẹ đặt *mã PIN bố mẹ* (4 đến 8 chữ số). Từ đó mỗi máy chọn một lần *Máy này của ai?*: chọn bố mẹ thì nhập mã PIN và thấy, sửa được mọi thứ; chọn một con thì máy chỉ còn màn của con đó, không có thanh điều hướng của bố mẹ, không đổi sang con khác, không thêm, sửa, xoá được gì ngoài phần của con.
 
-Mỗi con có *link riêng* (*Sao chép link cho máy của Su*): mở trên máy của con là vào thẳng phần của con, thêm vào màn hình chính vẫn giữ đúng. Nút *Bố mẹ* ở góc phải hỏi mã PIN để mở lại toàn quyền; bố mẹ khoá ngay máy đang cầm bằng *Dùng máy này cho...*. Quên mã thì đổi trên một máy của bố mẹ; không còn máy nào của bố mẹ thì xoá tài liệu `paid/caidat` trong Firestore. Đây là khoá ở giao diện: ai có mã gia đình vẫn đọc được dữ liệu trên Firestore, nên link mời chỉ gửi cho người trong nhà.
+Mỗi con có *link riêng* (bấm dòng *Máy của Su*, chọn *Sao chép link cho máy của Su*): mở trên máy của con là vào thẳng phần của con, thêm vào màn hình chính vẫn giữ đúng. Nút *Bố mẹ* ở góc phải hỏi mã PIN để mở lại toàn quyền; bố mẹ khoá ngay máy đang cầm bằng *Dùng máy này cho...* trong cùng menu đó. Đổi hoặc bỏ mã ở dòng *Mã PIN bố mẹ*. Quên mã thì đổi trên một máy của bố mẹ; không còn máy nào của bố mẹ thì xoá tài liệu `paid/caidat` trong Firestore. Đây là khoá ở giao diện: ai có mã gia đình vẫn đọc được dữ liệu trên Firestore, nên link mời chỉ gửi cho người trong nhà.
 
 **Con xin thêm, xin sửa việc thích làm:** ở mục *Việc con thích làm*, con bấm + để xin thêm một việc (tên, làm trong bao lâu, buổi, lặp lại), hoặc bấm vào một việc đang có để xin sửa. Gửi xong thì mục đó ghi *chờ bố duyệt*, lịch của con chưa đổi; con mở lại để sửa hoặc *Huỷ yêu cầu*. Bố duyệt ở thẻ *Chờ bố duyệt* đầu màn Hôm nay, thấy những gì con muốn đổi (30 phút → 45 phút...): *Duyệt* thì việc được thêm hoặc sửa, *Không* thì bỏ, cả hai có *Hoàn tác*. Việc đang giao cho nhiều con thì chỉ đổi cho con xin sửa (tách thành việc riêng của con đó). Con không xoá được việc thích làm và không tự duyệt được.
 
@@ -246,7 +246,7 @@ Khi `js/config.js` để `null`, dữ liệu chỉ lưu trên trình duyệt c�
    ```
 
    Các giá trị này không phải mật khẩu, để công khai trong repo được. Dữ liệu được bảo vệ bằng Rules và mã gia đình.
-8. Commit và push. Mở app, bấm **Tạo gia đình mới**. Vào **Gia đình → Chia sẻ và máy của con**, sao chép **Link mời** và gửi cho người nhà.
+8. Commit và push. Mở app, bấm **Tạo gia đình mới**. Vào **Gia đình → Chia sẻ và máy của con**, bấm **Link mời người nhà** để sao chép và gửi cho người nhà.
 
 ### Về bảo mật
 

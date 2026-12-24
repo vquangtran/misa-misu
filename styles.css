@@ -226,6 +226,10 @@ button.slot-pill::after,a.slot-pill::after,.iconbtn::after,.sheet-bar .btn.prima
 .item:has(.steps)>.ico,.item:has(.steps)>.stamp{align-self:flex-start}
 .item.nav{cursor:pointer}
 .item.nav:active,.item:has(>.acts>.edit:active){opacity:.55}
+/* trạng thái hiện tại ở bên phải dòng cài đặt ("Đã đặt"); .go: việc xảy ra khi bấm dòng ("Sao chép") */
+.item.nav>.val{flex:none;color:var(--muted);font-size:1.0625rem}
+.item.nav>.val.go{color:var(--accent-ink)}
+.item.nav>.val+.chev{margin-left:-6px}
 /* mũi tên cuối dòng: vùng bấm phủ cả dòng */
 .edit{border:0;background:none;padding:0;width:14px;height:24px;display:grid;place-items:center;flex:none}
 .edit::after{content:"";position:absolute;inset:0;border-radius:10px}
@@ -1111,6 +1115,17 @@ span.slot-pill{cursor:default}
 .slot-list.pad{padding:12px 14px}
 .slot>.card{box-shadow:var(--shadow-sm)}
 .slot>.foot-note{margin:0 6px}
+.slot>.foot-note .linkbtn{font-size:inherit;padding:0}
+/* thẻ gợi ý cài đặt: lợi ích, một câu giải thích, rồi đúng một chữ bấm dưới đường kẻ */
+.tip{display:flex;gap:12px;padding-top:14px}
+.tip>.ico{width:28px;flex:none;text-align:center;font-size:1.125rem}
+.tip>.ico .ic{width:22px;height:22px}
+.tip-t{flex:1;min-width:0}
+.tip-t b{display:block;font-weight:600;font-size:1.0625rem;line-height:1.3}
+.tip-t p{margin:3px 0 12px;font-size:0.875rem;line-height:1.4;color:var(--muted)}
+.tip-t .linkbtn{display:block;width:100%;min-height:46px;text-align:left;border-top:var(--hair) solid var(--line)}
+.tip-t .linkbtn::after{inset:0}
+.tip+.slot-list{margin-top:8px}
 .slot>.foot-note.km-pen,.slot>.foot-note.km-merits{margin:8px 6px 0;line-height:1.6}
 .slot>.tiles{margin:0}
 .kid-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:1.0625rem;font-weight:600;line-height:1.1}
