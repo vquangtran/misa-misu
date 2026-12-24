@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 import { $, addDays, CHEV, confetti, dateTxt, daysTo, dm, dueLabel, durTxt, esc, hm, key, money, monthTxt, newFamilyCode, norm, parse, toast, today,
   toMin, uid, WDN, weekStart } from './chung.js';
 import { SAMPLE_YEAR } from './nha-minh.js';
-import { againVnd, balance, choresList, choreSlot, choreVnd, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_MIN, isDaily, isDone, isFun,
+import { againVnd, balance, choresList, choreSlot, choreVnd, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_STEP, isDaily, isDone, isFun,
   isWeekly, keepFamilyInUrl, kidName, kidsList, offLabel, penaltyTimes, pinHash, placeName, priceKind, pricesList, priceVnd, put, render, S, setDone,
   setFamily, setRole, SETTINGS_ID, skipOn, SLOTS, stepMask, stepsAll, stepsOf, TEACH, tkbOf, TODAY_KID, UI, WEEK_BONUS, weekBonusOf, weekGain } from './du-lieu.js';
 import { avInner, photoOf, tipClose } from './giao-dien.js';
@@ -16,7 +16,7 @@ import { ATT, attAdd, attClear, attDraw, attTake, bankForm, bookName, CHK, class
   nextClassDay, offOf, okDate, okId, paidOf, printAsk, printSo, sessDayTitle, sessDefaults, sessForm, sessView, soImportGo, soImportPick, soOf,
   soStats, subAdd, subMay } from './so-hoc.js';
 import { dayPlan, drawSheet, funNeedForm, markChore, printSheet, QA, QA_PAY, qaChips, qaData, qaReps, qaWho, quickAdd, readForm, todayMenu } from './hom-nay.js';
-import { balForm, buyCost, buyDone, buyForm, buyLeft, buyMins, extraAsks, extraForm, extraReview, extraVnd, jobForm, jobReview, KM_BACK, lateAsks, lateId, funAsks, funDiff, funForm, funOf, goalForm, goalsOf, meritForm, meritSheet, skipForm } from './tai-khoan.js';
+import { balForm, buyCost, buyDone, buyForm, buyLeft, buyMins, buySet, extraAsks, extraForm, extraReview, extraVnd, jobForm, jobReview, KM_BACK, lateAsks, lateId, funAsks, funDiff, funForm, funOf, goalForm, goalsOf, meritForm, meritSheet, skipForm } from './tai-khoan.js';
 import { addSamples, CHORE_KIND_SUB, CHORE_KINDS, choreForm, guessIcon, kindHelp, meritList, PRICE_FEE, PRICE_HELP, PRICE_KINDS, priceForm,
   printCoupons, printPrices, TABLE_VER, tableUpdate, tableUpdateForm, tableUpdateRun, weeklyCandidates } from './quy-dinh.js';
 import { decryptSeed, exportBackup, hashPin, importBackup, importData, inviteLink, kidDevMenu, kidForm, kidLink, photoEdit, photoLoad, photoRender, pinForm, pinMenu, roleKidForm,
@@ -53,7 +53,7 @@ function pageAdd() {
 // Việc máy của con được làm: đánh dấu việc, bài tập của chính mình, gập mở các buổi, xin thêm hoặc xin sửa việc thích làm, xin thêm việc làm thêm (bố duyệt), và xin vào phần bố mẹ.
 // Thêm các nút chỉ để xem ở mục Học tập: đổi tab, chọn thứ, mở nhóm đã qua; và tick việc ôn thi của mình.
 const KID_ACTS = new Set(['close', 'tin-day', 'tick', 'step', 'read-save', 'slot-toggle', 'task-done', 'task-step', 'role-kid', 'role-kid-ok', 'role-parent', 'pin-ok',
-  'km-tin', 'km-tin-close', 'wk-toggle', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'sess-toggle', 'quiz-open', 'quiz-home', 'quiz-part', 'quiz-hint', 'quiz-pick', 'quiz-check', 'quiz-self', 'quiz-next', 'quiz-retry', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-ok']);
+  'km-tin', 'km-tin-close', 'wk-toggle', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'sess-toggle', 'quiz-open', 'quiz-home', 'quiz-part', 'quiz-hint', 'quiz-pick', 'quiz-check', 'quiz-self', 'quiz-next', 'quiz-retry', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-min', 'buy-ok']);
 // Việc màn của cô được làm: chỉ những gì thuộc sổ học.
 const TEACH_ACTS = new Set(['close', 't-tab', 't-menu', 'sess-form', 'sess-view', 'sess-toggle', 'none', 'so-plan-more', 'so-off', 'sess-save', 'hw-row-add', 'so-import', 'so-import-go', 'sess-del', 'hw-form', 'hw-save', 'hw-del', 'hw-due', 'file-open', 'sub-dl', 'att-del', 'so-print', 'sec-toggle', 'num-step', 'bank-form', 'bank-save']);
 function kidMay(a, b) {
@@ -774,7 +774,7 @@ document.addEventListener('click', e => {
       else if (k === 'penalty') e = { amount: -p, kind: 'penalty', note: r.name };
       else if (k === 'merit') e = { amount: p, kind: 'bonus', note: r.name };
       else if (k === 'fee') {
-        // Giá của mục là đồng mỗi 30 phút (FEE_MIN), mua từng 30 phút, mỗi mục mỗi ngày tối đa 1 giờ; qty vẫn ghi số giờ như các khoản cũ.
+        // Giá của mục là đồng mỗi 30 phút (FEE_MIN), mua từng 15 phút (FEE_STEP), mỗi mục mỗi ngày tối đa 1 giờ; qty vẫn ghi số giờ như các khoản cũ.
         const mins = buyMins($('#amins')?.value), left = buyLeft(kid, id);
         if (left < mins) return toast(left ? `Hôm nay ${who} chỉ còn mua được ${durTxt(left)} ${r.name} (mỗi ngày tối đa ${durTxt(FEE_DAY_MAX)}).` : `Hôm nay ${who} đã mua đủ ${durTxt(FEE_DAY_MAX)} ${r.name} rồi.`);
         e = { amount: -buyCost(r, mins), kind: 'fee', note: `${r.name} ${durTxt(mins)}`, qty: Math.round(mins / 60 * 100) / 100, rid: id, mins };
@@ -821,10 +821,11 @@ document.addEventListener('click', e => {
   if (a === 'merit-open') return meritSheet(b.dataset.kid);
   if (a === 'merit-pick') return meritForm(b.dataset.kid, id);
   // Con tự mua thời gian (tab Tài khoản của con): trừ tiền ngay, ghi khoản phí có by = mã của con, rồi báo đã mua và việc cần làm tiếp.
-  if (a === 'buy-form') return buyForm(b.dataset.kid, id, b.dataset.m, !!b.closest('#modal'));
+  if (a === 'buy-form') return buyForm(b.dataset.kid, id);
+  if (a === 'buy-min') return buySet(b.dataset.m);
   if (a === 'buy-ok') {
     const kid = b.dataset.kid, r = pricesList('fee').find(x => x.id === id); if (!r || !S.kids[kid]) return;
-    const left = buyLeft(kid, id); if (left < FEE_MIN) { closeModal(); return toast(`Hôm nay con đã mua đủ ${durTxt(FEE_DAY_MAX)} ${r.name} rồi. Mai mua tiếp nhé.`); }
+    const left = buyLeft(kid, id); if (left < FEE_STEP) { closeModal(); return toast(`Hôm nay con đã mua đủ ${durTxt(FEE_DAY_MAX)} ${r.name} rồi. Mai mua tiếp nhé.`); }
     const mins = buyMins(b.dataset.m, left), cost = buyCost(r, mins), bal = balance(kid);
     if (bal < cost) return toast(`Con còn thiếu ${money(cost - bal)} để mua ${r.name} ${durTxt(mins)}.`);
     put('ledger', uid(), { kid, amount: -cost, kind: 'fee', note: `${r.name} ${durTxt(mins)} (con tự mua)`, icon: r.icon || '', qty: Math.round(mins / 60 * 100) / 100, rid: id, mins, at: new Date().toISOString(), by: kid });
@@ -987,8 +988,8 @@ document.addEventListener('change', e => {
   }
   // Form lịch thi: đổi con thì môn gợi ý đổi theo thời khoá biểu của con đó.
   if (e.target.name === 'xkid') { const box = $('#xsubj-chips'); if (box) box.innerHTML = examSubjChips(e.target.value); }
-  // Form con mua thời gian: đổi số phút thì tính lại tiền.
-  if (e.target.name === 'bmins') { const box = e.target.closest('.buy-opts'); if (box) buyForm(box.dataset.kid, box.dataset.id, e.target.value, true); }
+  // Form con mua thời gian: thả thanh trượt (lúc đang kéo thì sự kiện input tính tiền).
+  if (e.target.id === 'bmins') buySet(e.target.value);
   if (e.target.id === 'lwhere') { const g = $('#modal .lgo'); if (g) g.hidden = e.target.value !== 'out'; }
   if ((e.target.id === 'tsat' || e.target.id === 'tlunch' || e.target.name === 'tday') && tkbDraft && !$('#modal').hidden) tkbForm(tkbDraft.kid, { ...readTkbForm(), keep: true });
   if (e.target.id === 'import-file' && e.target.files[0]) importBackup(e.target.files[0]);
@@ -1001,6 +1002,7 @@ document.addEventListener('input', e => {
   if (e.target.classList?.contains('ft-long') || e.target.classList?.contains('grow')) growTitle(e.target);
   if (e.target.id === 'shdue') e.target.dataset.touched = '1';
   if (['pzoom', 'px', 'py'].includes(e.target.id)) photoRender();
+  if (e.target.id === 'bmins') buySet(e.target.value);
   // Form buổi học: tên buổi đổi theo ngày học đang chọn.
   if (e.target.id === 'sdate' && $('#stitle')) {
     const sid = $('#modal [data-act="sess-save"]')?.dataset.id || '', old = soOf(TEACH).sessions[sid];

@@ -6234,7 +6234,7 @@
       "loai": "tinh-nang",
       "nhom": "Tài khoản",
       "ten": "Bố mẹ ghi phí sử dụng hộ con",
-      "mo-ta": "Ở Chi tiêu, bố mẹ chọn số phút muốn mua (30 phút hoặc 1 giờ) rồi bấm Xem TV, Chơi game hay Điện thoại để trừ tiền. Mỗi mục mỗi ngày tối đa 1 giờ, kể cả phần con tự mua.",
+      "mo-ta": "Ở Chi tiêu, bố mẹ chọn số phút muốn mua (15, 30, 45 phút hoặc 1 giờ) rồi bấm Xem TV, Chơi game hay Điện thoại để trừ tiền. Mỗi mục mỗi ngày tối đa 1 giờ, kể cả phần con tự mua.",
       "ai-dung": [
         "bố mẹ",
         "con"
@@ -6264,7 +6264,7 @@
       "chi-tiet": [
         {
           "ten": "Bố mẹ ghi phí sử dụng (mua thời gian hộ con)",
-          "mo-ta": "Ở Ghi cho con › Chi tiêu, bố mẹ chọn số phút muốn mua (30 phút hoặc 1 giờ) rồi bấm một mục Phí sử dụng (xem TV, chơi game, điện thoại). App trừ tiền theo giá mỗi 30 phút ở trang Quy định. Khoản này không kiểm tra số dư của con."
+          "mo-ta": "Ở Ghi cho con › Chi tiêu, bố mẹ chọn số phút muốn mua (15, 30, 45 phút hoặc 1 giờ) rồi bấm một mục Phí sử dụng (xem TV, chơi game, điện thoại). App trừ tiền theo giá mỗi 30 phút ở trang Quy định. Khoản này không kiểm tra số dư của con."
         },
         {
           "ten": "Giới hạn mua thời gian: mỗi mục tối đa 1 giờ mỗi ngày",
@@ -13427,7 +13427,7 @@
       "loai": "tinh-nang",
       "nhom": "Màn của con",
       "ten": "Con tự mua thời gian",
-      "mo-ta": "Ở mục Mua thời gian, con dùng tiền của mình mua thời gian chơi game, điện thoại, xem TV: chọn số phút muốn mua (30 phút hoặc 1 giờ), mỗi mục tối đa 1 giờ mỗi ngày. Bấm Mua là trừ tiền ngay và chờ bố thêm thời gian.",
+      "mo-ta": "Ở mục Mua thời gian, con dùng tiền của mình mua thời gian chơi game, điện thoại, xem TV: chọn số phút muốn mua (15, 30, 45 phút hoặc 1 giờ), mỗi mục tối đa 1 giờ mỗi ngày. Bấm Mua là trừ tiền ngay và chờ bố thêm thời gian.",
       "ai-dung": [
         "con"
       ],
@@ -13460,7 +13460,7 @@
       "chi-tiet": [
         {
           "ten": "Con tự mua thời gian",
-          "mo-ta": "Ở tab Tài khoản của con, mục Mua thời gian liệt kê các mục Phí sử dụng kèm giá mỗi 30 phút. Con bấm Mua, chọn số phút muốn mua (30 phút hoặc 1 giờ, chỉ hiện mức còn mua được hôm nay); form hiện hết bao nhiêu, con đang có bao nhiêu, mua xong còn bao nhiêu. Không đủ tiền thì nút Mua bị khoá. Bấm Mua là trừ tiền ngay và hiện \"Đã mua thành công\" kèm lời nhắc gửi yêu cầu thêm thời gian và nhắn bố thêm."
+          "mo-ta": "Ở tab Tài khoản của con, mục Mua thời gian liệt kê các mục Phí sử dụng kèm giá mỗi 30 phút. Con bấm Mua, chọn số phút muốn mua (15, 30, 45 phút hoặc 1 giờ, chỉ hiện mức còn mua được hôm nay); form hiện hết bao nhiêu, con đang có bao nhiêu, mua xong còn bao nhiêu. Không đủ tiền thì nút Mua bị khoá. Bấm Mua là trừ tiền ngay và hiện \"Đã mua thành công\" kèm lời nhắc gửi yêu cầu thêm thời gian và nhắn bố thêm."
         },
         {
           "ten": "Mục Mua thời gian trên tab Tài khoản của con",

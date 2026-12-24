@@ -57,6 +57,8 @@ export const choresList = () => Object.entries(S.chores).map(([id, c]) => ({ id,
 export const priceKind = r => ['penalty', 'fee', 'merit'].includes(r.kind) ? r.kind : 'gift';
 // Phí sử dụng tính cho mỗi FEE_MIN phút dùng: giá của mục là đồng mỗi 30 phút, dùng 1 giờ trừ gấp đôi.
 export const FEE_MIN = 30, FEE_UNIT = '/30 phút';
+// Mua theo từng FEE_STEP phút (15 phút là nửa giá 30 phút).
+export const FEE_STEP = 15;
 // Mỗi mục phí sử dụng, mỗi con mua tối đa FEE_DAY_MAX phút một ngày (con tự mua lẫn bố mẹ ghi hộ).
 export const FEE_DAY_MAX = 60;
 // Số phút con đã mua của một mục trong ngày d: các khoản phí có rid là mục đó (khoản đã huỷ thì không còn trong sổ).
