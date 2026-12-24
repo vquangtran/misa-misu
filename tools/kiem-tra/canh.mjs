@@ -43,6 +43,7 @@ export const CANH = [
       await c.reload('tải lại: hôm nay đã xem bản tin, không tự mở nữa');
       await c.click(act('today-menu'));
       await c.click('#modal ' + act('today-mode', { v: 'tin' }));
+      await c.click(act('tin-day'), { nth: 1, label: 'biểu đồ tiền: chọn cột thứ hai' });
       await c.click('.tin-kid' + act('tin-kid', { kid: 'k-sa' }));
       await c.click(act('today-menu'));
       await c.click('#modal ' + act('today-mode', { v: 'tin' }));

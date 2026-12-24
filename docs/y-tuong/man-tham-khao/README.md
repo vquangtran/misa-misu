@@ -8,6 +8,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | --- | --- | --- | --- | --- | --- |
 | `TK-APP-01` | Cài đặt iCloud+ (iOS) | Mỗi mục một dòng, trạng thái ở bên phải; thẻ gợi ý một chữ bấm; lưới ô hai cột trong một thẻ | Gia đình › Chia sẻ và máy của con, Sao lưu; Tài khoản › Ghi cho con | Làm ngay (xong) | [PR #37](https://github.com/vquangtran/misa-misu/pull/37), [PR #38](https://github.com/vquangtran/misa-misu/pull/38), [PR #39](https://github.com/vquangtran/misa-misu/pull/39), [PR #40](https://github.com/vquangtran/misa-misu/pull/40), [PR #41](https://github.com/vquangtran/misa-misu/pull/41) |
 | `TK-APP-02` | Gia đình trong Cài đặt (iOS) | Bong bóng gợi ý có mũi nhọn chỉ vào thẻ cần bấm, có nút × để đóng; dòng hai hàng chữ; câu giải thích dưới thẻ | Gia đình | Làm ngay (xong) | [PR #42](https://github.com/vquangtran/misa-misu/pull/42) |
+| `TK-APP-03` | Mức sử dụng pin (iOS) | Câu kết luận trên biểu đồ; mọi cột xám, chỉ cột đang chọn có màu, số lớn và ngày gắn vào vạch đứng; hai con số ở đáy thẻ | Bản tin sáng › Tiền kiếm được 7 ngày qua | Làm ngay (xong) | [PR #43](https://github.com/vquangtran/misa-misu/pull/43) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -56,6 +57,28 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 
 - **Cố ý khác ảnh gốc:** chữ xám và dấu × đậm hơn để đạt tương phản (4,5:1 cho chữ); hình trong dòng nền trắng viền mảnh thay cho ô tím, vì hình 3D nhiều màu cần nền nhạt; hình trong bong bóng là chìa khoá, điện thoại chứ không chép hình ngôi sao của Apple; lề hai bên màn vẫn 16 (gốc 20) vì là lề chung của mọi màn.
 
+### TK-APP-03: Mức sử dụng pin (iOS)
+
+- **Màn gì:** Cài đặt › Pin › Battery Usage: câu so sánh, biểu đồ 8 ngày, biểu đồ theo giờ, hai con số thời gian dùng màn hình.
+- **Điểm đặc biệt:** đọc câu đầu là biết kết luận; cả biểu đồ xám, chỉ một cột có màu, số và ngày của cột đó treo trên một vạch đứng nên không cần ghi số lên từng cột.
+- **Điểm yếu:** cột xám và chữ trục rất nhạt; không có gì cho biết bấm được vào cột.
+- **Đã làm** ([PR #43](https://github.com/vquangtran/misa-misu/pull/43)): Bản tin sáng › Tiền kiếm được 7 ngày qua (`moneyPart`, lớp `.mc` trong styles.css), chỗ duy nhất trong app đã có biểu đồ cột. Câu đầu ghi tiền 7 ngày của từng con và so với tuần trước đó (trung bình mỗi ngày, không tính hôm nay vì chưa trọn; lệch dưới 10% thì ghi gần bằng; tuần trước đó không có tiền thì không so). Bấm một cột để xem ngày đó, đáy thẻ hiện tiền từng con của ngày đó; lúc mở chọn ngày gần nhất có tiền.
+
+| Số đo (pt, màn rộng 430) | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Đệm ngang của thẻ | 20 | 14 | 20 |
+| Câu đầu | 15 bán đậm đen, cách dòng 22 | không có | như ảnh gốc |
+| Số lớn / ngày | 28 vừa / 16 xám | không có | 28 vừa / 16 xám |
+| Vùng cột | cao 100, lưới 3 đường, phía trên chừa 89 | cao 110, không lưới | cao 100, lưới 3 đường, chừa 89 |
+| Cột | rộng 22, bo góc trên 3, #E2E2E2, khúc đậm #AEADB2 → #CECDD2 | rộng 46, bo 5, xanh lá | rộng 22, bo góc trên 3, màu như ảnh gốc |
+| Vạch đứng | mảnh 0,7, cách cột 2 | không có | 0,7, cách cột 2 |
+| Chữ trục, chữ ngày, chú thích | 11 | 12, 14 | 11 |
+| Chấm chú thích | tròn 8 | vuông 10 | tròn 8 |
+| Hai con số ở đáy | nhãn 13 xám, số 22 vừa đen | không có | như ảnh gốc |
+
+- **Cố ý khác ảnh gốc:** cột đang chọn màu xanh lá thay cam (trong app xanh lá là tiền được cộng, chữ cam lại không đủ tương phản); 7 cột thay vì 8 cho đúng tên mục; chữ xám đậm hơn; cột nằm nửa trái thì số lớn sang bên phải vạch.
+- **Bỏ:** biểu đồ theo giờ, vì app không giữ giờ của từng khoản tiền việc nhà để vẽ cho đúng.
+
 ## Sửa kèm, không đến từ ảnh
 
 | Ngày | Màn | Đã sửa | PR |
@@ -68,5 +91,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #42: bộ kiểm tra 1015 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #43: bộ kiểm tra 1016 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.

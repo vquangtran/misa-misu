@@ -582,6 +582,7 @@ document.addEventListener('click', e => {
   // Bản tin sáng (ban-tin.js) là một cách xem của màn Hôm nay như Xem cả tuần. Rời bản tin thì hôm nay không tự mở lại nữa.
   if (a === 'today-mode') { closeModal(); if (UI.todayMode === 'tin') tinSeen(); UI.todayMode = ['week', 'tin'].includes(b.dataset.v) ? b.dataset.v : 'day'; render(); return window.scrollTo(0, 0); }
   // Bấm một con hay một việc chờ duyệt trong bản tin: sang màn Hôm nay của con đó.
+  if (a === 'tin-day') { UI.tinDay = b.dataset.d; return render(); }
   if (a === 'tin-kid') { tinSeen(); UI.todayMode = 'day'; UI.date = today(); UI.todayKid = UI.acctKid = b.dataset.kid; try { localStorage.setItem(TODAY_KID, UI.todayKid); } catch (err) {} render(); return window.scrollTo(0, 0); }
   if (a === 'slot-toggle') { UI.slotOpen[b.dataset.slot] = b.getAttribute('aria-expanded') !== 'true'; return render(); }
   if (a === 'quick-add') return quickAdd(b.dataset.slot);
