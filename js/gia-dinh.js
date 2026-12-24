@@ -1,8 +1,8 @@
 // Màn Gia đình: các con, các con ở đâu, chia sẻ và máy của con (link mời, mã PIN), sao lưu, lịch gia đình mã hoá.
 import { AVATAR_SETS } from './avatars.js';
 import { icon } from './icons.js';
-import { $, CHEV, dm, esc, key, money, norm, parse, toast, today, WDN, WDS, WEEK_ORDER } from './chung.js';
-import { ageOf, DAY_BONUS, dayBonusOf, family, hasStays, isDaily, kidName, kidsList, modeLabel, pinHash, placeName, placeNames, RO, S, SETTINGS_ID,
+import { $, CHEV, daysBetween, dm, esc, key, money, norm, parse, toast, today, WDN, WDS, WEEK_ORDER } from './chung.js';
+import { ageOf, DAY_BONUS, dayBonusOf, family, hasStays, isDaily, kidName, kidsList, modeLabel, pinHash, placeName, placeNames, render, RO, S, SETTINGS_ID,
   shortPlace, stayInfo, stayLine, store, weekBonusOf } from './du-lieu.js';
 import { addBtn, ava, avatarOf, avInner, blankAdd, editBtn, photoOf, pillBar, plusBtn, secHead, subjTint, tintOf } from './giao-dien.js';
 import { formFoot, frow, menuRow, menuSheet, openModal, pillNum, titleCard, toggle } from './form.js';
@@ -55,10 +55,10 @@ export function viewFamily() {
     ${rows.length ? `<div class="slot-list list">${rows.join('')}</div>` : ''}
     ${kids.length && pin ? '<p class="foot-note">Máy này là máy của bố mẹ. Máy khác mở app sẽ được hỏi là máy của ai; chọn bố mẹ thì phải nhập mã PIN.</p>' : ''}
     ${fb ? '' : '<p class="foot-note">Dữ liệu đang lưu trên trình duyệt của máy này. Muốn đồng bộ giữa điện thoại của bố, mẹ và máy của con, hãy bật Firebase theo hướng dẫn trong README của repo.</p>'}</section>`;
-  const mem = getSeedMem();
+  const mem = getSeedMem(), saved = lastBackup();
   h += `<section class="slot">${secHead('🔐', 'Sao lưu')}<div class="slot-list list">
     ${menuRow('data-act="seed-form"', '🔐', 'Nạp lịch gia đình', mem ? 'Lịch lưu sẵn có bản mới thì tự nạp lúc mở app' : 'Lịch lưu sẵn, mở bằng mật khẩu gia đình', false, mem ? 'Tự nạp' : '')}
-    ${menuRow('data-act="export"', '⬇️', 'Tải bản sao lưu')}
+    ${menuRow('data-act="export"', '⬇️', 'Tải bản sao lưu', saved ? 'Trên máy này' : '', false, saved)}
     <label class="item nav file-btn"><span class="ico">⬆️</span><span class="txt"><span class="t">Nhập từ file sao lưu</span></span>${CHEV}<input type="file" id="import-file" accept=".json,application/json"></label></div>
     ${mem ? '<p class="foot-note">Máy này đã nhớ mật khẩu lịch gia đình. <button class="linkbtn" data-act="seed-forget">Quên mật khẩu</button></p>' : ''}</section>`;
   return h;
@@ -150,6 +150,14 @@ export function kidForm(id) {
 
 
 // ---------- sao lưu ----------
+// Ngày tải bản sao lưu gần nhất, theo từng gia đình. Chỉ nhớ trên máy đã tải, không ghi vào dữ liệu chung.
+const BACKUP_KEY = 'be-cham-ngoan-sao-luu';
+const backupMap = () => { try { return JSON.parse(localStorage.getItem(BACKUP_KEY) || '{}') || {}; } catch (e) { return {}; } };
+function lastBackup() {
+  const d = backupMap()[family || 'local']; if (!/^\d{4}-\d\d-\d\d$/.test(d || '')) return '';
+  const n = daysBetween(key(today()), d);
+  return n <= 0 ? 'Hôm nay' : n === 1 ? 'Hôm qua' : `${n} ngày trước`;
+}
 export function exportBackup() {
   const data = { app: 'be-cham-ngoan', version: 1, exportedAt: new Date().toISOString(), data: S };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -158,6 +166,8 @@ export function exportBackup() {
   a.download = 'misa-misu-sao-luu-' + key(today()) + '.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ ...backupMap(), [family || 'local']: key(today()) })); } catch (e) {}
+  render();
 }
 // Con trong file nhập mà trùng tên với con đã có (khác mã) thì gộp vào con đó,
 // không tạo thêm một con nữa. Đổi mã con ở mọi nhóm dữ liệu trong file. Trả về tên các con đã gộp.
