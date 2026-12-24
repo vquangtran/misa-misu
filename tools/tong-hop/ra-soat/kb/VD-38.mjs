@@ -1,0 +1,20 @@
+// Hôm nay 23/11. Xem một ngày khác ở màn Hôm nay: các dòng nhắc mốc và lịch thi phải theo ngày đang xem, không đếm ngày từ hôm nay.
+import { mo, act, dong, moDai } from '../thu.mjs';
+const m = await mo({ kho: 390 }), c = m.c;
+const nhac = () => m.page.evaluate(() => [...document.querySelectorAll('#app .notes .event-line')].map(x => x.innerText.replace(/\s+/g, ' ').trim()));
+await c.go('/#hom-nay');
+console.log('Su, hôm nay 23/11:', JSON.stringify(await nhac()));
+await moDai(c); await c.click(act('day-set', { d: '2026-11-26' }));
+const thi = await nhac();
+console.log('Su, xem thứ Năm 26/11 (ngày thi):', JSON.stringify(thi));
+await c.click(act('day-set', { d: '2026-11-24' }));
+const ba = await nhac();
+console.log('Su, xem thứ Ba 24/11 (không có mốc nào):', JSON.stringify(ba));
+await c.click(act('today-kid', { kid: 'k-sa' })); await c.click(act('day', { n: '-7' })); await c.click(act('day-set', { d: '2026-11-19' }));
+const cu = await nhac();
+console.log('Sa, xem thứ Năm 19/11 (đã qua):', JSON.stringify(cu));
+await m.chup('vd-38');
+const dem = [...thi, ...ba, ...cu].filter(x => /Còn \d+ ngày|Ngày mai/.test(x));
+console.log(`KET LUAN: ${dem.length ? 'CÓ LỖI' : 'không tái hiện'}: xem ngày khác ${dem.length ? `vẫn có ${dem.length} dòng đếm từ hôm nay (${dem[0]})` : `chỉ còn mốc của đúng ngày đó (${thi[0] || 'không có dòng nào'})`}`);
+if (m.st.errs.length) console.log('Lỗi:', m.st.errs);
+await dong();

@@ -200,26 +200,32 @@ function buyCard(kidId) {
 // Thành tích con báo, chờ bố duyệt. Chưa duyệt thì chưa tính vào số dư.
 // withFun: kèm việc thích làm con xin thêm, xin sửa, việc làm thêm con xin thêm và việc ngày cũ con xin đóng dấu (màn Hôm nay); màn Tài khoản chỉ có thành tích chờ cộng tiền.
 // Đứng trước là thẻ Hãy thêm thời gian (buyCard): những lần con tự mua thời gian mà bố mẹ chưa bấm Đã thêm.
+const PEND_MAX = 5;
 export function pendingCard(kidId, withFun) {
   const list = pendingList(kidId), asks = withFun ? funAsks(kidId) : [], ex = withFun ? extraAsks(kidId) : [], lates = withFun ? lateAsks(kidId) : [];
   if (!list.length && !asks.length && !ex.length && !lates.length) return buyCard(kidId);
-  return buyCard(kidId) + `<section class="slot tn3">${secHead(list.some(l => !l.free) ? '🏅' : list.length || ex.length ? '💪' : lates.length ? '⭐' : '🎈', 'Chờ bố duyệt', { cnt: list.length + asks.length + ex.length + lates.length })}<div class="slot-list list">${lates.map(x => {
+  const rows = [...lates.map(x => {
     const c = S.chores[x.chore], d = parse(x.d), r = x.read ? ` · đã đọc ${esc(x.read.what)}${Number(x.read.pages) ? `, ${Number(x.read.pages)} trang` : ''}` : '';
     return `<div class="item pend"><span class="ico">${esc(c.icon || '✅')}</span><div class="txt"><div class="t">${esc(c.name)}</div><div class="s">${esc(kidName(x.kid))} quên đóng dấu ${WDN(d.getDay())} ${dm(d)} · ${lateGain(c)}${r}</div></div>
       <div class="acts"><button class="linkbtn undo" data-act="late-no" data-id="${x.id}">Không</button><button class="btn primary sm" data-act="late-ok" data-id="${x.id}">Duyệt</button></div></div>`;
-  }).join('')}${list.map(l => {
+  }), ...list.map(l => {
     const dt = new Date(l.at);
     return `<div class="item pend"><span class="ico">${esc(l.icon || (l.free ? '💪' : '🏅'))}</span><div class="txt"><div class="t">${esc(l.note || 'Thành tích')}</div><div class="s">${esc(kidName(l.kid))} báo ${l.free ? 'đã làm ' : ''}${WDN(dt.getDay())} ${dm(dt)} · <b class="num plus">+${money(l.ask)}</b></div></div>
       <div class="acts"><button class="linkbtn undo" data-act="merit-no" data-id="${l.id}">Không</button><button class="btn primary sm" data-act="${l.free ? 'job-review' : 'merit-ok'}" data-id="${l.id}">Duyệt</button></div></div>`;
-  }).join('')}${asks.map(x => {
+  }), ...asks.map(x => {
     const c = x.chore ? S.chores[x.chore] : null, who = esc(kidName(x.kid)), diff = c ? funDiff(x) : [];
     const shared = c && (c.kids || []).filter(y => S.kids[y]).length > 1;
     const sub = c ? `${who} xin sửa việc thích làm${norm(c.name) !== norm(x.name) ? ` “${esc(c.name)}”` : ''}${diff.length ? ` · ${diff.map(esc).join(' · ')}` : ''}${shared ? ` · chỉ đổi cho ${who}` : ''}` : `${who} xin thêm việc thích làm · ${esc(funLine(x))}`;
     return `<div class="item pend"><span class="ico">${esc(x.icon || '🎈')}</span><div class="txt"><div class="t">${esc(x.name)}</div><div class="s">${sub}</div></div>
       <div class="acts"><button class="linkbtn undo" data-act="fun-no" data-id="${x.id}">Không</button><button class="btn primary sm" data-act="fun-ok" data-id="${x.id}">Duyệt</button></div></div>`;
-  }).join('')}${ex.map(x => `<div class="item pend"><span class="ico">${esc(x.icon || '💪')}</span><div class="txt"><div class="t">${esc(x.name)}</div><div class="s">${esc(kidName(x.kid))} xin thêm việc làm thêm · ${extraLine(x)}</div></div>
-      <div class="acts"><button class="linkbtn undo" data-act="extra-no" data-id="${x.id}">Không</button><button class="btn primary sm" data-act="extra-review" data-id="${x.id}">Duyệt</button></div></div>`).join('')}</div></section>`;
+  }), ...ex.map(x => `<div class="item pend"><span class="ico">${esc(x.icon || '💪')}</span><div class="txt"><div class="t">${esc(x.name)}</div><div class="s">${esc(kidName(x.kid))} xin thêm việc làm thêm · ${extraLine(x)}</div></div>
+      <div class="acts"><button class="linkbtn undo" data-act="extra-no" data-id="${x.id}">Không</button><button class="btn primary sm" data-act="extra-review" data-id="${x.id}">Duyệt</button></div></div>`)];
+  // Thẻ quá dài (hơn PEND_MAX + 2 mục) thì chỉ hiện PEND_MAX mục đầu, còn lại gập sau nút Xem thêm (UI.pendAll), để thẻ không đẩy các buổi
+  // trong ngày xuống quá sâu. Chỉ dư một hai mục thì hiện hết, khỏi phải bấm thêm.
+  const more = rows.length > PEND_MAX + 2 ? rows.length - PEND_MAX : 0, shown = more && !UI.pendAll ? rows.slice(0, PEND_MAX) : rows;
+  return buyCard(kidId) + `<section class="slot tn3">${secHead(list.some(l => !l.free) ? '🏅' : list.length || ex.length ? '💪' : lates.length ? '⭐' : '🎈', 'Chờ bố duyệt', { cnt: rows.length })}<div class="slot-list list">${shown.join('')}</div>${more > 0 ? `<div class="row"><button class="btn quiet sm" data-act="pend-all" aria-expanded="${!!UI.pendAll}">${UI.pendAll ? 'Thu gọn' : `Xem thêm ${more} mục`}</button></div>` : ''}</section>`;
 }
+
 // Việc thích làm trên màn của con: các việc con đang có (bấm để xin sửa), việc con xin thêm đang chờ duyệt, và nút + để xin thêm.
 export function funSection(k) {
   const asks = funAsks(k.id), rows = funOf(k.id).map(c => {

@@ -1,9 +1,9 @@
 // Nút "… nghỉ học" ở menu ⋯ của Hôm nay không theo con đang xem.
-import { mo, act, M, dong } from '../thu.mjs';
+import { mo, act, M, dong, moDai } from '../thu.mjs';
 const m = await mo({ kho: 390, sua: d => { d.events['ev-sa'] = { name: 'Sa nghỉ ốm', icon: '🏖️', kind: 'holiday', from: '2026-11-26', kids: ['k-sa'] }; } });
 await m.c.go('/#hom-nay');
 await m.c.click(act('today-kid', { kid: 'k-su' }));
-await m.c.click(act('day-set', { d: '2026-11-26' }));
+await moDai(m.c); await m.c.click(act('day-set', { d: '2026-11-26' }));
 console.log('Đang xem Hôm nay của:', await m.page.evaluate(() => document.querySelector('[data-act="today-kid"][aria-current], [data-act="today-kid"].on')?.innerText.split('\n')[0]));
 await m.c.click(act('today-menu'));
 console.log('Dòng trong menu:', await m.page.evaluate(() => document.querySelector('#modal [data-act="dayoff-form"] .t')?.innerText));
