@@ -1332,7 +1332,7 @@ textarea.input.ft-input.ft-long{resize:none;overflow:hidden;min-height:0;margin:
 .mc-t{margin:0;padding-bottom:15px;border-bottom:var(--hair) solid var(--line);font-size:0.9375rem;font-weight:600;line-height:22px;color:var(--label)}
 .mc-plot{display:flex;gap:4px;margin-top:16px}
 .mc-in{position:relative;flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.mc-in::after{content:"";position:absolute;inset:89px 0 auto;height:100.5px;pointer-events:none;border:solid var(--grid);border-width:var(--hair) 0}
+.mc-in::after{content:"";position:absolute;inset:89px 0 auto;box-sizing:border-box;height:100.5px;pointer-events:none;border:solid var(--grid);border-width:var(--hair) 0}
 .mc-in::before{content:"";position:absolute;z-index:1;inset:139px 0 auto;pointer-events:none;border-top:var(--hair) solid var(--grid)}
 .mc-in>button{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;border:0;padding:0;background:none;color:var(--muted);font:inherit}
 .mc-c{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:22px;height:189px}
