@@ -103,25 +103,25 @@ export function viewAccount() {
   const kidName1 = esc(kidName(ak));
   h += `<div class="slots">${pendingCard(ak)}<section class="slot">${secHead('✏️', `Ghi cho ${kidName1}`)}<div class="acct-form">
     <div class="seg modes">${ACCT_KINDS.map(([v, l]) => `<label><input type="radio" name="akind" value="${v}" ${v === kind ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
-  const presets = list => `<div class="presets">${list.map(r => `<button class="preset ${priceKind(r)}" data-act="acct-preset" data-id="${r.id}"><span class="ico">${esc(r.icon || '•')}</span><span class="t">${esc(r.name)}</span>${r.note ? `<span class="muted small">${esc(r.note)}</span>` : ''}${againVnd(r) ? `<span class="muted small">lần ${penaltyTimes(r.id, ak) + 1} trong tuần</span>` : ''}<b class="num">${againVnd(r) ? '−' + money(penaltyVnd(r, ak)) : priceTag(r)}</b></button>`).join('')}</div>`;
+  // Mỗi nhóm mục giá là một thẻ có tên nhóm, bên trong là lưới ô hai cột: hình, tên, số tiền. Mô tả của phiếu xem ở Quy định (và khi rê chuột).
+  const tagOf = r => againVnd(r) ? `−${money(penaltyVnd(r, ak))} <i>· lần ${penaltyTimes(r.id, ak) + 1}</i>` : r.week && !r.all ? 'Mất thưởng tuần' : priceTag(r);
+  const presets = (title, list, top = '') => `<div class="gcard"><div class="gcard-h">${title}</div>${top}<div class="presets">${list.map(r => `<button class="preset ${priceKind(r)}" data-act="acct-preset" data-id="${r.id}"${r.note ? ` title="${esc(r.note)}"` : ''}><span class="ico">${esc(r.icon || '•')}</span><span class="txt"><span class="t">${esc(r.name)}</span><b class="num">${tagOf(r)}</b></span></button>`).join('')}</div></div>`;
   const custom = (label, btn, ph) => `<div class="row2"><div class="field"><label for="aamt">${label}</label><input id="aamt" class="input num" type="number" min="0" step="1000" inputmode="numeric" placeholder="Ví dụ: 10000"></div>
     <div class="field"><label for="anote">Lý do</label><input id="anote" class="input" maxlength="80" placeholder="${ph}"></div></div>
     <div class="row"><button class="btn ${kind === 'bonus' ? 'primary' : 'danger'}" data-act="acct-custom">${btn}</button></div>`;
   // Ô số phút muốn mua cho phí sử dụng (xem TV, chơi game, điện thoại): giá ở trang Quy định tính cho mỗi 30 phút, mỗi mục mỗi ngày tối đa 1 giờ.
-  const hoursField = `<div class="field"><label for="amins">Số phút muốn mua</label><div class="stepper"><button class="iconbtn" data-act="num-step" data-t="amins" data-n="-${FEE_MIN}" data-min="${FEE_MIN}" data-max="${FEE_DAY_MAX}" aria-label="Bớt ${FEE_MIN} phút">−</button><input id="amins" class="input num" type="number" min="${FEE_MIN}" max="${FEE_DAY_MAX}" step="${FEE_MIN}" value="${FEE_MIN}" inputmode="numeric"><button class="iconbtn" data-act="num-step" data-t="amins" data-n="${FEE_MIN}" data-min="${FEE_MIN}" data-max="${FEE_DAY_MAX}" aria-label="Thêm ${FEE_MIN} phút">+</button></div>
-      <span class="muted small">Giá tính cho mỗi ${FEE_MIN} phút. Mỗi mục mỗi ngày mua tối đa ${durTxt(FEE_DAY_MAX)}.</span></div>`;
+  const hoursField = `<div class="gcard-n"><label for="amins">Số phút muốn mua</label><div class="stepper"><button class="iconbtn" data-act="num-step" data-t="amins" data-n="-${FEE_MIN}" data-min="${FEE_MIN}" data-max="${FEE_DAY_MAX}" aria-label="Bớt ${FEE_MIN} phút">−</button><input id="amins" class="input num" type="number" min="${FEE_MIN}" max="${FEE_DAY_MAX}" step="${FEE_MIN}" value="${FEE_MIN}" inputmode="numeric"><button class="iconbtn" data-act="num-step" data-t="amins" data-n="${FEE_MIN}" data-min="${FEE_MIN}" data-max="${FEE_DAY_MAX}" aria-label="Thêm ${FEE_MIN} phút">+</button></div></div>`;
   if (kind === 'penalty') {
     const ps = pricesList('penalty');
-    h += ps.length ? `<p class="muted small" style="margin:0">Bấm vào lỗi để trừ tiền của ${kidName1}. Bấm nhầm thì bấm Hoàn tác ngay sau đó, hoặc Huỷ trong lịch sử.</p>${presets(ps)}` : `<p class="muted small" style="margin:0">Chưa có mục phạt nào. Thêm ở trang <a href="#quy-dinh">Quy định</a>.</p>`;
+    h += ps.length ? `${presets('Lỗi bị phạt', ps)}<p class="foot-note">Bấm vào lỗi để trừ tiền của ${kidName1}. Bấm nhầm thì bấm Hoàn tác ngay sau đó, hoặc Huỷ trong lịch sử.</p>` : `<p class="muted small" style="margin:0">Chưa có mục phạt nào. Thêm ở trang <a href="#quy-dinh">Quy định</a>.</p>`;
     h += `<details class="adv"><summary>Phạt số tiền khác</summary>${custom('Số tiền trừ (đồng)', 'Trừ tiền', 'Ví dụ: Làm vỡ cốc')}</details>`;
   } else if (kind === 'bonus') {
-    h += `<p class="muted small" style="margin:0">Tiền việc nhà và tiền thưởng làm đủ việc được cộng tự động. Ở đây ghi các khoản thưởng thêm khác.</p>${pricesList('merit').length ? presets(pricesList('merit')) : ''}${custom('Số tiền thưởng (đồng)', 'Thưởng tiền', 'Ví dụ: Được điểm 10, giúp bà nấu cơm')}`;
+    h += `${pricesList('merit').length ? presets('Thành tích', pricesList('merit')) : ''}<p class="foot-note">Tiền việc nhà và tiền thưởng làm đủ việc được cộng tự động. Ở đây ghi các khoản thưởng thêm khác.</p>${custom('Số tiền thưởng (đồng)', 'Thưởng tiền', 'Ví dụ: Được điểm 10, giúp bà nấu cơm')}`;
   } else {
     const gs = pricesList('gift'), fs = pricesList('fee');
-    h += `<p class="muted small" style="margin:0">Con tiêu tiền trong tài khoản: xem TV, chơi game, đổi phiếu thưởng, mua đồ hoặc rút tiền mặt.</p>`;
     // Phí sử dụng (xem TV, chơi game, điện thoại): tính theo thời gian dùng, giá mỗi 30 phút ở trang Quy định.
-    if (fs.length) h += `<div class="sub-h">Phí sử dụng (mua từng ${FEE_MIN} phút)</div>${hoursField}${presets(fs)}${gs.length ? '<div class="sub-h">Phiếu thưởng</div>' : ''}`;
-    if (gs.length) h += presets(gs);
+    if (fs.length) h += presets('Phí sử dụng', fs, hoursField) + `<p class="foot-note">Giá tính cho mỗi ${FEE_MIN} phút. Mỗi mục mỗi ngày mua tối đa ${durTxt(FEE_DAY_MAX)}.</p>`;
+    if (gs.length) h += presets('Phiếu thưởng', gs);
     if (!fs.length && !gs.length) h += `<p class="muted small" style="margin:0">Chưa có mục phí sử dụng hay phiếu thưởng nào. Thêm ở trang <a href="#quy-dinh">Quy định</a>.</p>`;
     h += custom('Số tiền chi (đồng)', 'Ghi chi tiêu', 'Ví dụ: Rút tiền mặt, mua truyện');
   }
