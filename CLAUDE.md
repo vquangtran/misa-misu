@@ -96,6 +96,8 @@ Lớp dưới không import lớp trên: `chung`, `nha-minh` ← `du-lieu` ← `
 
 `docs/y-tuong/`: tính năng đã nghĩ kỹ nhưng chưa đưa vào app (để dành cho app mới), mỗi tính năng một thư mục có mô tả và ảnh chụp. App hiện tại không dùng mã nào trong đó. Hiện có: Bản tin sáng (`docs/y-tuong/ban-tin/`): bản tin đã có trong app (`js/ban-tin.js`), thư mục này giữ mô tả, ảnh chụp và phần để dành cho app mới (tự gửi mỗi sáng, chia sẻ ảnh, thời tiết); Thử thách đọc sách (`docs/y-tuong/thu-thach-doc-sach/`, có danh sách sách lớp 4–9 ở `sach.json`); Đồng hồ định vị (`docs/y-tuong/dong-ho-dinh-vi/`): gọi và xem vị trí của con qua đồng hồ có SIM, mỗi học sinh cần cung cấp gì, các loại đồng hồ; bản thử hai nút Gọi đồng hồ, Hỏi vị trí đã làm rồi gỡ (commit `b88b4bf`).
 
+`docs/y-tuong/man-tham-khao/README.md`: kết quả xem các màn của app khác bố gửi làm tham khảo (mã `TK-APP-xx`), ý nào đã làm, ý nào để dành; làm tiếp thì đánh số nối tiếp.
+
 ## Bản tổng hợp
 
 `docs/tong-hop/`: một trang liệt kê mọi tính năng đang có, ý tưởng và vấn đề tồn đọng của app, mỗi mục một mã cố định (`HN-03`, `YT-02`, `VD-07`...) kèm ảnh chụp màn, trạng thái thiết kế, các màn còn phải vẽ và hướng đề xuất, để bố quyết định sửa gì ở app này và làm gì ở app mới. Đọc `docs/tong-hop/README.md` trước khi đụng tới: cấu trúc dữ liệu, lệnh, link và slug của trang artifact, cách đọc comment của bố, cách cập nhật thường kỳ.
