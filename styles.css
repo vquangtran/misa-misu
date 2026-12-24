@@ -906,9 +906,12 @@ button.big-item.fun.locked{cursor:pointer}
 .coin3d{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE58A,#FFC633 45%,#E59A00);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15),0 3px 0 #C77F00;position:relative;flex:none}
 .coin3d::after{content:"";position:absolute;inset:8px;border-radius:50%;border:3px solid rgba(255,255,255,.55)}
 .cel-box h2{font-size:1.375rem;font-weight:600;line-height:1.2}
-.cel-cards{width:100%;background:var(--surface-2);border-radius:16px;padding:0 14px}
-.cel-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;font-weight:400;text-align:left}
-.cel-row b{font-family:var(--display);font-size:1.0625rem;font-weight:500;white-space:nowrap}
+.cel-cards{width:100%;background:var(--surface-2);border-radius:16px;padding:0 12px}
+/* hình đứng riêng một cột: chữ có xuống hàng (máy đặt cỡ chữ lớn) thì vẫn thẳng với dòng trên */
+.cel-row{display:flex;align-items:baseline;gap:8px;padding:10px 0;font-size:0.9375rem;font-weight:400;text-align:left}
+.cel-row i{flex:none;font-style:normal}
+.cel-row span{flex:1;min-width:0}
+.cel-row b{font-weight:500;white-space:nowrap}
 .cel-row+.cel-row{border-top:var(--hair) solid var(--line)}
 .cel-box .btn{width:100%;margin-top:4px;min-height:52px}
 @keyframes fadeIn{from{opacity:0}}

@@ -393,7 +393,7 @@ export function markChore(d, kid, cid, on) {
   clearMemo();
   const who = ch.shared && !ch.claim ? (ch.kids || []).filter(x => S.kids[x] && choresFor(x, d).some(c => c.id === cid)) : [kid];
   if (!who.includes(kid)) who.push(kid);
-  let msg = null;
+  let msg = null, xongHet = false; // xongHet: vừa xong việc phải làm cuối cùng của hôm nay, màn chúc mừng sắp hiện
   if (on) {
     const list = mustFor(kid, d), left = list.filter(c => c.id !== cid && !isDone(d, kid, c.id)).length;
     const g = dayPlan(kid, d).find(g => g.items.some(x => x.c?.id === cid));
@@ -405,7 +405,7 @@ export function markChore(d, kid, cid, on) {
     else if (!left && list.some(c => c.id === cid)) {
       confetti();
       const db = dayBonusAt(S.kids[kid], key(d));
-      if (key(d) === key(today())) { const got = earned(kid, key(d), key(d)) + gain + db; setTimeout(() => celebrate(kid, got), 450); }
+      if (key(d) === key(today())) { xongHet = true; const got = earned(kid, key(d), key(d)) + gain + db; setTimeout(() => celebrate(kid, got), 450); }
       else msg = `${kidName(kid)} làm xong hết việc phải làm rồi! 🎉${earn}${db ? ` Thưởng ngày đủ việc +${money(db)} ⭐` : ''}`;
     }
     else if (funs.length && (g?.id || ch.unlock)) { confetti(); msg = `🎈 Mở khoá: ${funs.join(', ')}!${earn}`; }
@@ -414,7 +414,7 @@ export function markChore(d, kid, cid, on) {
     else if (mates.length) msg = `${kidName(kid)} làm cùng ${mates.map(kidName).join(', ')} “${ch.name}”.${gain ? ` Mỗi bạn +${money(gain)}` : ''} 💪`;
     msg = msg || (earn ? `${kidName(kid)}${earn} 💰` : null);
     if (!msg && list.some(c => c.id === cid) && isDaily(S.kids[kid])) {
-      const db = dayBonusAt(S.kids[kid], key(d));
+      const db = left ? dayBonusAt(S.kids[kid], key(d)) : 0; // hết việc rồi thì màn chúc mừng nói thay
       if (db) msg = `${kidName(kid)}: còn ${left} việc nữa là đủ việc ${key(d) === key(today()) ? 'hôm nay' : 'ngày ' + dm(d)}, thưởng ${money(db)} ⭐`;
     } else if (!msg && list.some(c => c.id === cid) && S.kids[kid] && weekBonusOf(S.kids[kid])) {
       const st = weekStats({ id: kid, ...S.kids[kid] }, weekStart(d)), n = Math.min(st.possible, st.done + 1);
@@ -432,6 +432,7 @@ export function markChore(d, kid, cid, on) {
     if (on && S.paid?.[lateId(key(d), x, cid)]) del('paid', lateId(key(d), x, cid));
   }
   if (msg) toast(msg);
+  else if (xongHet) $('#toast').hidden = true; // câu "còn 1 việc nữa" của lần bấm trước có thể còn đang hiện
 }
 // Việc đọc sách (readLog): bấm xong thì hỏi đã đọc gì, bao nhiêu trang; bấm Xong (read-save ở thao-tac.js) mới đánh dấu việc.
 // Tên sách điền sẵn theo lần ghi trước, vì con hay đọc tiếp một cuốn.
@@ -455,9 +456,9 @@ function celebrate(kidId, got) {
     <div class="cel-ava">${ava({ ...k, id: kidId })}<span class="cel-sp s1">✨</span><span class="cel-sp s2">⭐</span><span class="cel-sp s3">✨</span></div>
     ${got ? `<div class="cel-coin"><span class="coin3d" aria-hidden="true"></span><b class="num">+${money(got)}</b></div>` : ''}
     <h2 id="cel-h">Giỏi quá! ${esc(k.name)} đã xong hết việc hôm nay 🎉</h2>
-    <div class="cel-cards"><div class="cel-row"><span>🔥 Chuỗi ngày</span><b class="num">${n} ngày</b></div>
-      ${isDaily(k) ? (db ? `<div class="cel-row"><span>⭐ Thưởng ngày đủ việc</span><b class="num">+${money(db)}</b></div>` : '')
-        : wb && st.possible ? `<div class="cel-row"><span>🏆 ${st.done >= st.possible ? `Đủ cả tuần, thưởng ${money(wb)}` : `Đủ tuần thưởng ${money(wb)}`}</span><b class="num">${st.done}/${st.possible}</b></div>` : ''}</div>
+    <div class="cel-cards"><div class="cel-row"><i aria-hidden="true">🔥</i><span>Chuỗi ngày</span><b class="num">${n} ngày</b></div>
+      ${isDaily(k) ? (db ? `<div class="cel-row"><i aria-hidden="true">⭐</i><span>Thưởng ngày đủ việc</span><b class="num">+${money(db)}</b></div>` : '')
+        : wb && st.possible ? `<div class="cel-row"><i aria-hidden="true">🏆</i><span>${st.done >= st.possible ? `Đủ cả tuần, thưởng ${money(wb)}` : `Đủ tuần thưởng ${money(wb)}`}</span><b class="num">${st.done}/${st.possible}</b></div>` : ''}</div>
     <button class="btn primary go" data-cel-close>Tuyệt vời!</button></div>`;
   document.body.appendChild(el);
   confetti();
