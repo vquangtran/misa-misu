@@ -1156,6 +1156,33 @@ span.slot-pill{cursor:default}
 .set .edit .chev{margin-right:0}
 .set>.item>.ico,.set>.item>.ava{margin-top:-3px;margin-bottom:-3px}
 .set+.set{margin-top:8px}
+/* Học phí, theo số đo màn Dung lượng iPhone của iOS 26. Thẻ tổng (.part): đệm ngang 20, hàng chữ 17, thanh cao 21 bo góc 3, các khúc cách nhau 1, chú thích 12 chấm 8.
+   Danh sách (.set.fee): hình 29, chữ bắt đầu ở 61, tên 17, dòng dưới 12, dòng cao 70, số tiền 17 xám. Chưa đóng (.due): tên, đường kẻ, chữ 15 cách dòng 23. */
+.part{--p0:#FE8C29;--p1:#0088FF;--p2:#00B8A3;--p3:#AF52DE;--p4:#D99A00;--p5:#AEAEB2;padding:15px 20px 14px}
+.part-h{display:flex;justify-content:space-between;gap:12px;font-size:1.0625rem;line-height:22px;color:var(--label)}
+.part-h .num{color:var(--muted);white-space:nowrap}
+.part-bar{display:flex;gap:1px;height:21px;margin-top:13px;border-radius:3px;overflow:hidden}
+.part-bar i{flex:1 1 0;min-width:3px}
+.part-key{display:flex;flex-wrap:wrap;gap:10px 11px;margin-top:8px;font-size:0.75rem;line-height:16px;color:var(--label)}
+.part-key i{display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%}
+.part .p0{background:var(--p0)}.part .p1{background:var(--p1)}.part .p2{background:var(--p2)}.part .p3{background:var(--p3)}.part .p4{background:var(--p4)}.part .p5{background:var(--p5)}
+:root[data-theme="dark"] .part{--p0:#E8791A;--p1:#0A84FF;--p2:#00A896;--p3:#BF5AF2;--p4:#C08A00;--p5:#7C7C80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .part{--p0:#E8791A;--p1:#0A84FF;--p2:#00A896;--p3:#BF5AF2;--p4:#C08A00;--p5:#7C7C80}}
+.set.fee{padding:0 20px 0 17px}
+.set.fee>.item{min-height:70px;padding:16px 0 14px}
+.set.fee>.item>.ico{width:29px;height:29px}
+.set.fee>.item .s{font-size:0.75rem;line-height:16px}
+.set.fee .fee-ok{font-size:inherit}
+.set.fee .val{margin-left:-7px;color:var(--muted);font-size:1.0625rem;font-weight:400}
+.set.fee.due .val{color:var(--label);font-weight:600}
+.set.fee .nb{white-space:nowrap}
+.set.fee.due>.item{min-height:60px;padding:15px 0}
+.set-h{margin:6px 20px 4px;font-size:1.0625rem;line-height:22px;font-weight:600;color:var(--muted)}
+.due-b{margin-left:44px;padding:14px 0 6px;border-top:var(--hair) solid var(--line)}
+.due-b p{margin:0;font-size:0.9375rem;line-height:23px;color:var(--muted)}
+.due-a{display:flex;flex-wrap:wrap;gap:0 24px}
+.due-a .linkbtn{min-height:44px;padding:0;font-size:1.0625rem}
+.due-a .linkbtn.strong{font-weight:600}
 /* bong bóng gợi ý (tipBox), cùng ảnh: đệm trên 17, hình 40, chữ bắt đầu ở 90, tên 17 bán đậm xám, giải thích 15 cách dòng 22, nút × tròn 26 cách góc 14,
    mũi nhọn 24×13 ở giữa cạnh dưới, cách thẻ nó chỉ vào 28 (tính từ cạnh dưới bong bóng) */
 .goi-y{position:relative;display:flex;gap:20px;padding:17px 18px 21px 30px;background:var(--surface);border-radius:var(--r)}

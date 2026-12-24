@@ -765,27 +765,36 @@ export function classLinksSheet(kidId) {
   ${list.length > 1 ? `<div class="row"><button class="btn quiet sm" data-act="cls-copy" data-link="${esc(all)}" data-who="">Sao chép cả ${list.length} link kèm tên cô</button></div>` : ''}
   <div class="foot"><button class="btn quiet" data-act="close">Xong</button></div>`);
 }
-// Học phí của tất cả các cô, ngay dưới mục Sổ học của cô (Học tập › Học thêm): các tháng đã qua mà bố mẹ chưa xác nhận chuyển khoản, bấm Đã chuyển
-// ngay tại đây (kèm nút sao chép số tài khoản của cô), và học phí tháng này đến nay. Sổ tạm ẩn học phí hoặc chưa ghi học phí thì không tính.
+// Học phí của tất cả các cô, ngay dưới mục Sổ học của cô (Học tập › Học thêm). Trên cùng là các tháng đã qua mà bố mẹ chưa xác nhận chuyển khoản, bấm
+// Đã chuyển ngay tại đây (kèm nút sao chép số tài khoản của cô); dưới là học phí tháng này đến nay: tổng, thanh chia theo từng cô, rồi từng cô, nhiều tiền
+// ở trên (xem riêng một con thì kèm số giờ). Bấm một dòng thì mở sổ của cô đó. Sổ tạm ẩn học phí hoặc chưa ghi học phí thì không tính.
+const FEE_COLORS = 5;
+const hasFee = c => { const f = feeOf(c); return !f.off && !!(f.fee || f.on); };
 function feeSummary(list, multi) {
-  const mk = key(today()).slice(0, 7), due = [], cur = [];
-  for (const c of list) {
-    const f = feeOf(c); if (f.off || !(f.fee || f.on)) continue;
-    const d = soOf(c.code), fees = soFees(d, f), paid = paidOf(d), who = `${c.teacher || 'Cô'} · ${c.name}${multi ? ` · ${kidName(c.kid)}` : ''}`;
-    for (const r of fees.filter(r => r.mk < mk && !paid[r.mk]).reverse()) due.push({ c, r, who, b: bankOf(d) });
-    const now = fees.find(r => r.mk === mk); if (now) cur.push({ c, r: now, who, paid: paid[mk] });
+  const mk = key(today()).slice(0, 7), due = [], cur = [], all = classesList().filter(hasFee);
+  for (const c of list.filter(hasFee)) {
+    const d = soOf(c.code), fees = soFees(d, feeOf(c)), paid = paidOf(d);
+    for (const r of fees.filter(r => r.mk < mk && !paid[r.mk]).reverse()) due.push({ c, r, b: bankOf(d) });
+    // Màu đi theo sổ (thứ tự trong cả nhà), không đổi khi xem riêng từng con; từ sổ thứ sáu dùng chung màu xám.
+    const now = fees.find(r => r.mk === mk); if (now) cur.push({ c, r: now, paid: paid[mk], k: Math.min(FEE_COLORS, all.findIndex(x => x.id === c.id)) });
   }
   if (!due.length && !cur.length) return '';
-  const ico = c => lessonIcon(c.name) === '📚' ? '📒' : lessonIcon(c.name);
-  // Số tiền nằm trong dòng mô tả, hai nút ở hàng dưới: tên cô và môn không bị ép hẹp, hai nút vừa một hàng trên điện thoại.
-  const dueRow = ({ c, r, who, b }) => `<div class="item fee-row"><span class="ico">${ico(c)}</span><div class="txt"><div class="t">${esc(who)}</div><div class="s"><span class="late">${monthTxt(r.mk)} chưa đóng</span> · <span class="num">${r.n} buổi</span> · <b class="num">${money(r.amount)}</b></div>
-    <div class="row" style="margin-top:8px">${b.number ? `<button class="btn quiet sm" data-act="cls-copy" data-link="${esc(b.number)}" data-msg="Đã sao chép số tài khoản của ${esc(c.teacher || 'cô')}.">Sao chép STK</button>` : ''}<button class="btn primary sm" data-act="fee-paid" data-id="${c.id}" data-mk="${r.mk}" data-amount="${r.amount}">Đã chuyển</button></div></div></div>`;
-  const curRow = ({ c, r, who, paid }) => `<div class="item fee-row"><span class="ico">${ico(c)}</span><div class="txt"><div class="t">${esc(who)}</div><div class="s"><span class="num">${r.n} buổi</span>${r.mins ? ` · ${durTxt(r.mins)}` : ''}${paid ? ` · <span class="fee-ok">✓ đã đóng ${dm(parse(paid.at))}</span>` : ''}</div></div><div class="acts col"><span class="delta num">${money(r.amount)}</span></div></div>`;
-  const total = cur.reduce((a, x) => a + x.r.amount, 0);
+  const ico = c => `<span class="ico">${lessonIcon(c.name) === '📚' ? '📒' : lessonIcon(c.name)}</span>`, who = c => esc(c.teacher || 'Cô'), what = c => esc(c.name) + (multi ? ` · ${esc(kidName(c.kid))}` : '');
+  const open = (c, inner) => `<button class="item nav" data-act="cls-open" data-id="${c.id}">${ico(c)}${inner}${CHEV}</button>`;
+  const dueCard = ({ c, r, b }) => `<div class="slot-list list set fee due">${open(c, `<span class="txt"><span class="t">${who(c)}</span></span><b class="val num">${money(r.amount)}</b>`)}
+    <div class="due-b"><p><span class="late">${monthTxt(r.mk)} chưa đóng</span><br>${what(c)} · <span class="num">${r.n} buổi</span></p>
+    <div class="due-a">${b.number ? `<button class="linkbtn" data-act="cls-copy" data-link="${esc(b.number)}" data-msg="Đã sao chép số tài khoản của ${esc(c.teacher || 'cô')}.">Sao chép STK</button>` : ''}<button class="linkbtn strong" data-act="fee-paid" data-id="${c.id}" data-mk="${r.mk}" data-amount="${r.amount}">Đã chuyển</button></div></div></div>`;
+  const curRow = ({ c, r, paid }) => open(c, `<span class="txt"><span class="t">${who(c)}</span><span class="s">${what(c)} · <span class="num">${r.n} buổi</span>${r.mins && !multi ? ` · <span class="nb">${durTxt(r.mins)}</span>` : ''}${paid ? ` · <span class="fee-ok">✓ đã đóng ${dm(parse(paid.at))}</span>` : ''}</span></span><span class="val num">${money(r.amount)}</span>`);
+  // Thanh chia theo từng cô: chỉ vẽ khi có từ hai cô trở lên. Cô dạy hai sổ thì tên kèm môn (và con).
+  const total = cur.reduce((a, x) => a + x.r.amount, 0), segs = cur.filter(x => x.r.amount > 0).sort((a, b) => a.k - b.k);
+  const name = c => who(c) + (cur.filter(x => x.c.teacher === c.teacher).length > 1 ? ` · ${what(c)}` : '');
+  const split = segs.length > 1 ? `<div class="part-bar" aria-hidden="true">${segs.map(x => `<i class="p${x.k}" style="flex-grow:${x.r.amount}"></i>`).join('')}</div>
+      <div class="part-key">${segs.map(x => `<span><i class="p${x.k}"></i>${name(x.c)}</span>`).join('')}</div>` : '';
   return `<section class="slot tn3">${secHead('💰', 'Học phí')}
-    ${due.length ? `${secHead('', 'Chưa đóng', { cnt: due.length, sub: true })}<div class="slot-list list">${due.map(dueRow).join('')}</div>` : ''}
-    ${cur.length ? `${secHead('', `${monthTxt(mk)} đến nay`, { cnt: money(total), sub: true })}<div class="slot-list list">${cur.map(curRow).join('')}</div>` : ''}
-    <p class="foot-note" style="margin:0 6px">${due.length ? 'Chuyển khoản xong thì bấm Đã chuyển, cô thấy ngay.' : 'Không có tháng nào chưa đóng.'} Học phí tính theo các buổi cô ghi là Đã học. Bấm vào một sổ ở trên để xem từng tháng.</p></section>`;
+    ${due.length ? `<h3 class="set-h">Chưa đóng</h3>${due.map(dueCard).join('')}` : ''}
+    ${cur.length ? `<div class="slot-list part"><div class="part-h"><span>${monthTxt(mk)} đến nay</span><span class="num">${money(total)}</span></div>${split}</div>
+    <div class="slot-list list set fee">${[...cur].sort((a, b) => b.r.amount - a.r.amount).map(curRow).join('')}</div>` : ''}
+    <p class="foot-note set-n">${due.length ? 'Chuyển khoản xong thì bấm Đã chuyển, cô thấy ngay.' : 'Không có tháng nào chưa đóng.'} Học phí tính theo các buổi cô ghi là Đã học.</p></section>`;
 }
 // Trang sổ học của một cô (phần bố mẹ xem, #lich-hoc/so/<mã sổ>), mở từ Học tập › Học thêm hoặc từ màn Hôm nay. Nút quay lại ở góc trái.
 // Sửa sổ, ghi tài khoản của cô, xem bài tập mở form nổi trên trang, đóng form là về đúng trang này. In, nhập Excel, sửa sổ nằm trong menu ⋯.

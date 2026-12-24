@@ -1282,4 +1282,17 @@ export const CANH = [
       await c.click(act('pend-all'), { label: 'Tài khoản của Su (10 mục): thẻ Chờ bố duyệt cũng gập, bấm Xem thêm 5 mục' });
     },
   },
+
+  // Học phí của tất cả các cô khi sang tháng mới: tháng trước chưa đóng, bấm Đã chuyển, bấm một dòng thì mở sổ của cô.
+  {
+    ten: 'hoc-phi',
+    gio: '2026-12-02T09:00:00+07:00',
+    async chay(c) {
+      await c.go('/#lich-hoc');
+      await c.click(act('learn-tab', { v: 'hoc-them' }), { label: 'Học phí: ba cô chưa đóng tháng trước' });
+      await c.click('.set.fee ' + act('fee-paid'), { nth: 0, label: 'Đã chuyển cho cô đầu tiên' });
+      await c.click('.set.fee ' + act('cls-open'), { nth: 0, label: 'bấm tên cô: mở sổ của cô' });
+      await c.click(act('so-back'));
+    },
+  },
 ];
