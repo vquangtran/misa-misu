@@ -802,6 +802,7 @@ export const CANH = [
       await c.click(act('pin-menu'), { label: 'mở menu Mã PIN bố mẹ' });
       await c.click('#modal ' + act('pin-clear'));
       await c.click(act('pin-clear'), { label: 'bấm lần nữa để bỏ mã PIN' });
+      await c.click(act('export'), { label: 'tải bản sao lưu, dòng ghi Hôm nay' });
       await c.hash('#hom-nay');
     },
   },

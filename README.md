@@ -109,7 +109,7 @@ Phần cài đặt ít khi đụng tới; nút + thêm con. Việc nhà và thư
 - **Các con:** tên, ngày sinh, thưởng ngày đủ việc (con cũ: thưởng đủ tuần, có nút chuyển sang thưởng theo ngày), ảnh hoặc hình đại diện. Ảnh: bấm *Chọn ảnh*, kéo thanh Phóng to / Lên xuống / Trái phải để căn mặt vào khung tròn; ảnh được cắt vuông, thu về 320px, lưu trong dữ liệu của gia đình, không đưa lên repo. Hình đại diện: emoji, hoặc bộ 12 kiểu gà tông vàng (Su) và 12 kiểu ngựa tông be, nâu (Sa), chọn một kiểu cố định hoặc *Mỗi ngày một kiểu*; Su mặc định bộ gà, Sa bộ ngựa. Thẻ của con dùng màu nền theo bộ hình.
 - **Các con ở đâu:** mỗi thứ trong tuần, ban ngày và buổi tối các con ở nhà nào (nhà B4, 6th Element, nhà ông bà...). Màn Hôm nay báo con đang ở đâu ("📍 Đang ở 6th Element · tối nay về nhà ông bà"), lịch đưa đón ghi nhà các con ở mỗi ngày, màn của con cũng thấy. Nhà gọi theo tên toà nhà: tên cũ "Nhà mẹ" (hay "bên mẹ", "Mẹ") được đổi thành 6th Element, "Nhà bố" thành Nhà B4, gõ tên cũ vào ô cũng được lưu bằng tên mới.
 - **Chia sẻ và máy của con:** link mời người nhà, mã PIN bố mẹ, link riêng cho máy của từng con, rời gia đình để vào gia đình khác (xem Màn của con). Mỗi thứ một dòng, trạng thái ở bên phải (*Mã PIN bố mẹ · Đã đặt*); chưa đặt mã PIN thì có một thẻ gợi ý ở đầu mục.
-- **Sao lưu:** nạp lịch gia đình, tải và nhập bản sao lưu (xem phần Sao lưu bên dưới).
+- **Sao lưu:** nạp lịch gia đình, tải và nhập bản sao lưu (xem phần Sao lưu bên dưới). Dòng *Tải bản sao lưu* ghi lần tải gần nhất trên máy đó (*3 ngày trước*).
 
 ## Màn của con
 
