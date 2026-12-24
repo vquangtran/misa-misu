@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 import { $, CHEV, daysBetween, dm, esc, key, money, norm, parse, toast, today, WDN, WDS, WEEK_ORDER } from './chung.js';
 import { ageOf, DAY_BONUS, dayBonusOf, family, hasStays, isDaily, kidName, kidsList, modeLabel, pinHash, placeName, placeNames, render, RO, S, SETTINGS_ID,
   shortPlace, stayInfo, stayLine, store, weekBonusOf } from './du-lieu.js';
-import { addBtn, ava, avatarOf, avInner, blankAdd, editBtn, photoOf, pillBar, plusBtn, secHead, subjTint, tintOf } from './giao-dien.js';
+import { addBtn, ava, avatarOf, avInner, blankAdd, editBtn, photoOf, pillBar, plusBtn, secHead, subjTint, tintOf, tipBox } from './giao-dien.js';
 import { formFoot, frow, menuRow, menuSheet, openModal, pillNum, titleCard, toggle } from './form.js';
 
 // ---------- các con ở đâu ----------
@@ -42,25 +42,27 @@ export function viewFamily() {
   const kids = kidsList();
   let h = `<div class="day-head tools"><h1>Gia đình</h1>${pillBar(plusBtn('Thêm con'))}</div><div class="slots">
   <section class="slot tn0">${secHead('👪', 'Các con', { cnt: kids.length || '', add: addBtn('kid-form', 'Thêm con') })}${kids.length
-    ? `<div class="slot-list list">${kids.map(k => `<div class="item">${ava(k, 'sm')}<div class="txt"><div class="t">${esc(k.name)}</div><div class="s">${ageOf(k) !== null ? `${ageOf(k)} tuổi (sinh ${dm(parse(k.birthday))}/${parse(k.birthday).getFullYear()}) · ` : ''}${modeLabel(k)}</div></div><div class="acts">${editBtn('kid-form', k.id, k.name)}</div></div>`).join('')}</div>`
+    ? `<div class="slot-list list set">${kids.map(k => `<div class="item">${ava(k, 'sm')}<div class="txt"><div class="t">${esc(k.name)}</div><div class="s">${ageOf(k) !== null ? `${ageOf(k)} tuổi (sinh ${dm(parse(k.birthday))}/${parse(k.birthday).getFullYear()}) · ` : ''}${modeLabel(k)}</div></div><div class="acts">${editBtn('kid-form', k.id, k.name)}</div></div>`).join('')}</div>`
     : blankAdd('Thêm tên và hình đại diện cho từng con', 'kid-form')}</section>${kids.length ? staysCard(today().getDay()) : ''}</div>`;
-  if (kids.length) h += `<p class="foot-note">Việc nhà, thưởng, phạt và phiếu thưởng nằm ở trang <a href="#quy-dinh">Quy định</a>.</p>`;
+  if (kids.length) h += `<p class="foot-note set-n">Việc nhà, thưởng phạt nằm ở trang <a href="#quy-dinh">Quy định</a>.</p>`;
   // Chia sẻ và máy của con: ai mở được app trên máy nào. Mỗi thứ một dòng, trạng thái ở bên phải; việc làm được với dòng đó nằm trong menu khi bấm.
-  const fb = store?.kind === 'firebase', pin = pinHash(), rows = [];
-  if (fb) rows.push(`<button class="item nav" data-act="copy-invite"><span class="ico">🔗</span><span class="txt"><span class="t">Link mời người nhà</span><span class="s">${pin ? 'Cho máy của bố, mẹ' : 'Ai có link đều xem và sửa được, chỉ gửi cho người trong nhà'}</span></span><span class="val go">Sao chép</span></button>`);
-  if (kids.length && pin) rows.push(...roleRows(kids, fb));
-  if (fb) rows.push(menuRow('data-act="leave"', '🔁', 'Đổi sang gia đình khác'));
+  // Thẻ đầu là máy của ai và mã PIN, có bong bóng gợi ý chỉ vào; thẻ sau là link mời và đổi gia đình.
+  const fb = store?.kind === 'firebase', pin = pinHash(), share = [];
+  if (fb) share.push(`<button class="item nav" data-act="copy-invite"><span class="ico">🔗</span><span class="txt"><span class="t">Link mời người nhà</span><span class="s">${pin ? 'Cho máy của bố, mẹ' : 'Ai có link cũng sửa được, chỉ gửi người nhà'}</span></span><span class="val go">Sao chép</span></button>`,
+    menuRow('data-act="leave"', '🔁', 'Đổi sang gia đình khác'));
+  const tip = pin ? tipBox('may-nay', '📱', 'Máy này là của bố mẹ', 'Máy khác mở app sẽ được hỏi là máy của ai. Chọn bố mẹ thì phải nhập mã PIN.')
+    : tipBox('ma-pin', '🔑', 'Đặt mã PIN bố mẹ', 'Có mã PIN thì mỗi máy chọn một lần là của bố mẹ hay con nào. Máy của con chỉ thấy phần của con.');
+  const devs = pin ? roleRows(kids, fb).join('') : menuRow('data-act="pin-set"', '🔑', 'Mã PIN bố mẹ', 'Chưa đặt, ai mở cũng sửa được');
   h += `<section class="slot">${secHead('🔒', 'Chia sẻ và máy của con')}
-    ${kids.length && !pin ? `<div class="slot-list tip"><span class="ico">🔑</span><div class="tip-t"><b>Máy của con chỉ thấy phần của con</b><p>Hiện giờ ai mở app cũng thấy và sửa được như bố mẹ. Đặt mã PIN thì mỗi máy chọn một lần: bố mẹ hay con nào.</p><button class="linkbtn" data-act="pin-set">Đặt mã PIN bố mẹ</button></div></div>` : ''}
-    ${rows.length ? `<div class="slot-list list">${rows.join('')}</div>` : ''}
-    ${kids.length && pin ? '<p class="foot-note">Máy này là máy của bố mẹ. Máy khác mở app sẽ được hỏi là máy của ai; chọn bố mẹ thì phải nhập mã PIN.</p>' : ''}
-    ${fb ? '' : '<p class="foot-note">Dữ liệu đang lưu trên trình duyệt của máy này. Muốn đồng bộ giữa điện thoại của bố, mẹ và máy của con, hãy bật Firebase theo hướng dẫn trong README của repo.</p>'}</section>`;
+    ${kids.length ? `${tip}<div class="slot-list list set">${devs}</div>` : ''}
+    ${share.length ? `<div class="slot-list list set">${share.join('')}</div>` : ''}
+    ${fb ? '' : '<p class="foot-note set-n">Dữ liệu đang lưu trên trình duyệt của máy này. Muốn đồng bộ giữa điện thoại của bố, mẹ và máy của con, hãy bật Firebase theo hướng dẫn trong README của repo.</p>'}</section>`;
   const mem = getSeedMem(), saved = lastBackup();
-  h += `<section class="slot">${secHead('🔐', 'Sao lưu')}<div class="slot-list list">
-    ${menuRow('data-act="seed-form"', '🔐', 'Nạp lịch gia đình', mem ? 'Lịch lưu sẵn có bản mới thì tự nạp lúc mở app' : 'Lịch lưu sẵn, mở bằng mật khẩu gia đình', false, mem ? 'Tự nạp' : '')}
+  h += `<section class="slot">${secHead('🔐', 'Sao lưu')}<div class="slot-list list set">
+    ${menuRow('data-act="seed-form"', '🔐', 'Nạp lịch gia đình', mem ? 'Lịch lưu sẵn có bản mới thì tự nạp lúc mở app' : 'Lịch lưu sẵn, mở bằng mật khẩu', false, mem ? 'Tự nạp' : '')}
     ${menuRow('data-act="export"', '⬇️', 'Tải bản sao lưu', saved ? 'Trên máy này' : '', false, saved)}
     <label class="item nav file-btn"><span class="ico">⬆️</span><span class="txt"><span class="t">Nhập từ file sao lưu</span></span>${CHEV}<input type="file" id="import-file" accept=".json,application/json"></label></div>
-    ${mem ? '<p class="foot-note">Máy này đã nhớ mật khẩu lịch gia đình. <button class="linkbtn" data-act="seed-forget">Quên mật khẩu</button></p>' : ''}</section>`;
+    ${mem ? '<p class="foot-note set-n">Máy này đã nhớ mật khẩu lịch gia đình. <button class="linkbtn" data-act="seed-forget">Quên mật khẩu</button></p>' : ''}</section>`;
   return h;
 }
 export async function hashPin(pin) {
@@ -86,7 +88,7 @@ export function roleKidForm(id, fromParent) {
 }
 // Các dòng máy của từng con và mã PIN trong mục Chia sẻ và máy của con (trang Gia đình), khi nhà đã có mã PIN.
 function roleRows(kids, fb) {
-  return [...kids.map(k => fb ? menuRow(`data-act="kid-dev" data-kid="${k.id}"`, k, `Máy của ${esc(k.name)}`, 'Gửi link, hoặc khoá máy này cho con')
+  return [...kids.map(k => fb ? menuRow(`data-act="kid-dev" data-kid="${k.id}"`, k, `Máy của ${esc(k.name)}`, 'Gửi link hoặc khoá máy này')
     : menuRow(`data-act="role-kid" data-kid="${k.id}"`, k, `Dùng máy này cho ${esc(k.name)}`, 'Khoá máy đang cầm vào phần của con')),
   menuRow('data-act="pin-menu"', '🔑', 'Mã PIN bố mẹ', '', false, 'Đã đặt')];
 }

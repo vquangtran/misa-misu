@@ -5,6 +5,14 @@ import { CHEV, DOTS, DOWN, esc, money, PLUS, STAR } from './chung.js';
 import { AV_DEFAULT } from './nha-minh.js';
 import { balance, RO, UI } from './du-lieu.js';
 
+// ---------- bong bóng gợi ý ----------
+// Bong bóng có mũi nhọn chỉ xuống thẻ ngay dưới nó, nói một lần cách dùng thẻ đó. Bấm × là không hiện lại trên máy này (chỉ nhớ trong trình duyệt).
+const TIP_KEY = 'be-cham-ngoan-goi-y';
+const tipMap = () => { try { return JSON.parse(localStorage.getItem(TIP_KEY) || '{}') || {}; } catch (e) { return {}; } };
+export const tipClose = id => { try { localStorage.setItem(TIP_KEY, JSON.stringify({ ...tipMap(), [id]: 1 })); } catch (e) {} };
+export const tipBox = (id, ic, title, text) => tipMap()[id] ? '' : `<div class="goi-y"><span class="ico">${ic}</span><div><b>${title}</b><p>${text}</p></div>
+  <button data-act="tip-x" data-id="${id}" aria-label="Đóng gợi ý: ${title}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg></button></div>`;
+
 // ---------- nút sửa, số dư, hình của con ----------
 // Mũi tên ở cuối dòng: bấm vào bất kỳ chỗ nào trên dòng là mở form sửa (kiểu danh sách iOS).
 export const editBtn = (act, id, name = '') => RO ? '' : `<button class="edit" data-act="${act}" data-id="${id}" aria-label="Sửa${name ? ': ' + esc(name) : ''}">${CHEV}</button>`;
