@@ -7,7 +7,7 @@ import { SAMPLE_YEAR } from './nha-minh.js';
 import { againVnd, balance, choresList, choreSlot, choreVnd, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_MIN, isDaily, isDone, isFun,
   isWeekly, keepFamilyInUrl, kidName, kidsList, offLabel, penaltyTimes, pinHash, placeName, priceKind, pricesList, priceVnd, put, render, S, setDone,
   setFamily, setRole, SETTINGS_ID, skipOn, SLOTS, stepMask, stepsAll, stepsOf, TEACH, tkbOf, TODAY_KID, UI, WEEK_BONUS, weekBonusOf, weekGain } from './du-lieu.js';
-import { avInner, photoOf } from './giao-dien.js';
+import { avInner, photoOf, tipClose } from './giao-dien.js';
 import { closeModal, daySet, dismissModal, menuRow, menuSheet, openModal, radioVal, setModalDirty } from './form.js';
 import { dayOffForm, EVENT_HELP, EVENT_KINDS, eventForm, examForm, examIsNearest, examPlan, examSubjChips, lessonForm, missingYear, nextSubjectDay, openTasks, printTkb, readTkbForm, sampleLabel, sampleTkb,
   planRows, setLearn, taskForm, taskOf, tasksList, tkbDraft, tkbForm, tkbOffer, yearForm } from './hoc-tap.js';
@@ -634,6 +634,8 @@ document.addEventListener('click', e => {
   if (a === 'pend-all') { UI.pendAll = !UI.pendAll; return render(); }
   if (a === 'ico-toggle') { const pk = $('#modal .ico-pick'), open = pk.hidden; pk.hidden = !open; b.setAttribute('aria-expanded', open); if (open) pk.querySelector('input:checked')?.focus({ preventScroll: true }); return; }
   if (a === 'export') return exportBackup();
+  // Đóng bong bóng gợi ý: con trỏ sang dòng mà bong bóng đang chỉ vào.
+  if (a === 'tip-x') { const g = b.closest('.goi-y'), to = g.nextElementSibling?.querySelector('.item'); tipClose(b.dataset.id); g.remove(); to?.focus({ preventScroll: true }); return; }
   if (a === 'copy-invite') return copyLink(inviteLink(), 'Link mời người nhà', 'Đã sao chép link mời.');
   if (a === 'leave') {
     if (!armed(b, 'Bấm lần nữa để rời')) return;

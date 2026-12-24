@@ -7,6 +7,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | Mã | Màn tham khảo | Ý lấy được | Áp dụng vào đâu | Kết luận | PR |
 | --- | --- | --- | --- | --- | --- |
 | `TK-APP-01` | Cài đặt iCloud+ (iOS) | Mỗi mục một dòng, trạng thái ở bên phải; thẻ gợi ý một chữ bấm; lưới ô hai cột trong một thẻ | Gia đình › Chia sẻ và máy của con, Sao lưu; Tài khoản › Ghi cho con | Làm ngay (xong) | [PR #37](https://github.com/vquangtran/misa-misu/pull/37), [PR #38](https://github.com/vquangtran/misa-misu/pull/38), [PR #39](https://github.com/vquangtran/misa-misu/pull/39), [PR #40](https://github.com/vquangtran/misa-misu/pull/40), [PR #41](https://github.com/vquangtran/misa-misu/pull/41) |
+| `TK-APP-02` | Gia đình trong Cài đặt (iOS) | Bong bóng gợi ý có mũi nhọn chỉ vào thẻ cần bấm, có nút × để đóng; dòng hai hàng chữ; câu giải thích dưới thẻ | Gia đình | Làm ngay (xong) | [PR #42](https://github.com/vquangtran/misa-misu/pull/42) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -28,6 +29,33 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 - **Bố duyệt, đã làm** ([PR #41](https://github.com/vquangtran/misa-misu/pull/41)): mọi thẻ trong app bo góc 26 (`--r`, trước là 16; màn của con trước là 20 và 24).
 - **Bỏ:** huy hiệu vòng tròn, nút × trên thẻ gợi ý.
 
+### TK-APP-02: Gia đình trong Cài đặt (iOS)
+
+- **Màn gì:** cuối trang Gia đình của Cài đặt iPhone: câu giải thích, bong bóng "Do More with Family", dòng "Recommended for Your Family".
+- **Điểm đặc biệt:** bong bóng có mũi nhọn chỉ đúng vào dòng cần bấm, chữ xám nhẹ nên không giành chỗ của dòng thật; đóng một lần là xong.
+- **Điểm yếu:** chữ giải thích quá nhạt (#C3C3C3 trên trắng, khoảng 1,8:1); dòng đích vẫn là quảng cáo tính năng.
+- **Đã làm** ([PR #42](https://github.com/vquangtran/misa-misu/pull/42)): Gia đình › Chia sẻ và máy của con. Chưa có mã PIN: bong bóng chỉ vào dòng Mã PIN bố mẹ (thay thẻ gợi ý của TK-APP-01). Đã có mã PIN: câu dặn "Máy này là của bố mẹ…" trước nằm cố định dưới danh sách, nay là bong bóng chỉ vào thẻ các máy. Mục này chia hai thẻ: máy của ai và mã PIN; link mời và đổi gia đình. Bấm × thì máy đó không hiện lại (`be-cham-ngoan-goi-y` trong localStorage). Các danh sách của màn Gia đình theo số đo của dòng trong ảnh.
+- **Dùng lại:** `tipBox(id, hình, tên, câu)` ở `js/giao-dien.js`, đặt ngay trước `.slot-list` mà nó chỉ vào; danh sách kiểu cài đặt thêm lớp `set`.
+
+| Số đo (pt, màn rộng 430) | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Bong bóng cao (3 dòng chữ) | 130 | 171 (thẻ có chữ bấm) | 130 |
+| Hình trong bong bóng | 36×44, không nền | 40, có nền | 40, không nền |
+| Chữ bắt đầu, tính từ mép thẻ | 90 | 67 | 90 |
+| Tên trong bong bóng | 17 bán đậm #89898B | 17 bán đậm #000000 | 17 bán đậm #6A6A6F |
+| Giải thích | 15, cách dòng 22, #C3C3C3 | 15, cách dòng 22, #6A6A6F | 15, cách dòng 22, #737378 |
+| Nút × | tròn 26, nền #E2E2E2, dấu 11 #8A898D, cách góc 14 | không có | tròn 26, nền #E1E1E2, dấu 11 #6A6A6F, cách góc 14 |
+| Mũi nhọn | 24×13, đầu tròn, giữa cạnh dưới | không có | 24×13 |
+| Bong bóng cách thẻ dưới | 28 | 14 | 28 |
+| Dòng hai hàng chữ: cao | 74,5 | 61 | 74 |
+| Hình của dòng, cách mép thẻ | 28, bo góc 7, cách 20 | 28 không nền, cách 14 | 28, bo góc 7, cách 20 |
+| Chữ của dòng, cách mép thẻ | 63 | 54 | 63 |
+| Tên và dòng phụ | 17 #000000, 15 #89898B, cách nhau 22,7 | 17 #1C1C1E, 13 #6A6A6F | 17 #000000, 15 #6A6A6F, cách nhau 22,5 |
+| Mũi tên | 7×12 #C4C4C4, cách mép 20,7 | 5,6×9,7, cách mép 18 | 7×12 #C4C4C7, cách mép 21 |
+| Câu giải thích dưới thẻ | 13, cách dòng 20, thụt 20 | 13, cách dòng 18, thụt 6 | 13, cách dòng 20, thụt 20 |
+
+- **Cố ý khác ảnh gốc:** chữ xám và dấu × đậm hơn để đạt tương phản (4,5:1 cho chữ); hình trong dòng nền trắng viền mảnh thay cho ô tím, vì hình 3D nhiều màu cần nền nhạt; hình trong bong bóng là chìa khoá, điện thoại chứ không chép hình ngôi sao của Apple; lề hai bên màn vẫn 16 (gốc 20) vì là lề chung của mọi màn.
+
 ## Sửa kèm, không đến từ ảnh
 
 | Ngày | Màn | Đã sửa | PR |
@@ -40,5 +68,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #41: bộ kiểm tra 1012 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #42: bộ kiểm tra 1015 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.

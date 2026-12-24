@@ -797,11 +797,14 @@ export const CANH = [
       await c.click(act('pin-set'));
       await c.fill({ '#pin': '1234' });
       await c.click('#modal ' + act('pin-ok'));
+      await c.click(act('tip-x', { id: 'may-nay' }), { label: 'đóng bong bóng Máy này là của bố mẹ' });
       await c.click(act('role-kid', { kid: 'k-sa' }));
       await c.click(X);
       await c.click(act('pin-menu'), { label: 'mở menu Mã PIN bố mẹ' });
       await c.click('#modal ' + act('pin-clear'));
       await c.click(act('pin-clear'), { label: 'bấm lần nữa để bỏ mã PIN' });
+      await c.click(act('tip-x', { id: 'ma-pin' }), { label: 'đóng bong bóng Đặt mã PIN, dòng Mã PIN vẫn ghi Chưa đặt' });
+      await c.reload();
       await c.click(act('export'), { label: 'tải bản sao lưu, dòng ghi Hôm nay' });
       await c.hash('#hom-nay');
     },
