@@ -1,9 +1,9 @@
 // Màn Tài khoản: số dư, ghi cho con (phạt, thưởng thêm, chi tiêu), chờ duyệt thành tích, việc thích làm và việc làm thêm con xin, lịch sử, mục tiêu tiết kiệm.
-import { $, addDays, CHEV, DAILY, daysLabel, dm, durTxt, esc, key, money, norm, nowMin, pad, parse, PLUS, signed, toast, today, WDN, WDS, weekStart } from './chung.js';
+import { $, addDays, CHEV, DAILY, daysLabel, dm, DOWN, durTxt, esc, key, money, norm, nowMin, pad, parse, PLUS, signed, toast, today, WDN, WDS, weekStart } from './chung.js';
 import { againVnd, balance, choresList, choreSlot, choreVnd, dayBonuses, dayBonusIn, dayBonusOf, doneVnd, earned, FEE_DAY_MAX, FEE_MIN, feeMinsOn, FEE_STEP,
   isDaily, isDone, isExtra, isFun, isWeekly, kidName, kidsList, ledgerVnd, memoize, penaltyTimes, penaltyVnd, priceKind, pricesList, priceVnd, readLogOf, RO, S, slotAt,
   slotName, SLOTS, streakOf, todayKid, UI, weekBonuses, weekBonusOf, weekStats } from './du-lieu.js';
-import { addBtn, bar, barCount, blankAdd, kidTabs, mini, moreBtn, noKids, pillBar, plusBtn, secHead, secIsOpen } from './giao-dien.js';
+import { addBtn, bar, barCount, blankAdd, kidTabs, mini, moreBtn, noKids, partBar, pillBar, plusBtn, secHead, secIsOpen } from './giao-dien.js';
 import { DAY_SETS, formFoot, frow, kidRow, openModal, pillNum, pillSel, setModalDirty, titleCard } from './form.js';
 import { meritList, priceTag } from './quy-dinh.js';
 
@@ -127,7 +127,7 @@ export function viewAccount() {
   }
   h += `</div></section>`;
 
-  return h + goalsCard(ak) + gainSection(ak) + histSection(ak) + moneyNote() + `</div>`;
+  return h + goalsCard(ak) + gainSection(ak) + usedSection(ak) + histSection(ak) + moneyNote() + `</div>`;
 }
 // Tiền trong tài khoản là tiền thật của con: bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số đang có, con được tiêu.
 // App chỉ ghi sổ: không giữ tiền, không nạp, không chuyển tiền, không kết nối ngân hàng. Ghi chú này ở cuối tab Tài khoản của bố mẹ và của con.
@@ -168,6 +168,35 @@ export function gainSection(kidId, own = false) {
   const html = moneyChart([{ name: 'Tiền việc nhà', get: dk => earned(kidId, dk, dk) }, { name: 'Tiền thưởng', get: dk => bonusOn(kidId, dk) }],
     (tot, vs) => `${own ? 'Con' : esc(kidName(kidId))} kiếm được ${money(tot[0] + tot[1])}${vs && !(own && vs === 'ít hơn') ? `, ${vs} tuần trước đó` : ''}.`);
   return html && `<section class="slot tin-money">${secHead('💰', 'Tiền kiếm được 7 ngày qua')}${html}<p class="foot-note set-n">Tiền thưởng gồm thưởng ngày đủ việc và thưởng thêm. Chưa trừ tiền phạt và chi tiêu.</p></section>`;
+}
+
+// ---------- tiền đã dùng vào đâu ----------
+// Các khoản đã trừ khỏi tài khoản, gom theo loại: từng mục phí sử dụng (ba mục đầu ở Quy định có màu riêng, còn lại gom chung), phiếu thưởng, chi tiêu, phạt.
+// Khớp số dư không phải là dùng tiền nên không nằm trong đây.
+const USED = { gift: [4, '🎁', 'Phiếu thưởng'], spend: [3, '💸', 'Chi tiêu'], penalty: [6, '⚠️', 'Phạt'], fee: [5, '📱', 'Phí sử dụng khác'] }, USED_ORDER = [0, 1, 2, 5, 4, 3, 6];
+export function usedOf(kidId) {
+  const fees = pricesList('fee').slice(0, 3), by = {};
+  for (const l of Object.values(S.ledger)) {
+    const v = -ledgerVnd(l); if (l.kid !== kidId || l.pending || l.kind === 'adjust' || v <= 0) continue;
+    const n = l.kind === 'fee' ? fees.findIndex(r => l.rid ? r.id === l.rid : norm(l.note).startsWith(norm(r.name))) : -1;
+    const [k, icon, name] = n >= 0 ? [n, fees[n].icon || '📱', fees[n].name] : USED[l.kind === 'reward' ? 'gift' : l.kind] || USED.spend;
+    const x = by[k] ||= { k, icon, name, v: 0, n: 0, at: '' };
+    x.v += v; x.n++; if (l.at && String(l.at) > x.at) x.at = String(l.at);
+  }
+  return USED_ORDER.filter(k => by[k]).map(k => by[k]);
+}
+// Màn Tài khoản (bố mẹ và con): thanh chia số tiền đã dùng, phần trống là số con đang có. Tổng = đã dùng + đang có, nên luôn khớp với số dư.
+// Danh sách từng khoản gập sẵn, bấm Xem từng khoản để mở. Chưa dùng đồng nào thì không hiện mục này.
+export function usedSection(kidId) {
+  const rows = usedOf(kidId); if (!rows.length) return '';
+  const used = rows.reduce((a, x) => a + x.v, 0), left = Math.max(0, balance(kidId)), open = secIsOpen('acct-used', true);
+  const last = at => { const dk = key(new Date(at)); return dk === key(today()) ? 'hôm nay' : dk === key(addDays(today(), -1)) ? 'hôm qua' : dm(parse(dk)); };
+  return `<section class="slot">${secHead('💸', 'Đã dùng vào đâu')}
+    <div class="slot-list part"><div class="part-h"><span>Đã dùng</span><span class="num">${money(used)} trong ${money(used + left)}</span></div>
+      ${partBar(rows.map(x => ({ k: x.k, name: esc(x.name), v: x.v })), left, money(left))}</div>
+    <button class="linkbtn part-more" data-act="sec-toggle" data-key="acct-used" aria-expanded="${open}">${open ? 'Thu gọn' : 'Xem từng khoản'}${DOWN}</button>
+    ${open ? `<div class="slot-list list set fee">${[...rows].sort((a, b) => b.v - a.v).map(x => `<div class="item"><span class="ico">${esc(x.icon)}</span><div class="txt"><div class="t">${esc(x.name)}</div>
+      <div class="s">${x.n} lần${x.at ? ` · gần nhất ${last(x.at)}` : ''}</div></div><span class="val num">${money(x.v)}</span></div>`).join('')}</div>` : ''}</section>`;
 }
 
 // ---------- lịch sử ----------

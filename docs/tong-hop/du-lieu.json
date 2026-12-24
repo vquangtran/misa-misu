@@ -7408,6 +7408,42 @@
       }
     },
     {
+      "ma": "TK-21",
+      "loai": "tinh-nang",
+      "nhom": "Tài khoản",
+      "ten": "Đã dùng vào đâu",
+      "mo-ta": "Thanh màu chia số tiền con đã dùng theo từng loại: từng mục phí sử dụng, phiếu thưởng, chi tiêu, phạt; phần trống là số con đang có. Bấm Xem từng khoản để xem số tiền, số lần, lần gần nhất.",
+      "ai-dung": [
+        "bố mẹ",
+        "con"
+      ],
+      "huong": "Giữ nguyên",
+      "lien-quan": [
+        "TK-20"
+      ],
+      "ghi-chu": "Bố duyệt 25/12/2026, từ màn tham khảo TK-APP-05.",
+      "cho-trong-app": "#tai-khoan › trên Lịch sử; máy của con: tab Tài khoản, trên Lịch sử",
+      "ma-nguon": [
+        "js/tai-khoan.js: usedOf, usedSection",
+        "js/giao-dien.js: partBar"
+      ],
+      "thao-tac": [
+        "sec-toggle"
+      ],
+      "chi-tiet": [
+        {
+          "ten": "Đã dùng vào đâu",
+          "mo-ta": "Thanh màu chia số tiền con đã dùng theo từng loại: từng mục phí sử dụng, phiếu thưởng, chi tiêu, phạt; phần trống là số con đang có. Bấm Xem từng khoản để xem số tiền, số lần, lần gần nhất."
+        }
+      ],
+      "thiet-ke": {
+        "trang-thai": "Đã có màn",
+        "anh": [],
+        "can-them": [],
+        "chua-chup": "Mới thêm, chưa chụp lại bộ ảnh"
+      }
+    },
+    {
       "ma": "QD-01",
       "loai": "tinh-nang",
       "nhom": "Quy định",
