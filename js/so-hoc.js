@@ -319,13 +319,13 @@ function sessRow(code, s, hws, mode, inNeed) {
     field('Sách, nguồn tham khảo', s.src ? esc(s.src) : ''), field('Mục tiêu buổi sau', s.next ? esc(s.next) : ''), field('Slide, tài liệu', att)].join('');
   const sum = [hws.length ? `${hws.length} bài tập` : '', s.note ? 'có nhận xét' : '', att ? 'có tài liệu' : ''].filter(Boolean).join(' · ');
   // Nhãn Thiếu nhận xét chỉ hiện trong mục Cần điền, danh sách theo tháng giữ gọn.
-  // Trong mục Cần điền: ghi rõ cô cần ghi thêm gì cho buổi này.
+  // Trong mục Cần điền: ghi rõ cô cần ghi thêm gì cho buổi này, trong một khối nền xám chiếm cả bề ngang dưới dòng (không bị nhãn, mũi tên bên phải ép hẹp).
   const lack = [!String(s.content || '').trim() && 'nội dung học', !String(s.note || '').trim() && 'nhận xét học sinh', !hws.length && 'bài tập về nhà'].filter(Boolean);
   const needTxt = !inNeed ? '' : s.state === 'plan' ? `Buổi này đã qua: chuyển sang Đã học${lack.length ? ` và ghi ${lack.join(', ')}` : ''}. Hôm đó nghỉ thì xoá buổi hoặc đổi ngày.` : lack.length ? `Cần ghi: ${lack.join(', ')}.` : '';
   const badge = s.state === 'plan' ? (s.date && s.date < key(today()) ? '<span class="badge owe">Cần điền</span>' : '<span class="badge wait">Chưa học</span>') : '';
-  return `<div class="item sess tap ${s.state === 'plan' ? 'plan' : ''} ${open ? 'open' : ''}" ${inNeed && edit ? `data-act="sess-form" data-id="${s.id}"` : `data-act="sess-toggle" data-key="${k}" aria-expanded="${open}"`} role="button" tabindex="0"><span class="ico">${s.state === 'plan' ? '🗓️' : '📖'}</span><div class="txt"><div class="t">Buổi ${s.no} · ${esc(sessName(s))}</div><div class="s">${esc([sessMeta(s), sum].filter(Boolean).join(' · '))}</div>${needTxt ? `<div class="s need-txt">${esc(needTxt)}</div>` : ''}
+  return `<div class="item sess tap ${s.state === 'plan' ? 'plan' : ''} ${open ? 'open' : ''}" ${inNeed && edit ? `data-act="sess-form" data-id="${s.id}"` : `data-act="sess-toggle" data-key="${k}" aria-expanded="${open}"`} role="button" tabindex="0"><span class="ico">${s.state === 'plan' ? '🗓️' : '📖'}</span><div class="txt"><div class="t">Buổi ${s.no} · ${esc(sessName(s))}</div><div class="s">${esc([sessMeta(s), sum].filter(Boolean).join(' · '))}</div>
 </div>
-    <div class="acts">${badge}<span class="sess-chev">${inNeed && edit ? CHEV : DOWN}</span></div>
+    <div class="acts">${badge}<span class="sess-chev">${inNeed && edit ? CHEV : DOWN}</span></div>${needTxt ? `<div class="need-txt">${esc(needTxt)}</div>` : ''}
     <div class="sess-body" data-act="none" ${open && !inNeed ? '' : 'hidden'}>${body || '<div class="sb-v muted">Buổi này chưa ghi nội dung.</div>'}${edit ? `<button class="btn sm so-edit" data-act="sess-form" data-id="${s.id}">✏️ Sửa buổi này</button>` : ''}</div></div>`;
 }
 const HW_BADGE = { got: 'ok', done: 'wait', late: 'owe', open: '' };
@@ -428,8 +428,8 @@ function soMonths(code, d, mode) {
   const row = s => sessRow(code, s, hws.filter(t => t.session === s.id), mode), months = sessMonths(ss);
   const mi = edit ? soMissing(d) : { miss: [], stale: [] }, staleIds = new Set(mi.stale.map(x => x.id));
   const slotTxt = dk => schedSlots(d.info?.lop).filter(x => Number(x.day) === parse(dk).getDay()).map(x => [x.s, x.e].filter(Boolean).join(' – ')).join(', ');
-  const missRow = dk => `<div class="item tap" data-act="sess-form" data-d="${dk}" role="button" tabindex="0"><span class="ico">📝</span><div class="txt"><div class="t">${esc(dateTxt(dk))} · chưa ghi buổi học</div><div class="s">${esc(slotTxt(dk) ? 'lịch học ' + slotTxt(dk) : '')}</div><div class="s need-txt">Cần ghi: nội dung học, nhận xét học sinh, bài tập về nhà. Hôm đó nghỉ thì bấm Nghỉ.</div></div>
-    <div class="acts"><button class="btn quiet sm" data-act="so-off" data-d="${dk}">Nghỉ</button><span class="badge owe">Cần điền</span></div></div>`;
+  const missRow = dk => `<div class="item tap" data-act="sess-form" data-d="${dk}" role="button" tabindex="0"><span class="ico">📝</span><div class="txt"><div class="t">${esc(dateTxt(dk))} · chưa ghi buổi học</div><div class="s">${esc(slotTxt(dk) ? 'lịch học ' + slotTxt(dk) : '')}</div></div>
+    <div class="acts"><button class="btn quiet sm" data-act="so-off" data-d="${dk}">Nghỉ</button><span class="badge owe">Cần điền</span></div><div class="need-txt">Cần ghi: nội dung học, nhận xét học sinh, bài tập về nhà. Hôm đó nghỉ thì bấm Nghỉ.</div></div>`;
   const need = edit && (mi.miss.length || mi.stale.length) ? `<section class="slot so-need">${secHead('⚠️', 'Cần điền', { cnt: mi.miss.length + mi.stale.length })}<div class="slot-list list">${[...mi.miss.map(dk => ({ dk, h: missRow(dk) })), ...mi.stale.map(s => ({ dk: s.date, h: sessRow(code, s, hws.filter(t => t.session === s.id), mode, true) }))].sort((a, b) => b.dk.localeCompare(a.dk)).map(x => x.h).join('')}</div>
     <p class="foot-note">Buổi đã qua mà cô chưa ghi đủ. Bấm vào dòng để mở form ghi buổi đó.</p></section>` : '';
   plan.splice(0, plan.length, ...plan.filter(s => !staleIds.has(s.id)));

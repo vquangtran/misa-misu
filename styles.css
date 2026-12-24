@@ -405,7 +405,9 @@ textarea.hw-in{resize:none;overflow:hidden;min-height:44px}
 .linkbtn.hw-add .gl{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
 .hw-chk .seg,.hw-lv{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .item.tap{cursor:pointer}
-.item .s.need-txt{color:var(--bad);font-weight:500}
+/* sổ học, mục Cần điền: cô cần ghi gì nằm trong khối nền xám chiếm cả bề ngang dưới dòng, chữ màu chính cho dễ đọc */
+.item:has(>.need-txt){flex-wrap:wrap}
+.need-txt{flex:1 1 100%;margin:0 0 2px 40px;padding:10px 14px;border-radius:12px;background:var(--surface-2);color:var(--ink);font-size:0.9375rem;line-height:1.45}
 .item.sess{flex-wrap:wrap}
 .sess-body{flex:1 1 100%;margin:2px 0 4px 40px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:0;display:flex;flex-direction:column;gap:12px;cursor:auto}
 .sess-body[hidden]{display:none}
@@ -417,7 +419,7 @@ textarea.hw-in{resize:none;overflow:hidden;min-height:44px}
 .sb-v .hw-line{margin-top:0;font-size:0.875rem}
 .sb-v .hw-line+.hw-line{margin-top:6px}
 .btn.so-edit{align-self:flex-start;padding:3px 0;color:var(--accent-ink);background:none;font-weight:400}
-@media (max-width:480px){.sess-body{margin-left:0}}
+@media (max-width:480px){.sess-body,.need-txt{margin-left:0}}
 .sess-chev .chev{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2.2;transition:transform .15s}
 .item.sess.open .sess-chev .chev{transform:rotate(180deg)}
 .so-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
