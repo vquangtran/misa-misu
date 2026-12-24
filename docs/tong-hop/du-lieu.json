@@ -5470,7 +5470,7 @@
       "loai": "tinh-nang",
       "nhom": "Học tập",
       "ten": "Học phí của tất cả các cô",
-      "mo-ta": "Ngay dưới mục Sổ học của cô có phần Học phí gom mọi sổ: các tháng đã qua chưa đóng kèm số buổi và số tiền, nút Sao chép STK và Đã chuyển ngay tại chỗ; bên dưới là học phí tháng này đến nay của từng cô và tổng.",
+      "mo-ta": "Ngay dưới mục Sổ học của cô có phần Học phí gom mọi sổ: các tháng đã qua chưa đóng kèm số buổi và số tiền, nút Sao chép STK và Đã chuyển ngay tại chỗ; bên dưới là học phí tháng này đến nay: tổng, thanh màu chia theo từng cô và danh sách từng cô, bấm vào thì mở sổ.",
       "ai-dung": [
         "bố mẹ"
       ],
@@ -5494,7 +5494,7 @@
       "chi-tiet": [
         {
           "ten": "Học phí của tất cả các cô",
-          "mo-ta": "Ngay dưới mục Sổ học của cô có phần Học phí gom mọi sổ: các tháng đã qua chưa đóng kèm số buổi và số tiền, nút Sao chép STK và Đã chuyển ngay tại chỗ; bên dưới là học phí tháng này đến nay của từng cô và tổng. Sổ chưa ghi học phí hoặc đang ẩn học phí thì không tính."
+          "mo-ta": "Ngay dưới mục Sổ học của cô có phần Học phí gom mọi sổ: các tháng đã qua chưa đóng kèm số buổi và số tiền, nút Sao chép STK và Đã chuyển ngay tại chỗ; bên dưới là học phí tháng này đến nay: tổng, thanh màu chia theo từng cô và danh sách từng cô, bấm vào thì mở sổ. Sổ chưa ghi học phí hoặc đang ẩn học phí thì không tính."
         }
       ],
       "thiet-ke": {

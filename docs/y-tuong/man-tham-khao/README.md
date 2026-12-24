@@ -10,6 +10,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-02` | Gia đình trong Cài đặt (iOS) | Bong bóng gợi ý có mũi nhọn chỉ vào thẻ cần bấm, có nút × để đóng; dòng hai hàng chữ; câu giải thích dưới thẻ | Gia đình | Làm ngay (xong) | [PR #42](https://github.com/vquangtran/misa-misu/pull/42) |
 | `TK-APP-03` | Mức sử dụng pin (iOS) | Câu kết luận trên biểu đồ; mọi cột xám, chỉ cột đang chọn có màu, số lớn và ngày gắn vào vạch đứng; hai con số ở đáy thẻ | Bản tin sáng › Tiền kiếm được 7 ngày qua; Tài khoản (bố mẹ và con) | Làm ngay (xong) | [PR #43](https://github.com/vquangtran/misa-misu/pull/43), [PR #44](https://github.com/vquangtran/misa-misu/pull/44) |
 | `TK-APP-04` | Sạc pin (iOS) | Thanh trượt có mốc, mốc nên chọn màu xanh lá; gợi ý nằm chung thẻ với thứ nó nói tới | Mua thời gian của con; mọi công tắc | Bố duyệt (xong) | [PR #45](https://github.com/vquangtran/misa-misu/pull/45) |
+| `TK-APP-05` | Dung lượng iPhone (iOS) | Một tổng chia thành thanh nhiều màu có chú thích, rồi danh sách từng phần xếp theo độ lớn; thẻ gợi ý có tên, đường kẻ, câu giải thích | Học tập › Học thêm › Học phí | Làm ngay (xong) | [PR #46](https://github.com/vquangtran/misa-misu/pull/46) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -91,6 +92,16 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 - **Màu trong ảnh chụp iPhone là Display P3**, phải đổi sang sRGB rồi mới so: #65C466 là #35C759, #3C85F6 là #0987FE.
 - **Số đo (pt, màn rộng 430):** thanh cao 6 #E5E5E5; núm 37×24 trắng có bóng; chấm mốc 3 #C4C4C6, cách thanh 4; chữ mốc 13 bán đậm (nên chọn #68C06A, đang chọn #000000, còn lại #8C8C8F), dưới thanh 22; đường kẻ chạy hết thẻ; tên gợi ý 15 bán đậm đen, câu 15 xám cách dòng 22, đệm trái 19; nút cao 44, bo tròn, #3C85F6, chữ 17 vừa trắng, đệm đáy 15; công tắc 63×28 #65C466, núm 37×24.
 
+### TK-APP-05: Dung lượng iPhone (iOS)
+
+- **Màn gì:** Cài đặt › Cài đặt chung › Dung lượng iPhone: đã dùng bao nhiêu, thẻ gợi ý, các app xếp theo dung lượng.
+- **Điểm đặc biệt:** nhìn một thanh là biết phần nào chiếm nhiều; danh sách bên dưới xếp theo độ lớn, mỗi dòng có số xám và mũi tên.
+- **Điểm yếu:** các khúc nhỏ mảnh như sợi chỉ, không bấm được; ô tìm kiếm che mất dòng cuối.
+- **Đã làm** ([PR #46](https://github.com/vquangtran/misa-misu/pull/46)): mục Học phí của tất cả các cô (`feeSummary` ở `js/so-hoc.js`, lớp `.part`, `.set.fee`, `.due`). Thẻ tổng của tháng này có thanh chia theo từng cô; danh sách từng cô nhiều tiền ở trên, bấm thì mở sổ. Phần Chưa đóng theo kiểu thẻ Recommendations.
+- **Cố ý khác ảnh:** Chưa đóng nằm trên cùng vì cần bố mẹ làm; không dùng khúc màu đỏ (đỏ trong app là chưa đóng, bị phạt); không có phần trống của thanh vì học phí không có mức tối đa; bỏ nút xếp theo và ô tìm kiếm vì chỉ có vài cô. Bảng màu đã kiểm cho người khó phân biệt màu, sáng và tối.
+- **Chờ bố trả lời:** cùng thanh này ở Tài khoản, cho biết tiền con kiếm được đã dùng vào đâu (chơi game, phiếu thưởng, phạt, chi tiêu), phần trống là số còn lại.
+- **Số đo (pt, màn rộng 430):** thẻ cách mép 20; đệm ngang 20; chữ hàng đầu 17, bên phải xám #7F7F7F; thanh 349×21, bo góc 3, khúc cách nhau 1, cách hàng chữ trên 18; chú thích 12, chấm 8, cách chữ 4,5, mục cách nhau 11, hàng cách nhau 26; tên nhóm 17 bán đậm #85858A, cách thẻ 15; dòng: hình 29 cách mép thẻ 17,5, chữ bắt đầu ở 61, tên 17, dòng dưới 12 #8A8A8D, dòng cao 70,6, số 17 xám, mũi tên 7×12 #C5C5C6; câu giải thích 15 cách dòng 23. Màu sau khi đổi sang sRGB: đỏ #FE373C, cam #FE8C29, vàng #FECC02, xanh lá #35C759, xanh ngọc #00C8B3, xám #AEAEB1 và #C7C7CB, chữ xanh #0088FE.
+
 ## Sửa kèm, không đến từ ảnh
 
 | Ngày | Màn | Đã sửa | PR |
@@ -102,6 +113,6 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 
 ## Làm tiếp
 
-- Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #45: bộ kiểm tra 1025 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Chờ bố trả lời: `TK-APP-05`, thanh tiền đã dùng vào đâu ở Tài khoản. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
+- Mốc để so là main sau PR #46: bộ kiểm tra 1030 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
