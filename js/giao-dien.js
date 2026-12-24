@@ -78,3 +78,10 @@ export const barCount = (n, total) => bar(n, total, `role="progressbar" aria-val
 export const suggest = (title, text, btn, act) => `<section class="suggest"><div><b>${title}</b><span>${text}</span></div><button class="btn primary sm" data-act="${act}">${btn}</button></section>`;
 // Tên của một con làm tiêu đề nhỏ (khi xem cả nhà).
 export const kidChip = k => `<div class="slot-h"><span class="kid-chip">${ava(k, 'sm')}${esc(k.name)}</span></div>`;
+// Thanh chia một tổng thành nhiều khúc màu, kèm chú thích (Học phí, Đã dùng vào đâu). rows: { k: số của màu (lớp p0 tới p6), name (đã esc), v: số tiền }.
+// free: phần còn trống ở cuối thanh; đủ rộng thì ghi số ngay trong đó (freeTxt).
+export function partBar(rows, free = 0, freeTxt = '') {
+  const all = rows.reduce((a, x) => a + x.v, free);
+  return `<div class="part-bar" aria-hidden="true">${rows.map(x => `<i class="p${x.k}" style="flex-grow:${x.v}"></i>`).join('')}${free > 0 ? `<b class="num" style="flex-grow:${free}">${free / all > .3 ? freeTxt : ''}</b>` : ''}</div>
+      <div class="part-key">${rows.map(x => `<span><i class="p${x.k}"></i>${x.name}</span>`).join('')}</div>`;
+}

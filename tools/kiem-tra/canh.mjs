@@ -707,6 +707,7 @@ export const CANH = [
       await c.click('#modal ' + act('acct-preset'), { optional: true, label: 'đổi phiếu nghỉ' });
       await c.fill({ '#aamt': '15000', '#anote': 'Mua kem' });
       await c.click(act('acct-custom'));
+      await c.click(act('sec-toggle', { key: 'acct-used' }), { label: 'Đã dùng vào đâu: xem từng khoản' });
       await c.click(act('sec-toggle', { key: 'acct-hist' }));
       await c.click(act('sec-toggle', { key: 'acct-hist' }));
       await c.click(act('hist-all'), { optional: true });
@@ -918,6 +919,7 @@ export const CANH = [
       await c.click(X, { label: 'Xong' });
       await c.click('#km ' + act('buy-form', { id: 'gia-xem-tv' }), { label: 'chỉ còn 15 phút: không có thanh trượt' });
       await c.click(X);
+      await c.click('#km ' + act('sec-toggle', { key: 'acct-used' }), { label: 'Đã dùng vào đâu của con: xem từng khoản' });
       await c.click('#km ' + act('merit-open', { kid: 'k-su' }));
       await c.click('#modal ' + act('merit-pick'), { nth: 0 });
       await c.click('#modal ' + act('merit-ask'));

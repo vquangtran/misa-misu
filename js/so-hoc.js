@@ -8,7 +8,7 @@ import { $, addDays, CHEV, dateTxt, daysBetween, daysTo, dm, DOWN, dueLabel, dur
 import { FIXED_SCHED, isSuTV, SU_TV_BOOK } from './nha-minh.js';
 import { againVnd, del, deviceRole, kidName, kidsList, lessonsList, lessonsOf, loaded, penaltyTimes, pricesList, priceVnd, put, render, RO, S, stale,
   TEACH, UI, writeErr } from './du-lieu.js';
-import { addBtn, ava, barCount, blankAdd, brand, lessonIcon, moreBtn, pillBar, secHead, secIsOpen, subjDot } from './giao-dien.js';
+import { addBtn, ava, barCount, blankAdd, brand, lessonIcon, moreBtn, partBar, pillBar, secHead, secIsOpen, subjDot } from './giao-dien.js';
 import { closeModal, formFoot, frow, kidRow, onCloseModal, openModal, pillNum, pillSel, titleCard, toggle } from './form.js';
 import { HW_PENALTY } from './quy-dinh.js';
 
@@ -788,8 +788,7 @@ function feeSummary(list, multi) {
   // Thanh chia theo từng cô: chỉ vẽ khi có từ hai cô trở lên. Cô dạy hai sổ thì tên kèm môn (và con).
   const total = cur.reduce((a, x) => a + x.r.amount, 0), segs = cur.filter(x => x.r.amount > 0).sort((a, b) => a.k - b.k);
   const name = c => who(c) + (cur.filter(x => x.c.teacher === c.teacher).length > 1 ? ` · ${what(c)}` : '');
-  const split = segs.length > 1 ? `<div class="part-bar" aria-hidden="true">${segs.map(x => `<i class="p${x.k}" style="flex-grow:${x.r.amount}"></i>`).join('')}</div>
-      <div class="part-key">${segs.map(x => `<span><i class="p${x.k}"></i>${name(x.c)}</span>`).join('')}</div>` : '';
+  const split = segs.length > 1 ? partBar(segs.map(x => ({ k: x.k, name: name(x.c), v: x.r.amount }))) : '';
   return `<section class="slot tn3">${secHead('💰', 'Học phí')}
     ${due.length ? `<h3 class="set-h">Chưa đóng</h3>${due.map(dueCard).join('')}` : ''}
     ${cur.length ? `<div class="slot-list part"><div class="part-h"><span>${monthTxt(mk)} đến nay</span><span class="num">${money(total)}</span></div>${split}</div>
