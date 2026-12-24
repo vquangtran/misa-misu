@@ -685,6 +685,7 @@ export const CANH = [
     ten: 'tai-khoan',
     async chay(c) {
       await c.go('/#tai-khoan');
+      await c.click(act('tin-day'), { nth: 1, label: 'biểu đồ tiền của con: chọn cột thứ hai' });
       await c.click(act('acct-preset', { id: 'gia-noi-nong' }), { label: 'ghi phạt Nổi nóng' });
       await c.click(act('acct-preset', { id: 'pen-hw' }), { label: 'ghi phạt Thiếu BTVN lần 1' });
       await c.click(act('acct-preset', { id: 'pen-hw' }), { label: 'ghi phạt Thiếu BTVN lần 2' });
@@ -898,6 +899,7 @@ export const CANH = [
       await c.fill({ '#ttitle': 'Con tự ghi: học từ mới' });
       await c.click('#modal ' + act('task-save'));
       await c.check('#km input[name="kmtab"][value="acct"]');
+      await c.click('#km ' + act('tin-day'), { nth: 1, label: 'con chọn cột thứ hai của biểu đồ tiền' });
       // Con tự mua thời gian: chọn số phút muốn mua, mua, màn Đã mua thành công; mỗi mục mỗi ngày tối đa 1 giờ.
       await c.click('#km ' + act('buy-form', { id: 'gia-choi-game' }));
       await c.check('#modal input[name="bmins"][value="60"]', true, 'chọn 1 giờ: tiền tính lại');

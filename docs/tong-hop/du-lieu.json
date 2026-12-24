@@ -7372,6 +7372,42 @@
       "ly-do-huong": "Quy đổi đang chạy đúng; app mới đổi hết sang tiền một lần lúc chuyển dữ liệu (VD-20)."
     },
     {
+      "ma": "TK-20",
+      "loai": "tinh-nang",
+      "nhom": "Tài khoản",
+      "ten": "Tiền kiếm được 7 ngày qua",
+      "mo-ta": "Biểu đồ 7 ngày của một con: mỗi ngày một cột gồm tiền việc nhà và tiền thưởng. Bấm một cột để xem ngày đó. Câu đầu ghi tổng và so với tuần trước đó.",
+      "ai-dung": [
+        "bố mẹ",
+        "con"
+      ],
+      "huong": "Giữ nguyên",
+      "lien-quan": [
+        "HN-32"
+      ],
+      "ghi-chu": "Bố duyệt 25/12/2026, từ màn tham khảo TK-APP-03.",
+      "cho-trong-app": "#tai-khoan › trên Lịch sử; máy của con: tab Tài khoản, trên Lịch sử",
+      "ma-nguon": [
+        "js/tai-khoan.js: moneyChart, gainSection",
+        "js/thao-tac.js: tin-day"
+      ],
+      "thao-tac": [
+        "tin-day"
+      ],
+      "chi-tiet": [
+        {
+          "ten": "Tiền kiếm được 7 ngày qua",
+          "mo-ta": "Biểu đồ 7 ngày của một con: mỗi ngày một cột gồm tiền việc nhà và tiền thưởng. Bấm một cột để xem ngày đó. Câu đầu ghi tổng và so với tuần trước đó. Trên màn của con không ghi \"ít hơn tuần trước đó\"."
+        }
+      ],
+      "thiet-ke": {
+        "trang-thai": "Đã có màn",
+        "anh": [],
+        "can-them": [],
+        "chua-chup": "Mới thêm, chưa chụp lại bộ ảnh"
+      }
+    },
+    {
       "ma": "QD-01",
       "loai": "tinh-nang",
       "nhom": "Quy định",

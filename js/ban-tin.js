@@ -3,13 +3,13 @@
 // Máy bố mẹ mở app lần đầu trong ngày, trước 12:00, thì tự mở bản tin (app.js); xem lại ở menu ⋯ của Hôm nay. Là một cách xem của
 // màn Hôm nay (UI.todayMode 'tin'), như Xem cả tuần.
 // Của con (viewKidTin, cuối file): một trang cho riêng con trên màn của con (UI.kmTin), tự mở trên máy của con lần đầu mỗi sáng.
-import { addDays, CHEV, daysTo, dm, dueLabel, esc, hm, key, money, nowMin, parse, PREV, today, toMin, WD, WDN, WDS } from './chung.js';
+import { addDays, CHEV, daysTo, dm, dueLabel, esc, hm, key, money, nowMin, parse, PREV, today, toMin, WD, WDS } from './chung.js';
 import { balance, choresList, dayBonusAt, dayBonusIn, dayFull, earned, eventsOf, eventTitle, holidayOn, isBirthday, isDone, isExtra, isFun, kidName, kidSince, kidsList, ledgerVnd,
-  lessonsAt, lessonsOffOn, lessonsOn, mustFor, offWhy, readLogOf, S, schoolOn, slotAt, stayLine, streakOf, tkbOf, UI, weekGain } from './du-lieu.js';
+  lessonsAt, lessonsOffOn, lessonsOn, mustFor, offWhy, readLogOf, S, schoolOn, slotAt, stayLine, streakOf, tkbOf, weekGain } from './du-lieu.js';
 import { ava, bar, noKids, tintOf } from './giao-dien.js';
 import { dueOff, examMinor, examPlan, examWatch, placeTxt, studySoon, tasksList, tasksSoon } from './hoc-tap.js';
 import { bookName, classesList, classesOf, feeOf, paidOf, soFees, soOf } from './so-hoc.js';
-import { buyList, buyName, buyWhen, earnPlan, extraAsks, extraVnd, funAsks, goalProgress, lateAsks, pendingList } from './tai-khoan.js';
+import { buyList, buyName, buyWhen, earnPlan, extraAsks, extraVnd, funAsks, GAIN_NOTE, gainOn, goalProgress, lateAsks, moneyChart, pendingList } from './tai-khoan.js';
 import { dayPlan, soTodayRow } from './hom-nay.js';
 
 // ---------- bản tin tự mở mỗi sáng ----------
@@ -144,33 +144,10 @@ function soPart(kids) {
 }
 
 // ---------- tiền kiếm được 7 ngày qua ----------
-// Mỗi ngày một cột, mỗi con một khúc: tiền việc nhà, thưởng ngày đủ việc và thưởng thêm của ngày đó.
-const gainOn = (kidId, dk) => earned(kidId, dk, dk) + dayBonusIn(kidId, dk, dk)
-  + Object.values(S.ledger).filter(l => l.kid === kidId && l.kind === 'bonus' && !l.pending && l.at && key(new Date(l.at)) === dk).reduce((a, l) => a + Math.max(0, ledgerVnd(l)), 0);
-// Trục đứng chỉ có ba mức 0, một nửa, cao nhất: chọn mức cao nhất là số tròn mà chia đôi vẫn tròn.
-const niceTop = v => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 4, 5, 6, 8, 10].map(m => m * p).find(x => x >= v); };
-// So tiền trung bình mỗi ngày của 6 ngày đã trọn (không tính hôm nay) với 7 ngày liền trước đó.
-function versusBefore(amt, kids, t) {
-  const sum = a => a.reduce((s, x) => s + x, 0), now = sum(amt.slice(0, 6).flat()) / 6, was = sum(kids.flatMap(k => Array.from({ length: 7 }, (_, i) => gainOn(k.id, key(addDays(t, i - 13)))))) / 7;
-  return !was ? '' : now > was * 1.1 ? ', nhiều hơn tuần trước đó' : now < was * .9 ? ', ít hơn tuần trước đó' : ', gần bằng tuần trước đó';
-}
-// Một câu kết luận, biểu đồ cột (cột đang chọn có màu, kèm số tiền và ngày), rồi tiền của từng con trong ngày đang chọn.
-// Bấm một cột để xem ngày đó (UI.tinDay); lúc đầu chọn ngày gần nhất có tiền.
-function moneyPart(kids) {
-  const t = today(), days = Array.from({ length: 7 }, (_, i) => addDays(t, i - 6));
-  const amt = days.map(d => kids.map(k => gainOn(k.id, key(d)))), sums = amt.map(a => a.reduce((s, x) => s + x, 0)), max = Math.max(0, ...sums);
-  const title = head('💰', 'Tiền kiếm được 7 ngày qua'), note = '<p class="foot-note set-n">Việc được thưởng, việc làm thêm, thưởng ngày đủ việc và thưởng thêm.</p>';
-  if (!max) return part('tin-money', title, `<div class="slot-list pad"><p class="muted small" style="margin:0">7 ngày qua các con chưa được cộng tiền nào.</p></div>${note}`);
-  const top = niceTop(max), i = days.findIndex(d => key(d) === UI.tinDay), on = i >= 0 ? i : sums.findLastIndex(x => x > 0);
-  const tot = kids.map((k, i) => amt.reduce((s, a) => s + a[i], 0));
-  const cols = days.map((d, j) => `<button class="${j === on ? 'on' : ''}" data-act="tin-day" data-d="${key(d)}" aria-pressed="${j === on}" aria-label="${WDN(d.getDay())} ${dm(d)}: ${kids.map((k, i) => `${esc(k.name)} ${money(amt[j][i])}`).join(', ')}">
-      <span class="mc-c">${kids.map((k, i) => amt[j][i] ? `<i class="k${i % 4}" style="height:${+(amt[j][i] / top * 100).toFixed(2)}px"></i>` : '').join('')}</span><span class="mc-d">${WDS[d.getDay()]}${j ? '' : `<br>${dm(d)}`}</span></button>`).join('');
-  return part('tin-money', title, `<div class="mc"><p class="mc-t">${kids.map((k, i) => `${esc(k.name)} kiếm được ${money(tot[i])}`).join(', ')}${versusBefore(amt, kids, t)}.</p>
-    <div class="mc-plot"><div class="mc-in"><div class="mc-v ${on < 4 ? 'r' : ''}" style="--x:${((on + .5) / 7 * 100).toFixed(2)}%"><b class="num">${money(sums[on])}</b><span>${WDN(days[on].getDay())} ${dm(days[on])}</span></div>${cols}</div>
-      <div class="mc-y num" aria-hidden="true"><span>${money(top)}</span><span>${money(top / 2)}</span><span>0đ</span></div></div>
-    ${kids.length > 1 ? `<div class="mc-key">${kids.map((k, i) => `<span><i class="k${i % 4}"></i>${esc(k.name)}</span>`).join('')}</div>` : ''}
-    <div class="mc-sum">${kids.map((k, i) => `<div><span>${esc(k.name)}</span><b class="num">${money(amt[on][i])}</b></div>`).join('')}</div></div>${note}`);
-}
+// Biểu đồ của cả nhà, mỗi con một khúc (moneyChart ở tai-khoan.js; biểu đồ riêng của từng con nằm ở màn Tài khoản).
+const moneyPart = kids => part('tin-money', head('💰', 'Tiền kiếm được 7 ngày qua'), (moneyChart(kids.map(k => ({ name: k.name, get: dk => gainOn(k.id, dk) })),
+    (tot, vs) => `${kids.map((k, i) => `${esc(k.name)} kiếm được ${money(tot[i])}`).join(', ')}${vs && `, ${vs} tuần trước đó`}.`)
+  || '<div class="slot-list pad"><p class="muted small" style="margin:0">7 ngày qua các con chưa được cộng tiền nào.</p></div>') + GAIN_NOTE);
 
 // ---------- mục tiêu tiết kiệm ----------
 function goalPart(kids) {

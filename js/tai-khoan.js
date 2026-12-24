@@ -1,5 +1,5 @@
 // Màn Tài khoản: số dư, ghi cho con (phạt, thưởng thêm, chi tiêu), chờ duyệt thành tích, việc thích làm và việc làm thêm con xin, lịch sử, mục tiêu tiết kiệm.
-import { $, addDays, CHEV, DAILY, daysLabel, dm, durTxt, esc, key, money, norm, nowMin, pad, parse, PLUS, signed, toast, today, WDN, weekStart } from './chung.js';
+import { $, addDays, CHEV, DAILY, daysLabel, dm, durTxt, esc, key, money, norm, nowMin, pad, parse, PLUS, signed, toast, today, WDN, WDS, weekStart } from './chung.js';
 import { againVnd, balance, choresList, choreSlot, choreVnd, dayBonuses, dayBonusIn, dayBonusOf, doneVnd, earned, FEE_DAY_MAX, FEE_MIN, feeMinsOn,
   isDaily, isDone, isExtra, isFun, isWeekly, kidName, kidsList, ledgerVnd, memoize, penaltyTimes, penaltyVnd, priceKind, pricesList, priceVnd, readLogOf, RO, S, slotAt,
   slotName, SLOTS, streakOf, todayKid, UI, weekBonuses, weekBonusOf, weekStats } from './du-lieu.js';
@@ -127,13 +127,50 @@ export function viewAccount() {
   }
   h += `</div></section>`;
 
-  return h + goalsCard(ak) + histSection(ak) + moneyNote() + `</div>`;
+  return h + goalsCard(ak) + gainSection(ak) + histSection(ak) + moneyNote() + `</div>`;
 }
 // Tiền trong tài khoản là tiền thật của con: bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số đang có, con được tiêu.
 // App chỉ ghi sổ: không giữ tiền, không nạp, không chuyển tiền, không kết nối ngân hàng. Ghi chú này ở cuối tab Tài khoản của bố mẹ và của con.
 export const moneyNote = () => `<p class="foot-note" style="margin:0 6px">${RO
   ? 'Đây là tiền thật của con. Bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số con đang có, con được tiêu. App chỉ ghi sổ, không giữ tiền.'
   : 'Tiền trong tài khoản là tiền thật của con: bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số đang có, con được tiêu. App chỉ ghi sổ, không giữ tiền, không chuyển tiền, không kết nối ngân hàng. Số dư lệch với tài khoản ngân hàng của con thì dùng Khớp số dư ở nút ⋯.'}</p>`;
+// ---------- biểu đồ tiền kiếm được 7 ngày qua ----------
+// Tiền con kiếm được trong một ngày: tiền việc nhà, thưởng ngày đủ việc và thưởng thêm.
+const bonusOn = (kidId, dk) => dayBonusIn(kidId, dk, dk)
+  + Object.values(S.ledger).filter(l => l.kid === kidId && l.kind === 'bonus' && !l.pending && l.at && key(new Date(l.at)) === dk).reduce((a, l) => a + Math.max(0, ledgerVnd(l)), 0);
+export const gainOn = (kidId, dk) => earned(kidId, dk, dk) + bonusOn(kidId, dk);
+export const GAIN_NOTE = '<p class="foot-note set-n">Việc được thưởng, việc làm thêm, thưởng ngày đủ việc và thưởng thêm.</p>';
+// Trục đứng chỉ có ba mức 0, một nửa, cao nhất: chọn mức cao nhất là số tròn mà chia đôi vẫn tròn.
+const niceTop = v => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 4, 5, 6, 8, 10].map(m => m * p).find(x => x >= v); };
+// So tiền trung bình mỗi ngày của 6 ngày đã trọn (không tính hôm nay) với 7 ngày liền trước đó.
+function versusBefore(sums, rows, t) {
+  const sum = a => a.reduce((s, x) => s + x, 0), now = sum(sums.slice(0, 6)) / 6, was = sum(rows.flatMap(r => Array.from({ length: 7 }, (_, i) => r.get(key(addDays(t, i - 13)))))) / 7;
+  return !was ? '' : now > was * 1.1 ? 'nhiều hơn' : now < was * .9 ? 'ít hơn' : 'gần bằng';
+}
+// Một câu kết luận, biểu đồ cột (cột đang chọn có màu, kèm số tiền và ngày), rồi tiền từng khúc của ngày đang chọn. Chưa có tiền ngày nào thì trả về ''.
+// rows: mỗi khúc của cột một dòng { name, get(ngày) }; say(tổng từng khúc, so với tuần trước đó) trả về câu kết luận.
+// Bấm một cột để xem ngày đó (UI.tinDay); lúc đầu chọn ngày gần nhất có tiền.
+export function moneyChart(rows, say) {
+  const t = today(), days = Array.from({ length: 7 }, (_, i) => addDays(t, i - 6));
+  const amt = days.map(d => rows.map(r => r.get(key(d)))), sums = amt.map(a => a.reduce((s, x) => s + x, 0)), max = Math.max(0, ...sums);
+  if (!max) return '';
+  const top = niceTop(max), pick = days.findIndex(d => key(d) === UI.tinDay), on = pick >= 0 ? pick : sums.findLastIndex(x => x > 0);
+  const cols = days.map((d, j) => `<button class="${j === on ? 'on' : ''}" data-act="tin-day" data-d="${key(d)}" aria-pressed="${j === on}" aria-label="${WDN(d.getDay())} ${dm(d)}: ${rows.map((r, i) => `${esc(r.name)} ${money(amt[j][i])}`).join(', ')}">
+      <span class="mc-c">${rows.map((r, i) => amt[j][i] ? `<i class="k${i % 4}" style="height:${+(amt[j][i] / top * 100).toFixed(2)}px"></i>` : '').join('')}</span><span class="mc-d">${WDS[d.getDay()]}${j ? '' : `<br>${dm(d)}`}</span></button>`).join('');
+  return `<div class="mc"><p class="mc-t">${say(rows.map((r, i) => amt.reduce((s, a) => s + a[i], 0)), versusBefore(sums, rows, t))}</p>
+    <div class="mc-plot"><div class="mc-in"><div class="mc-v ${on < 4 ? 'r' : ''}" style="--x:${((on + .5) / 7 * 100).toFixed(2)}%"><b class="num">${money(sums[on])}</b><span>${WDN(days[on].getDay())} ${dm(days[on])}</span></div>${cols}</div>
+      <div class="mc-y num" aria-hidden="true"><span>${money(top)}</span><span>${money(top / 2)}</span><span>0đ</span></div></div>
+    ${rows.length > 1 ? `<div class="mc-key">${rows.map((r, i) => `<span><i class="k${i % 4}"></i>${esc(r.name)}</span>`).join('')}</div>` : ''}
+    <div class="mc-sum">${rows.map((r, i) => `<div><span>${esc(r.name)}</span><b class="num">${money(amt[on][i])}</b></div>`).join('')}</div></div>`;
+}
+// Biểu đồ của một con ở màn Tài khoản (bố mẹ và con): tiền việc nhà và tiền thưởng. Trên màn của con không ghi "ít hơn tuần trước đó".
+export function gainSection(kidId, own = false) {
+  const html = moneyChart([{ name: 'Tiền việc nhà', get: dk => earned(kidId, dk, dk) }, { name: 'Tiền thưởng', get: dk => bonusOn(kidId, dk) }],
+    (tot, vs) => `${own ? 'Con' : esc(kidName(kidId))} kiếm được ${money(tot[0] + tot[1])}${vs && !(own && vs === 'ít hơn') ? `, ${vs} tuần trước đó` : ''}.`);
+  return html && `<section class="slot tin-money">${secHead('💰', 'Tiền kiếm được 7 ngày qua')}${html}<p class="foot-note set-n">Tiền thưởng gồm thưởng ngày đủ việc và thưởng thêm. Chưa trừ tiền phạt và chi tiêu.</p></section>`;
+}
+
+// ---------- lịch sử ----------
 // Lịch sử tài khoản của một con. Chỉ xem (máy của con) thì không có nút Huỷ.
 export function histSection(kidId) {
   const rows = statement(kidId), shown = rows.slice(0, UI.histAll ? 300 : 30);
