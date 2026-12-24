@@ -9,7 +9,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-01` | Cài đặt iCloud+ (iOS) | Mỗi mục một dòng, trạng thái ở bên phải; thẻ gợi ý một chữ bấm; lưới ô hai cột trong một thẻ | Gia đình › Chia sẻ và máy của con, Sao lưu; Tài khoản › Ghi cho con | Làm ngay (xong) | [PR #37](https://github.com/vquangtran/misa-misu/pull/37), [PR #38](https://github.com/vquangtran/misa-misu/pull/38), [PR #39](https://github.com/vquangtran/misa-misu/pull/39), [PR #40](https://github.com/vquangtran/misa-misu/pull/40), [PR #41](https://github.com/vquangtran/misa-misu/pull/41) |
 | `TK-APP-02` | Gia đình trong Cài đặt (iOS) | Bong bóng gợi ý có mũi nhọn chỉ vào thẻ cần bấm, có nút × để đóng; dòng hai hàng chữ; câu giải thích dưới thẻ | Gia đình | Làm ngay (xong) | [PR #42](https://github.com/vquangtran/misa-misu/pull/42) |
 | `TK-APP-03` | Mức sử dụng pin (iOS) | Câu kết luận trên biểu đồ; mọi cột xám, chỉ cột đang chọn có màu, số lớn và ngày gắn vào vạch đứng; hai con số ở đáy thẻ | Bản tin sáng › Tiền kiếm được 7 ngày qua; Tài khoản (bố mẹ và con) | Làm ngay (xong) | [PR #43](https://github.com/vquangtran/misa-misu/pull/43), [PR #44](https://github.com/vquangtran/misa-misu/pull/44) |
-| `TK-APP-04` | Sạc pin (iOS) | Thanh trượt có mốc, mốc nên chọn màu xanh lá; gợi ý nằm chung thẻ với thứ nó nói tới | Mua thời gian của con; thẻ gợi ý; công tắc | Hỏi bố trước | |
+| `TK-APP-04` | Sạc pin (iOS) | Thanh trượt có mốc, mốc nên chọn màu xanh lá; gợi ý nằm chung thẻ với thứ nó nói tới | Mua thời gian của con; mọi công tắc | Bố duyệt (xong) | [PR #45](https://github.com/vquangtran/misa-misu/pull/45) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -86,7 +86,9 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 - **Màn gì:** Cài đặt › Pin › Charging: thanh trượt giới hạn sạc 80% tới 100%, thẻ gợi ý mức nên chọn, công tắc.
 - **Điểm đặc biệt:** thanh trượt chỉ dừng ở vài mốc có chữ, mốc nên chọn màu xanh lá, mốc đang chọn đen; gợi ý nằm ngay dưới thanh, trong cùng thẻ, với đúng một nút làm hộ.
 - **Điểm yếu:** nút xanh to chỉ để đặt một giá trị kéo tay cũng được; dấu × rất nhạt.
-- **Kết luận: Hỏi bố trước.** Chỗ hợp nhất là form Mua thời gian của con, nhưng con chỉ mua theo 30 phút, tối đa 1 giờ, nên thanh chỉ có hai mốc, không hơn thanh gạt hiện có. Mua theo 15 phút (15, 30, 45, 60) thì hợp, nhưng là đổi quy định mua.
+- **Bố duyệt, đã làm** ([PR #45](https://github.com/vquangtran/misa-misu/pull/45)): con mua thời gian theo từng 15 phút (`FEE_STEP`; trước là 30 phút hoặc 1 giờ) bằng thanh trượt bốn mốc, kéo hoặc bấm vào chữ của mốc, tiền đổi theo ngay (`buyForm`, `buySet` ở `js/tai-khoan.js`, lớp `.sl`). Nút − + ở Ghi cho con › Chi tiêu cũng theo 15 phút. Giá và mức tối đa 1 giờ mỗi ngày không đổi. Mọi công tắc (`.toggle`) đổi sang 63×28, núm 37×24.
+- **Cố ý khác ảnh:** không có mốc xanh lá, vì app không khuyên con nên mua bao nhiêu; không có nút to trong thẻ, vì nút Mua đã ở góc trên như mọi form; chữ mốc đậm hơn ảnh cho đủ tương phản 4,5:1.
+- **Màu trong ảnh chụp iPhone là Display P3**, phải đổi sang sRGB rồi mới so: #65C466 là #35C759, #3C85F6 là #0987FE.
 - **Số đo (pt, màn rộng 430):** thanh cao 6 #E5E5E5; núm 37×24 trắng có bóng; chấm mốc 3 #C4C4C6, cách thanh 4; chữ mốc 13 bán đậm (nên chọn #68C06A, đang chọn #000000, còn lại #8C8C8F), dưới thanh 22; đường kẻ chạy hết thẻ; tên gợi ý 15 bán đậm đen, câu 15 xám cách dòng 22, đệm trái 19; nút cao 44, bo tròn, #3C85F6, chữ 17 vừa trắng, đệm đáy 15; công tắc 63×28 #65C466, núm 37×24.
 
 ## Sửa kèm, không đến từ ảnh
@@ -100,6 +102,6 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 
 ## Làm tiếp
 
-- Chờ bố trả lời: `TK-APP-04` (mua thời gian theo 15 phút bằng thanh trượt; kiểu công tắc iOS 26). Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #44: bộ kiểm tra 1018 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
+- Mốc để so là main sau PR #45: bộ kiểm tra 1025 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.

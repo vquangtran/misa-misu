@@ -698,7 +698,8 @@ export const CANH = [
       await c.click(act('acct-custom'));
       await c.click(act('acct-preset', { id: 'merit-3' }), { optional: true });
       await c.check('input[name="akind"][value="spend"]');
-      await c.click(act('num-step', { t: 'amins', n: '30' }), { label: 'nút + của số phút: 30 lên 60' });
+      await c.click(act('num-step', { t: 'amins', n: '15' }), { label: 'nút + của số phút: 30 lên 45' });
+      await c.click(act('num-step', { t: 'amins', n: '15' }), { label: 'nút + của số phút: 45 lên 60' });
       await c.click(act('acct-preset', { id: 'gia-xem-tv' }), { label: 'phí sử dụng Xem TV 1 giờ: trừ 50.000đ (25.000đ mỗi 30 phút)' });
       await c.click(act('acct-preset', { id: 'gia-chon-mon-an-sang' }), { optional: true });
       await c.click(act('acct-preset', { id: 'gia-mot-ngay-khong-lam-viec-nha' }), { optional: true });
@@ -853,7 +854,7 @@ export const CANH = [
       await c.click(act('km-kid', { kid: 'k-su' }));
       await c.check('#km input[name="kmtab"][value="acct"]');
       await c.click('#km ' + act('buy-form', { id: 'gia-xem-tv' }));
-      await c.check('#modal input[name="bmins"][value="60"]');
+      await c.click('#modal ' + act('buy-min', { m: '60' }));
       await c.click('#modal ' + act('buy-ok'), { label: 'Su mua Xem TV 1 giờ' });
       await c.click(X, { label: 'Xong' });
       await c.click('#km ' + act('buy-form', { id: 'gia-dien-thoai' }));
@@ -867,8 +868,8 @@ export const CANH = [
       await c.hash('#tai-khoan');
       await c.click(act('acct-kid', { kid: 'k-su' }), { optional: true });
       await c.check('input[name="akind"][value="spend"]');
-      await c.click(act('num-step', { t: 'amins', n: '30' }));
-      await c.click(act('num-step', { t: 'amins', n: '30' }), { label: 'nút +: không quá 60 phút' });
+      for (let i = 0; i < 2; i++) await c.click(act('num-step', { t: 'amins', n: '15' }));
+      await c.click(act('num-step', { t: 'amins', n: '15' }), { label: 'nút +: không quá 60 phút' });
       await c.click(act('acct-preset', { id: 'gia-dien-thoai' }), { label: 'bố mẹ ghi Điện thoại 1 giờ' });
       await c.click(act('acct-preset', { id: 'gia-dien-thoai' }), { label: 'ghi nữa: báo đã đủ 1 giờ hôm nay' });
       await c.hash('#hom-nay');
@@ -902,15 +903,20 @@ export const CANH = [
       await c.click('#km ' + act('tin-day'), { nth: 1, label: 'con chọn cột thứ hai của biểu đồ tiền' });
       // Con tự mua thời gian: chọn số phút muốn mua, mua, màn Đã mua thành công; mỗi mục mỗi ngày tối đa 1 giờ.
       await c.click('#km ' + act('buy-form', { id: 'gia-choi-game' }));
-      await c.check('#modal input[name="bmins"][value="60"]', true, 'chọn 1 giờ: tiền tính lại');
-      await c.check('#modal input[name="bmins"][value="30"]');
+      await c.click('#modal ' + act('buy-min', { m: '60' }), { label: 'chọn 1 giờ: tiền tính lại' });
+      await c.click('#modal ' + act('buy-min', { m: '30' }));
+      await c.fill({ '#bmins': '45' });
+      await c.click('#modal ' + act('buy-min', { m: '30' }), { label: 'thanh trượt: về mốc 30 phút' });
       await c.click('#modal ' + act('buy-ok'), { label: 'Mua Chơi game 30 phút' });
       await c.click(X, { label: 'Xong' });
-      await c.click('#km ' + act('buy-form', { id: 'gia-choi-game' }), { label: 'mua tiếp: chỉ còn mức 30 phút' });
+      await c.click('#km ' + act('buy-form', { id: 'gia-choi-game' }), { label: 'mua tiếp: chỉ còn mốc 15 và 30 phút' });
       await c.click('#modal ' + act('buy-ok'), { label: 'Mua thêm 30 phút: đủ 1 giờ hôm nay, hết nút Mua' });
       await c.click(X, { label: 'Xong' });
       await c.click('#km ' + act('buy-form', { id: 'gia-xem-tv' }));
-      await c.check('#modal input[name="bmins"][value="60"]');
+      await c.click('#modal ' + act('buy-min', { m: '45' }));
+      await c.click('#modal ' + act('buy-ok'), { label: 'Mua Xem TV 45 phút' });
+      await c.click(X, { label: 'Xong' });
+      await c.click('#km ' + act('buy-form', { id: 'gia-xem-tv' }), { label: 'chỉ còn 15 phút: không có thanh trượt' });
       await c.click(X);
       await c.click('#km ' + act('merit-open', { kid: 'k-su' }));
       await c.click('#modal ' + act('merit-pick'), { nth: 0 });

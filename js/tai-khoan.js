@@ -1,10 +1,10 @@
 // Màn Tài khoản: số dư, ghi cho con (phạt, thưởng thêm, chi tiêu), chờ duyệt thành tích, việc thích làm và việc làm thêm con xin, lịch sử, mục tiêu tiết kiệm.
 import { $, addDays, CHEV, DAILY, daysLabel, dm, durTxt, esc, key, money, norm, nowMin, pad, parse, PLUS, signed, toast, today, WDN, WDS, weekStart } from './chung.js';
-import { againVnd, balance, choresList, choreSlot, choreVnd, dayBonuses, dayBonusIn, dayBonusOf, doneVnd, earned, FEE_DAY_MAX, FEE_MIN, feeMinsOn,
+import { againVnd, balance, choresList, choreSlot, choreVnd, dayBonuses, dayBonusIn, dayBonusOf, doneVnd, earned, FEE_DAY_MAX, FEE_MIN, feeMinsOn, FEE_STEP,
   isDaily, isDone, isExtra, isFun, isWeekly, kidName, kidsList, ledgerVnd, memoize, penaltyTimes, penaltyVnd, priceKind, pricesList, priceVnd, readLogOf, RO, S, slotAt,
   slotName, SLOTS, streakOf, todayKid, UI, weekBonuses, weekBonusOf, weekStats } from './du-lieu.js';
 import { addBtn, bar, barCount, blankAdd, kidTabs, mini, moreBtn, noKids, pillBar, plusBtn, secHead, secIsOpen } from './giao-dien.js';
-import { DAY_SETS, formFoot, frow, kidRow, openModal, pillNum, pillSel, titleCard } from './form.js';
+import { DAY_SETS, formFoot, frow, kidRow, openModal, pillNum, pillSel, setModalDirty, titleCard } from './form.js';
 import { meritList, priceTag } from './quy-dinh.js';
 
 // ---------- việc thích làm, việc làm thêm con xin, thành tích chờ duyệt ----------
@@ -110,7 +110,7 @@ export function viewAccount() {
     <div class="field"><label for="anote">Lý do</label><input id="anote" class="input" maxlength="80" placeholder="${ph}"></div></div>
     <div class="row"><button class="btn ${kind === 'bonus' ? 'primary' : 'danger'}" data-act="acct-custom">${btn}</button></div>`;
   // Ô số phút muốn mua cho phí sử dụng (xem TV, chơi game, điện thoại): giá ở trang Quy định tính cho mỗi 30 phút, mỗi mục mỗi ngày tối đa 1 giờ.
-  const hoursField = `<div class="gcard-n"><label for="amins">Số phút muốn mua</label><div class="stepper"><button class="iconbtn" data-act="num-step" data-t="amins" data-n="-${FEE_MIN}" data-min="${FEE_MIN}" data-max="${FEE_DAY_MAX}" aria-label="Bớt ${FEE_MIN} phút">−</button><input id="amins" class="input num" type="number" min="${FEE_MIN}" max="${FEE_DAY_MAX}" step="${FEE_MIN}" value="${FEE_MIN}" inputmode="numeric"><button class="iconbtn" data-act="num-step" data-t="amins" data-n="${FEE_MIN}" data-min="${FEE_MIN}" data-max="${FEE_DAY_MAX}" aria-label="Thêm ${FEE_MIN} phút">+</button></div></div>`;
+  const hoursField = `<div class="gcard-n"><label for="amins">Số phút muốn mua</label><div class="stepper"><button class="iconbtn" data-act="num-step" data-t="amins" data-n="-${FEE_STEP}" data-min="${FEE_STEP}" data-max="${FEE_DAY_MAX}" aria-label="Bớt ${FEE_STEP} phút">−</button><input id="amins" class="input num" type="number" min="${FEE_STEP}" max="${FEE_DAY_MAX}" step="${FEE_STEP}" value="${FEE_MIN}" inputmode="numeric"><button class="iconbtn" data-act="num-step" data-t="amins" data-n="${FEE_STEP}" data-min="${FEE_STEP}" data-max="${FEE_DAY_MAX}" aria-label="Thêm ${FEE_STEP} phút">+</button></div></div>`;
   if (kind === 'penalty') {
     const ps = pricesList('penalty');
     h += ps.length ? `${presets('Lỗi bị phạt', ps)}<p class="foot-note">Bấm vào lỗi để trừ tiền của ${kidName1}. Bấm nhầm thì bấm Hoàn tác ngay sau đó, hoặc Huỷ trong lịch sử.</p>` : `<p class="muted small" style="margin:0">Chưa có mục phạt nào. Thêm ở trang <a href="#quy-dinh">Quy định</a>.</p>`;
@@ -189,11 +189,11 @@ export function histSection(kidId) {
 // ---------- con tự mua thời gian ----------
 // Tab Tài khoản của con: con dùng tiền của mình mua thời gian xem TV, chơi game, điện thoại (các mục Phí sử dụng ở trang Quy định),
 // không cần bố mẹ ghi hộ. Mua là trừ tiền ngay: một khoản phí trong sổ tài khoản có by = mã của con, rid = mã mục, mins = số phút.
-// Mua từng 30 phút (FEE_MIN); mỗi mục mỗi ngày tối đa 1 giờ (FEE_DAY_MAX, tính cả phần bố mẹ ghi hộ); không đủ tiền thì không mua được.
+// Mua theo từng 15 phút (FEE_STEP), giá tính cho mỗi 30 phút (FEE_MIN); mỗi mục mỗi ngày tối đa 1 giờ (FEE_DAY_MAX, tính cả phần bố mẹ ghi hộ); không đủ tiền thì không mua được.
 // Mua xong con gửi yêu cầu thêm thời gian trên máy và nhắn bố. Màn của bố mẹ hiện "… vừa mua, hãy thêm thời gian" (buyCard); bố thêm xong
 // bấm Đã thêm (khoản đó có added) thì màn của con hiện "Bố đã thêm". Bố mẹ bấm Huỷ thì xoá khoản đó, tiền về lại tài khoản của con.
 export const buyLeft = (kidId, rid) => Math.max(0, FEE_DAY_MAX - feeMinsOn(kidId, rid));
-export const buyMins = (m, left = FEE_DAY_MAX) => Math.max(FEE_MIN, Math.min(left, Math.round((Number(m) || FEE_MIN) / FEE_MIN) * FEE_MIN));
+export const buyMins = (m, left = FEE_DAY_MAX) => Math.max(FEE_STEP, Math.min(left, Math.round((Number(m) || FEE_MIN) / FEE_STEP) * FEE_STEP));
 export const buyCost = (r, mins) => Math.round(priceVnd(r) * mins / FEE_MIN);
 // Các lần con tự mua, mới nhất trước. waiting: chỉ những lần bố chưa bấm Đã thêm.
 export const buyList = (kidId, waiting) => Object.entries(S.ledger).filter(([, l]) => l.by && l.kind === 'fee' && S.kids[l.kid] && (!kidId || l.kid === kidId) && (!waiting || !l.added))
@@ -202,23 +202,38 @@ export const buyName = l => String(l.note || '').replace(' (con tự mua)', '');
 const clock = iso => { const d = new Date(iso); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 // "lúc 18:30" nếu là hôm nay, ngày khác thì kèm ngày.
 export const buyWhen = iso => { const d = new Date(iso); return key(d) === key(today()) ? `lúc ${clock(iso)}` : `${WDN(d.getDay())} ${dm(d)} ${clock(iso)}`; };
-// Form mua: chọn số phút muốn mua (30 phút, 1 giờ; chỉ hiện mức còn mua được hôm nay). keep: đang đổi số phút trong form, vẽ lại tại chỗ.
-export function buyForm(kidId, rid, m, keep) {
+// Form mua: thanh trượt chọn số phút muốn mua (15, 30, 45 phút, 1 giờ; chỉ hiện mức còn mua được hôm nay), kéo hoặc bấm vào mốc.
+// Mở ra ở mức 30 phút; con chỉ đủ tiền cho 15 phút thì ở mức 15 phút.
+export function buyForm(kidId, rid) {
   const r = pricesList('fee').find(x => x.id === rid); if (!r || !S.kids[kidId]) return;
   const left = buyLeft(kidId, rid), had = FEE_DAY_MAX - left;
-  if (left < FEE_MIN) return toast(`Hôm nay con đã mua đủ ${durTxt(FEE_DAY_MAX)} ${r.name} rồi. Mai mua tiếp nhé.`);
-  const mins = buyMins(m, left), cost = buyCost(r, mins), bal = balance(kidId), ok = bal >= cost, opts = [];
-  for (let x = FEE_MIN; x <= left; x += FEE_MIN) opts.push(x);
+  if (left < FEE_STEP) return toast(`Hôm nay con đã mua đủ ${durTxt(FEE_DAY_MAX)} ${r.name} rồi. Mai mua tiếp nhé.`);
+  const mins = buyMins(balance(kidId) < buyCost(r, FEE_MIN) ? FEE_STEP : FEE_MIN, left), max = Math.floor(left / FEE_STEP) * FEE_STEP, opts = [];
+  for (let x = FEE_STEP; x <= max; x += FEE_STEP) opts.push(x);
   openModal(`<h2>Mua ${esc(r.name)}</h2>
-  <div class="fg">
-    <div class="fr col"><div class="fl"><span class="lbl">Chọn số phút muốn mua</span><span class="fs">${money(priceVnd(r))} mỗi ${FEE_MIN} phút. Mỗi ngày mua tối đa ${durTxt(FEE_DAY_MAX)}${had ? `, hôm nay con đã mua ${durTxt(had)}` : ''}.</span></div>
-      <div class="seg buy-opts" data-id="${r.id}" data-kid="${kidId}">${opts.map(x => `<label><input type="radio" name="bmins" value="${x}" ${x === mins ? 'checked' : ''}><span>${durTxt(x)}</span></label>`).join('')}</div></div>
-    ${frow('Hết', `<b class="num minus">−${money(cost)}</b>`)}
+  <p class="foot-note set-n sl-n">${money(priceVnd(r))} mỗi ${FEE_MIN} phút. Mỗi ngày mua tối đa ${durTxt(FEE_DAY_MAX)}${had ? `, hôm nay con đã mua ${durTxt(had)}` : ''}.</p>
+  <div class="sl-h" id="bmins-l">Số phút muốn mua</div>
+  <div class="fg">${opts.length > 1 ? `<div class="sl"><input type="range" id="bmins" data-id="${r.id}" data-kid="${kidId}" min="${FEE_STEP}" max="${max}" step="${FEE_STEP}" value="${mins}" aria-labelledby="bmins-l">
+      ${opts.map((x, i) => `<button type="button" data-act="buy-min" data-m="${x}" tabindex="-1" style="--i:${+(i / (opts.length - 1)).toFixed(4)}">${durTxt(x)}</button>`).join('')}</div>`
+    : `<div class="sl one"><input type="hidden" id="bmins" data-id="${r.id}" data-kid="${kidId}" max="${max}" value="${mins}"><b>${durTxt(mins)}</b></div>`}<div class="buy-sum"></div></div>
+  <p class="note buy-low" hidden></p>
+  <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="buy-ok" data-id="${r.id}" data-kid="${kidId}">Mua</button></div>`);
+  buySet(mins);
+}
+// Đổi số phút trong form mua: tính lại tiền tại chỗ, không vẽ lại form để không đứt tay kéo.
+export function buySet(m) {
+  const f = $('#bmins'), r = f && pricesList('fee').find(x => x.id === f.dataset.id); if (!r) return;
+  const mins = buyMins(m, Number(f.max)), cost = buyCost(r, mins), bal = balance(f.dataset.kid), ok = bal >= cost;
+  if (Number(f.value) !== mins) f.value = mins;
+  f.setAttribute('aria-valuetext', `${durTxt(mins)}, hết ${money(cost)}`);
+  document.querySelectorAll('#modal [data-act="buy-min"]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.m) === mins));
+  $('#modal .buy-sum').innerHTML = `${frow('Hết', `<b class="num minus">−${money(cost)}</b>`)}
     ${frow('Con đang có', `<b class="num">${money(bal)}</b>`)}
-    ${frow('Mua xong còn', ok ? `<b class="num">${money(bal - cost)}</b>` : `<b class="late">Thiếu ${money(cost - bal)}</b>`)}
-  </div>
-  ${ok ? '' : `<p class="note">Con chưa đủ tiền để mua ${esc(r.name)} ${durTxt(mins)}. Làm thêm việc nhà để có thêm tiền nhé.</p>`}
-  <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="buy-ok" data-id="${r.id}" data-kid="${kidId}" data-m="${mins}" ${ok ? '' : 'disabled'}>Mua</button></div>`, false, keep);
+    ${frow('Mua xong còn', ok ? `<b class="num">${money(bal - cost)}</b>` : `<b class="late">Thiếu ${money(cost - bal)}</b>`)}`;
+  const low = $('#modal .buy-low'), go = $('#modal [data-act="buy-ok"]');
+  low.hidden = ok; low.textContent = ok ? '' : `Con chưa đủ tiền để mua ${r.name} ${durTxt(mins)}. Làm thêm việc nhà để có thêm tiền nhé.`;
+  go.dataset.m = mins; go.disabled = !ok;
+  setModalDirty(false);
 }
 // Mua xong: báo đã mua, hết bao nhiêu, còn bao nhiêu, và nhắc con việc cần làm tiếp để được thêm thời gian trên máy.
 export function buyDone(r, mins, cost, left) {
