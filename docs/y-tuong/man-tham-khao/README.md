@@ -6,7 +6,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 
 | Mã | Màn tham khảo | Ý lấy được | Áp dụng vào đâu | Kết luận | PR |
 | --- | --- | --- | --- | --- | --- |
-| `TK-APP-01` | Cài đặt iCloud+ (iOS) | Mỗi mục một dòng, trạng thái ở bên phải; thẻ gợi ý một chữ bấm | Gia đình › Chia sẻ và máy của con, Sao lưu | Làm ngay (xong) | [PR #37](https://github.com/vquangtran/misa-misu/pull/37), [PR #38](https://github.com/vquangtran/misa-misu/pull/38) |
+| `TK-APP-01` | Cài đặt iCloud+ (iOS) | Mỗi mục một dòng, trạng thái ở bên phải; thẻ gợi ý một chữ bấm; lưới ô hai cột trong một thẻ | Gia đình › Chia sẻ và máy của con, Sao lưu; Tài khoản › Ghi cho con | Làm ngay (xong) | [PR #37](https://github.com/vquangtran/misa-misu/pull/37), [PR #38](https://github.com/vquangtran/misa-misu/pull/38), [PR #39](https://github.com/vquangtran/misa-misu/pull/39) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -20,10 +20,11 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 
 - **Màn gì:** trang iCloud trong Cài đặt của iPhone: dung lượng, thẻ gợi ý bật một tính năng, lưới các app đang lưu, sao lưu, các công tắc.
 - **Điểm đặc biệt:** mỗi mục một dòng, trạng thái nằm bên phải (dùng bao nhiêu, sao lưu lần cuối lúc nào, bật hay tắt), không phải bấm vào mới biết. Thẻ gợi ý có lợi ích, một câu giải thích và đúng một chữ bấm dưới đường kẻ.
-- **Điểm yếu:** lưới ô hai cột chiếm chỗ, nhiều chữ đậm; phần gợi ý dành cho bạn thực ra là quảng cáo.
+- **Điểm yếu:** nhiều chữ đậm; phần gợi ý dành cho bạn thực ra là quảng cáo.
 - **Đã làm** ([PR #37](https://github.com/vquangtran/misa-misu/pull/37)): mục Chia sẻ và máy của con còn 5 dòng: Link mời người nhà (Sao chép), Máy của từng con (menu: sao chép link, dùng máy này cho con), Mã PIN bố mẹ (Đã đặt), Đổi sang gia đình khác; chưa có mã PIN thì một thẻ gợi ý. Mục Sao lưu: Nạp lịch gia đình hiện Tự nạp khi máy đã nhớ mật khẩu.
 - **Bố duyệt, đã làm** ([PR #38](https://github.com/vquangtran/misa-misu/pull/38)): dòng Tải bản sao lưu ghi lần tải gần nhất ("3 ngày trước"). Ngày chỉ nhớ trên máy đã tải (`be-cham-ngoan-sao-luu` trong localStorage), không ghi vào dữ liệu chung.
-- **Bỏ:** lưới ô hai cột, huy hiệu vòng tròn, nút × trên thẻ gợi ý.
+- **Bố gửi thêm ảnh phóng to phần lưới ô, đã làm** ([PR #39](https://github.com/vquangtran/misa-misu/pull/39)): Tài khoản › Ghi cho con (Phạt, Thưởng thêm, Chi tiêu). Mỗi nhóm một thẻ trắng có tên nhóm, ô xám đều nhau, hình bên trái, tên và số tiền bên cạnh, ô lẻ cuối kéo hết hàng. Lưới ô hợp với nút bấm nhanh chỉ cần tên và một con số; danh sách cài đặt và việc nhà có mô tả dài thì giữ dạng dòng.
+- **Bỏ:** chữ đậm và nền trắng quanh hình trong ô, huy hiệu vòng tròn, nút × trên thẻ gợi ý.
 
 ## Sửa kèm, không đến từ ảnh
 
@@ -37,5 +38,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #38: bộ kiểm tra 1012 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #39: bộ kiểm tra 1012 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
