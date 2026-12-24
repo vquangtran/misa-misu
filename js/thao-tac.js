@@ -19,7 +19,7 @@ import { dayPlan, drawSheet, funNeedForm, markChore, printSheet, QA, QA_PAY, qaC
 import { balForm, buyCost, buyDone, buyForm, buyLeft, buyMins, extraAsks, extraForm, extraReview, extraVnd, jobForm, jobReview, KM_BACK, lateAsks, lateId, funAsks, funDiff, funForm, funOf, goalForm, goalsOf, meritForm, meritSheet, skipForm } from './tai-khoan.js';
 import { addSamples, CHORE_KIND_SUB, CHORE_KINDS, choreForm, guessIcon, kindHelp, meritList, PRICE_FEE, PRICE_HELP, PRICE_KINDS, priceForm,
   printCoupons, printPrices, TABLE_VER, tableUpdate, tableUpdateForm, tableUpdateRun, weeklyCandidates } from './quy-dinh.js';
-import { decryptSeed, exportBackup, hashPin, importBackup, importData, kidForm, kidLink, photoEdit, photoLoad, photoRender, pinForm, roleKidForm,
+import { decryptSeed, exportBackup, hashPin, importBackup, importData, inviteLink, kidDevMenu, kidForm, kidLink, photoEdit, photoLoad, photoRender, pinForm, pinMenu, roleKidForm,
   seedForm, setPhotoEdit, setSeedChecked, setSeedMem, stayForm } from './gia-dinh.js';
 import { kidTinSeen, tinSeen } from './ban-tin.js';
 import { quizAct } from './luyen-thi.js';
@@ -94,10 +94,15 @@ function kidMay(a, b) {
 // ---------- bộ xử lý data-act ----------
 // Nút xoá và các việc khó hoàn tác: bấm lần đầu thì đổi chữ trên nút, bấm lần nữa trong 4 giây mới làm.
 const confirmArm = {};
+// Sao chép link; máy không cho sao chép thì hiện link để bấm giữ rồi chép.
+function copyLink(link, title, done) {
+  const fallback = () => openModal(`<h2>${title}</h2><div class="fg"><input class="input" readonly value="${esc(link)}" onfocus="this.select()"></div><div class="foot"><button class="btn primary" data-act="close">Xong</button></div>`);
+  if (navigator.clipboard) navigator.clipboard.writeText(link).then(() => { closeModal(); toast(done); }, fallback); else fallback();
+}
 function armed(btn, label) {
   const k = btn.dataset.act + btn.dataset.id;
   if (confirmArm[k]) return true;
-  confirmArm[k] = 1; btn.textContent = label; setTimeout(() => { delete confirmArm[k]; }, 4000); return false;
+  confirmArm[k] = 1; (btn.querySelector(':scope>.txt>.t') || btn).textContent = label; setTimeout(() => { delete confirmArm[k]; }, 4000); return false;
 }
 
 document.addEventListener('click', e => {
@@ -111,6 +116,8 @@ document.addEventListener('click', e => {
   if (a.startsWith('quiz-')) return quizAct(a, b);
   if (a === 'role-parent') return pinForm('unlock');
   if (a === 'pin-set') return pinForm('set');
+  if (a === 'pin-menu') return pinMenu();
+  if (a === 'kid-dev') return kidDevMenu(b.dataset.kid);
   if (a === 'role-kid') return roleKidForm(b.dataset.kid, deviceRole() === 'parent');
   if (a === 'role-kid-ok') { if (!S.kids[b.dataset.kid]) return; setRole(b.dataset.kid); UI.km = { on: false, kid: null }; closeModal(); keepFamilyInUrl(); window.scrollTo(0, 0); return render(); }
   if (a === 'pin-ok') {
@@ -128,13 +135,12 @@ document.addEventListener('click', e => {
     if (!armed(b, 'Bấm lần nữa để bỏ mã PIN')) return;
     const { pin, ...rest } = S.paid[SETTINGS_ID] || {};
     Object.keys(rest).length ? put('paid', SETTINGS_ID, rest) : del('paid', SETTINGS_ID);
+    closeModal();
     return toast('Đã bỏ mã PIN. Mọi máy lại thấy như bố mẹ.');
   }
   if (a === 'copy-kid-link') {
-    const k = S.kids[b.dataset.kid], link = kidLink(b.dataset.kid); if (!k) return;
-    const fallback = () => openModal(`<h2>Link cho máy của ${esc(k.name)}</h2><div class="fg"><input class="input" readonly value="${esc(link)}" onfocus="this.select()"></div><div class="foot"><button class="btn primary" data-act="close">Xong</button></div>`);
-    if (navigator.clipboard) navigator.clipboard.writeText(link).then(() => toast(`Đã sao chép link cho máy của ${k.name}.`), fallback); else fallback();
-    return;
+    const k = S.kids[b.dataset.kid]; if (!k) return;
+    return copyLink(kidLink(k.id), `Link cho máy của ${esc(k.name)}`, `Đã sao chép link cho máy của ${k.name}.`);
   }
   if (a === 'day-set') { UI.date = parse(b.dataset.d); return render(); }
   if (a === 'wk-toggle') { const f = b.dataset.km ? 'kmWkOpen' : 'wkOpen'; UI[f] = !UI[f]; return render(); }
@@ -628,12 +634,7 @@ document.addEventListener('click', e => {
   if (a === 'pend-all') { UI.pendAll = !UI.pendAll; return render(); }
   if (a === 'ico-toggle') { const pk = $('#modal .ico-pick'), open = pk.hidden; pk.hidden = !open; b.setAttribute('aria-expanded', open); if (open) pk.querySelector('input:checked')?.focus({ preventScroll: true }); return; }
   if (a === 'export') return exportBackup();
-  if (a === 'copy-invite') {
-    const inp = $('#invite');
-    const fallback = () => { inp.select(); toast('Đã chọn link, bấm giữ để sao chép.'); };
-    if (navigator.clipboard) navigator.clipboard.writeText(inp.value).then(() => toast('Đã sao chép link mời.'), fallback); else fallback();
-    return;
-  }
+  if (a === 'copy-invite') return copyLink(inviteLink(), 'Link mời người nhà', 'Đã sao chép link mời.');
   if (a === 'leave') {
     if (!armed(b, 'Bấm lần nữa để rời')) return;
     setFamily(null); location.href = location.pathname; return;

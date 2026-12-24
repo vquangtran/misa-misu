@@ -799,7 +799,8 @@ export const CANH = [
       await c.click('#modal ' + act('pin-ok'));
       await c.click(act('role-kid', { kid: 'k-sa' }));
       await c.click(X);
-      await c.click(act('pin-clear'));
+      await c.click(act('pin-menu'), { label: 'mở menu Mã PIN bố mẹ' });
+      await c.click('#modal ' + act('pin-clear'));
       await c.click(act('pin-clear'), { label: 'bấm lần nữa để bỏ mã PIN' });
       await c.hash('#hom-nay');
     },
@@ -1112,8 +1113,14 @@ export const CANH = [
       await c.click(act('pin-set'));
       await c.fill({ '#pin': '1234' });
       await c.click('#modal ' + act('pin-ok'));
-      await c.click(act('copy-kid-link', { kid: 'k-sa' }));
-      await c.click(act('copy-invite'), { optional: true });
+      await c.click(act('kid-dev', { kid: 'k-sa' }), { label: 'mở menu Máy của Sa' });
+      await c.click('#modal ' + act('role-kid', { kid: 'k-sa' }));
+      await c.click(X);
+      await c.click(act('kid-dev', { kid: 'k-sa' }));
+      await c.click('#modal ' + act('copy-kid-link', { kid: 'k-sa' }));
+      await c.click('#modal ' + act('close'), { optional: true });
+      await c.click(act('copy-invite'));
+      await c.click('#modal ' + act('close'), { optional: true });
       await c.reload();
     },
   },
