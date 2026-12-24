@@ -1,6 +1,6 @@
 {
   "phien-ban": 2,
-  "cap-nhat": "2026-12-13",
+  "cap-nhat": "2026-12-25",
   "ghi-chu-ban": "Bản 2: đã dùng thử app để tìm vấn đề và xét thiết kế từng tính năng. Hướng ghi trên mỗi thẻ là đề xuất của Claude kèm lý do; bố chọn ở Bố quyết hoặc comment thì lần cập nhật sau sẽ theo ý bố. Cập nhật 13/12/2026: đã làm theo Bố quyết của 10 mục HN-01 tới HN-10 (thẻ nào có ô Ghi chú màu xanh là bố đã quyết).",
   "nhom": [
     "Hôm nay",
@@ -2207,7 +2207,7 @@
         "can-them": [
           "Màn chúc mừng của con còn tính thưởng đủ tuần (dòng \"🏆 Đủ tuần thưởng …\"), khổ 390, máy bố mẹ: chưa chụp, chưa thử vì dữ liệu thử không có con kiểu này"
         ],
-        "da-xet": "có dữ liệu: ảnh HN-25 (390, 1280: hoa giấy, +15.000đ, chuỗi 4 ngày, thưởng ngày đủ việc); đóng bằng Esc: đã thử; ngày cũ làm đủ: chỉ có thông báo \"Su làm xong hết việc phải làm rồi! 🎉 Thưởng ngày đủ việc +15.000đ\" (đã thử với 19/11); con còn tính thưởng đủ tuần: chưa thử; thông báo \"còn 0 việc nữa\" lọt dưới màn chúc mừng (VD-33); màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
+        "da-xet": "có dữ liệu: ảnh HN-25 (390, 1280: hoa giấy, +15.000đ, chuỗi 4 ngày, thưởng ngày đủ việc); đóng bằng Esc: đã thử; ngày cũ làm đủ: chỉ có thông báo \"Su làm xong hết việc phải làm rồi! 🎉 Thưởng ngày đủ việc +15.000đ\" (đã thử với 19/11); con còn tính thưởng đủ tuần: chưa thử; thông báo \"còn 0 việc nữa\" lọt dưới màn chúc mừng (VD-33) đã sửa; màn của con: thuộc nhóm Màn của con, không xét ở đây; mất mạng: màn không có gì riêng, chỉ có dòng trạng thái chung của app (nhóm Dữ liệu và đồng bộ); chỉ đọc: không áp dụng cho máy bố mẹ"
       },
       "ly-do-huong": "Đang dùng tốt, app mới làm y như vậy."
     },
@@ -19542,7 +19542,7 @@
         "HN-19",
         "HN-25"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Đã sửa: xong việc phải làm cuối cùng của hôm nay thì không còn thông báo ở đáy màn, chỉ có màn chúc mừng.",
       "muc-do": "Nhỏ",
       "loai-van-de": "Làm dở",
       "bang-chung": [
@@ -19575,7 +19575,8 @@
           }
         ],
         "can-them": []
-      }
+      },
+      "da-sua": "25/12/2026, PR #35"
     },
     {
       "ma": "VD-34",
