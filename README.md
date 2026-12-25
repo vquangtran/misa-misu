@@ -88,7 +88,7 @@ Nơi duy nhất thêm, sửa, xoá việc nhà và các mục giá (trước đ�
 - *Việc thích làm* (mặc định *Chơi game hoặc dùng iPad/điện thoại 15 phút*): không có tiền, khoá cho tới khi xong việc phải làm của buổi đó và xong các việc mở khoá (mặc định *Đọc sách 30 phút*). Bấm vào việc đang khoá thì hiện những việc còn phải làm.
 
 **Tuỳ chọn của một việc** (form việc nhà có thẻ chính gồm Loại việc, Tiền mỗi lần, Buổi, Lặp lại, Giao cho; thẻ *Danh sách con* và thẻ *Thêm tuỳ chọn* gập sẵn; việc mới thì biểu tượng tự đổi theo tên đang gõ):
-- giờ hoặc hạn giờ ("tắm trước 19:00"): báo quá giờ, báo khi giờ đó con đang ở trường hay đang học thêm; số phút;
+- giờ hoặc hạn giờ ("tắm trước 19:00"): báo quá giờ, báo khi giờ đó con đang ở trường hay đang học thêm; giờ chọn bằng thước kéo ngang như buổi học thêm, *Bỏ giờ* để xoá; số phút;
 - danh sách con: dòng kết thúc bằng `(mai đi học)` chỉ hiện vào tối trước ngày con đi học (app gắn sẵn cho *Đã tráng bình nước*);
 - X lần mỗi tuần, ngày nào cũng được; nội dung xen kẽ ("hôm nay: tiếng Anh"); việc chung cả nhà;
 - *ai làm trước thì tính*: một con làm thì con kia không phải làm, hai con cùng làm thì chia đều tiền;
@@ -176,7 +176,7 @@ Mã nằm trong `js/`, mỗi màn một module ES; `index.html` nạp `js/app.js
 | `js/du-lieu.js` | Lõi: trạng thái, ghi dữ liệu, máy của ai, tính tiền, thưởng, chuỗi ngày, phần dữ liệu của lịch |
 | `js/giao-dien.js` | Mảnh giao diện dùng chung: hình của con, tiêu đề nhóm, thanh tiến độ, hàng chọn con |
 | `js/form.js` | Mở, đóng form; các dòng của form; menu ⋯ và + |
-| `js/chon-gio.js` | Thước chọn giờ trong form buổi học thêm |
+| `js/chon-gio.js` | Thước chọn giờ trong form buổi học thêm và form việc nhà |
 | `js/hom-nay.js` | Màn Hôm nay, thêm việc nhanh, xem cả tuần, in kế hoạch tuần, đóng dấu việc |
 | `js/hoc-tap.js` | Màn Học tập: Trên lớp (bài tập, thời khoá biểu, mốc năm học), Học thêm, Thi (lịch thi, ôn tập) |
 | `js/so-hoc.js` | Sổ học của cô: phần của nhà, trang sổ, học phí, bài cô giao, màn của cô, file đính kèm, nhập từ file Excel |

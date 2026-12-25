@@ -750,6 +750,11 @@ export const CANH = [
       for (const kind of ['week', 'each', 'extra', 'fun']) { await c.click(act('page-add')); await c.click('#modal ' + act('chore-form', { kind })); await c.click(X); }
       for (const kind of ['merit', 'penalty', 'fee', 'gift']) { await c.click(act('page-add')); await c.click('#modal ' + act('price-form', { kind })); await c.click(X); }
       await c.click(act('chore-form', { kind: 'week' }));
+      await c.fill({ '#cslot': 'toi' });
+      await c.click('#modal ' + act('time-open', { t: 'ctime' }), { label: 'thước Giờ: mở khi chưa có giờ' });
+      await c.phim('#tr-ctime .tr-s', 'ArrowRight', 'thước Giờ: sang phải một vạch');
+      await c.click('#modal ' + act('time-clear', { t: 'ctime' }), { label: 'thước Giờ: bấm Bỏ giờ' });
+      await c.fill({ '#cslot': '' }, 'thước Giờ: trả lại buổi');
       await c.fill({ '#cname': 'Tưới cây', '#ctime': '17:00', '#csteps': 'Tưới chậu trước\nTưới chậu sau' });
       await c.check('#modal input[name="cday"][value="0"]', false);
       await c.check('#cimp');

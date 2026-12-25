@@ -66,7 +66,7 @@ Mỗi màn một module ES trong `js/`, không có bước build (GitHub Pages p
 | `js/du-lieu.js` | Lõi: trạng thái (`S`, `UI`, `store`…), ghi dữ liệu (`put`, `del`, `setDone`), máy của ai (`deviceRole`), tính tiền, thưởng, chuỗi ngày, phần dữ liệu của lịch (thời khoá biểu, mốc, học thêm, các con ở đâu, buổi), `render` |
 | `js/giao-dien.js` | Mảnh giao diện dùng chung: hình của con, `secHead`, thanh tiến độ, `kidTabs`, nút ⋯ và +, ô trống để thêm |
 | `js/form.js` | `openModal`, `closeModal`, các dòng của form (`frow`, `pillSel`, `titleCard`, `kidRow`…), `menuSheet` |
-| `js/chon-gio.js` | Thước chọn giờ trong form (`timeRow`, `timeOpen`): đang dùng ở form buổi học thêm. Giờ vẫn nằm trong ô `input type="time"` như cũ |
+| `js/chon-gio.js` | Thước chọn giờ trong form (`timeRow`, `timeOpen`): đang dùng ở form buổi học thêm và Giờ của việc nhà (`opt`: được để trống, có Bỏ giờ). Giờ vẫn nằm trong ô `input type="time"` như cũ |
 | `js/hom-nay.js` | Màn Hôm nay (các buổi, `dayPlan`), thêm việc nhanh, xem cả tuần, in kế hoạch tuần, đóng dấu việc (`markChore`) |
 | `js/ban-tin.js` | Bản tin sáng của bố mẹ (`viewBanTin`): cần bố làm, các con 7 ngày qua, lịch hôm nay của cả nhà, bài cần nộp và lịch thi, sổ học, tiền 7 ngày, mục tiêu, lời khen; tự mở mỗi sáng (`tinDue`, `tinSeen`). Bản tin của con (`viewKidTin`, `kidTinDue`, `kidTinSeen`) cho màn của con |
 | `js/hoc-tap.js` | Màn Học tập: Trên lớp (bài tập, thời khoá biểu, mốc năm học), Học thêm, Thi (lịch thi, nội dung và kế hoạch ôn tập, việc ôn tới ngày `studySoon`); form thời khoá biểu, buổi học thêm, bài tập, mốc, lịch thi |

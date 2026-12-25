@@ -6,6 +6,7 @@ import { againVnd, balance, bonusRules, choresList, choreSlot, choreVnd, clearMe
   isMust, isWeekly, kidName, kidsList, perWeekOf, placeLow, placeName, placeNames, priceKind, pricesList, priceVnd, put, S, SLOTS, stepText,
   WEEK_BONUS, weekBonusOf } from './du-lieu.js';
 import { addBtn, blankAdd, editBtn, moreBtn, pillBar, plusBtn, secHead, secIsOpen, suggest } from './giao-dien.js';
+import { timeRow } from './chon-gio.js';
 import { DAY_SETS, daySet, formFoot, frow, kidRow, openModal, pickGrid, pillNum, pillSel, titleCard, toggle } from './form.js';
 
 // ---------- biểu tượng, loại mục giá ----------
@@ -344,7 +345,7 @@ export function choreForm(id, kindPre, pre) {
   <div class="fg"><div class="fr col"><div class="fl"><label for="csteps">Danh sách con</label><span class="fs">Mỗi dòng một mục. Con tick đủ các mục thì việc được tính là xong. Mục nào chỉ cần khi hôm sau đi học thì ghi thêm “(mai đi học)” ở cuối dòng: tối trước ngày nghỉ mục đó tự ẩn.</span></div>
     <textarea id="csteps" class="input f-area" rows="3" placeholder="Cặp sách đã soạn&#10;Quần áo ngày mai&#10;Bàn học đã gọn">${esc((c?.steps || []).join('\n'))}</textarea></div></div>
   <details class="fg f-adv" ${adv ? 'open' : ''}><summary class="fr"><div class="fl"><span class="lbl">Thêm tuỳ chọn</span><span class="fs">Giờ, số phút, nơi làm, số lần mỗi tuần, việc chung, ghi đã đọc gì</span></div>${DOWN}</summary>
-    ${frow('Giờ', `<input id="ctime" class="pillin num" type="time" value="${esc(c?.time || '')}">`, { id: 'ctime', sub: 'Có giờ thì việc tự xếp vào buổi theo giờ đó' })}
+    ${timeRow('Giờ', 'ctime', toMin(c?.time) === null ? '' : c.time, { opt: true, from: 'cslot', sub: 'Có giờ thì việc tự xếp vào buổi theo giờ đó' })}
     <div class="fr">${toggle('cby', 'Phải xong trước giờ này <span class="fs">Ví dụ: tắm trước 19:00, quá giờ thì app báo</span>', c?.by)}</div>
     ${frow('Làm trong bao lâu', `<div class="pillnum"><input id="cmin" class="num" type="number" min="0" max="600" step="5" inputmode="numeric" value="${Number(c?.minutes) || ''}" placeholder="0"><span>phút</span></div>`, { id: 'cmin' })}
     ${frow('Chỉ làm ở', `<input id="cplace" class="input" list="cplace-list" maxlength="24" value="${esc(placeName(c?.place))}" placeholder="Ở đâu cũng được"><datalist id="cplace-list">${placeNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>`, { id: 'cplace', cls: 'col', sub: 'Chỉ hiện vào ngày các con ở đó, theo lịch Các con ở đâu. Ví dụ: hút bụi chỉ ở 6th Element' })}
