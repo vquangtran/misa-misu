@@ -29,7 +29,8 @@ export const formFoot = (delAct, id, saveAct, saveLabel = 'Lưu', delLabel = 'Xo
 // Sheet liệt kê vài lựa chọn (menu ⋯ và nút + của các màn).
 // Dòng bấm được có mũi tên. ic: emoji, hoặc một con (hiện hình của con). val: trạng thái hiện tại, chữ xám cạnh mũi tên. off: chưa dùng được.
 export const menuRow = (attr, ic, t, sub = '', off = false, val = '') => `<button class="item nav" ${attr} ${off ? 'disabled' : ''}>${ic?.id ? ava(ic, 'sm') : `<span class="ico">${ic}</span>`}<span class="txt"><span class="t">${t}</span>${sub ? `<span class="s">${sub}</span>` : ''}</span>${val ? `<span class="val">${val}</span>` : ''}${CHEV}</button>`;
-export const menuSheet = (title, rows) => openModal(`<h2>${title}</h2><div class="fg"><div class="list menu">${rows.join('')}</div></div><div class="foot"><button class="btn quiet" data-act="close">Đóng</button></div>`);
+// more: phần nằm dưới thẻ, trên nền (ví dụ hướng dẫn ở bảng Máy của con).
+export const menuSheet = (title, rows, more = '') => openModal(`<h2>${title}</h2><div class="fg"><div class="list menu">${rows.join('')}</div></div>${more}<div class="foot"><button class="btn quiet" data-act="close">Đóng</button></div>`);
 
 // ---------- modal: mở, đóng form ----------
 export function openModal(html, wide, keep) {

@@ -92,10 +92,16 @@ function roleRows(kids, fb) {
     : menuRow(`data-act="role-kid" data-kid="${k.id}"`, k, `Dùng máy này cho ${esc(k.name)}`, 'Khoá máy đang cầm vào phần của con')),
   menuRow('data-act="pin-menu"', '🔑', 'Mã PIN bố mẹ', '', false, 'Đã đặt')];
 }
+// Hướng dẫn theo từng loại máy (theo màn tham khảo TK-APP-09): hình là nút cần tìm trên máy đó.
+const SHARE_ICO = '<svg viewBox="0 0 26 32" width="26" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 11.5H5a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 5 29.5h16a2.5 2.5 0 0 0 2.5-2.5V14a2.5 2.5 0 0 0-2.5-2.5h-3.5M13 20V2.5M7.8 7.5 13 2.300l5.200 5.200"/></svg>';
+const DOTS_ICO = '<svg viewBox="0 0 8 28" width="8" height="28" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="3.2"/><circle cx="4" cy="14" r="3.2"/><circle cx="4" cy="24" r="3.2"/></svg>';
+const guide = (ico, title, steps) => `<div class="guide"><span class="guide-i">${ico}</span><div><p>${title}</p><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol></div></div>`;
 export function kidDevMenu(id) {
   const k = S.kids[id]; if (!k) return;
   menuSheet(`Máy của ${esc(k.name)}`, [menuRow(`data-act="copy-kid-link" data-kid="${id}"`, '🔗', `Sao chép link cho máy của ${esc(k.name)}`, `Mở link này trên máy của ${esc(k.name)} là vào thẳng phần của con`),
-    menuRow(`data-act="role-kid" data-kid="${id}"`, '📱', `Dùng máy này cho ${esc(k.name)}`, 'Khoá máy đang cầm vào phần của con')]);
+    menuRow(`data-act="role-kid" data-kid="${id}"`, '📱', `Dùng máy này cho ${esc(k.name)}`, 'Khoá máy đang cầm vào phần của con')],
+  guide(SHARE_ICO, 'Trên iPhone, iPad', [`Gửi link sang máy của ${esc(k.name)}, mở bằng Safari.`, `Đợi hiện phần của ${esc(k.name)}, bấm nút Chia sẻ (có máy nằm trong nút&nbsp;⋯), chọn Thêm vào MH chính.`])
+  + guide(DOTS_ICO, 'Trên máy Android', [`Gửi link sang máy của ${esc(k.name)}, mở bằng Chrome.`, 'Bấm nút ba chấm, chọn Thêm vào màn hình chính.']));
 }
 export const pinMenu = () => menuSheet('Mã PIN bố mẹ', [menuRow('data-act="pin-set"', '🔑', 'Đổi mã PIN'), menuRow('data-act="pin-clear"', '🔓', 'Bỏ mã PIN', 'Mọi máy lại thấy và sửa được như bố mẹ')]);
 
