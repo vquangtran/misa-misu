@@ -140,6 +140,14 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 | Chú thích | 11 thường, đáy chữ ở 296 | 11 thường | 11 thường, đáy chữ ở 296,5 |
 
 - **Cố ý khác ảnh gốc:** cột cách nhau 41 thay vì 31 để ngón tay bấm trúng; hai con số đứng xa nhau hơn vì số tiền dài hơn phần trăm; ngày đang chọn màu xanh lá thay cam; chữ xám đậm hơn cho đủ tương phản; đáy thẻ vẫn giữ tiền từng con của ngày đang chọn.
+- **Bố thấy tên khối đậm quá, đã làm** ([PR #50](https://github.com/vquangtran/misa-misu/pull/50)): tên khối ở mọi màn (`.slot-pill`) đổi sang xám như chữ Daily Usage của ảnh. Bố chọn trong bốn mẫu; hai mẫu nét thường không chọn.
+
+| Số đo tên khối | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Cỡ, độ đậm | 17 bán đậm | 17 bán đậm | 17 bán đậm |
+| Màu | #86858C | #1C1C1E | #6A6A6F (nền tối #9D9DA4), đậm hơn ảnh cho đủ tương phản |
+
+- Tên buổi ở màn Hôm nay (Buổi sáng, Buổi chiều, Buổi tối, Lúc nào cũng được) giữ màu đen vì là mốc chính của màn; Quá hạn giữ màu đỏ.
 
 ### TK-APP-07: Pin của một app (iOS)
 
@@ -158,5 +166,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #49: bộ kiểm tra 1032 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #50: bộ kiểm tra 1032 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
