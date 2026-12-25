@@ -814,9 +814,25 @@ button.fun-badge::after{content:"";position:absolute;inset:-10px -4px}
 .item .acts.col{flex-direction:column;align-items:flex-end;gap:0}
 .hist .acts{flex-direction:column;align-items:flex-end;gap:0}
 .hist .item .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.goal-ico{font-size:1.625rem;line-height:1}
-.goal-t{font-size:1.0625rem;font-weight:500}
-.goal .prog{margin-top:12px}
+/* Thẻ mục tiêu tiết kiệm theo thẻ phần trăm pin của iOS: số 34 với dấu % 16, dòng chữ 13 bán đậm, thanh cao 10 nhạt dần sang đậm.
+   Thanh màu xanh lá (tiền để dành) thay xám, chữ xám đậm hơn ảnh gốc cho đủ tương phản. */
+.goal{--gb0:#DDDDDF;--gb1:color-mix(in srgb,var(--good-fill) 62%,#FFFFFF);padding:18px 20px 20px}
+:root[data-theme="dark"] .goal{--gb0:#3A3A3C;--gb1:color-mix(in srgb,var(--good-fill) 62%,#000000)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .goal{--gb0:#3A3A3C;--gb1:color-mix(in srgb,var(--good-fill) 62%,#000000)}}
+.goal-h{display:flex;align-items:center;gap:8px;height:41px}
+.goal-n{flex:1;font-family:var(--display);font-size:2.125rem;font-weight:600;line-height:41px;color:var(--label)}
+.goal-n small{font-size:1rem;font-weight:600}
+.goal-r{font-size:0.8125rem;color:var(--muted)}
+.goal-r,.goal-ico{align-self:flex-start;margin-top:-5px;line-height:22px}
+.goal-ico{margin-top:-6px;font-size:1.375rem}
+.goal-t{margin:4px 0 0;font-size:0.8125rem;font-weight:600;line-height:18px;color:var(--muted);overflow-wrap:anywhere}
+.goal-t b{font-weight:600;color:var(--label)}
+.goal-bar{height:10px;margin-top:4px;border-radius:99px;background:var(--gb0);overflow:hidden}
+.goal-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gb1),var(--good-fill));transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+@media (prefers-reduced-motion:reduce){.goal-bar i{transition:none}}
+.goal .coins{margin-top:16px}
+.goal-p{margin:8px 0 0}
+.goal .row{margin:8px 0 -8px}
 .coins{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 4px}
 .coins i{width:18px;height:18px;border-radius:50%;border:1px dashed var(--ring);display:inline-block}
 .coins i.on{border:2px solid rgba(0,0,0,.12);background:var(--star);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
