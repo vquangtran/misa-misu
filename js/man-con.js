@@ -2,7 +2,7 @@
 import { $, addDays, CHEV, dm, DOWN, durTxt, esc, key, money, norm, nowMin, parse, PLUS, PREV, signed, STAR, today, WD, WDS, weekStart } from './chung.js';
 import { againVnd, balance, dayBonusAt, dayBonuses, dayFull, deviceRole, FEE_DAY_MAX, FEE_STEP, FEE_UNIT, isBirthday, isDaily, isDone, isFun, kidSince, kidsList,
   ledgerVnd, mustFor, placeLow, pricesList, priceVnd, S, setRO, shortPlace, slotAt, stayNow, stepMask, stepsShow, streakOf, UI, weekBonusOf, weekStats } from './du-lieu.js';
-import { ava, barCount, loading, moneyChip, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
+import { ava, barCount, feeCard, loading, moneyChip, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
 import { eventLines, learnPage, openTasks, studyRow, studySoon, taskRow, tasksSoon } from './hoc-tap.js';
 import { choreMeta, dayPlan, markRow, needLine, stepOff, schoolNow, SEC_LABEL, skipNote, slotCount, slotMissed, slotOpenDefault, slotSecs, subHead } from './hom-nay.js';
 import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, gainSection, goalProgress, goalsCard, histSection, KM_BACK, lateAsks, lateGain, moneyNote, pendingList, usedSection } from './tai-khoan.js';
@@ -48,15 +48,15 @@ function hwPenNote() {
   const r = hwPenalty(); if (!r || r.all || r.week) return '';
   return `<p class="foot-note km-pen">⚠️ ${esc(r.name)} bị trừ <b class="num minus">${money(priceVnd(r))}</b>${againVnd(r) ? `, từ lần 2 trong tuần trừ <b class="num minus">${money(againVnd(r))}</b>` : ''}.</p>`;
 }
-// Mua thời gian: các mục Phí sử dụng (xem TV, chơi game, điện thoại) kèm giá mỗi 30 phút, mỗi mục một nút Mua (buyForm trong tai-khoan.js).
-// Mỗi mục mỗi ngày mua tối đa 1 giờ: đủ rồi thì hết nút Mua. Bên dưới là các lần mua hôm nay và lần nào bố chưa thêm thời gian:
+// Mua thời gian: các mục Phí sử dụng (xem TV, chơi game, điện thoại) kèm giá mỗi 30 phút, mỗi mục một thẻ, bấm để mua (buyForm trong tai-khoan.js).
+// Mỗi mục mỗi ngày mua tối đa 1 giờ: đủ rồi thì thẻ không bấm được nữa. Bên dưới là các lần mua hôm nay và lần nào bố chưa thêm thời gian:
 // đang chờ bố thêm, hay bố đã thêm.
 function kidBuy(k) {
   const fs = pricesList('fee'); if (!fs.length) return '';
   const tk = key(today()), mine = buyList(k.id).filter(l => !l.added || key(new Date(l.at)) === tk);
-  return `<section class="slot tn2">${secHead('📱', 'Mua thời gian', { cnt: fs.length })}<div class="slot-list list">${fs.map(r => { const left = buyLeft(k.id, r.id), had = FEE_DAY_MAX - left;
-    return `<div class="item"><span class="ico">${esc(r.icon || '📱')}</span><div class="txt"><div class="t">${esc(r.name)}</div><div class="s"><b class="num minus">${money(priceVnd(r))}${FEE_UNIT}</b>${had ? ` · hôm nay đã mua ${durTxt(had)}` : ''}</div></div>
-    <div class="acts">${left >= FEE_STEP ? `<button class="btn primary sm" data-act="buy-form" data-id="${r.id}" data-kid="${k.id}" aria-label="Mua ${esc(r.name)}">Mua</button>` : `<span class="badge">Đủ ${durTxt(FEE_DAY_MAX)} hôm nay</span>`}</div></div>`; }).join('')}</div>
+  return `<section class="slot tn2">${secHead('📱', 'Mua thời gian', { cnt: fs.length })}<div class="ct-grid">${fs.map(r => { const left = buyLeft(k.id, r.id), had = FEE_DAY_MAX - left, can = left >= FEE_STEP;
+    return feeCard(r, can ? `data-act="buy-form" data-id="${r.id}" data-kid="${k.id}"` : '', { side: can ? '<span class="ct-go">Mua</span>' : '', label: can ? `Mua ${r.name}, ${money(priceVnd(r))}${FEE_UNIT}` : '',
+      note: !can ? `Đủ ${durTxt(FEE_DAY_MAX)} hôm nay` : had ? `Đã mua ${durTxt(had)}` : '' }); }).join('')}</div>
     ${mine.length ? `${secHead('', 'Con đã mua', { cnt: mine.length, sub: true })}<div class="slot-list list">${mine.map(l => `<div class="item ${l.added ? '' : 'pend'}"><span class="ico">${esc(l.icon || '📱')}</span><div class="txt"><div class="t">${esc(buyName(l))}</div><div class="s">${l.added ? `✅ Bố đã thêm ${esc(buyWhen(l.added))}` : `⏳ Chờ bố thêm thời gian · mua ${esc(buyWhen(l.at))}`}</div></div>
       <div class="acts"><span class="delta num minus">${signed(ledgerVnd(l))}</span></div></div>`).join('')}</div>` : ''}
     <p class="foot-note" style="margin:0 6px">Con dùng tiền của mình để mua. Mỗi mục mỗi ngày mua tối đa ${durTxt(FEE_DAY_MAX)}. Mua xong con gửi yêu cầu thêm thời gian và nhắn bố thêm.</p></section>`;
