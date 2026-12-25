@@ -6,6 +6,7 @@ import { eventsList, eventsOf, eventTitle, holidayOn, kidName, kidsList, lessonM
   nextSchool, OFF_KINDS, offOf, placeLow, placeName, placeNames, RO, S, schoolDay, schoolOn, stayInfo, stayLine, tkbDays, tkbOf, UI } from './du-lieu.js';
 import { addBtn, ava, barCount, blankAdd, editBtn, kidChip, kidTabs, lessonIcon, mini, noKids, pillBar, plusBtn, secHead, secIsOpen, subjDot, subjTint,
   suggest } from './giao-dien.js';
+import { timeRow } from './chon-gio.js';
 import { formFoot, frow, kidRow, openModal, pillSel, radioVal, titleCard, toggle } from './form.js';
 import { quizBtn, quizLast, quizRef, quizWeak } from './luyen-thi.js';
 import { classesList, classesSection, classTasks, hwState, linkList, noteLinks, soPage } from './so-hoc.js';
@@ -693,8 +694,8 @@ export function lessonForm(id, kidPre) {
     ${kidRow('Con', 'lkid', 'radio', [kid])}
     <div class="fr col"><div class="fl"><span class="lbl">${l ? 'Ngày' : 'Những ngày'}</span>${l ? '' : '<span class="fs">Các ngày học cùng giờ. Mỗi ngày một giờ hoặc một người đưa đón khác nhau thì thêm từng ngày một.</span>'}</div>
       <div class="seg days7">${WEEK_ORDER.map(d => `<label><input type="${l ? 'radio' : 'checkbox'}" name="lday" value="${d}" ${d === day ? 'checked' : ''}><span>${WDS[d]}</span></label>`).join('')}</div></div>
-    ${frow('Từ', `<input id="ls" class="pillin num" type="time" value="${esc(l?.s || '17:30')}">`, { id: 'ls' })}
-    ${frow('Đến', `<input id="le" class="pillin num" type="time" value="${esc(l?.e || '19:30')}">`, { id: 'le' })}
+    ${timeRow('Từ', 'ls', l?.s || '17:30', 'le')}
+    ${timeRow('Đến', 'le', l?.e || '19:30')}
   </div>
   <div class="fg">
     ${frow('Đi lại', pillSel('lwhere', [['', 'Chưa ghi'], ['home', 'Học tại nhà'], ['out', 'Phải đưa đón']], where), { id: 'lwhere', sub: 'Học tại nhà: học ngay ở nhà con đang ở hôm đó' })}

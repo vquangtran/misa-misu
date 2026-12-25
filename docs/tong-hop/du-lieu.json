@@ -4496,7 +4496,7 @@
       "loai": "tinh-nang",
       "nhom": "Học tập",
       "ten": "Lịch học thêm của từng con",
-      "mo-ta": "Bố mẹ ghi các buổi học thêm, gia sư, thể thao của từng con theo ngày trong tuần: tên, giờ, học ở đâu. Bấm một buổi để sửa hoặc xoá.",
+      "mo-ta": "Bố mẹ ghi các buổi học thêm, gia sư, thể thao của từng con theo ngày trong tuần: tên, giờ, học ở đâu. Bấm một buổi để sửa hoặc xoá. Trong form buổi học thêm, giờ Từ và Đến chọn bằng thước kéo ngang, mỗi vạch 5 phút (giờ lẻ thì bấm vào số giờ to để nhập); đổi giờ Từ thì giờ Đến dời theo.",
       "ai-dung": [
         "bố mẹ",
         "con"
@@ -4516,6 +4516,7 @@
         "js/du-lieu.js: lessonsOf, lessonMin",
         "js/giao-dien.js: lessonIcon",
         "js/hoc-tap.js: lessonForm, LESSON_NAMES",
+        "js/chon-gio.js: timeRow, timeOpen",
         "js/thao-tac.js: lesson-form, lesson-save, lesson-del, pageAdd",
         "js/hom-nay.js: dayPlan (dòng buổi học thêm bấm để sửa)"
       ],

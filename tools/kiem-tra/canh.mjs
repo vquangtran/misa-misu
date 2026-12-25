@@ -276,6 +276,12 @@ export const CANH = [
       await c.click(act('page-add'));
       await c.click('#modal ' + act('lesson-form'));
       await c.fill({ '#lname': 'Cờ vua', '#ls': '15:00', '#le': '16:00' });
+      await c.click('#modal ' + act('time-open', { t: 'ls' }), { label: 'mở thước chọn giờ của Từ' });
+      await c.phim('#tr-ls .tr-s', 'PageUp', 'thước: Từ thêm 1 tiếng, Đến dời theo');
+      await c.phim('#tr-ls .tr-s', 'ArrowLeft', 'thước: Từ lùi một vạch 5 phút, Đến dời theo');
+      await c.click('#modal ' + act('time-open', { t: 'le' }), { label: 'mở thước của Đến, thước của Từ đóng lại' });
+      await c.click('#modal ' + act('time-open', { t: 'le' }), { label: 'bấm Xong: đóng thước' });
+      await c.fill({ '#ls': '15:00', '#le': '16:00' });
       await c.check('#modal input[name="lday"][value="6"]');
       await c.fill({ '#lwhere': 'out' });
       await c.fill({ '#lgo': 'Bố', '#lback': 'Grab', '#lat': 'Nhà văn hoá' });
