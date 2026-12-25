@@ -254,6 +254,16 @@ export function weeklyCandidates() {
 const ruleTile = (act, id, ic, name, tag) => { const el = RO ? 'div' : 'button';
   return `<${el} class="rt" title="${esc(name)}" ${RO ? '' : `data-act="${act}" data-id="${id}"`}><span class="ico">${esc(ic)}</span><span class="t">${esc(name)}</span>${tag ? `<span class="v num">${tag}</span>` : ''}</${el}>`; };
 const ruleGrid = (k, tiles) => `<div class="rt-card"><div class="rt-grid" data-k="${k}" style="--rows:${Math.min(3, tiles.length)}">${tiles.join('')}</div></div>`;
+// Phí sử dụng: mỗi mục một thẻ, hình trắng trong vòng tròn màu, giá ở góc phải, tên ở dưới. Biểu tượng khác năm hình này thì để nguyên emoji trên nền xám.
+const FEE_ART = {
+  '🎮': ['#0070F5', '<path fill-rule="evenodd" d="M7.6 6h8.8c2.4 0 4.1 1.5 4.6 3.8l1 5c.4 2-.8 3.7-2.6 3.7-1.2 0-2-.6-2.7-1.6l-1.1-1.5H8.4l-1.1 1.5c-.7 1-1.5 1.6-2.7 1.6-1.8 0-3-1.7-2.6-3.7l1-5C3.5 7.5 5.2 6 7.6 6ZM7.3 8.3v1.5H5.8v1.5h1.5v1.5h1.5v-1.5h1.5V9.8H8.8V8.3ZM16.9 8.2a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3ZM14.7 10.8a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>'],
+  '📱': ['#1DC337', '<path fill-rule="evenodd" d="M9 2.5h6A2.5 2.5 0 0 1 17.5 5v14a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 19V5A2.5 2.5 0 0 1 9 2.5ZM10.3 18a.7.7 0 0 0 0 1.4h3.4a.7.7 0 0 0 0-1.4Z"/>'],
+  '📺': ['#F58B00', '<path d="M4.5 4.5h15A2.5 2.5 0 0 1 22 7v7.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 14.5V7a2.5 2.5 0 0 1 2.5-2.5ZM8 18.4h8a.9.9 0 0 1 0 1.8H8a.9.9 0 0 1 0-1.8Z"/>'],
+  '💻': ['#41AFDC', '<path d="M6 5h12a2 2 0 0 1 2 2v8.5H4V7a2 2 0 0 1 2-2ZM2.3 16.8h19.4c0 1.3-.9 2.2-2.2 2.2h-15c-1.3 0-2.2-.9-2.2-2.2Z"/>'],
+  '🎧': ['#F5C200', '<path d="M4.5 14.5V12a7.5 7.5 0 0 1 15 0v2.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="3" y="13" width="5" height="7.5" rx="2"/><rect x="16" y="13" width="5" height="7.5" rx="2"/>'],
+};
+const feeTile = r => { const [col, art] = FEE_ART[r.icon] || [], el = RO ? 'div' : 'button';
+  return `<${el} class="ct" title="${esc(r.name)}" ${RO ? '' : `data-act="price-form" data-id="${r.id}"`}><span class="ct-top">${art ? `<span class="ct-ico" style="--c:${col}"><svg viewBox="0 0 24 24" aria-hidden="true">${art}</svg></span>` : `<span class="ct-ico">${esc(r.icon || '📱')}</span>`}<span class="v num">${money(priceVnd(r))}<small>${FEE_UNIT}</small></span></span><span class="t">${esc(r.name)}</span></${el}>`; };
 // Gọi trước khi vẽ lại; hàm trả về đặt lại chỗ đang kéo tới của từng lưới.
 export function keepRuleScroll() {
   const at = [...document.querySelectorAll('.rt-grid')].filter(e => e.scrollLeft).map(e => [e.dataset.k, e.scrollLeft]);
@@ -298,7 +308,7 @@ export function viewPrices() {
   for (const [kind, label, ic] of PRICE_KINDS) {
     const list = pricesList(kind);
     h += `<section class="slot ${TINT[kind]}">${secHead(ic, label, { cnt: list.length || '', key: 'bg-' + kind, add: addBtn('price-form', `Thêm: ${label}`, `data-kind="${kind}"`) })}${!secIsOpen('bg-' + kind) ? '' : list.length
-      ? `${!full ? ruleGrid('price-' + kind, list.map(r => ruleTile('price-form', r.id, r.icon || ic, r.name, r.week && !r.all ? 'Mất thưởng tuần' : priceTag(r)))) : `<div class="slot-list list">${list.map(r => `<div class="item"><span class="ico">${esc(r.icon || ic)}</span><div class="txt"><div class="t">${esc(r.name)}</div><div class="s"><b class="num ${kind === 'gift' ? '' : kind === 'merit' ? 'plus' : 'minus'}">${priceTag(r)}</b>${againVnd(r) ? ` · từ lần 2 trong tuần −${money(againVnd(r))}` : r.all ? ' · trừ hết số tiền đang có' : r.week ? ' · tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt' : r.skip ? ' · miễn việc phải làm một ngày' : ''}</div></div>
+      ? `${!full ? kind === 'fee' ? `<div class="ct-grid">${list.map(feeTile).join('')}</div>` : ruleGrid('price-' + kind, list.map(r => ruleTile('price-form', r.id, r.icon || ic, r.name, r.week && !r.all ? 'Mất thưởng tuần' : priceTag(r)))) : `<div class="slot-list list">${list.map(r => `<div class="item"><span class="ico">${esc(r.icon || ic)}</span><div class="txt"><div class="t">${esc(r.name)}</div><div class="s"><b class="num ${kind === 'gift' ? '' : kind === 'merit' ? 'plus' : 'minus'}">${priceTag(r)}</b>${againVnd(r) ? ` · từ lần 2 trong tuần −${money(againVnd(r))}` : r.all ? ' · trừ hết số tiền đang có' : r.week ? ' · tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt' : r.skip ? ' · miễn việc phải làm một ngày' : ''}</div></div>
       <div class="acts">${editBtn('price-form', r.id, r.name)}</div></div>`).join('')}</div>`}${kind === 'merit' ? '<p class="foot-note" style="margin:0 6px">Ở trường hay ở lớp học thêm đều tính như nhau. Con tự báo ở màn của con khi đạt được, bố duyệt thì mới cộng tiền.</p>' : ''}` : blankAdd(EMPTY[kind], 'price-form', `data-kind="${kind}"`)}</section>`;
   }
   return h + `</div>`;
