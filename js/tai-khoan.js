@@ -3,7 +3,7 @@ import { $, addDays, CHEV, DAILY, daysLabel, dm, DOWN, durTxt, esc, key, money, 
 import { againVnd, balance, choresList, choreSlot, choreVnd, dayBonuses, dayBonusIn, dayBonusOf, doneVnd, earned, FEE_DAY_MAX, FEE_MIN, feeMinsOn, FEE_STEP,
   isDaily, isDone, isExtra, isFun, isWeekly, kidName, kidsList, ledgerVnd, memoize, penaltyTimes, penaltyVnd, priceKind, pricesList, priceVnd, readLogOf, RO, S, slotAt,
   slotName, SLOTS, streakOf, todayKid, UI, weekBonuses, weekBonusOf, weekStats } from './du-lieu.js';
-import { addBtn, bar, barCount, blankAdd, kidTabs, mini, moreBtn, noKids, partBar, pillBar, plusBtn, secHead, secIsOpen } from './giao-dien.js';
+import { addBtn, bar, barCount, blankAdd, feeCard, kidTabs, mini, moreBtn, noKids, partBar, pillBar, plusBtn, secHead, secIsOpen } from './giao-dien.js';
 import { DAY_SETS, formFoot, frow, kidRow, openModal, pillNum, pillSel, setModalDirty, titleCard } from './form.js';
 import { meritList, priceTag } from './quy-dinh.js';
 
@@ -105,7 +105,7 @@ export function viewAccount() {
     <div class="seg modes">${ACCT_KINDS.map(([v, l]) => `<label><input type="radio" name="akind" value="${v}" ${v === kind ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
   // Mỗi nhóm mục giá là một thẻ có tên nhóm, bên trong là lưới ô hai cột: hình, tên, số tiền. Mô tả của phiếu xem ở Quy định (và khi rê chuột).
   const tagOf = r => againVnd(r) ? `−${money(penaltyVnd(r, ak))} <i>· lần ${penaltyTimes(r.id, ak) + 1}</i>` : r.week && !r.all ? 'Mất thưởng tuần' : priceTag(r);
-  const presets = (title, list, top = '') => `<div class="gcard"><div class="gcard-h">${title}</div>${top}<div class="presets">${list.map(r => `<button class="preset ${priceKind(r)}" data-act="acct-preset" data-id="${r.id}"${r.note ? ` title="${esc(r.note)}"` : ''}><span class="ico">${esc(r.icon || '•')}</span><span class="txt"><span class="t">${esc(r.name)}</span><b class="num">${tagOf(r)}</b></span></button>`).join('')}</div></div>`;
+  const presets = (title, list) => `<div class="gcard"><div class="gcard-h">${title}</div><div class="presets">${list.map(r => `<button class="preset ${priceKind(r)}" data-act="acct-preset" data-id="${r.id}"${r.note ? ` title="${esc(r.note)}"` : ''}><span class="ico">${esc(r.icon || '•')}</span><span class="txt"><span class="t">${esc(r.name)}</span><b class="num">${tagOf(r)}</b></span></button>`).join('')}</div></div>`;
   const custom = (label, btn, ph) => `<div class="row2"><div class="field"><label for="aamt">${label}</label><input id="aamt" class="input num" type="number" min="0" step="1000" inputmode="numeric" placeholder="Ví dụ: 10000"></div>
     <div class="field"><label for="anote">Lý do</label><input id="anote" class="input" maxlength="80" placeholder="${ph}"></div></div>
     <div class="row"><button class="btn ${kind === 'bonus' ? 'primary' : 'danger'}" data-act="acct-custom">${btn}</button></div>`;
@@ -120,7 +120,7 @@ export function viewAccount() {
   } else {
     const gs = pricesList('gift'), fs = pricesList('fee');
     // Phí sử dụng (xem TV, chơi game, điện thoại): tính theo thời gian dùng, giá mỗi 30 phút ở trang Quy định.
-    if (fs.length) h += presets('Phí sử dụng', fs, hoursField) + `<p class="foot-note">Giá tính cho mỗi ${FEE_MIN} phút. Mỗi mục mỗi ngày mua tối đa ${durTxt(FEE_DAY_MAX)}.</p>`;
+    if (fs.length) h += `<div class="fee-buy"><div class="gcard"><div class="gcard-h">Phí sử dụng</div>${hoursField}</div><div class="ct-grid">${fs.map(r => feeCard(r, `data-act="acct-preset" data-id="${r.id}"`)).join('')}</div></div><p class="foot-note">Giá tính cho mỗi ${FEE_MIN} phút. Mỗi mục mỗi ngày mua tối đa ${durTxt(FEE_DAY_MAX)}.</p>`;
     if (gs.length) h += presets('Phiếu thưởng', gs);
     if (!fs.length && !gs.length) h += `<p class="muted small" style="margin:0">Chưa có mục phí sử dụng hay phiếu thưởng nào. Thêm ở trang <a href="#quy-dinh">Quy định</a>.</p>`;
     h += custom('Số tiền chi (đồng)', 'Ghi chi tiêu', 'Ví dụ: Rút tiền mặt, mua truyện');

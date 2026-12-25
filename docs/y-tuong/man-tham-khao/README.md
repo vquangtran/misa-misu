@@ -19,7 +19,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-11` | Form thêm sự kiện (Lịch iOS) | Tên nhóm trên thẻ, icon nét đầu dòng, giá trị là chữ xám kèm mũi tên lên xuống, ô nhập nằm thẳng trên dòng | Form buổi học thêm | Đã làm | [PR #55](https://github.com/vquangtran/misa-misu/pull/55) |
 | `TK-APP-12` | Form thêm lời nhắc (Lịch iOS) | Tên và ghi chú chung một thẻ; giá trị nằm ngay dưới tên dòng, bấm cả dòng để đổi | Form bài tập | Đã làm | [PR #56](https://github.com/vquangtran/misa-misu/pull/56) |
 | `TK-APP-13` | Cuối trang của app Ảnh (iOS) | Lưới ô ba hàng kéo ngang, mỗi ô một hình và một tên; nút gập tròn ở mép phải tên mục | Quy định; mọi mục gập được | Đã làm | [PR #58](https://github.com/vquangtran/misa-misu/pull/58), [PR #60](https://github.com/vquangtran/misa-misu/pull/60) |
-| `TK-APP-14` | Trang đầu app Mật khẩu (iOS) | Thẻ hai cột: hình trắng trong vòng tròn màu, con số ở góc phải, tên ở dưới | Quy định › Phí sử dụng | Đã làm | [PR #59](https://github.com/vquangtran/misa-misu/pull/59) |
+| `TK-APP-14` | Trang đầu app Mật khẩu (iOS) | Thẻ hai cột: hình trắng trong vòng tròn màu, con số ở góc phải, tên ở dưới | Quy định › Phí sử dụng; Tài khoản › Chi tiêu; Mua thời gian trên máy của con | Đã làm | [PR #59](https://github.com/vquangtran/misa-misu/pull/59), [PR #62](https://github.com/vquangtran/misa-misu/pull/62) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -308,7 +308,8 @@ Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính
 - **Màn gì:** sáu thẻ hai cột (mỗi loại mật khẩu một thẻ), dưới là nhóm chia sẻ, thẻ gợi ý và thanh tìm kiếm.
 - **Điểm đặc biệt:** mỗi thẻ đúng ba thứ: hình, con số, tên. Nhìn màu là nhận ra mục.
 - **Điểm yếu:** chỉ hợp khi có vài mục và một con số ngắn; con số khá nhạt.
-- **Đã làm:** bố chọn kiểu này cho Quy định › Phí sử dụng (`feeTile`, `FEE_ART` ở `js/quy-dinh.js`, lớp `.ct`), thay lưới ô của `TK-APP-13`. Chỗ con số là giá mỗi 30 phút.
+- **Đã làm:** bố chọn kiểu này cho Quy định › Phí sử dụng (`feeCard`, `FEE_ART` ở `js/giao-dien.js`, lớp `.ct`), thay lưới ô của `TK-APP-13`. Chỗ con số là giá mỗi 30 phút.
+- **Bố duyệt, đã làm thêm** ([PR #62](https://github.com/vquangtran/misa-misu/pull/62)): cùng thẻ này cho Mua thời gian trên máy của con (bấm cả thẻ để mua, chữ Mua cạnh tên; đã mua thì thêm một dòng nhỏ, đủ 1 giờ thì thẻ không bấm được) và nhóm Phí sử dụng ở Tài khoản › Chi tiêu (ô Số phút muốn mua ở trên, các thẻ ở dưới). Giá để màu xám như ảnh, màu đỏ chỉ còn ở khoản đã trừ. Đo ở khổ 430: 195 × 84, các vị trí bằng bảng dưới; có dòng nhỏ thì cao 102.
 - **Bỏ:** thẻ gợi ý có nút × (đã có từ `TK-APP-01` và `02`), thanh tìm kiếm, nhóm chia sẻ.
 - **Khác ảnh, cố ý:** hình tự vẽ cho năm biểu tượng của Phí sử dụng (chơi game, điện thoại, TV, máy tính, tai nghe), biểu tượng khác giữ emoji trên nền xám; không dùng vòng đỏ vì đỏ trong app là quá hạn, bị phạt, tiền trừ; "/30 phút" cỡ 13 để vừa một dòng, ở khổ 390 giá cỡ 16; chữ giá đậm hơn cho đủ tương phản; lề 16 như mọi màn nên thẻ rộng hơn 4.
 
@@ -346,6 +347,6 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 
 ## Làm tiếp
 
-- Bố đã duyệt, làm ở PR kế tiếp: thẻ hai cột của `TK-APP-14` cho Mua thời gian và Tài khoản › Chi tiêu. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #61: bộ kiểm tra 1056 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
+- Mốc để so là main sau PR #62: bộ kiểm tra 1056 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.

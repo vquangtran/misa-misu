@@ -5,7 +5,7 @@ import { TABLE_BAL_DATE, TABLE_BALANCES } from './nha-minh.js';
 import { againVnd, balance, bonusRules, choresList, choreSlot, choreVnd, clearMemo, DAY_BONUS, dayBonusOf, del, FEE_UNIT, isDaily, isExtra, isFun,
   isMust, isWeekly, kidName, kidsList, perWeekOf, placeLow, placeName, placeNames, priceKind, pricesList, priceVnd, put, RO, S, SLOTS, stepText,
   UI, WEEK_BONUS, weekBonusOf } from './du-lieu.js';
-import { addBtn, blankAdd, editBtn, moreBtn, pillBar, plusBtn, secHead, secIsOpen, suggest } from './giao-dien.js';
+import { addBtn, blankAdd, editBtn, feeCard, moreBtn, pillBar, plusBtn, secHead, secIsOpen, suggest } from './giao-dien.js';
 import { timeRow } from './chon-gio.js';
 import { areaCard, DAY_SETS, daySet, efF, efH, formFoot, frow, kidRow, openModal, pickGrid, pillNum, pillSel, titleCard, toggle } from './form.js';
 
@@ -254,16 +254,7 @@ export function weeklyCandidates() {
 const ruleTile = (act, id, ic, name, tag) => { const el = RO ? 'div' : 'button';
   return `<${el} class="rt" title="${esc(name)}" ${RO ? '' : `data-act="${act}" data-id="${id}"`}><span class="ico">${esc(ic)}</span><span class="t">${esc(name)}</span>${tag ? `<span class="v num">${tag}</span>` : ''}</${el}>`; };
 const ruleGrid = (k, tiles) => `<div class="rt-card"><div class="rt-grid" data-k="${k}" style="--rows:${Math.min(3, tiles.length)}">${tiles.join('')}</div></div>`;
-// Phí sử dụng: mỗi mục một thẻ, hình trắng trong vòng tròn màu, giá ở góc phải, tên ở dưới. Biểu tượng khác năm hình này thì để nguyên emoji trên nền xám.
-const FEE_ART = {
-  '🎮': ['#0070F5', '<path fill-rule="evenodd" d="M7.6 6h8.8c2.4 0 4.1 1.5 4.6 3.8l1 5c.4 2-.8 3.7-2.6 3.7-1.2 0-2-.6-2.7-1.6l-1.1-1.5H8.4l-1.1 1.5c-.7 1-1.5 1.6-2.7 1.6-1.8 0-3-1.7-2.6-3.7l1-5C3.5 7.5 5.2 6 7.6 6ZM7.3 8.3v1.5H5.8v1.5h1.5v1.5h1.5v-1.5h1.5V9.8H8.8V8.3ZM16.9 8.2a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3ZM14.7 10.8a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>'],
-  '📱': ['#1DC337', '<path fill-rule="evenodd" d="M9 2.5h6A2.5 2.5 0 0 1 17.5 5v14a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 19V5A2.5 2.5 0 0 1 9 2.5ZM10.3 18a.7.7 0 0 0 0 1.4h3.4a.7.7 0 0 0 0-1.4Z"/>'],
-  '📺': ['#F58B00', '<path d="M4.5 4.5h15A2.5 2.5 0 0 1 22 7v7.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 14.5V7a2.5 2.5 0 0 1 2.5-2.5ZM8 18.4h8a.9.9 0 0 1 0 1.8H8a.9.9 0 0 1 0-1.8Z"/>'],
-  '💻': ['#41AFDC', '<path d="M6 5h12a2 2 0 0 1 2 2v8.5H4V7a2 2 0 0 1 2-2ZM2.3 16.8h19.4c0 1.3-.9 2.2-2.2 2.2h-15c-1.3 0-2.2-.9-2.2-2.2Z"/>'],
-  '🎧': ['#F5C200', '<path d="M4.5 14.5V12a7.5 7.5 0 0 1 15 0v2.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="3" y="13" width="5" height="7.5" rx="2"/><rect x="16" y="13" width="5" height="7.5" rx="2"/>'],
-};
-const feeTile = r => { const [col, art] = FEE_ART[r.icon] || [], el = RO ? 'div' : 'button';
-  return `<${el} class="ct" title="${esc(r.name)}" ${RO ? '' : `data-act="price-form" data-id="${r.id}"`}><span class="ct-top">${art ? `<span class="ct-ico" style="--c:${col}"><svg viewBox="0 0 24 24" aria-hidden="true">${art}</svg></span>` : `<span class="ct-ico">${esc(r.icon || '📱')}</span>`}<span class="v num">${money(priceVnd(r))}<small>${FEE_UNIT}</small></span></span><span class="t">${esc(r.name)}</span></${el}>`; };
+const feeTile = r => feeCard(r, RO ? '' : `data-act="price-form" data-id="${r.id}"`);
 // Gọi trước khi vẽ lại; hàm trả về đặt lại chỗ đang kéo tới của từng lưới.
 export function keepRuleScroll() {
   const at = [...document.querySelectorAll('.rt-grid')].filter(e => e.scrollLeft).map(e => [e.dataset.k, e.scrollLeft]);

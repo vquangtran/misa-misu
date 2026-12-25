@@ -900,7 +900,13 @@ button.ct:active{background:var(--fill-2)}
 .ct-ico .ic{width:20px;height:20px}
 .ct .v{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;flex:1;min-width:0;padding-top:1px;font-size:1.0625rem;line-height:30px;color:var(--ef-val)}
 .ct .v small{font-size:0.8125rem;line-height:14px}
-.ct .t{font-size:1.0625rem;line-height:22px;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-b{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;margin-top:auto;padding-top:8px}
+.ct .t{min-width:0;font-size:1.0625rem;line-height:22px;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-go{flex:none;font-size:0.9375rem;line-height:18px;color:var(--accent-ink)}
+.ct-n{font-size:0.8125rem;line-height:18px;color:var(--muted)}
+.fee-buy{display:flex;flex-direction:column;gap:8px}
+.fee-buy .gcard{padding-bottom:12px}
+.fee-buy .gcard-n{margin-bottom:0}
 @media (max-width:413px){.ct-top{gap:2px}.ct .v{font-size:1rem}.ct .v small{font-size:0.75rem}}
 @media (max-width:413px){.gcard{padding:17px 14px 14px}.presets{gap:10px}.preset b{font-size:0.84375rem}}
 .delta{font-family:var(--display);font-size:0.9375rem;font-weight:500;white-space:nowrap}

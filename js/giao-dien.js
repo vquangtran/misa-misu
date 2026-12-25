@@ -3,7 +3,7 @@ import { avatarPick, isSvgAvatar } from './avatars.js';
 import { icon } from './icons.js';
 import { CHEV, DOTS, DOWN, esc, money, PLUS, STAR } from './chung.js';
 import { AV_DEFAULT } from './nha-minh.js';
-import { balance, RO, UI } from './du-lieu.js';
+import { balance, FEE_UNIT, priceVnd, RO, UI } from './du-lieu.js';
 
 // ---------- bong bóng gợi ý ----------
 // Bong bóng có mũi nhọn chỉ xuống thẻ ngay dưới nó, nói một lần cách dùng thẻ đó. Bấm × là không hiện lại trên máy này (chỉ nhớ trong trình duyệt).
@@ -85,3 +85,17 @@ export function partBar(rows, free = 0, freeTxt = '') {
   return `<div class="part-bar" aria-hidden="true">${rows.map(x => `<i class="p${x.k}" style="flex-grow:${x.v}"></i>`).join('')}${free > 0 ? `<b class="num" style="flex-grow:${free}">${free / all > .3 ? freeTxt : ''}</b>` : ''}</div>
       <div class="part-key">${rows.map(x => `<span><i class="p${x.k}"></i>${x.name}</span>`).join('')}</div>`;
 }
+
+// ---------- thẻ phí sử dụng ----------
+// Mỗi mục Phí sử dụng một thẻ, hai thẻ một hàng: hình trắng trong vòng tròn màu, giá ở góc phải, tên ở dưới. Dùng ở Quy định, Tài khoản › Chi tiêu
+// và Mua thời gian trên máy của con. Biểu tượng khác năm hình này thì để nguyên emoji trên nền xám. attr: thuộc tính của nút (trống: thẻ chỉ xem);
+// side: chữ bên phải tên; note: dòng nhỏ dưới tên.
+const FEE_ART = {
+  '🎮': ['#0070F5', '<path fill-rule="evenodd" d="M7.6 6h8.8c2.4 0 4.1 1.5 4.6 3.8l1 5c.4 2-.8 3.7-2.6 3.7-1.2 0-2-.6-2.7-1.6l-1.1-1.5H8.4l-1.1 1.5c-.7 1-1.5 1.6-2.7 1.6-1.8 0-3-1.7-2.6-3.7l1-5C3.5 7.5 5.2 6 7.6 6ZM7.3 8.3v1.5H5.8v1.5h1.5v1.5h1.5v-1.5h1.5V9.8H8.8V8.3ZM16.9 8.2a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3ZM14.7 10.8a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>'],
+  '📱': ['#1DC337', '<path fill-rule="evenodd" d="M9 2.5h6A2.5 2.5 0 0 1 17.5 5v14a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 19V5A2.5 2.5 0 0 1 9 2.5ZM10.3 18a.7.7 0 0 0 0 1.4h3.4a.7.7 0 0 0 0-1.4Z"/>'],
+  '📺': ['#F58B00', '<path d="M4.5 4.5h15A2.5 2.5 0 0 1 22 7v7.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 14.5V7a2.5 2.5 0 0 1 2.5-2.5ZM8 18.4h8a.9.9 0 0 1 0 1.8H8a.9.9 0 0 1 0-1.8Z"/>'],
+  '💻': ['#41AFDC', '<path d="M6 5h12a2 2 0 0 1 2 2v8.5H4V7a2 2 0 0 1 2-2ZM2.3 16.8h19.4c0 1.3-.9 2.2-2.2 2.2h-15c-1.3 0-2.2-.9-2.2-2.2Z"/>'],
+  '🎧': ['#F5C200', '<path d="M4.5 14.5V12a7.5 7.5 0 0 1 15 0v2.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="3" y="13" width="5" height="7.5" rx="2"/><rect x="16" y="13" width="5" height="7.5" rx="2"/>'],
+};
+export const feeCard = (r, attr, { side = '', note = '', label = '' } = {}) => { const [col, art] = FEE_ART[r.icon] || [], el = attr ? 'button' : 'div';
+  return `<${el} class="ct" title="${esc(r.name)}"${attr ? ` ${attr}` : ''}${label ? ` aria-label="${esc(label)}"` : ''}><span class="ct-top">${art ? `<span class="ct-ico" style="--c:${col}"><svg viewBox="0 0 24 24" aria-hidden="true">${art}</svg></span>` : `<span class="ct-ico">${esc(r.icon || '📱')}</span>`}<span class="v num">${money(priceVnd(r))}<small>${FEE_UNIT}</small></span></span><span class="ct-b"><span class="t">${esc(r.name)}</span>${side}</span>${note ? `<span class="ct-n">${note}</span>` : ''}</${el}>`; };

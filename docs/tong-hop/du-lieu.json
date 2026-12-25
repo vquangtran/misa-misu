@@ -6269,7 +6269,7 @@
         },
         {
           "ten": "Giới hạn mua thời gian: mỗi mục tối đa 1 giờ mỗi ngày",
-          "mo-ta": "Mỗi mục Phí sử dụng, mỗi con chỉ mua được tối đa 1 giờ một ngày, tính gộp phần con tự mua và phần bố mẹ ghi hộ. Đủ rồi thì màn của con hết nút Mua và ghi \"Đủ 1 giờ hôm nay\"; bố mẹ ghi thêm thì app báo đã mua đủ hoặc chỉ còn mua được bao nhiêu. Khoản đã huỷ không còn tính vào giới hạn."
+          "mo-ta": "Mỗi mục Phí sử dụng, mỗi con chỉ mua được tối đa 1 giờ một ngày, tính gộp phần con tự mua và phần bố mẹ ghi hộ. Đủ rồi thì thẻ trên màn của con hết chữ Mua và ghi \"Đủ 1 giờ hôm nay\"; bố mẹ ghi thêm thì app báo đã mua đủ hoặc chỉ còn mua được bao nhiêu. Khoản đã huỷ không còn tính vào giới hạn."
         }
       ],
       "thiet-ke": {
@@ -13502,7 +13502,7 @@
         },
         {
           "ten": "Mục Mua thời gian trên tab Tài khoản của con",
-          "mo-ta": "Mục Mua thời gian liệt kê các mục Phí sử dụng (xem TV, chơi game, điện thoại) kèm giá mỗi 30 phút, hôm nay đã mua bao lâu và nút Mua. Mục nào đã đủ 1 giờ trong ngày thì thay nút bằng nhãn Đủ 1 giờ hôm nay. Bên dưới, nhóm Con đã mua ghi từng lần mua: Chờ bố thêm thời gian hay Bố đã thêm, kèm số tiền đã trừ. Nhà chưa có mục Phí sử dụng thì mục này ẩn."
+          "mo-ta": "Mục Mua thời gian liệt kê các mục Phí sử dụng (xem TV, chơi game, điện thoại) mỗi mục một thẻ, hai thẻ một hàng: hình trong vòng tròn màu, giá mỗi 30 phút, tên, hôm nay đã mua bao lâu. Bấm vào thẻ là mở form mua. Mục nào đã đủ 1 giờ trong ngày thì thẻ ghi Đủ 1 giờ hôm nay và không bấm được. Bên dưới, nhóm Con đã mua ghi từng lần mua: Chờ bố thêm thời gian hay Bố đã thêm, kèm số tiền đã trừ. Nhà chưa có mục Phí sử dụng thì mục này ẩn."
         }
       ],
       "thiet-ke": {
