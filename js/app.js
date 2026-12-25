@@ -11,7 +11,7 @@ import { viewSchedule } from './hoc-tap.js';
 import { drawTeacher, getLop, openClass, setLop, syncClasses } from './so-hoc.js';
 import { drawSheet, viewToday } from './hom-nay.js';
 import { viewAccount } from './tai-khoan.js';
-import { viewPrices } from './quy-dinh.js';
+import { keepRuleScroll, viewPrices } from './quy-dinh.js';
 import { autoSeed, viewFamily } from './gia-dinh.js';
 import { drawKidMode } from './man-con.js';
 import { autoAdds, autoFill } from './mot-lan.js';
@@ -39,7 +39,9 @@ function draw() {
   $('#tabs').innerHTML = navHtml('tab');
   const body = !loaded ? loading() : deviceRole() !== 'parent' ? '' : ({ 'hom-nay': UI.todayMode === 'tin' ? viewBanTin : viewToday, 'lich-hoc': viewSchedule, 'tai-khoan': viewAccount, 'quy-dinh': viewPrices, 'gia-dinh': viewFamily }[UI.view] || viewToday)();
   // Máy của con (hoặc máy chưa chọn là của ai): không vẽ phần của bố mẹ bên dưới.
+  const ruleScroll = keepRuleScroll();
   $('#app').innerHTML = deviceRole() === 'parent' ? topbar() + body : '';
+  ruleScroll();
   $('#app').classList.toggle('wide', loaded && deviceRole() === 'parent' && UI.view === 'hom-nay' && (UI.todayMode === 'tin' || (UI.todayMode !== 'week' && !!UI.todayTwo)));
   drawKidMode();
   if (UI.sheet) drawSheet();

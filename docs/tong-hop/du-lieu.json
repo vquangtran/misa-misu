@@ -7449,7 +7449,7 @@
       "loai": "tinh-nang",
       "nhom": "Quy định",
       "ten": "Danh sách việc nhà và mục giá theo tám nhóm",
-      "mo-ta": "Trang Quy định là nơi duy nhất thêm, sửa, xoá việc nhà và mục giá, chia tám nhóm: Việc phải làm, Việc được thưởng, Việc làm thêm, Việc thích làm, Thành tích, Phạt, Phí sử dụng, Phiếu thưởng. Mỗi nhóm gập mở được và có nút + thêm đúng loại; menu ⋯ để in.",
+      "mo-ta": "Trang Quy định là nơi duy nhất thêm, sửa, xoá việc nhà và mục giá, chia tám nhóm: Việc phải làm, Việc được thưởng, Việc làm thêm, Việc thích làm, Thành tích, Phạt, Phí sử dụng, Phiếu thưởng. Mỗi nhóm là lưới ô ba hàng (tên, số tiền), kéo ngang để xem thêm, bấm ô để sửa; chữ Chi tiết đổi sang danh sách đủ ngày, buổi, ai làm. Mỗi nhóm gập mở được và có nút + thêm đúng loại; menu ⋯ để in.",
       "ai-dung": [
         "bố mẹ"
       ],

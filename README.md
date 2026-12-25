@@ -79,7 +79,7 @@ Hàng trên cùng chọn con, mỗi con kèm số dư viết gọn (*Su 110k*). 
 
 ## Quy định
 
-Nơi duy nhất thêm, sửa, xoá việc nhà và các mục giá (trước đây gọi là Bảng giá; link cũ `#bang-gia` vẫn mở trang này). Các nhóm: *Việc phải làm* (kèm thưởng ngày đủ việc của từng con), *Việc được thưởng*, *Việc làm thêm*, *Việc thích làm*, *Thành tích*, *Phạt*, *Phí sử dụng*, *Phiếu thưởng*. Mỗi nhóm có tiêu đề kèm số mục (bấm để gập, mở) và nút + để thêm đúng loại đang xem; mỗi việc ghi giao cho ai, ngày nào, buổi, các tuỳ chọn; bấm vào một dòng để sửa. Menu ⋯ để in bảng giá (một tờ dán tủ lạnh), in phiếu thưởng (tờ cắt rời) và in kế hoạch tuần.
+Nơi duy nhất thêm, sửa, xoá việc nhà và các mục giá (trước đây gọi là Bảng giá; link cũ `#bang-gia` vẫn mở trang này). Các nhóm: *Việc phải làm* (kèm thưởng ngày đủ việc của từng con), *Việc được thưởng*, *Việc làm thêm*, *Việc thích làm*, *Thành tích*, *Phạt*, *Phí sử dụng*, *Phiếu thưởng*. Mỗi nhóm có tiêu đề kèm số mục (bấm để gập, mở) và nút + để thêm đúng loại đang xem. Các mục nằm trong lưới ô ba hàng, mỗi ô có hình, tên và số tiền: kéo ngang để xem thêm (màn máy tính thì hiện hết), bấm vào ô để sửa. Chữ *Chi tiết* cạnh tên màn đổi sang danh sách, mỗi việc ghi giao cho ai, ngày nào, buổi, các tuỳ chọn; bấm *Gọn* để về lưới ô. Menu ⋯ để in bảng giá (một tờ dán tủ lạnh), in phiếu thưởng (tờ cắt rời) và in kế hoạch tuần.
 
 **Bốn loại việc**, cùng một tên ở mọi màn:
 - *Việc phải làm* (gấp chăn, không kén ăn, bài tập, cất cặp, đánh răng rửa mặt...): không cộng tiền từng lần, ngày nào làm đủ thì được thưởng ngày đủ việc. *Việc quan trọng* là việc phải làm xếp lên đầu mỗi buổi, chữ đỏ.
