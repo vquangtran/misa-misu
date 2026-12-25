@@ -15,6 +15,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-07` | Pin của một app (iOS) | Cùng kiểu biểu đồ `TK-APP-03`, mỗi app một màu, câu so với 7 ngày trước | Đã có ở Tài khoản › Tiền kiếm được 7 ngày qua | Không có gì thêm để lấy | |
 | `TK-APP-08` | Thước chọn giờ (hai ảnh: 9:15 và 8:30) | Số giờ to, thước vạch 5 phút kéo ngang, hai đầu mờ dần như mặt bánh xe, vạch giữa đứng yên | Học tập › Học thêm, form buổi học thêm (Từ, Đến); Quy định, form việc nhà (Giờ) | Đã làm | [PR #51](https://github.com/vquangtran/misa-misu/pull/51), [PR #52](https://github.com/vquangtran/misa-misu/pull/52) |
 | `TK-APP-09` | Hướng dẫn kết nối ở màn Điểm truy cập cá nhân (iOS) | Các bước đánh số nằm ngay trên nền, dưới thẻ; mỗi cách một hình bên trái | Gia đình › Chia sẻ và máy của con, bảng Máy của con | Đã làm | [PR #53](https://github.com/vquangtran/misa-misu/pull/53) |
+| `TK-APP-10` | Giới thiệu tính năng trước khi bật (iOS, Thời gian sử dụng) | Hình lớn, tên và một câu mô tả, ba lợi ích có hình bên trái, hai nút sát đáy | Màn hỏi lại trước khi máy thành máy của con | Đã làm | [PR #54](https://github.com/vquangtran/misa-misu/pull/54) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -198,6 +199,31 @@ Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính
 | Cột chữ, tâm hình (từ mép thẻ) | 71 · 35 | không có | 71,5 · 35 |
 | Màu chữ | #7F7E83, tên #88878C | không có | #6A6A6F |
 | Hình | cao 24 đến 38, #000000 | không có | cao 27 đến 30, #000000 |
+### TK-APP-10: Giới thiệu tính năng trước khi bật (iOS)
+
+- **Màn gì:** màn mời bật theo dõi thời gian dùng app và trang web: hình lớn ở giữa, tên, mô tả, ba lợi ích, nút bật và nút để sau.
+- **Lấy:** cả bố cục, cho màn hỏi lại trước khi máy thành máy của con (`roleKidForm`): trước đây chỉ có một đoạn chữ nhỏ sát đáy, chữ lại đã cũ (`VD-95`).
+- **Bỏ:** icon nét xanh (app dùng hình 3D và hình của con); viền sáng kiểu kính của nút.
+- **Khác ảnh, cố ý:** hình lớn là hình của con; thêm dòng Muốn đổi lại phải có mã PIN trên nút; chữ xám đậm hơn cho đủ tương phản; nút xanh theo màu của app. Màn thấp dưới 800 (trong Safari) thu bớt khoảng trống, hai nút vẫn dính đáy.
+- **Để dành cho app mới:** dùng kiểu này cho màn mở đầu khi chưa có gia đình.
+
+Số đo (ảnh gốc iPhone 430 × 932pt; đo app ở cùng khổ; vị trí dọc tính từ đỉnh màn):
+
+| Chỗ | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Đỉnh của tấm trắng | 59 | 797 | 59 |
+| Hình lớn | 167,7 đến 240 (cao 72,3) | không có | 167 đến 239 (cao 72) |
+| Tên: đỉnh chữ hoa, cao chữ hoa, cỡ | 285,3 · 15,7 · 22 đậm | tên ở thanh trên, cỡ 17 | 284,5 · 16 · 22 đậm |
+| Mô tả: đỉnh chữ hoa, cỡ, dòng | 315,3 · 22 · 31 | cỡ 13, dòng 18 | 316 · 22 · 31 |
+| Mô tả (đường chân dòng cuối) xuống mục đầu | 37,4 | không có | 37,5 |
+| Mục này sang mục kế | 91,8 | không có | 92 |
+| Tên mục xuống mô tả mục, dòng | 24,3 · 24 | không có | 24 · 24 |
+| Chữ của mục | cao chữ hoa 12, cỡ 17, tên đậm vừa | không có | cao 12,5, cỡ 17, tên đậm vừa |
+| Lề chữ, tâm hình, cột chữ | 38,7 · 62 · 97 | 16 | 39 · 62 · 97,5 |
+| Nút chính | 780 đến 832, rộng 354 | cao 38, góc trên | 780 đến 832, rộng 354 |
+| Nút phụ | 842 đến 894 | chữ Huỷ ở góc | 842 đến 894 |
+| Màu chữ mô tả | #8A8A8D | #6A6A6F | #6A6A6F |
+
 ## Sửa kèm, không đến từ ảnh
 
 | Ngày | Màn | Đã sửa | PR |
@@ -210,5 +236,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #53: bộ kiểm tra 1043 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #54: bộ kiểm tra 1043 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.

@@ -80,11 +80,19 @@ export function pinForm(mode) {
   <div class="fg">${frow('Mã PIN', `<input id="pin" class="pillin txt num" type="${set ? 'text' : 'password'}" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="••••">`, { id: 'pin' })}</div>
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="pin-ok" data-mode="${set ? 'set' : 'unlock'}">${set ? 'Lưu' : 'Mở'}</button></div>`);
 }
+// Màn giới thiệu trước khi máy thành máy của con (theo màn tham khảo TK-APP-10): hình của con, máy này làm được gì, hai nút ở đáy.
 export function roleKidForm(id, fromParent) {
   const k = S.kids[id]; if (!k) return;
-  openModal(`<h2>Máy của ${esc(k.name)}</h2>
-  <p class="muted small lead">${fromParent ? `Máy này sẽ chỉ còn thấy phần của ${esc(k.name)}: việc hôm nay, bài cần nộp, tiền đang có. Không thêm, sửa, xoá được gì.` : `Con là ${esc(k.name)} phải không? Máy này sẽ chỉ hiện phần của con.`} Muốn đổi lại phải có mã PIN của bố mẹ.</p>
-  <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="role-kid-ok" data-kid="${id}">Đúng rồi</button></div>`);
+  const row = (ic, t, s) => `<div class="hello-r"><span class="hello-i">${icon(ic)}</span><div><b>${t}</b><p>${s}</p></div></div>`;
+  openModal(`<div class="hello"><div class="hello-ava">${ava(k)}</div>
+    <h2>${fromParent ? `Máy của ${esc(k.name)}` : `Con là ${esc(k.name)} phải không?`}</h2>
+    <p class="hello-s">${fromParent ? `Máy này sẽ chỉ hiện phần của ${esc(k.name)}.` : 'Máy này sẽ là của con, chỉ hiện phần của con.'}</p>
+    <div class="hello-l">${row('☀️', 'Hôm nay', 'Xem việc cần làm, làm xong thì bấm để đóng dấu.')}
+      ${row('📚', 'Học tập', 'Xem lịch học, bài cần nộp và lịch thi, ghi thêm bài.')}
+      ${row('💰', 'Tài khoản', 'Xem số dư, mục tiêu tiết kiệm và mua thời gian.')}</div>
+    <div class="hello-b"><p class="hello-n">Muốn đổi lại phải có mã PIN của bố mẹ.</p>
+    <button class="btn primary" data-act="role-kid-ok" data-kid="${id}">${fromParent ? `Dùng máy này cho ${esc(k.name)}` : 'Đúng rồi'}</button>
+    <button class="btn hello-no" data-act="close">${fromParent ? 'Để sau' : 'Không phải'}</button></div></div>`);
 }
 // Các dòng máy của từng con và mã PIN trong mục Chia sẻ và máy của con (trang Gia đình), khi nhà đã có mã PIN.
 function roleRows(kids, fb) {

@@ -10396,7 +10396,7 @@
       "chi-tiet": [
         {
           "ten": "Dùng máy này cho...",
-          "mo-ta": "Trên máy của bố mẹ, bấm Dùng máy này cho Su rồi Đúng rồi để khoá ngay máy đang cầm vào phần của con đó. Máy chỉ còn thấy việc hôm nay, bài cần nộp, tiền đang có của con. Muốn đổi lại phải nhập mã PIN của bố mẹ."
+          "mo-ta": "Trên máy của bố mẹ, bấm Dùng máy này cho Su thì app hiện màn giới thiệu: hình của con, ba tab Hôm nay, Học tập, Tài khoản làm được gì. Bấm Dùng máy này cho Su lần nữa để khoá ngay máy đang cầm vào phần của con đó, bấm Để sau để thôi. Muốn đổi lại phải nhập mã PIN của bố mẹ."
         },
         {
           "ten": "Dùng máy này cho con",
@@ -10444,9 +10444,9 @@
           }
         ],
         "can-them": [
-          "Form hỏi lại \"Máy của Su\" với nút Đúng rồi, khổ 390 và 1280, máy bố mẹ (app có, chưa chụp)"
+          "Màn giới thiệu \"Máy của Su\" với nút Dùng máy này cho Su, khổ 390 và 1280, máy bố mẹ (app có, chưa chụp)"
         ],
-        "da-xet": "có dữ liệu: dòng Dùng máy này cho Su trong ảnh GD-10, GD-09; form hỏi lại \"Máy của Su\": app có (đã thử), chữ trong form đã cũ; sau khi bấm Đúng rồi: máy thành màn của con ba tab, nút Bố mẹ hỏi mã PIN (đã thử); chưa có mã PIN: không có dòng này; 1280: có ảnh"
+        "da-xet": "có dữ liệu: dòng Dùng máy này cho Su trong ảnh GD-10, GD-09; màn giới thiệu \"Máy của Su\": app có (đã thử), chữ đã viết lại 25/12/2026; sau khi bấm Dùng máy này cho Su: máy thành màn của con ba tab, nút Bố mẹ hỏi mã PIN (đã thử); chưa có mã PIN: không có dòng này; 1280: có ảnh"
       },
       "ly-do-huong": "Chạy đúng; chỉ cần sửa câu chữ trong form hỏi lại."
     },
@@ -11051,7 +11051,7 @@
       "chi-tiet": [
         {
           "ten": "Hỏi một lần Máy này của ai?",
-          "mo-ta": "Nhà đã đặt mã PIN mà máy chưa chọn thì app chỉ hiện màn Máy này của ai?: mỗi con một nút và nút Bố mẹ. Chọn một con thì app hỏi lại (Con là Su phải không?), bấm Đúng rồi là máy thành máy của con đó. Màn này không hiện tiền hay việc của ai. Máy của một con đã bị xoá khỏi nhà cũng được hỏi lại."
+          "mo-ta": "Nhà đã đặt mã PIN mà máy chưa chọn thì app chỉ hiện màn Máy này của ai?: mỗi con một nút và nút Bố mẹ. Chọn một con thì app hỏi lại bằng một màn giới thiệu (Con là Su phải không?, hình của con, ba tab làm được gì), bấm Đúng rồi là máy thành máy của con đó, bấm Không phải để chọn lại. Màn này không hiện tiền hay việc của ai. Máy của một con đã bị xoá khỏi nhà cũng được hỏi lại."
         },
         {
           "ten": "Máy này của ai?",
@@ -22010,7 +22010,7 @@
         "GD-08",
         "GD-06"
       ],
-      "ghi-chu": "",
+      "ghi-chu": "Đã sửa hai chỗ: chữ trong form Dùng máy này cho… (25/12/2026, theo TK-APP-10) và tên nhà ở thẻ Các con ở đâu (PR #37). Còn thông báo sau khi đổi mã PIN và mô tả trang.",
       "muc-do": "Nhỏ",
       "loai-van-de": "Lệch tên",
       "bang-chung": [

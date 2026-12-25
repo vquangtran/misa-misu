@@ -123,7 +123,7 @@ Máy của con (nhà có mã PIN) và Chế độ cho bé dùng chung một màn
 
 Con không thêm hay sửa việc ở đây. **Chế độ cho bé** mở từ menu ⋯ của màn Hôm nay: màn chọn bạn nào ghi sẵn mỗi con hôm nay còn mấy việc và số dư; muốn thoát thì giữ nút 1 giây.
 
-**Máy của con:** ở *Gia đình → Chia sẻ và máy của con*, bố mẹ đặt *mã PIN bố mẹ* (4 đến 8 chữ số). Từ đó mỗi máy chọn một lần *Máy này của ai?*: chọn bố mẹ thì nhập mã PIN và thấy, sửa được mọi thứ; chọn một con thì máy chỉ còn màn của con đó, không có thanh điều hướng của bố mẹ, không đổi sang con khác, không thêm, sửa, xoá được gì ngoài phần của con.
+**Máy của con:** ở *Gia đình → Chia sẻ và máy của con*, bố mẹ đặt *mã PIN bố mẹ* (4 đến 8 chữ số). Từ đó mỗi máy chọn một lần *Máy này của ai?*: chọn bố mẹ thì nhập mã PIN và thấy, sửa được mọi thứ; chọn một con thì máy chỉ còn màn của con đó, không có thanh điều hướng của bố mẹ, không đổi sang con khác, không thêm, sửa, xoá được gì ngoài phần của con. Trước khi máy thành máy của con, app hiện một màn giới thiệu: hình của con, ba tab làm được gì, và nút để chọn hoặc quay lại.
 
 Mỗi con có *link riêng* (bấm dòng *Máy của Su*, chọn *Sao chép link cho máy của Su*): mở trên máy của con là vào thẳng phần của con, thêm vào màn hình chính vẫn giữ đúng. Dưới menu đó có hướng dẫn từng bước cho iPhone, iPad và máy Android. Nút *Bố mẹ* ở góc phải hỏi mã PIN để mở lại toàn quyền; bố mẹ khoá ngay máy đang cầm bằng *Dùng máy này cho...* trong cùng menu đó. Đổi hoặc bỏ mã ở dòng *Mã PIN bố mẹ*. Quên mã thì đổi trên một máy của bố mẹ; không còn máy nào của bố mẹ thì xoá tài liệu `paid/caidat` trong Firestore. Đây là khoá ở giao diện: ai có mã gia đình vẫn đọc được dữ liệu trên Firestore, nên link mời chỉ gửi cho người trong nhà.
 
