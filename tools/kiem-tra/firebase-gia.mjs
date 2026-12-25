@@ -22,7 +22,8 @@ const subs = new Set();
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v) && !v.__bytes;
 const BO = '__bo_truong__';
 export const deleteField = () => BO;
-function merge(a, b) { const out = isObj(a) ? { ...a } : {}; for (const [k, v] of Object.entries(b)) if (v === BO) delete out[k]; else out[k] = isObj(v) ? merge(out[k], v) : v; return out; }
+// Ghi gộp như Firestore thật: đối tượng thì gộp từng trường, riêng đối tượng rỗng {} thì thay hẳn cái đang có.
+function merge(a, b) { const out = isObj(a) ? { ...a } : {}; for (const [k, v] of Object.entries(b)) if (v === BO) delete out[k]; else out[k] = isObj(v) && Object.keys(v).length ? merge(out[k], v) : v; return out; }
 function snap(path) {
   const pre = path + '/', list = [];
   for (const [k, v] of docs) if (k.startsWith(pre) && !k.slice(pre.length).includes('/')) list.push({ id: k.slice(pre.length), data: () => clone(v) });
@@ -43,10 +44,15 @@ export const getFirestore = () => ({ db: 'gia' });
 export const collection = (db, ...p) => ({ path: p.join('/') });
 export const doc = (db, ...p) => ({ path: p.join('/') });
 export function onSnapshot(ref, opt, next) { const s = { path: ref.path, next }; subs.add(s); setTimeout(() => subs.has(s) && next(snap(ref.path)), 0); return () => subs.delete(s); }
-export async function setDoc(ref, data, o) { docs.set(ref.path, o && o.merge ? merge(docs.get(ref.path), clone(data)) : clone(data)); changed(ref.path); }
-export async function deleteDoc(ref) { docs.delete(ref.path); changed(ref.path); }
+// Dữ liệu Firestore thật không nhận (__soat ở chay.mjs) thì hỏng ngay ở lệnh ghi, trước khi gửi đi, như SDK thật.
+const soat = (ref, data) => { const e = window.__soat ? window.__soat(data, ref.path) : ''; if (e) throw new Error('Ghi sai kiểu dữ liệu: ' + e); };
+export function setDoc(ref, data, o) { soat(ref, data); return ghi(ref, data, o); }
+// Trang đang đóng thì lệnh ghi, lệnh xoá không kịp gửi lên máy chủ, như SDK thật.
+let dong = false; addEventListener('pagehide', () => { dong = true; });
+async function ghi(ref, data, o) { if (dong) return new Promise(() => {}); docs.set(ref.path, o && o.merge ? merge(docs.get(ref.path), clone(data)) : clone(data)); changed(ref.path); }
+export async function deleteDoc(ref) { if (dong) return new Promise(() => {}); docs.delete(ref.path); changed(ref.path); }
 export async function getDoc(ref) { const v = docs.get(ref.path); return { exists: () => v !== undefined, data: () => clone(v) }; }
-export function writeBatch() { const ops = []; return { set: (ref, v, o) => ops.push(() => setDoc(ref, v, o)), delete: ref => ops.push(() => deleteDoc(ref)), commit: async () => { for (const f of ops) f(); } }; }
+export function writeBatch() { const ops = []; return { set: (ref, v, o) => { soat(ref, v); ops.push(() => ghi(ref, v, o)); }, delete: ref => ops.push(() => deleteDoc(ref)), commit: async () => { for (const f of ops) f(); } }; }
 export const Bytes = { fromArray: a => ({ __bytes: a, toUint8Array() { return Uint8Array.from(this.__bytes); } }), fromUint8Array: u => Bytes.fromArray(Array.from(u)) };
 `;
 
@@ -75,7 +81,7 @@ export function firestoreFromLs(ls, family) {
 const thay = (s, a, b) => { if (!s.includes(a)) throw new Error('không thấy đoạn cần thay: ' + a); return s.replace(a, b); };
 // Bị từ chối ghi: như Firestore thật, nơi đang nghe được báo lại dữ liệu cũ, rồi lời hứa của lệnh ghi mới báo lỗi. Cả lô (writeBatch) hỏng cùng lúc. window.__ghiHong đếm số lần ghi hỏng.
 const loiGhi = code => s => { const nem = ` window.__ghiHong = (window.__ghiHong || 0) + 1; changed(ref.path); throw Object.assign(new Error('gia'), { code: '${code}' });`;
-  return [['export async function setDoc(ref, data, o) {', nem], ['export async function deleteDoc(ref) {', nem], ['commit: async () => {', ' await Promise.all(ops.map(f => f()));']].reduce((s, [a, them]) => thay(s, a, a + them), s); };
+  return [['async function ghi(ref, data, o) {', nem], ['export async function deleteDoc(ref) {', nem], ['commit: async () => {', ' await Promise.all(ops.map(f => f()));']].reduce((s, [a, them]) => thay(s, a, a + them), s); };
 export const KIEU_LOI = {
   cham: s => thay(s, 'setTimeout(() => subs.has(s) && next(snap(ref.path)), 0);', ''),
   cache: s => thay(s, 'metadata: { fromCache: false,', 'metadata: { fromCache: true,'),

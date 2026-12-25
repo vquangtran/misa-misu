@@ -80,7 +80,7 @@ Mỗi màn một module ES trong `js/`, không có bước build (GitHub Pages p
 | `js/hoc-tap.js` | Màn Học tập: Trên lớp (bài tập, thời khoá biểu, mốc năm học), Học thêm, Thi (lịch thi, nội dung và kế hoạch ôn tập, việc ôn tới ngày `studySoon`); form thời khoá biểu, buổi học thêm, bài tập, mốc, lịch thi |
 | `js/luyen-thi.js` | Làm bài thử của một lịch thi (`quizBtn`, `quizOpen`, `quizAct`): bộ câu hỏi `data/on-tap/*.json` gắn bằng trường `quiz` của lịch thi, kết quả ghi vào `thu` |
 | `js/sao-luu.js` | Tải bản sao lưu; nhập là gộp hai nhà: so file với dữ liệu đang có (`importPlan`), xem trước, tắt từng nhóm, ghi và hoàn tác; nạp lịch gia đình đã mã hoá (`seedForm`, `autoSeed`) |
-| `js/so-hoc.js` | Sổ học của cô: thẻ sổ ở tab Học thêm (`classesSection`), trang sổ, học phí (`soFees`, còn thiếu hay thừa sau khi đã đóng), bài cô giao (`classTasks`), tự trừ tiền Thiếu BTVN, xoá trong sổ kèm file (`soErase`), màn của cô (`drawTeacher`), file đính kèm, nhập Excel |
+| `js/so-hoc.js` | Sổ học của cô: thẻ sổ ở tab Học thêm (`classesSection`), trang sổ, học phí (`soFees`, còn thiếu hay thừa sau khi đã đóng), bài cô giao (`classTasks`), tự trừ tiền Thiếu BTVN, xoá trong sổ kèm file (`soErase`; đóng app trước khi xoá xong thì lần mở sau xoá nốt, `fileXoaNot`), màn của cô (`drawTeacher`), file đính kèm, nhập Excel |
 | `js/tai-khoan.js` | Màn Tài khoản, chờ duyệt, việc thích làm, việc làm thêm con xin và việc tự do con báo (`funAsks`, `extraAsks`, `jobList`), việc ngày cũ con xin đóng dấu (`lateAsks`), mục tiêu tiết kiệm |
 | `js/quy-dinh.js` | Màn Quy định, bảng mẫu (`SAMPLE_CHORES`, `SAMPLE_PRICES`…), cập nhật theo bảng mẫu, form việc nhà (`CHORE_KINDS`) và mục giá |
 | `js/gia-dinh.js` | Màn Gia đình: các con (form, ảnh, hình đại diện, xoá một con), các con ở đâu, mã PIN và mã khôi phục, máy của con |
@@ -122,7 +122,7 @@ Lớp dưới không import lớp trên: `chung`, `nha-minh` ← `du-lieu` ← `
 
 ## Kiểm tra
 
-`tools/kiem-tra/` mở app trong Chromium (Playwright có sẵn) với dữ liệu thử Su, Sa, đi qua mọi màn ở khổ 390×844 và 1280×860, ghi innerHTML của `#app`, `#km`, `#modal` và localStorage sau từng bước, rồi so hai lần chạy. Nó tự chặn `js/config.js` (trả về `null`) và mọi request ra ngoài, cố định giờ, múi giờ và số ngẫu nhiên. Các cảnh `firebase-…` chạy đường Firebase của app với Firestore giả trong trang (`firebase-gia.mjs`), không gửi gì ra ngoài; `giaLoi` giả các kiểu mạng hỏng (chậm, không tải được, bị từ chối đọc hay ghi). Trước khi sửa, chạy để làm mốc; sửa xong chạy lại và so:
+`tools/kiem-tra/` mở app trong Chromium (Playwright có sẵn) với dữ liệu thử Su, Sa, đi qua mọi màn ở khổ 390×844 và 1280×860, ghi innerHTML của `#app`, `#km`, `#modal` và localStorage sau từng bước, rồi so hai lần chạy. Nó tự chặn `js/config.js` (trả về `null`) và mọi request ra ngoài, cố định giờ, múi giờ và số ngẫu nhiên. Các cảnh `firebase-…` chạy đường Firebase của app với Firestore giả trong trang (`firebase-gia.mjs`), không gửi gì ra ngoài; `giaLoi` giả các kiểu mạng hỏng (chậm, không tải được, bị từ chối đọc hay ghi). Dữ liệu mà Firestore thật không nhận hay lưu khác đi (`undefined`, mảng lồng mảng, đối tượng lạ như `Date`, `NaN`, tên trường rỗng) là lỗi ở mọi cảnh, kể cả cảnh lưu trên trình duyệt (`__soat` trong `chay.mjs`). Trước khi sửa, chạy để làm mốc; sửa xong chạy lại và so:
 
 ```bash
 node tools/kiem-tra/chay.mjs chay --ra /tmp/truoc.json

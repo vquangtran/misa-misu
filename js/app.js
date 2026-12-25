@@ -7,7 +7,7 @@ import { deviceRole, family, FAMILY_KEY, getFamily, getRole, isNewFamily, keepFa
   setLoaded, setNewFamily, setRole, setStale, setStore, setTeach, slotAt, store, TEACH, UI } from './du-lieu.js';
 import { brand, loading, netBar } from './giao-dien.js';
 import { viewSchedule } from './hoc-tap.js';
-import { drawTeacher, getLop, openClass, setLop, syncClasses } from './so-hoc.js';
+import { drawTeacher, fileXoaNot, getLop, openClass, setLop, syncClasses } from './so-hoc.js';
 import { drawSheet, viewToday } from './hom-nay.js';
 import { viewAccount } from './tai-khoan.js';
 import { keepRuleScroll, viewPrices } from './quy-dinh.js';
@@ -219,3 +219,4 @@ if (TEACH) {
   store.start();
   autoSeed();
 }
+fileXoaNot();   // file của bài, buổi, sổ đã xoá mà lần trước app đóng sớm nên chưa kịp xoá

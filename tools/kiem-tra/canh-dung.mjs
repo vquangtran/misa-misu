@@ -1322,4 +1322,43 @@ export const CANH_DUNG = [
       await soDu(c, 'mở lại app', 140000, -40000);
     },
   },
+  // Xoá bài, xoá sổ rồi đóng app ngay, chưa hết giờ bấm Hoàn tác: trang đóng thì lệnh xoá file không kịp lên máy chủ, nên lần mở app sau xoá nốt.
+  // Bấm Hoàn tác thì file còn nguyên, mở lại app cũng không mất.
+  {
+    ten: 'xoa-roi-dong-app',
+    fb: ({ diem, firestoreFromLs }) => {
+      const d = firestoreFromLs(diem.ls, FAM), tep = (id, n) => ({ id, n, name: id + '.png', type: 'image/png', size: PNG.length });
+      for (const [lop, bai] of [['lop-k-su-1', 'hw-a'], ['lop-k-su-1', 'hw-b'], ['lop-k-su-1', 'hw-c'], ['lop-k-sa-3', 'hw-d']]) {
+        const so = 'families/lop-' + lopCode(diem, lop);
+        d[`${so}/tasks/${bai}`] = { title: 'Phiếu ' + bai, notes: '', due: '2026-11-26', steps: [], links: [], files: [tep(bai + '-de', 1)], sub: [tep(bai + '-lam', 2)], at: '2026-11-23T03:00:00.000Z' };
+        for (const f of [bai + '-de_0', bai + '-lam_0', bai + '-lam_1']) d[`${so}/paid/${f}`] = { d: { __bytes: [...PNG] } };
+      }
+      return d;
+    },
+    async chay(c, { diem }) {
+      const TEN = f => [f + '-de_0', f + '-lam_0', f + '-lam_1'], con = (ten, bai) => c.dung(ten, () => [Object.keys(JSON.parse(window.__fsGiaDump())).filter(k => /^families\/lop-.*\/paid\//.test(k)).map(k => k.split('/').pop()).sort(), localStorage.getItem('misa-misu-file-xoa')], [bai.flatMap(TEN), null]);
+      const xoaBai = async id => { await c.click(act('t-tab', { v: 'bai' }), { optional: true }); await c.click(act('hw-form', { id }), { nth: 0 }); await bamHaiLan(c, M + act('hw-del'), 'cô xoá bài'); };
+      await c.go('/?lop=' + lopCode(diem, 'lop-k-su-1'), 'cô mở sổ');
+      await xoaBai('hw-a');
+      await c.nghi(8500, 'hết giờ bấm Hoàn tác');
+      await con('file của bài đã xoá thì xoá theo', ['hw-b', 'hw-c', 'hw-d']);
+      await xoaBai('hw-b');
+      await c.reload('cô đóng app ngay rồi mở lại');
+      await c.gio('2026-11-23T18:31:00+07:00', 'một phút sau');
+      await c.reload('lần mở app sau');
+      await con('file chưa kịp xoá đã được xoá nốt', ['hw-c', 'hw-d']);
+      await xoaBai('hw-c');
+      await hoanTac(c);
+      await con('hoàn tác: file còn nguyên', ['hw-c', 'hw-d']);
+      await c.go(`/?gd=${FAM}#lich-hoc/so/lop-k-sa-3`, 'bố mẹ mở sổ Toán của Sa');
+      await c.click(act('so-menu'));
+      await c.click(M + act('cls-form'));
+      await bamHaiLan(c, M + act('cls-del'), 'bố mẹ xoá cả sổ');
+      await c.reload('bố mẹ đóng app ngay rồi mở lại');
+      await c.gio('2026-11-23T18:33:00+07:00', 'hai phút sau');
+      await c.reload('lần mở app sau nữa');
+      await con('sổ đã xoá thì file trong sổ cũng hết', ['hw-c']);
+      await c.dung('sổ không còn gì trên máy chủ', so => Object.keys(JSON.parse(window.__fsGiaDump())).filter(k => k.startsWith(so)).length, 0, 'families/lop-' + lopCode(diem, 'lop-k-sa-3') + '/');
+    },
+  },
 ];

@@ -74,6 +74,26 @@ function initScript() {
   const bytes = prng(97);
   crypto.getRandomValues = a => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); for (let i = 0; i < u.length; i++) u[i] = Math.floor(bytes() * 256); return a; };
   window.print = () => {};
+  // Firestore thật không nhận undefined, hàm, mảng lồng mảng, đối tượng lạ, tên trường hay mã rỗng, và lưu Date, NaN khác đi; còn bộ nhớ trình duyệt thì nuốt êm (JSON tự bỏ undefined).
+  // Nên soi mỗi lần app lưu, và mỗi lệnh ghi vào Firestore giả: mã chạy êm lúc thử mà sẽ hỏng trên dữ liệu thật thì báo lỗi ngay ở bước đó.
+  window.__soat = function soat(v, cho, trongMang) {
+    if (v === undefined || ['function', 'symbol', 'bigint'].includes(typeof v)) return `${cho} là ${typeof v}`;
+    if (typeof v === 'number' && !Number.isFinite(v)) return `${cho} là ${v}`;
+    if (!v || typeof v !== 'object' || v.__bytes) return '';
+    const mang = Array.isArray(v), goc = Object.getPrototypeOf(v);
+    if (mang && trongMang) return `${cho} là mảng lồng trong mảng`;
+    if (!mang && goc && goc !== Object.prototype) return `${cho} là đối tượng ${v.constructor?.name}`;
+    for (const [k, x] of mang ? v.entries() : Object.entries(v)) { const e = !mang && (!k || /^__.*__$/.test(k)) ? `${cho} có tên trường "${k}"` : soat(x, `${cho}/${k}`, mang); if (e) return e; }
+    return '';
+  };
+  const luu = JSON.stringify, daBao = new Set();
+  JSON.stringify = function (v, ...r) {
+    if (v && typeof v === 'object' && ((v.kids && v.chores && v.ledger) || (v.info && v.sessions && v.tasks))) for (const [nhom, muc] of Object.entries(v)) for (const [id, x] of Object.entries(muc || {})) {
+      const e = !id || id.includes('/') || /^\.\.?$|^__.*__$/.test(id) ? `mã "${id}" ở ${nhom}` : window.__soat(x, `${nhom}/${id}`);
+      if (e && !daBao.has(e)) { daBao.add(e); console.error('Ghi sai kiểu dữ liệu: ' + e); }
+    }
+    return luu.call(this, v, ...r);
+  };
   try { if (navigator.clipboard) navigator.clipboard.writeText = () => Promise.resolve(); } catch (e) {}
 }
 

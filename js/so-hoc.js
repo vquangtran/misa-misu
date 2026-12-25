@@ -315,31 +315,52 @@ onCloseModal(attCancel);
 export const delFiles = (code, files) => { for (const f of cleanFiles(files)) Promise.resolve(CLS[code]?.st?.delFile(f.id, f.n)).catch(() => {}); };
 
 // ---------- xoá trong sổ: một buổi, một bài, cả sổ ----------
-// Xoá các mục list ([nhóm, mã, nội dung]) cùng file của chúng: file cô đính kèm và bài con đã nộp. File xoá rồi thì không lấy lại được,
+// File chờ xoá, ghi nhớ trên máy này: { 'mã lớp/mã file': [số khúc, lúc xoá] }. Đóng app trước khi hết giờ bấm Hoàn tác thì trang không kịp gửi lệnh
+// xoá file lên máy chủ, nên lần mở app sau xoá nốt (fileXoaNot). Xoá xong hay hoàn tác thì thôi nhớ.
+const FILE_XOA = 'misa-misu-file-xoa';
+function fileXoa(sua) {
+  try {
+    const m = JSON.parse(localStorage.getItem(FILE_XOA) || '{}') || {}; if (!sua) return m;
+    sua(m); if (Object.keys(m).length) localStorage.setItem(FILE_XOA, JSON.stringify(m)); else localStorage.removeItem(FILE_XOA);
+  } catch (e) { /* máy không cho ghi nhớ: chỉ xoá được lúc app còn mở */ }
+  return {};
+}
+const xoaFile = (code, st, id, n) => Promise.resolve(st.delFile(id, n)).then(() => fileXoa(m => { delete m[`${code}/${id}`]; })).catch(() => {});
+// Gọi lúc mở app. File vừa xoá chưa tới 10 giây thì để lần sau: ở một tab khác có thể còn bấm Hoàn tác được. Chưa có mạng cũng để lần sau.
+export async function fileXoaNot() {
+  try {
+    for (const [k, [n, at]] of Object.entries(fileXoa())) if (Date.now() - at > 10000) {
+      const [code, id] = k.split('/'), trong = () => {};
+      xoaFile(code, firebaseConfig ? await firebaseClass(firebaseConfig, 'lop-' + code, trong) : localClass('lop-' + code, trong), id, n);
+    }
+  } catch (e) { /* chưa mở được Firebase */ }
+}
+// Xoá các mục list ([nhóm, mã, nội dung]) của một sổ cùng file của chúng: file cô đính kèm và bài con đã nộp. File xoá rồi thì không lấy lại được,
 // nên chỉ xoá khi hết giờ bấm Hoàn tác, hoặc khi đóng app. Trả về hàm hoàn tác.
-function soDrop(st, list) {
+function soDrop(code, st, list) {
   const files = list.flatMap(([, , x]) => [...cleanFiles(x?.files), ...cleanFiles(x?.sub)]);
+  if (files.length) fileXoa(m => { for (const f of files) m[`${code}/${f.id}`] = [f.n, Date.now()]; });
   for (const [col, id] of list) Promise.resolve(st.del(col, id)).catch(writeErr);
   const stop = () => { clearTimeout(t); window.removeEventListener('pagehide', go); };
-  const go = () => { stop(); for (const f of files) Promise.resolve(st.delFile(f.id, f.n)).catch(() => {}); };
+  const go = () => { stop(); for (const f of files) xoaFile(code, st, f.id, f.n); };
   const t = setTimeout(go, 8000); window.addEventListener('pagehide', go);
-  return () => { stop(); for (const [col, id, x] of list) Promise.resolve(st.put(col, id, x)).catch(writeErr); };
+  return () => { stop(); if (files.length) fileXoa(m => { for (const f of files) delete m[`${code}/${f.id}`]; }); for (const [col, id, x] of list) Promise.resolve(st.put(col, id, x)).catch(writeErr); };
 }
 // Cô xoá một buổi học hay một bài đã giao.
 export function clsDrop(code, col, id) {
   const k = CLS[code], x = k?.data[col]?.[id]; if (!x) return null;
   if (!k.st) { toast('Sổ học đang mở, thử lại sau giây lát.'); return null; }
-  delete k.data[col][id]; const undo = soDrop(k.st, [[col, id, x]]); render();
+  delete k.data[col][id]; const undo = soDrop(code, k.st, [[col, id, x]]); render();
   return () => { k.data[col][id] = x; undo(); render(); };
 }
 // Bố mẹ xoá hẳn sổ của các lớp codes (mọi buổi học, bài tập, thông tin trong sổ, để link của cô không còn mở được gì), cùng lúc ghi ops vào dữ liệu của nhà
 // (gỡ sổ, hay xoá cả một con). Sổ còn đang tải thì chưa xoá được vì chưa biết trong sổ có gì. Trả về hàm hoàn tác.
 export function soErase(codes, ops) {
   if (codes.some(code => CLS[code] && !CLS[code].loaded)) { toast('Sổ học đang mở, thử lại sau giây lát.'); return null; }
-  const so = codes.map(code => CLS[code]).filter(k => k?.st).map(k => [k.st, Object.entries(k.data).flatMap(([col, m]) => Object.entries(m || {}).map(([id, x]) => [col, id, x]))]);
+  const so = codes.filter(code => CLS[code]?.st).map(code => [code, CLS[code].st, Object.entries(CLS[code].data).flatMap(([col, m]) => Object.entries(m || {}).map(([id, x]) => [col, id, x]))]);
   for (const code of codes) CLS_GONE.add(code);
   const undo = change(ops); syncClasses();   // gỡ khỏi nhà và thôi nghe sổ trước, để không bước tự sửa nào ghi lại vào sổ đang xoá
-  const back = so.map(([st, list]) => soDrop(st, list));
+  const back = so.map(([code, st, list]) => soDrop(code, st, list));
   render();
   return () => { for (const code of codes) { CLS_GONE.delete(code); delete HEALED[code]; } back.forEach(f => f()); undo(); syncClasses(); render(); };
 }
