@@ -159,14 +159,17 @@ export function weekCount(kid, c, d, beforeOnly = false) {
   return n;
 }
 // Việc "X lần mỗi tuần" hiện mỗi ngày cho tới khi đủ số lần (ngày đã làm thì vẫn hiện).
-// Việc chỉ có vào hôm trước (c.prep). true: hôm sau con có buổi học thêm (trừ ngày nghỉ cả học thêm trong Mốc năm học).
+// Việc chỉ có vào hôm trước (c.prep). true: hôm sau con có buổi học thêm cần chuẩn bị (prepLessons; trừ ngày nghỉ cả học thêm trong Mốc năm học).
 // 'school': hôm sau con đi học (theo thời khoá biểu, trừ ngày nghỉ trong Mốc năm học; chưa nhập thời khoá biểu thì tính Thứ Hai đến Thứ Sáu).
 const schoolTomorrow = (kidId, d) => { const x = addDays(d, 1); return tkbOf(kidId) ? !!schoolOn(kidId, x) : !holidayOn(kidId, x) && x.getDay() >= 1 && x.getDay() <= 5; };
-export const prepFor = (c, kidId, d) => !c.prep || (c.prep === 'school' ? schoolTomorrow(kidId, d) : lessonsAt(kidId, addDays(d, 1)).length > 0);
+export const prepFor = (c, kidId, d) => !c.prep || (c.prep === 'school' ? schoolTomorrow(kidId, d) : prepLessons(kidId, d).length > 0);
+// Các buổi học thêm của hôm sau mà tối ngày d phải chuẩn bị (sách vở, nộp bài tập). Trước đây tính cả buổi thể thao, năng khiếu (xem oldWay).
+const needPrep = (l, d) => oldWay(d) || lessonHw(l);
+export const prepLessons = (kidId, d) => lessonsAt(kidId, addDays(d, 1)).filter(l => needPrep(l, d));
 // Hôm sau lẽ ra đi học (theo thời khoá biểu, chưa có thì Thứ Hai đến Thứ Sáu) mà nghỉ học chính: trả về mốc nghỉ, không thì null.
 export const schoolBreak = (kidId, d) => { const x = addDays(d, 1), h = holidayOn(kidId, x), t = tkbOf(kidId); return h && (t ? schoolDay(t, x.getDay()) : x.getDay() >= 1 && x.getDay() <= 5) ? h : null; };
-// Hôm sau lẽ ra có buổi học thêm mà nghỉ học thêm: trả về mốc nghỉ.
-export const lessonBreak = (kidId, d) => { const x = addDays(d, 1), h = lessonsOffOn(kidId, x); return h && lessonsOn(kidId, x.getDay()).length ? h : null; };
+// Hôm sau lẽ ra có buổi học thêm cần chuẩn bị mà nghỉ học thêm: trả về mốc nghỉ.
+export const lessonBreak = (kidId, d) => { const x = addDays(d, 1), h = lessonsOffOn(kidId, x); return h && lessonsOn(kidId, x.getDay()).some(l => needPrep(l, d)) ? h : null; };
 // Việc chuẩn bị cho hôm sau (c.prep) mà hôm sau nghỉ: { h: mốc nghỉ, what: 'school' | 'lessons' }. Việc này hiện mờ, không cần làm.
 export const prepBreak = (c, kidId, d) => { const h = !c.prep ? null : c.prep === 'school' ? schoolBreak(kidId, d) : lessonBreak(kidId, d); return h ? { h, what: c.prep === 'school' ? 'school' : 'lessons' } : null; };
 // Mục con chỉ áp dụng khi hôm sau đi học: dòng kết thúc bằng "(mai đi học)". Hôm sau không đi học thì mục đó không hiện và không phải tick.
@@ -219,10 +222,11 @@ export function mustFor(kidId, d) {
 // ---------- việc X lần mỗi tuần: hôm nào phải làm ----------
 // Phải làm trong ngày d khi số lần còn thiếu không ít hơn số ngày còn làm được trong tuần, tính cả ngày d (left): bỏ hôm đó là không đủ số lần được nữa.
 const dueNow = (kidId, id, d, pw, left) => { if (isDone(d, kidId, id)) return true; const n = weekCount(kidId, { id }, d, true); return n < pw && pw - n >= left; };
-// Trước đây ngày nào chưa đủ số lần cũng tính là phải làm (left luôn là 1). Các ngày trước ngày nhà mình dùng cách tính mới (caidat.chot, ghi ở lockPast)
-// giữ cách cũ, để tiền thưởng đã có không đổi.
+// Các ngày trước ngày nhà mình dùng cách tính mới (caidat.chot, ghi ở lockPast) giữ cách cũ, để tiền thưởng đã có không đổi. Cách cũ khác ở hai chỗ:
+// việc X lần mỗi tuần thì ngày nào chưa đủ số lần cũng phải làm (left luôn là 1); việc chuẩn bị cho buổi học thêm thì tính cả buổi thể thao, năng khiếu (needPrep).
+const oldWay = d => key(d) < (S.paid?.[SETTINGS_ID]?.chot || '9999');
 const leftOn = (c, kidId, d) => {
-  if (key(d) < (S.paid?.[SETTINGS_ID]?.chot || '9999')) return 1;
+  if (oldWay(d)) return 1;
   let n = 0; for (let x = d; ; x = addDays(x, 1)) { if (canDo(c, kidId, x)) n++; if (x.getDay() === 0) return n; }
 };
 // Việc c trong ngày d có thuộc loại phải làm không (reqOn), và hôm đó đã phải làm chưa (dueOn; việc X lần mỗi tuần có thể để sang ngày khác).
@@ -275,13 +279,14 @@ export function lockOps() {
 }
 // Các mục cần ghi để xoá hẳn một con cùng mọi thứ của con đó. Việc nhà và mốc chung thì chỉ bỏ con ra; việc không còn con nào vẫn giữ (Quy định ghi là chưa giao cho ai).
 // Số dư, thưởng các ngày đã qua của những con khác đứng yên: việc ai làm trước thì tính mà hôm đó chỉ con này làm thì các con khác vẫn không phải làm.
+// Việc đó mà là việc X lần mỗi tuần thì chỉ miễn hôm đó (left = 0), không bỏ hẳn: số lần của cả tuần lấy theo danh sách của ngày Chủ nhật (weekStats).
 export function kidDelOps(id) {
   const ops = [], bo = (col, x) => ops.push({ col, id: x, data: null }), con = l => (l || []).includes(id), rest = l => l.filter(k => k !== id);
   for (const [dk, day] of Object.entries(S.done)) if (day?.[id]) {
     const x = { [id]: XOA }, did = k => c => Number(day[k]?.[c]) > 0, only = c => did(id)(c) && !Object.keys(day).some(k => k !== id && S.kids[k] && did(k)(c));
     for (const [k, m] of Object.entries(day)) if (k !== id && Array.isArray(m?.[NEED])) {
-      const l = m[NEED].filter(v => { const [c, f = ''] = String(v).split('|'); return !f.startsWith('c') || !only(c); });
-      if (l.length < m[NEED].length) x[k] = { [NEED]: l };
+      const l = m[NEED].flatMap(v => { const [c, f = ''] = String(v).split('|'); return !f.startsWith('c') || !only(c) ? [v] : f === 'c' ? [] : [`${c}|${f.replace(/\d+$/, '0')}`]; });
+      if (String(l) !== String(m[NEED])) x[k] = { [NEED]: l };
     }
     ops.push({ col: 'done', id: dk, data: x, merge: true });
   }
@@ -421,27 +426,33 @@ export function nextSchool(t, d, kidId) {
   }
   return null;
 }
-export const eventsList = () => Object.entries(S.events || {}).map(([id, e]) => ({ id, ...e, to: e.to && e.to > e.from ? e.to : e.from }))
+// Ngày nghỉ chưa ghi lý do thì tên là kiểu nghỉ hiện tại (offLabel), dù lúc lưu ghi tên gì.
+export const eventsList = () => Object.entries(S.events || {}).map(([id, e]) => ({ id, ...e, ...(offNoWhy(e) ? { name: offLabel(e) } : {}), to: e.to && e.to > e.from ? e.to : e.from }))
   .filter(e => e.from).sort((a, b) => a.from.localeCompare(b.from) || String(a.name).localeCompare(String(b.name), 'vi'));
 const forKid = (e, kidId) => !(e.kids || []).length || e.kids.includes(kidId);
 export const eventsOf = kidId => eventsList().filter(e => forKid(e, kidId));
 // Tên hiện ra của một mốc: lịch thi có ghi môn thì là "Toán · Kiểm tra học kì I".
 export const eventTitle = e => e.kind === 'exam' && e.subj ? `${e.subj} · ${e.name}` : e.name;
-// Mốc Nghỉ học nghỉ những gì (e.off): 'school' nghỉ học chính (mặc định), 'lessons' chỉ nghỉ học thêm, 'both' nghỉ cả hai.
+// Ngày nghỉ nghỉ những gì (e.off): 'school' nghỉ học chính (mặc định), 'lessons' chỉ nghỉ học thêm, 'both' nghỉ cả hai.
 // Dữ liệu cũ ghi noLessons: true là nghỉ cả hai.
 export const OFF_KINDS = [['school', 'Nghỉ học chính'], ['lessons', 'Nghỉ học thêm'], ['both', 'Nghỉ cả hai']];
 export const offOf = e => ['school', 'lessons', 'both'].includes(e?.off) ? e.off : e?.noLessons ? 'both' : 'school';
-export const offLabel = e => ({ school: 'Nghỉ học', lessons: 'Nghỉ học thêm', both: 'Nghỉ học, nghỉ học thêm' })[offOf(e)];
-// "Nghỉ học thêm: Nghỉ lễ" (lb: chữ đứng trước); mốc chưa đặt tên riêng (tên chỉ là kiểu nghỉ, như Nghỉ học) thì chỉ ghi lb.
-const OFF_NAMES = ['nghỉ học', 'nghỉ học thêm', 'nghỉ học, nghỉ học thêm', 'nghỉ học chính', 'nghỉ cả hai', 'ngày nghỉ'];
-export const offWhy = (e, lb = offLabel(e)) => !e.name || OFF_NAMES.includes(norm(e.name)) || norm(e.name) === norm(lb) ? lb : `${lb}: ${e.name}`;
+export const offLabel = e => OFF_KINDS.find(x => x[0] === offOf(e))[1];
+// Ngày nghỉ chưa ghi lý do: tên bỏ trống, hoặc chỉ là kiểu nghỉ app tự điền lúc lưu (kể cả tên của các bản trước).
+const OFF_NAMES = ['', 'nghỉ học', 'nghỉ học thêm', 'nghỉ học, nghỉ học thêm', 'nghỉ học chính', 'nghỉ cả hai', 'ngày nghỉ'];
+export const offNoWhy = e => e?.kind === 'holiday' && OFF_NAMES.includes(norm(e.name));
+// "Nghỉ học thêm: Nghỉ lễ" (lb: chữ đứng trước); chưa ghi lý do thì chỉ ghi lb.
+export const offWhy = (e, lb = offLabel(e)) => offNoWhy(e) || norm(e.name) === norm(lb) ? lb : `${lb}: ${e.name}`;
 const holidaysOn = (kidId, d) => { const dk = key(d); return eventsOf(kidId).filter(e => e.kind === 'holiday' && e.from <= dk && dk <= e.to); };
 // Ngày nghỉ học chính (ở trường) của con.
 export const holidayOn = (kidId, d) => holidaysOn(kidId, d).find(e => offOf(e) !== 'lessons') || null;
 export const schoolOn = (kidId, d) => holidayOn(kidId, d) ? null : schoolDay(tkbOf(kidId), d.getDay());
 
 // ---------- học thêm ----------
-// Mỗi buổi học thêm là một mục riêng: { kid, day: 0..6, s, e, name }.
+// Mỗi buổi học thêm là một mục riêng: { kid, day: 0..6, s, e, name, hw }.
+// hw: buổi này cần chuẩn bị tối hôm trước không (sách vở, nộp bài tập), bố mẹ chọn ở form. Chưa chọn thì theo tên: buổi thể thao, năng khiếu là không cần.
+const PLAY = /(^|\s)(bóng|bơi|nhảy|múa|dance|piano|đàn|guitar|nhạc|hát|vẽ|mĩ thuật|mỹ thuật|võ|karate|taekwondo|cờ|cầu lông|tennis|yoga)(\s|$)/;
+export const lessonHw = l => typeof l?.hw === 'boolean' ? l.hw : !PLAY.test(norm(l?.name));
 export const lessonsList = () => Object.entries(S.lessons || {}).map(([id, l]) => ({ id, ...l, day: Number(l.day) }))
   .filter(l => S.kids[l.kid] && toMin(l.s) !== null && toMin(l.e) !== null)
   .sort((a, b) => WEEK_ORDER.indexOf(a.day) - WEEK_ORDER.indexOf(b.day) || toMin(a.s) - toMin(b.s) || (S.kids[a.kid].order ?? 0) - (S.kids[b.kid].order ?? 0));

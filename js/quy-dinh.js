@@ -292,7 +292,7 @@ export function viewPrices() {
   h += `<div class="slots">`;
   h += sec('bg-week', 'tn3', 'week', weekly.length || '', kids.length || weekly.length ? !full ? ruleGrid('chore-week', [...bonusTiles, ...weekly.map(choreTile)]) : `<div class="slot-list list">${bonusRows}${weekly.map(choreRow).join('')}</div>` : blankAdd('Thêm con trước rồi giao việc', 'kid-form'),
     weekly.length ? (allDaily ? 'Không cộng tiền từng lần. Ngày nào làm đủ hết thì ngày đó được thưởng. Việc ghi “quan trọng” nằm đầu mỗi buổi ở màn Hôm nay.' : 'Không cộng tiền từng lần. Làm đủ tất cả các ngày thì cuối tuần được thưởng.') : kids.length ? `Chưa có việc phải làm nào, nên ${allDaily ? 'thưởng ngày đủ việc' : 'thưởng đủ tuần'} đang tính theo tất cả việc mỗi ngày bên dưới. Mở một việc, chọn Loại việc là Việc phải làm để đưa việc đó lên đây.` : '');
-  h += sec('bg-each', 'tn1', 'each', each.length || '', list(each, ['Việc nằm trong lịch mỗi ngày, làm lần nào cộng tiền lần đó', 'each']), each.length && weekly.length ? 'Làm lần nào cộng tiền lần đó. Không tính vào thưởng làm đủ việc.' : '');
+  h += sec('bg-each', 'tn1', 'each', each.length || '', list(each, ['Việc nằm trong lịch mỗi ngày, làm lần nào cộng tiền lần đó', 'each']), each.length && weekly.length ? `Làm lần nào cộng tiền lần đó. Không tính vào ${allDaily ? 'thưởng ngày đủ việc' : 'thưởng đủ tuần'}.` : '');
   h += sec('bg-extra', 'tn4', 'extra', extra.length || '', list(extra, ['Việc không bắt buộc, làm lúc nào được tiền lúc đó', 'extra']));
   h += sec('bg-fun', 'tn2', 'fun', fun.length || '', list(fun, ['Con thích làm gì khi xong việc? Ví dụ: chơi game 15 phút', 'fun']), fun.length ? 'Không có tiền. Mở khoá khi xong việc phải làm của buổi đó và các việc mở khoá (ví dụ đọc sách 30 phút). Con xin thêm, xin sửa ở màn của con, bố duyệt ở màn Hôm nay.' : '');
   const EMPTY = { merit: 'Con tự báo, bố duyệt mới cộng tiền. Ví dụ: được điểm 10 ở trường hay ở lớp học thêm', penalty: 'Lỗi nào thì bị trừ tiền. Ví dụ: nổi nóng, trì hoãn', fee: 'Dùng điện thoại, xem tivi mất bao nhiêu tiền mỗi 30 phút', gift: 'Con dùng tiền để đổi. Ví dụ: chọn phim tối nay' }, TINT = { merit: 'tn3', penalty: 's-late', fee: 'tn2', gift: 'tn5' };
@@ -333,7 +333,7 @@ const choreKindOf = c => isFun(c) ? 'fun' : isExtra(c) ? 'extra' : isWeekly(c) ?
 // Dòng giải thích dưới ô Loại việc. wbs: câu mô tả cách thưởng của các con (bonusRules), ví dụ "ngày nào làm đủ việc thì thưởng 15.000đ".
 export const kindHelp = (kind, wbs) => ({
   week: `Nằm trong lịch mỗi ngày. Không cộng tiền từng lần${wbs ? ', ' + wbs : ', làm đủ việc thì thưởng'}`,
-  each: 'Nằm trong lịch mỗi ngày. Làm lần nào cộng tiền lần đó, không tính vào thưởng làm đủ việc',
+  each: 'Nằm trong lịch mỗi ngày. Làm lần nào cộng tiền lần đó, không tính vào thưởng ngày đủ việc',
   extra: 'Không bắt buộc, không xếp vào buổi nào, làm lúc nào được tiền lúc đó',
   fun: 'Không có tiền, mở khoá khi xong việc phải làm của buổi và việc mở khoá (đọc sách 30 phút)',
 }[kind] || '');
@@ -371,7 +371,7 @@ export function choreForm(id, kindPre, pre) {
     <div class="fr">${toggle('cimp', 'Việc quan trọng <span class="fs">Xếp vào nhóm Việc quan trọng, nằm đầu mỗi buổi ở màn Hôm nay và màn của con</span>', c?.imp)}</div>
     <div class="fr">${toggle('cread', 'Hỏi con đã đọc gì, bao nhiêu trang <span class="fs">Bấm xong thì con ghi tên sách và số trang, ghi rồi mới được tính</span>', c?.readLog)}</div>
     <div class="fr">${toggle('cunlock', 'Xong việc này mới mở khoá việc thích làm <span class="fs">Ví dụ: đọc sách 30 phút xong mới được chơi game, dùng iPad</span>', c?.unlock)}</div>
-    <div class="fr">${toggle('cprep', 'Chỉ khi hôm sau có học thêm <span class="fs">Chỉ hiện vào hôm trước ngày con có buổi học thêm: chuẩn bị sách vở, nộp bài tập</span>', c?.prep && c.prep !== 'school')}</div>
+    <div class="fr">${toggle('cprep', 'Chỉ khi hôm sau có học thêm <span class="fs">Chỉ hiện vào hôm trước buổi học thêm cần chuẩn bị (sách vở, bài tập). Không tính buổi như bóng rổ; chọn ở form của từng buổi học thêm</span>', c?.prep && c.prep !== 'school')}</div>
     <div class="fr">${toggle('cprepsch', 'Chỉ khi hôm sau đi học <span class="fs">Chỉ hiện vào hôm trước ngày con đi học, theo thời khoá biểu và ngày nghỉ</span>', c?.prep === 'school')}</div>
     <div class="fr">${toggle('cclaim', 'Ai làm trước thì tính <span class="fs">Một con làm thì con kia không phải làm nữa. Cùng làm thì tính cả hai, chia đều tiền</span>', c?.claim)}</div>
     <div class="fr">${toggle('cshared', 'Việc chung <span class="fs">Một con đánh dấu là tính cho cả nhà</span>', c?.shared && !c?.claim)}</div>

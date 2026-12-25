@@ -116,7 +116,7 @@ export function viewAccount() {
     h += ps.length ? `${presets('Lỗi bị phạt', ps)}<p class="foot-note">Bấm vào lỗi để trừ tiền của ${kidName1}. Bấm nhầm thì bấm Hoàn tác ngay sau đó, hoặc Huỷ trong lịch sử.</p>` : `<p class="muted small" style="margin:0">Chưa có mục phạt nào. Thêm ở trang <a href="#quy-dinh">Quy định</a>.</p>`;
     h += `<details class="adv"><summary>Phạt số tiền khác</summary>${custom('Số tiền trừ (đồng)', 'Trừ tiền', 'Ví dụ: Làm vỡ cốc')}</details>`;
   } else if (kind === 'bonus') {
-    h += `${pricesList('merit').length ? presets('Thành tích', pricesList('merit')) : ''}<p class="foot-note">Tiền việc nhà và tiền thưởng làm đủ việc được cộng tự động. Ở đây ghi các khoản thưởng thêm khác.</p>${custom('Số tiền thưởng (đồng)', 'Thưởng tiền', 'Ví dụ: Được điểm 10, giúp bà nấu cơm')}`;
+    h += `${pricesList('merit').length ? presets('Thành tích', pricesList('merit')) : ''}<p class="foot-note">Tiền việc nhà và ${isDaily(k) ? 'thưởng ngày đủ việc' : 'thưởng đủ tuần'} được cộng tự động. Ở đây ghi các khoản thưởng thêm khác.</p>${custom('Số tiền thưởng (đồng)', 'Thưởng tiền', 'Ví dụ: Được điểm 10, giúp bà nấu cơm')}`;
   } else {
     const gs = pricesList('gift'), fs = pricesList('fee');
     // Phí sử dụng (xem TV, chơi game, điện thoại): tính theo thời gian dùng, giá mỗi 30 phút ở trang Quy định.
@@ -135,11 +135,13 @@ export const moneyNote = () => `<p class="foot-note" style="margin:0 6px">${RO
   ? 'Đây là tiền thật của con. Bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số con đang có, con được tiêu. App chỉ ghi sổ, không giữ tiền.'
   : 'Tiền trong tài khoản là tiền thật của con: bố mẹ chuyển vào tài khoản ngân hàng của con hoặc đưa tiền mặt đúng số đang có, con được tiêu. App chỉ ghi sổ, không giữ tiền, không chuyển tiền, không kết nối ngân hàng. Số dư lệch với tài khoản ngân hàng của con thì dùng Khớp số dư ở nút ⋯.'}</p>`;
 // ---------- biểu đồ tiền kiếm được 7 ngày qua ----------
-// Tiền con kiếm được trong một ngày: tiền việc nhà, thưởng ngày đủ việc và thưởng thêm.
+// Tiền con kiếm được trong một ngày: tiền việc nhà, thưởng ngày đủ việc và các khoản cộng đã duyệt (thành tích, việc con tự báo, thưởng thêm).
+// Thưởng đủ tuần không tính vào đây vì không thuộc về một ngày nào.
 const bonusOn = (kidId, dk) => dayBonusIn(kidId, dk, dk)
   + Object.values(S.ledger).filter(l => l.kid === kidId && l.kind === 'bonus' && !l.pending && l.at && key(new Date(l.at)) === dk).reduce((a, l) => a + Math.max(0, ledgerVnd(l)), 0);
 export const gainOn = (kidId, dk) => earned(kidId, dk, dk) + bonusOn(kidId, dk);
-export const GAIN_NOTE = '<p class="foot-note set-n">Việc được thưởng, việc làm thêm, thưởng ngày đủ việc và thưởng thêm.</p>';
+const GAIN_OF = 'thành tích, việc con tự báo, thưởng ngày đủ việc và thưởng thêm';
+export const gainNote = (kids, own) => `<p class="foot-note set-n">${own ? `Tiền thưởng gồm ${GAIN_OF}.` : `Gồm tiền việc nhà, ${GAIN_OF}.`} Chưa trừ tiền phạt và chi tiêu${kids.some(k => !isDaily(k) && weekBonusOf(k)) ? ', chưa cộng thưởng đủ tuần' : ''}.</p>`;
 // Trục đứng chỉ có ba mức 0, một nửa, cao nhất: chọn mức cao nhất là số tròn mà chia đôi vẫn tròn.
 const niceTop = v => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 4, 5, 6, 8, 10].map(m => m * p).find(x => x >= v); };
 // So tiền trung bình mỗi ngày của 6 ngày đã trọn (không tính hôm nay) với 7 ngày liền trước đó.
@@ -171,7 +173,7 @@ export function moneyChart(rows, say, brief = false) {
 export function gainSection(kidId, own = false) {
   const html = moneyChart([{ name: 'Tiền việc nhà', get: dk => earned(kidId, dk, dk) }, { name: 'Tiền thưởng', get: dk => bonusOn(kidId, dk) }],
     (tot, vs) => `${own ? 'Con' : esc(kidName(kidId))} kiếm được ${money(tot[0] + tot[1])}${vs && !(own && vs === 'ít hơn') ? `, ${vs} tuần trước đó` : ''}.`);
-  return html && `<section class="slot tin-money">${secHead('💰', 'Tiền kiếm được 7 ngày qua')}${html}<p class="foot-note set-n">Tiền thưởng gồm thưởng ngày đủ việc và thưởng thêm. Chưa trừ tiền phạt và chi tiêu.</p></section>`;
+  return html && `<section class="slot tin-money">${secHead('💰', 'Tiền kiếm được 7 ngày qua')}${html}${gainNote([S.kids[kidId]], true)}</section>`;
 }
 
 // ---------- tiền đã dùng vào đâu ----------

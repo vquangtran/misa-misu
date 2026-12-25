@@ -3,13 +3,13 @@ import { $, addDays, CHEV, confetti, DAILY, dateTxt, daysLabel, daysTo, dm, dmy,
   printHtml, STAR, toast, today, toMin, WD, WDN, WDS, weekStart } from './chung.js';
 import { ageOf, choresFor, del, choresList, choreSlot, choresOff, choreVnd, claimers, claimVal, clearMemo, dayBonusAt, dayBonusIn, deviceRole,
   doneVal, doneVnd, dueOn, earned, eventTitle, isBirthday, isDaily, isDone, isExtra, isFun, isMust, isWeekly, kidName, kidSince, kidsList, lastReadLog,
-  lessonsAt, lessonsOffOn, lessonsOn, mustFor, nextSchool, offWhy, perWeekOf, placeLow, placeName, prepBreak, readLogOf, reqOn, RO, S,
+  lessonsAt, lessonsOffOn, lessonsOn, mustFor, nextSchool, offWhy, perWeekOf, placeLow, placeName, prepBreak, prepLessons, readLogOf, reqOn, RO, S,
   schedOn, schoolOn, setDone, skipEntry, skipOn, slotAt, SLOTS, stayInfo, stayLine, stepMask, stepsAll, stepsOf, stepsShow, streakOf, takenBy, tkbOf, todayKid,
   UI, variantOf, weekBonusAt, weekBonusOf, weekCount, weekStats } from './du-lieu.js';
 import { ava, barCount, kidTabs, lessonIcon, mini, moneyChip, moreBtn, noKids, pillBar, secHead, secIsOpen, tintOf } from './giao-dien.js';
 import { frow, menuRow, menuSheet, openModal, pillNum } from './form.js';
 import { dayAgenda, eventLines, examWatch, placeTxt, studyOn, studyRow, studySoon, taskRow, tasksList, tasksSoon, watchRow } from './hoc-tap.js';
-import { classesOf, classTitle, CLS, feeOf, paidOf, sessList, soFees, soMissing, soOf, soStats } from './so-hoc.js';
+import { classesOf, classTitle, CLS, clsStats, feeLeft, feeOf, hasFee, leftTxt, paidOf, sessList, soFees, soMissing, soOf, soOwe } from './so-hoc.js';
 import { coins, coinUnit, goalProgress, lateId, pendingCard } from './tai-khoan.js';
 import { SAMPLE_CHORES } from './quy-dinh.js';
 import { kidForm } from './gia-dinh.js';
@@ -40,23 +40,24 @@ export const slotMissed = (g, cur, full, n) => !!cur && !g.extra && !!g.id && n 
 // Cuối mỗi buổi: việc chuẩn bị cho hôm sau mà hôm sau nghỉ (off), hiện mờ, không cần làm.
 const SECS = ['mark', 'imp', 'must', 'paid', 'fun', 'off'];
 export const SEC_LABEL = { imp: 'Việc quan trọng', must: 'Việc phải làm', paid: 'Việc được thưởng', fun: 'Việc thích làm', off: 'Không cần làm' };
-// Việc đã xong với con này: con đã làm, hoặc việc "ai làm trước thì tính" đã có con khác làm.
-const choreOk = (c, kidId, d) => isDone(d, kidId, c.id) || takenBy(c, kidId, d).length > 0;
+// Việc "ai làm trước thì tính" đã có con khác làm: con này không phải làm nữa nên không đếm vào số việc của buổi, của nhóm;
+// các buổi cộng lại đúng bằng con số cạnh tên con (mustFor).
+const isTaken = (c, kidId, d) => takenBy(c, kidId, d).length > 0;
 // Tiêu đề nhỏ của một nhóm trong buổi, kèm số việc đã xong.
 // Việc X lần mỗi tuần mà hôm nay chưa cần làm (soft) không tính vào số việc.
 export function subHead(sec, items, kidId, d) {
-  const l = items.filter(x => !x.soft), n = l.filter(x => choreOk(x.c, kidId, d)).length, full = n === l.length;
-  return `<div class="sub-h ${sec}">${SEC_LABEL[sec]}${sec === 'fun' || sec === 'off' || !l.length ? '' : `<i class="num ${full ? 'full' : ''}">${full ? '✓ ' : ''}${n}/${l.length}</i>`}</div>`;
+  const all = items.filter(x => !x.soft), l = all.filter(x => !isTaken(x.c, kidId, d)), n = l.filter(x => isDone(d, kidId, x.c.id)).length, full = n === l.length;
+  return `<div class="sub-h ${sec}">${SEC_LABEL[sec]}${sec === 'fun' || sec === 'off' || !all.length ? '' : `<i class="num ${full ? 'full' : ''}">${full ? '✓' : ''}${l.length ? `${full ? ' ' : ''}${n}/${l.length}` : ''}</i>`}</div>`;
 }
 // Các nhóm của một buổi: [{ sec, items }], bỏ nhóm trống. Việc làm thêm không chia nhóm.
 export const slotSecs = g => g.extra ? [{ sec: 'extra', items: g.items }] : SECS.map(sec => ({ sec, items: g.items.filter(x => x.sec === sec) })).filter(x => x.items.length);
 // Con số trên nhãn của một buổi: chỉ đếm việc phải làm, việc được thưởng không bắt buộc nên không tính vào.
 // Buổi chỉ có việc được thưởng (và nhóm Việc làm thêm) thì ghi số việc, đã làm mấy việc thì ghi thêm ở trước.
 export function slotCount(g, kidId, d) {
-  const ch = g.items.filter(x => x.type === 'chore' && !isFun(x.c)), ok = x => choreOk(x.c, kidId, d);
-  const mine = ch.filter(x => x.req), nd = mine.filter(ok).length, full = mine.length > 0 && nd === mine.length;
+  const all = g.items.filter(x => x.type === 'chore' && !isFun(x.c)), ch = all.filter(x => !isTaken(x.c, kidId, d)), ok = x => isDone(d, kidId, x.c.id);
+  const mine = ch.filter(x => x.req), nd = mine.filter(ok).length, full = nd === mine.length && all.some(x => x.req);
   const opt = ch.filter(x => !x.req), no = opt.filter(ok).length;
-  return { n: mine.length, full, nd: g.extra ? no : nd, cnt: mine.length ? `${full ? '✓ ' : ''}${nd}/${mine.length}` : opt.length ? `${no ? `${no}/` : ''}${opt.length}` : '' };
+  return { n: mine.length, full, nd: g.extra ? no : nd, cnt: mine.length ? `${full ? '✓ ' : ''}${nd}/${mine.length}` : full ? '✓' : opt.length ? `${no ? `${no}/` : ''}${opt.length}` : '' };
 }
 // Ghép việc nhà, giờ ở trường và học thêm của một con trong ngày d, chia theo buổi.
 export function dayPlan(kidId, d) {
@@ -125,7 +126,7 @@ export function choreMeta(c, kidId, d, isToday) {
   const n = perWeekOf(c); if (n) p.push(`${weekCount(kidId, c, d)}/${n} lần ${key(weekStart(d)) === key(weekStart(today())) ? 'tuần này' : 'tuần đó'}${isDone(d, kidId, c.id) || !reqOn(c, kidId, d) || d < today() ? '' : dueOn(c, kidId, d) ? `, ${isToday ? 'hôm nay' : 'hôm đó'} phải làm` : `, ${isToday ? 'hôm nay' : 'hôm đó'} chưa cần`}`);
   if (c.shared) p.push('👨‍👩‍👧 việc chung');
   if (c.prep === 'school') p.push(`${isToday ? 'mai' : 'hôm sau'} đi học`);
-  else if (c.prep) { const ls = lessonsAt(kidId, addDays(d, 1)).map(l => esc(l.name)).filter(Boolean); if (ls.length) p.push(`${isToday ? 'mai' : 'hôm sau'} học ${ls.join(', ')}`); }
+  else if (c.prep) { const ls = prepLessons(kidId, d).map(l => esc(l.name)).filter(Boolean); if (ls.length) p.push(`${isToday ? 'mai' : 'hôm sau'} học ${ls.join(', ')}`); }
   if (c.claim && (c.kids || []).length > 1) {
     const mine = isDone(d, kidId, c.id), others = claimers(c, d).filter(x => x !== kidId).map(kidName).map(esc).join(', ');
     p.push(others ? (mine ? `🙌 làm cùng ${others}${choreVnd(c) ? ', chia đều tiền' : ''}` : `🙋 ${others} đã làm${choreVnd(c) ? ' · làm cùng thì chia đều tiền' : ''}`) : mine ? '' : 'ai làm trước thì tính');
@@ -176,7 +177,7 @@ function viewWeekGrid() {
       if (on) return `<td><button class="gc on" data-act="grid-tick" data-kid="${k.id}" data-chore="${c.id}" data-d="${key(d)}" aria-pressed="true" aria-label="Bỏ dấu: ${lbl}">✓</button></td>`;
       if (skip) return `<td><span class="gc skip" title="Dùng phiếu nghỉ">🎟️</span></td>`;
       if (fut || (c.gone && !sched)) return `<td><span class="gc ${sched ? 'fut' : 'off'}"></span></td>`;
-      return `<td><button class="gc ${sched ? '' : 'off'}" data-act="grid-tick" data-kid="${k.id}" data-chore="${c.id}" data-d="${key(d)}" aria-pressed="false" aria-label="Đánh dấu: ${lbl}"></button></td>`;
+      return `<td><button class="gc ${sched ? '' : 'off'}" data-act="grid-tick" data-kid="${k.id}" data-chore="${c.id}" data-d="${key(d)}" aria-pressed="false" aria-label="Đóng dấu: ${lbl}"></button></td>`;
     };
     const count = c => {
       const n = days.filter(d => isDone(d, k.id, c.id)).length;
@@ -219,7 +220,7 @@ function weekStrip(sel, kid) {
 // Đang xem ngày đã qua thì không có nút +: việc mới chỉ tính từ hôm nay nên thêm xong cũng không hiện ở ngày đó.
 function todayTop(kids, cur, d) {
   const badge = k => { const l = mustFor(k.id, d), n = l.filter(c => isDone(d, k.id, c.id)).length, full = l.length > 0 && n === l.length; return l.length ? `<i class="num ${full ? 'full' : ''}">${full ? '✓' : `${n}/${l.length}`}</i>` : ''; };
-  return `<div class="tbar">${kidTabs(kids, cur?.id, 'today-kid', badge)}${pillBar(moreBtn('today-menu', 'Xem cả tuần, chế độ cho bé, in'), d < today() ? '' : `<button class="add" data-act="quick-add" aria-label="Thêm việc" ${kids.length ? '' : 'disabled'}>${PLUS}</button>`)}</div>`;
+  return `<div class="tbar">${kidTabs(kids, cur?.id, 'today-kid', badge)}${pillBar(moreBtn('today-menu', 'Bản tin sáng, xem cả tuần, chế độ cho bé, in, ngày nghỉ'), d < today() ? '' : `<button class="add" data-act="quick-add" aria-label="Thêm việc" ${kids.length ? '' : 'disabled'}>${PLUS}</button>`)}</div>`;
 }
 const SLOT_ASK = { sang: 'Buổi sáng con làm gì?', chieu: 'Buổi chiều có việc gì?', toi: 'Buổi tối làm gì trước khi ngủ?', '': 'Việc làm lúc nào cũng được' };
 export function viewToday() {
@@ -251,7 +252,7 @@ export function viewToday() {
   notes += eventLines(k, 'event-line', false, d) + skipNote(k, d);
   // Buổi học thêm hôm nay hoặc hôm qua cô đã ghi nhận xét: một dòng, bấm để mở sổ.
   if (isT) for (const c of classesOf(k.id)) for (const x of sessList(soOf(c.code)).filter(x => x.state !== 'plan' && x.note && x.date && daysTo(x.date) >= -1 && daysTo(x.date) <= 0))
-    notes += `<button class="school-line so-line" data-act="cls-open" data-id="${c.id}"><b>📒 ${esc(c.teacher || 'Cô')} nhận xét buổi ${esc(c.name)} ${daysTo(x.date) ? 'hôm qua' : 'hôm nay'}:</b> ${esc(String(x.note).slice(0, 140))}</button>`;
+    notes += `<button class="school-line so-line" data-act="cls-open" data-id="${c.id}"><b>📒 ${esc(c.teacher || 'Cô')} nhận xét buổi ${esc(c.name)} ${daysTo(x.date) ? 'hôm qua' : 'hôm nay'}:</b> ${esc(String(x.note).slice(0, 140))}${String(x.note).length > 140 ? '…' : ''}</button>`;
   // Nhà chưa có việc nào: một dòng gợi ý bảng mẫu, gọn để các ô thêm việc vẫn nằm ngay bên dưới.
   const seed = Object.keys(S.chores).length ? '' : `<section class="suggest"><div><b>Chưa biết bắt đầu từ đâu?</b><span>Bảng mẫu có sẵn ${SAMPLE_CHORES.length} việc, kèm mục phạt, phí sử dụng và phiếu thưởng. Thêm xong sửa lại tuỳ ý.</span></div><button class="btn primary sm" data-act="seed">Dùng bảng mẫu</button></section>`;
   // Bài cần nộp: cùng kiểu với các buổi, nằm trước để thấy ngay.
@@ -304,25 +305,23 @@ export function viewToday() {
   return h + `<div class="day-cols ${colR ? 'two' : ''}"><div class="dc-side">${colR}</div><div class="dc-main">${colL}</div></div>`;
 }
 export function soTodayRow(c) {
-  const k = CLS[c.code], d = soOf(c.code), st = soStats(d), last = st.done[st.done.length - 1], f = feeOf(c), mk = key(today()).slice(0, 7);
-  const cur = soFees(d, f).find(r => r.mk === mk), paid = paidOf(d), mi = soMissing(d);
-  const owe = f.off ? [] : soFees(d, f).filter(r => r.mk < mk && !paid[r.mk]), noted = [...st.done].reverse().find(x => x.note);
-  // Bài đang làm: không tính bài cũ trước hwFrom (cũng không hiện ở phần của con).
-  const open = st.hw.filter(t => !t.done && !t.got && (!c.hwFrom || !t.due || t.due >= c.hwFrom)).length;
+  const k = CLS[c.code], d = soOf(c.code), st = clsStats(c), last = st.done[st.done.length - 1], mk = key(today()).slice(0, 7);
+  const cur = hasFee(c) && soFees(d, feeOf(c)).find(r => r.mk === mk), paid = paidOf(d)[mk], mi = soMissing(d), owe = soOwe(c), noted = [...st.done].reverse().find(x => x.note);
+  const oweBadge = (t, l) => l.length ? `<span class="badge wait">${t} HP tháng ${l.map(r => Number(r.mk.slice(5))).join(', ')}</span>` : '';
   const sub = !k || !k.loaded ? 'Đang mở sổ…' : !st.ss.length ? 'Sổ còn trống. Gửi link cho cô để cô bắt đầu ghi.'
-    : [last ? `Gần nhất ${dateTxt(last.date)}` : '', `tháng ${today().getMonth() + 1}: ${st.month} buổi${cur && (f.fee || f.on) && !f.off ? ` · ${money(cur.amount)}${paid[mk] ? ' đã đóng' : ''}` : ''}`, open ? `${open} bài đang làm` : ''].filter(Boolean).join(' · ');
-  const badges = [mi.n ? `<span class="badge owe">${mi.n} buổi cô chưa ghi</span>` : '', owe.length ? `<span class="badge wait">Chưa đóng HP tháng ${owe.map(r => Number(r.mk.slice(5))).join(', ')}</span>` : '', st.wait ? `<span class="badge wait">${st.wait} bài chờ cô nhận</span>` : ''].filter(Boolean).join('');
+    : [last ? `Gần nhất ${dateTxt(last.date)}` : '', `tháng ${today().getMonth() + 1}: ${st.month} buổi${cur ? ` · ${money(cur.amount)}${paid ? (x => x ? `, ${x}` : ' đã đóng')(leftTxt(feeLeft(cur, paid))) : ''}` : ''}`, st.open ? `${st.open} bài đang làm` : ''].filter(Boolean).join(' · ');
+  const badges = [mi.n ? `<span class="badge owe">${mi.n} buổi cô chưa ghi</span>` : '', oweBadge('Chưa đóng', owe.filter(r => !r.p)), oweBadge('Còn thiếu', owe.filter(r => r.p)), st.wait ? `<span class="badge wait">${st.wait} bài chờ cô nhận</span>` : ''].filter(Boolean).join('');
   return `<button class="item nav so-today" data-act="cls-open" data-id="${c.id}"><span class="ico">${lessonIcon(c.name) === '📚' ? '📒' : lessonIcon(c.name)}</span><span class="txt"><span class="t">${esc(classTitle(c))}</span><span class="s">${esc(sub)}</span>
     ${noted ? `<span class="s so-p cmt"><b>Cô nhận xét ${esc(dm(parse(noted.date)))}:</b> ${esc(String(noted.note).slice(0, 160))}${String(noted.note).length > 160 ? '…' : ''}</span>` : ''}${badges ? `<span class="so-badges">${badges}</span>` : ''}</span>${CHEV}</button>`;
 }
 // Menu ⋯ của màn Hôm nay: những cách xem ít dùng hơn, để màn chính chỉ còn việc cần làm.
 export function todayMenu() {
-  const off = !kidsList().length;
+  const kids = kidsList(), off = !kids.length, k = todayKid(kids);
   menuSheet('Hôm nay', [menuRow('data-act="today-mode" data-v="tin"', '🌅', 'Bản tin sáng', 'Tóm tắt cả nhà: việc cần bố làm, các con 7 ngày qua, lịch hôm nay', off),
     menuRow('data-act="today-mode" data-v="week"', '✅', 'Xem cả tuần', 'Mỗi việc một dòng, mỗi ngày một cột', off),
     menuRow('data-act="km-open"', '🙂', 'Chế độ cho bé', 'Chữ và nút to để con tự đánh dấu', off),
     menuRow('data-act="sheet-open"', '🖨️', 'In kế hoạch tuần', 'Mỗi con một trang A4 dán bàn học', off),
-    menuRow(`data-act="dayoff-form" data-d="${key(UI.date)}" data-kid=""`, '🏖️', `${key(UI.date) === key(today()) ? 'Hôm nay' : key(UI.date) === key(addDays(today(), 1)) ? 'Ngày mai' : `${WDN(UI.date.getDay())} ${dm(UI.date)}`} nghỉ học`, 'Nghỉ học chính, nghỉ học thêm hoặc cả hai. Việc chuẩn bị tối hôm trước hiện mờ, không cần làm', off),
+    menuRow(`data-act="dayoff-form" data-d="${key(UI.date)}" data-kid="${k?.id || ''}"`, '🏖️', `${key(UI.date) === key(today()) ? 'Hôm nay' : key(UI.date) === key(addDays(today(), 1)) ? 'Ngày mai' : `${WDN(UI.date.getDay())} ${dm(UI.date)}`}${kids.length > 1 ? ` ${esc(k.name)}` : ''} nghỉ học`, 'Nghỉ học chính, nghỉ học thêm hoặc cả hai. Việc chuẩn bị tối hôm trước hiện mờ, không cần làm', off),
     `<a class="item nav" href="#quy-dinh" data-act="close"><span class="ico">✏️</span><span class="txt"><span class="t">Sửa danh sách việc nhà</span><span class="s">Ở trang Quy định: đổi tên, ngày, buổi, tiền thưởng của từng việc</span></span>${CHEV}</a>`]);
 }
 
@@ -364,10 +363,8 @@ function weekPlan(k) {
   const item = c => `<li><span class="bx"></span>${esc(c.icon || '')} ${esc(c.name)}<span class="sm">${toMin(c.time) !== null ? ` ${c.by ? 'trước ' : ''}${esc(c.time)}` : ''}${perWeekOf(c) ? ` · ${perWeekOf(c)} lần/tuần` : esc(daysShort(c.days))}${c.place ? ` · chỉ ở ${esc(placeLow(c.place))}` : ''}</span>${(c.steps || []).length ? `<div class="sm">${c.steps.map(esc).join(' · ')}</div>` : ''}</li>`;
   const sched = d => {
     const a = dayAgenda(k.id, d), p = [];
-    for (const e of a.events) p.push(`${esc(e.icon || '📌')} ${esc(eventTitle(e))}`);
-    if (a.hol) p.push(a.lessonsOff ? 'Nghỉ học, nghỉ học thêm' : 'Nghỉ học');
-    else if (a.lessonsOff) p.push('Nghỉ học thêm');
-    else if (a.school) p.push(`🏫 ${esc(a.school.start)} – ${esc(a.school.end)}`);
+    for (const e of a.events) p.push(`${esc(e.icon || '📌')} ${esc(e.kind === 'holiday' ? offWhy(e) : eventTitle(e))}`);
+    if (a.school) p.push(`🏫 ${esc(a.school.start)} – ${esc(a.school.end)}`);
     for (const l of a.lessons) p.push(`${lessonIcon(l.name)} ${esc(l.s)} ${esc(l.name)}`);
     for (const t of tasksList().filter(t => t.kid === k.id && t.due === key(d) && !t.done)) p.push(`📝 Nộp: ${esc(t.subj ? t.subj + ' – ' : '')}${esc(t.title)}`);
     for (const x of studyOn(k.id, key(d))) p.push(`📖 Ôn ${esc(x.e.subj || x.e.name)}: ${esc(x.p.t)}`);
@@ -379,7 +376,7 @@ function weekPlan(k) {
     <div class="wp-mid"><div><div class="wp-h2">Việc mỗi ngày</div><table class="wp-grid"><thead><tr><th></th>${days.map(d => `<th>${WDS[d.getDay()]}<br><span>${d.getDate()}</span></th>`).join('')}</tr></thead><tbody>
       ${must.map((c, i) => `<tr><td>${esc(c.name)}</td>${days.map(d => schedOn(c, k.id, d) ? `<td><span class="bx t${i % 6}"></span></td>` : '<td class="off"></td>').join('')}</tr>`).join('')}</tbody></table></div>
       <div><div class="wp-h2">Lịch tuần</div><div class="wp-sched">${days.map(d => `<div class="wp-day"><b>${WDS[d.getDay()]}</b><div>${sched(d) || '<span class="sm">—</span>'}</div></div>`).join('')}</div></div></div>
-    <div class="wp-bot">${extra.length ? `<div><div class="wp-h2">💪 Việc làm thêm được thưởng</div><div class="wp-extra">${extra.map(c => `<span>${esc(c.icon || '')} ${esc(c.name)} <b>${money(choreVnd(c))}</b></span>`).join('')}</div></div>` : ''}
+    <div class="wp-bot">${extra.length ? `<div><div class="wp-h2">💪 Việc làm thêm</div><div class="wp-extra">${extra.map(c => `<span>${esc(c.icon || '')} ${esc(c.name)} <b>${money(choreVnd(c))}</b></span>`).join('')}</div></div>` : ''}
       ${g ? `<div><div class="wp-h2">${esc(g.icon || '🎁')} Để dành mua ${esc(g.name)} (${money(g.price)})</div><div class="sm">Tô một xu mỗi khi để dành được ${money(coinUnit(g.price))}</div>${coins(g).replace(/<div class="muted small">.*<\/div>/, '')}</div>` : ''}
       <div><div class="wp-h2">Ghi chú</div><div class="wp-lines"><i></i><i></i><i></i></div></div></div>
   </section>`;

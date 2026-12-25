@@ -2,8 +2,8 @@
 import { $, addDays, CHEV, daysTo, DOWN, dm, dmy, dueLabel, durTxt, esc, hm, key, norm, nowMin, parse, PLUS, printHtml, today, toMin, WD, WDN, WDS, WEEK_ORDER,
   weekStart } from './chung.js';
 import { SAMPLE_PERIODS, SAMPLE_TKBS, SAMPLE_YEAR } from './nha-minh.js';
-import { eventsList, eventsOf, eventTitle, holidayOn, kidName, kidsList, lessonMin, lessonsAt, lessonsList, lessonsOf, lessonsOffOn, lessonsOn, memoize,
-  nextSchool, OFF_KINDS, offOf, placeLow, placeName, placeNames, RO, S, schoolDay, schoolOn, stayInfo, stayLine, tkbDays, tkbOf, UI } from './du-lieu.js';
+import { eventsList, eventsOf, eventTitle, holidayOn, kidName, kidsList, lessonHw, lessonMin, lessonsAt, lessonsList, lessonsOf, lessonsOffOn, lessonsOn, memoize,
+  nextSchool, OFF_KINDS, offNoWhy, offOf, offWhy, placeLow, placeName, placeNames, RO, S, schoolDay, schoolOn, stayInfo, stayLine, tkbDays, tkbOf, UI } from './du-lieu.js';
 import { addBtn, ava, barCount, blankAdd, editBtn, kidChip, kidTabs, lessonIcon, mini, noKids, pillBar, plusBtn, secHead, secIsOpen, subjDot, subjTint,
   suggest } from './giao-dien.js';
 import { timeRow } from './chon-gio.js';
@@ -25,9 +25,9 @@ const tkbSig = t => JSON.stringify((t.rows || []).map(r => [r.s, r.e, ...tkbDays
 
 // ---------- mốc năm học ----------
 // events: { name, icon, kind: exam|holiday|meeting|event, from: "YYYY-MM-DD", to: "YYYY-MM-DD" (không bắt buộc), kids: [] = cả nhà,
-//   off: mốc Nghỉ học nghỉ gì, 'school' (mặc định) | 'lessons' | 'both' (dữ liệu cũ: noLessons = 'both'), xem offOf trong du-lieu.js }
+//   off: ngày nghỉ nghỉ gì, 'school' (mặc định) | 'lessons' | 'both' (dữ liệu cũ: noLessons = 'both'), xem offOf trong du-lieu.js }
 // Mốc kind 'exam' là lịch thi: thêm, sửa, xoá ở tab Thi (xem phần thi bên dưới), không nằm trong danh sách Mốc năm học.
-export const EVENT_KINDS = [['exam', 'Kiểm tra', '📝'], ['holiday', 'Nghỉ học', '🏖️'], ['meeting', 'Họp phụ huynh', '👪'], ['event', 'Sự kiện', '🎉']];
+export const EVENT_KINDS = [['exam', 'Kiểm tra', '📝'], ['holiday', 'Ngày nghỉ', '🏖️'], ['meeting', 'Họp phụ huynh', '👪'], ['event', 'Sự kiện', '🎉']];
 const EVENT_ICONS = ['📝', '🏫', '🎒', '📘', '🌱', '🌸', '🧧', '🎓', '🏆', '👪', '🎉', '🏖️', '⚽', '🎭', '🩺', '📣'];
 function eventRange(e) {
   const a = parse(e.from), b = parse(e.to);
@@ -94,9 +94,11 @@ function eventsCard(kidId) {
   h += `<div class="slots"><section class="slot tn3">${secHead('📌', 'Sắp tới', { cnt: rest.length || '', add: addBtn('event-form', 'Thêm mốc năm học', kidAttr) })}${rest.length ? `<div class="slot-list list">${rest.map(row).join('')}</div>` : blankAdd('Ghi ngày nghỉ Tết, họp phụ huynh, sự kiện ở trường', 'event-form', kidAttr, 'Chưa có mốc nào sắp tới')}</section>`;
   if (past.length) h += `<section class="slot">${secHead('', 'Đã qua', { cnt: past.length, key: 'moc-past', closed: true })}${secIsOpen('moc-past', true) ? `<div class="slot-list list">${past.map(row).join('')}</div>` : ''}</section>`;
   // Lịch thi, kiểm tra nằm ở tab Thi: ở đây chỉ một dòng để bấm sang.
-  return h + `</div>${exams ? `<button class="linkbtn start" data-act="learn-tab" data-v="thi">📝 ${exams} lịch thi, kiểm tra nằm ở tab Thi</button>` : ''}${list.length || RO ? '' : '<p class="foot-note">App nhắc trước ở màn Hôm nay; những ngày nghỉ học thì không báo giờ ở trường.</p>'}`;
+  return h + `</div>${exams ? `<button class="linkbtn start" data-act="learn-tab" data-v="thi">📝 ${exams} lịch thi nằm ở tab Thi</button>` : ''}${list.length || RO ? '' : '<p class="foot-note">App nhắc trước ở màn Hôm nay; những ngày nghỉ học thì không báo giờ ở trường.</p>'}`;
 }
 export const EVENT_HELP = { holiday: 'Tối hôm trước, việc chuẩn bị cho hôm sau hiện mờ, không cần làm', meeting: 'App nhắc trước 7 ngày', event: 'App nhắc trước 7 ngày' };
+// Chữ gợi ý trong ô tên: ngày nghỉ không bắt buộc ghi lý do.
+export const eventPh = kind => kind === 'holiday' ? 'Lý do nghỉ (nếu có)' : 'Tên mốc';
 // pre: điền sẵn khi thêm ngày nghỉ cho một ngày từ màn Hôm nay ({ from, kind: 'holiday', off, name }).
 export function eventForm(id, kidPre, pre = null) {
   if (id && S.events[id]?.kind === 'exam') return examForm(id);
@@ -104,7 +106,7 @@ export function eventForm(id, kidPre, pre = null) {
   const sel = e?.kids ? e.kids : S.kids[kidPre] ? [kidPre] : [];
   const kind = e?.kind || 'event';
   openModal(`<h2>${id ? 'Sửa mốc' : pre ? 'Thêm ngày nghỉ' : 'Thêm mốc năm học'}</h2>
-  ${titleCard('ename', e?.name, pre ? 'Lý do nghỉ (không bắt buộc)' : 'Tên mốc', { max: 60, icoName: 'eico', icons: EVENT_ICONS, ico: e?.icon || EVENT_KINDS.find(x => x[0] === kind)[2], attr: id ? '' : 'data-new="1"' })}
+  ${titleCard('ename', offNoWhy(e) ? '' : e?.name, eventPh(kind), { max: 60, icoName: 'eico', icons: EVENT_ICONS, ico: e?.icon || EVENT_KINDS.find(x => x[0] === kind)[2], attr: id ? '' : 'data-new="1"' })}
   <div class="fg ef">
     ${frow('Loại', pillSel('ekind', EVENT_KINDS.filter(x => x[0] !== 'exam').map(([v, l]) => [v, l]), kind), { id: 'ekind', sub: EVENT_HELP[kind], subId: 'ekind-help' })}
     ${frow('Nghỉ gì', pillSel('eoff', OFF_KINDS, offOf(e)), { id: 'eoff', cls: 'ehol-f', hidden: kind !== 'holiday', sub: 'Học chính là ở trường. Nghỉ học thêm thì các buổi học thêm ngày đó nghỉ' })}
@@ -114,9 +116,10 @@ export function eventForm(id, kidPre, pre = null) {
   </div>
   ${formFoot(id ? 'event-del' : '', id, 'event-save')}`);
 }
-// Thêm ngày nghỉ cho một ngày (menu ⋯ của màn Hôm nay): ngày đã có mốc nghỉ (của con này, hoặc của cả nhà) thì mở mốc đó để sửa, chưa có thì thêm ngày nghỉ.
+// Thêm ngày nghỉ cho một ngày của con đang xem (menu ⋯ của màn Hôm nay): con này đã có ngày nghỉ hôm đó (ghi riêng hoặc của cả nhà) thì mở ra để sửa,
+// chưa có thì thêm mới cho con này; ngày nghỉ của con khác không liên quan.
 export function dayOffForm(dk, kidId) {
-  const d = parse(dk), ks = S.kids[kidId] ? [kidId] : kidsList().map(k => k.id);
+  const ks = S.kids[kidId] ? [kidId] : kidsList().map(k => k.id);
   const e = eventsList().find(x => x.kind === 'holiday' && x.from <= dk && dk <= x.to && ks.some(k => !(x.kids || []).length || x.kids.includes(k)));
   if (e) return eventForm(e.id);
   eventForm(null, kidId, { kind: 'holiday', off: 'both', from: dk, name: '', kids: S.kids[kidId] ? [kidId] : [] });
@@ -161,7 +164,7 @@ function tkbDayView(k, t) {
   const isT = key(date) === key(td), hol = holidayOn(k.id, date), info = hol ? null : schoolDay(t, wd), now = isT ? nowMin() : null;
   const dd = isT ? 'Hôm nay' : key(date) === key(addDays(td, 1)) ? 'Ngày mai' : '';
   const span = info ? `${info.list.length} tiết, ${esc(info.start)} – ${esc(info.end)}` : '';
-  const sub = hol ? `Nghỉ học: ${esc(hol.name)}` : !info ? 'Không có tiết nào' : isT && now >= toMin(info.end) ? `Đã tan học · ${span}` : isNext ? `🎒 Soạn cặp cho buổi này · ${span}` : span;
+  const sub = hol ? esc(offWhy(hol)) : !info ? 'Không có tiết nào' : isT && now >= toMin(info.end) ? `Đã tan học · ${span}` : isNext ? `🎒 Soạn cặp cho buổi này · ${span}` : span;
   const rows = info ? t.rows.map((r, i) => {
     const v = String((r.d || {})[wd] || '').trim(), live = now !== null && toMin(r.s) <= now && now < toMin(r.e);
     return `${i > 0 && i === lunch ? `<div class="td-lunch">🍱 Nghỉ trưa <span class="num">${esc(t.rows[i - 1].e)} – ${esc(r.s)}</span></div>` : ''}
@@ -279,24 +282,27 @@ function schoolView(ks, all) {
 
 // ---------- bài tập ----------
 // tasks: { kid, title, kind: bt|on|da, subj, due: "YYYY-MM-DD", notes, steps: [{ t, done }], done, doneAt }
-const TASK_KINDS = [['bt', 'Bài tập', '📝'], ['on', 'Ôn kiểm tra', '📖'], ['da', 'Dự án', '🧪']];
+const TASK_KINDS = [['bt', 'Bài tập', '📝'], ['on', 'Ôn tập', '📖'], ['da', 'Dự án', '🧪']];
 // Gồm cả bài cô giao trong sổ học của cô (t.cls: sổ nào, t.hw: bài gốc trong sổ), xem classTasks trong so-hoc.js.
 export const tasksList = () => memoize('tasks', () => [...Object.entries(S.tasks || {}).map(([id, t]) => ({ id, ...t, steps: Array.isArray(t.steps) ? t.steps : [] }))
   .filter(t => S.kids[t.kid]), ...classTasks()].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || String(a.title).localeCompare(String(b.title), 'vi')));
 export const taskOf = id => tasksList().find(t => t.id === id);
 export const openTasks = kidId => tasksList().filter(t => !t.done && (!kidId || t.kid === kidId));
-// Hạn nộp rơi vào ngày nghỉ: bài ở trường thì ngày có mốc Nghỉ học, bài học thêm (cô giao trong sổ, hoặc môn trùng tên buổi học thêm)
-// thì ngày nghỉ cả học thêm. Hôm đó chưa phải nộp: ở Bài cần nộp bài hiện mờ, xếp cuối.
-const isExtraTask = t => !!t.cls || (!!t.subj && lessonsOf(t.kid).some(l => norm(l.name) === norm(t.subj)));
+// Môn có trong thời khoá biểu ở trường của con không. Nhà mình có môn vừa học ở trường vừa học thêm cùng tên (Sa: Toán): bài tự ghi thì tính theo trường trước,
+// trường không có môn đó mới tính theo buổi học thêm. Bài cô dạy thêm giao trong sổ (t.cls) thì luôn là bài học thêm.
+export const schoolHas = (kidId, subj) => !!subj && !!tkbOf(kidId) && tkbStats(tkbOf(kidId)).subjects.some(([s]) => norm(s) === norm(subj));
+const isExtraTask = t => !!t.cls || (!!t.subj && !schoolHas(t.kid, t.subj) && lessonsOf(t.kid).some(l => norm(l.name) === norm(t.subj)));
+// Hạn nộp rơi vào ngày nghỉ: bài ở trường thì ngày nghỉ học chính, bài học thêm thì ngày nghỉ học thêm. Hôm đó chưa phải nộp: ở Bài cần nộp bài hiện mờ, xếp cuối.
 export const dueOff = t => !t.done && !!t.due && daysTo(t.due) >= 0 && !!(isExtraTask(t) ? lessonsOffOn(t.kid, parse(t.due)) : holidayOn(t.kid, parse(t.due)));
 // Bài cần nhắc ở màn Hôm nay: quá hạn, hạn hôm nay hoặc ngày mai (hạn vào ngày nghỉ thì xếp cuối).
 export const tasksSoon = kidId => { const l = openTasks(kidId).filter(t => t.due && daysTo(t.due) <= 1); return [...l.filter(t => !dueOff(t)), ...l.filter(dueOff)]; };
-// Ngày học tới có môn này: theo thời khoá biểu ở trường (bỏ qua ngày nghỉ), hoặc buổi học thêm cùng tên.
+// Ngày học tới có môn này (bỏ qua ngày nghỉ): theo thời khoá biểu ở trường; trường không có môn đó thì theo buổi học thêm cùng tên.
 export function nextSubjectDay(kidId, subj, from = today()) {
   if (!subj || (!tkbOf(kidId) && !lessonsOf(kidId).length)) return null;
+  const sch = schoolHas(kidId, subj);
   for (let i = 1; i <= 31; i++) {
-    const x = addDays(from, i), info = schoolOn(kidId, x);
-    if ((info && info.subjects.some(s => norm(s) === norm(subj))) || lessonsAt(kidId, x).some(l => norm(l.name) === norm(subj))) return x;
+    const x = addDays(from, i);
+    if ((sch ? schoolOn(kidId, x)?.subjects || [] : lessonsAt(kidId, x).map(l => l.name)).some(s => norm(s) === norm(subj))) return x;
   }
   return null;
 }
@@ -308,10 +314,10 @@ export function taskRow(t, showKid, mode = '') {
     t.steps.length ? `${nd}/${t.steps.length} bước` : '', showKid ? esc(kidName(t.kid)) : '', t.by ? 'con tự thêm' : '', t.cls ? `${esc(t.cls.teacher || 'cô')} giao` : '', natt ? `📎 ${natt}` : ''].filter(Boolean).join(' · ');
   // Máy của con (RO): chỉ bài do chính con thêm (t.by) mới có nút sửa.
   // Bài cô giao: không sửa được ở nhà, bấm để xem cô dặn gì, file đính kèm, điểm và nhận xét.
-  const acts = bare ? '' : t.cls ? `<div class="acts"><button class="edit" data-act="hw-view" data-id="${esc(t.id)}" aria-label="Xem: ${esc(t.title)}">${CHEV}</button></div>` : RO ? (t.by && t.by === t.kid ? `<div class="acts"><button class="edit" data-act="task-form" data-id="${t.id}" data-lock="1" aria-label="Sửa: ${esc(t.title)}">${CHEV}</button></div>` : '') : `<div class="acts">${editBtn('task-form', t.id, t.title)}</div>`;
+  const acts = big || (bare && !t.cls) ? '' : t.cls ? `<div class="acts"><button class="edit" data-act="hw-view" data-id="${esc(t.id)}" aria-label="Xem: ${esc(t.title)}">${CHEV}</button></div>` : RO ? (t.by && t.by === t.kid ? `<div class="acts"><button class="edit" data-act="task-form" data-id="${t.id}" data-lock="1" aria-label="Sửa: ${esc(t.title)}">${CHEV}</button></div>` : '') : `<div class="acts">${editBtn('task-form', t.id, t.title)}</div>`;
   const steps = !t.done && t.steps.length ? `<div class="steps">${t.steps.map((x, i) => `<button class="step ${x.done ? 'on' : ''}" data-act="task-step" data-id="${t.id}" data-i="${i}" aria-pressed="${!!x.done}">${esc(x.t)}</button>`).join('')}</div>` : '';
   return `<div class="${big ? 'big-item task' : 'item task'} ${t.done ? 'done' : ''}${off ? ' off' : ''}"><button class="check ${t.done ? 'on' : ''}" data-act="task-done" data-id="${t.id}" aria-pressed="${!!t.done}" aria-label="${t.done ? 'Chưa xong' : 'Xong'}: ${esc(t.title)}">✓</button>
-    <div class="txt"><div class="t">${kind[2]} ${esc(t.title)}</div><div class="s">${meta}</div>${t.notes && !bare ? `<div class="s snip">${esc(String(t.notes).replace(/https?:\/\/\S+/gi, '').trim().slice(0, 120))}</div>` : ''}${steps}${t.cls || t.done ? '' : noteLinks(t.notes)}${t.cls && big ? `<button class="linkbtn hw-open" data-act="hw-view" data-id="${esc(t.id)}">Xem cô dặn gì${natt ? ` · 📎 ${natt} file` : ''}</button>` : ''}</div>
+    <div class="txt"><div class="t">${kind[2]} ${esc(t.title)}</div><div class="s">${meta}</div>${t.notes && !bare ? `<div class="s snip">${esc(String(t.notes).replace(/https?:\/\/\S+/gi, '').trim().slice(0, 120))}</div>` : ''}${steps}${t.cls || t.done ? '' : noteLinks(t.notes)}${t.cls && big ? `<button class="linkbtn hw-open" data-act="hw-view" data-id="${esc(t.id)}">Xem cô dặn gì${natt ? ` · 📎 ${natt} đính kèm` : ''}</button>` : ''}</div>
     ${acts}</div>`;
 }
 // Tab Trên lớp › Bài tập: bài bố mẹ và con tự ghi (bài cô ở trường giao, việc cần hoàn thành), xếp theo hạn nộp. Bài đã xong gập lại ở cuối.
@@ -399,7 +405,7 @@ export function taskForm(id, kidPre, lock) {
   <p class="ef-f" id="tsubj-note" ${taskHasSubj(kid) ? '' : 'hidden'}>Chọn môn thì hạn nộp tự đặt vào buổi học tới của môn đó.</p>
   <h3 class="ef-h">Các bước</h3>
   ${areaCard('tsteps', 'Các bước', 'steps', (t?.steps || []).map(x => x.t).join('\n'), 'Đọc đề&#10;Làm nháp&#10;Chép vào vở')}
-  <p class="ef-f">Mỗi dòng một bước. Con tick từng bước.</p>
+  <p class="ef-f">Mỗi dòng một bước, tối đa 15 bước. Con tick từng bước.</p>
   ${formFoot(t ? 'task-del' : '', id, 'task-save')}`);
 }
 
@@ -732,6 +738,7 @@ export function lessonForm(id, kidPre) {
       <div class="seg days7">${WEEK_ORDER.map(d => `<label><input type="${l ? 'radio' : 'checkbox'}" name="lday" value="${d}" ${d === day ? 'checked' : ''}><span>${WDS[d]}</span></label>`).join('')}</div></div>
     ${timeRow('Từ', 'ls', l?.s || '17:30', { to: 'le' })}
     ${timeRow('Đến', 'le', l?.e || '19:30')}
+    <div class="fr">${toggle('lhw', 'Cần chuẩn bị tối hôm trước <span class="fs">Tối hôm trước có các việc như Nộp BTVN, chuẩn bị sách vở. Buổi thể thao, năng khiếu thì không cần</span>', lessonHw(l), '', typeof l?.hw === 'boolean' ? 'data-chon="1"' : '')}</div>
   </div>
   <h3 class="ef-h">Địa điểm</h3>
   <div class="fg ef">

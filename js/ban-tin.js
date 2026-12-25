@@ -8,8 +8,8 @@ import { balance, choresList, dayBonusAt, dayBonusIn, dayFull, earned, eventsOf,
   lessonsAt, lessonsOffOn, lessonsOn, mustFor, offWhy, readLogOf, S, schoolOn, slotAt, stayLine, streakOf, tkbOf, weekGain } from './du-lieu.js';
 import { ava, bar, noKids, tintOf } from './giao-dien.js';
 import { dueOff, examMinor, examPlan, examWatch, placeTxt, studySoon, tasksList, tasksSoon } from './hoc-tap.js';
-import { bookName, classesList, classesOf, feeOf, paidOf, soFees, soOf } from './so-hoc.js';
-import { buyList, buyName, buyWhen, earnPlan, extraAsks, extraVnd, funAsks, GAIN_NOTE, gainOn, goalProgress, lateAsks, moneyChart, pendingList } from './tai-khoan.js';
+import { bookName, classesList, classesOf, soOwe } from './so-hoc.js';
+import { buyList, buyName, buyWhen, earnPlan, extraAsks, extraVnd, funAsks, gainNote, gainOn, goalProgress, lateAsks, moneyChart, pendingList } from './tai-khoan.js';
 import { dayPlan, soTodayRow } from './hom-nay.js';
 
 // ---------- bản tin tự mở mỗi sáng ----------
@@ -37,9 +37,9 @@ const dayShort = dk => `${WDS[parse(dk).getDay()]} ${dm(parse(dk))}`;
 
 // ---------- cần bố làm ----------
 // Những gì đang chờ bố: duyệt (thành tích, việc tự do, việc ngày cũ, việc thích làm, việc làm thêm con xin), thêm thời gian con đã mua,
-// học phí tháng trước chưa đóng, lịch thi sắp tới chưa có kế hoạch ôn tập, buổi học thêm hôm nay chưa có người đưa đón.
+// học phí tháng trước chưa đóng hay còn thiếu, lịch thi sắp tới chưa có kế hoạch ôn tập, buổi học thêm hôm nay chưa có người đưa đón.
 function needRows() {
-  const rows = [], t = today(), tk = key(t), mk = tk.slice(0, 7), wait = 'Chờ bố duyệt';
+  const rows = [], t = today(), tk = key(t), wait = 'Chờ bố duyệt';
   for (const x of lateAsks()) { const c = S.chores[x.chore];
     rows.push(nav(toKid(x.kid), esc(c.icon || '✅'), `${esc(kidName(x.kid))} xin đóng dấu: ${esc(c.name)}`, `${wait} · quên đóng dấu ${esc(dayShort(x.d))}`)); }
   for (const l of pendingList()) rows.push(nav(toKid(l.kid), esc(l.icon || (l.free ? '💪' : '🏅')), `${esc(kidName(l.kid))} ${l.free ? 'báo đã làm' : 'báo thành tích'}: ${esc(l.note || 'Thành tích')}`,
@@ -47,16 +47,13 @@ function needRows() {
   for (const x of funAsks()) rows.push(nav(toKid(x.kid), esc(x.icon || '🎈'), `${esc(kidName(x.kid))} xin ${x.chore ? 'sửa' : 'thêm'} việc thích làm: ${esc(x.name)}`, wait));
   for (const x of extraAsks()) rows.push(nav(toKid(x.kid), esc(x.icon || '💪'), `${esc(kidName(x.kid))} xin thêm việc làm thêm: ${esc(x.name)}`, wait, side(`+${money(extraVnd(x.money))}`, 'plus')));
   for (const l of buyList('', true)) rows.push(nav(toKid(l.kid), esc(l.icon || '📱'), `${esc(kidName(l.kid))} mua ${esc(buyName(l))}`, `Chờ bố thêm thời gian · mua ${esc(buyWhen(l.at))}`, side(money(ledgerVnd(l)), 'minus')));
-  for (const c of classesList()) {
-    const f = feeOf(c), d = soOf(c.code), paid = paidOf(d); if (f.off || !(f.fee || f.on)) continue;
-    for (const r of soFees(d, f).filter(r => r.mk < mk && !paid[r.mk] && r.amount > 0).reverse())
-      rows.push(nav(toLearn('hoc-them', c.kid), '💰', `Học phí tháng ${Number(r.mk.slice(5))} chưa đóng${c.teacher ? ` · ${esc(c.teacher)}` : ''}`, `${esc(bookName(c))} · ${esc(kidName(c.kid))} · ${r.n} buổi`, side(money(r.amount))));
-  }
+  for (const c of classesList()) for (const r of soOwe(c))
+    rows.push(nav(toLearn('hoc-them', c.kid), '💰', `Học phí tháng ${Number(r.mk.slice(5))} ${r.p ? 'còn thiếu' : 'chưa đóng'}${c.teacher ? ` · ${esc(c.teacher)}` : ''}`, `${esc(bookName(c))} · ${esc(kidName(c.kid))} · ${r.n} buổi`, side(money(r.due))));
   for (const k of kidsList()) {
-    for (const e of eventsOf(k.id).filter(e => e.kind === 'exam' && !examMinor(e) && e.from >= tk && daysTo(e.from) <= 14 && !examPlan(e).length))
+    for (const e of eventsOf(k.id).filter(e => e.kind === 'exam' && !examMinor(e) && e.from > tk && daysTo(e.from) <= 14 && !examPlan(e).length))
       rows.push(nav(toLearn('thi', k.id), '📝', `${esc(k.name)} · ${esc(eventTitle(e))}: chưa có kế hoạch ôn tập`, `Thi ${esc(dayShort(e.from))}, còn ${daysTo(e.from)} ngày`));
-    for (const l of lessonsAt(k.id, t).filter(l => l.home === false && (!String(l.go || '').trim() || !String(l.back || '').trim())))
-      rows.push(nav(toLearn('hoc-them', k.id), '🚗', `Chưa có người ${!String(l.go || '').trim() ? 'đưa' : 'đón'} ${esc(k.name)} · ${esc(l.name)}`, `Hôm nay ${esc(l.s)} – ${esc(l.e)}`));
+    for (const [l, thieu] of lessonsAt(k.id, t).filter(l => l.home === false).map(l => [l, [['go', 'đưa'], ['back', 'đón']].filter(([f]) => !String(l[f] || '').trim()).map(x => x[1]).join(', ')]).filter(x => x[1]))
+      rows.push(nav(toLearn('hoc-them', k.id), '🚗', `Chưa có người ${thieu} ${esc(k.name)} · ${esc(l.name)}`, `Hôm nay ${esc(l.s)} – ${esc(l.e)}`));
   }
   return rows;
 }
@@ -147,7 +144,7 @@ function soPart(kids) {
 // Biểu đồ rút gọn của cả nhà, mỗi con một khúc, có vạch trung bình (moneyChart ở tai-khoan.js; biểu đồ riêng của từng con nằm ở màn Tài khoản).
 const moneyPart = kids => part('tin-money', head('💰', 'Tiền kiếm được 7 ngày qua'), (moneyChart(kids.map(k => ({ name: k.name, get: dk => gainOn(k.id, dk) })),
     (tot, vs) => `${kids.map((k, i) => `${esc(k.name)} kiếm được ${money(tot[i])}`).join(', ')}${vs && `, ${vs} tuần trước đó`}.`, true)
-  || '<div class="slot-list pad"><p class="muted small" style="margin:0">7 ngày qua các con chưa được cộng tiền nào.</p></div>') + GAIN_NOTE);
+  || '<div class="slot-list pad"><p class="muted small" style="margin:0">7 ngày qua các con chưa được cộng tiền nào.</p></div>') + gainNote(kids));
 
 // ---------- mục tiêu tiết kiệm ----------
 function goalPart(kids) {

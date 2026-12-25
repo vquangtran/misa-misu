@@ -6,15 +6,15 @@ import { $, addDays, CHEV, confetti, dateTxt, daysTo, dm, dueLabel, durTxt, esc,
 import { SAMPLE_YEAR } from './nha-minh.js';
 import { XOA } from './store.js';
 import { againVnd, balance, change, choreSlot, choreVnd, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_STEP, isDaily, isDone, isFun,
-  isWeekly, keepFamilyInUrl, kidDelOps, kidName, kidsList, offLabel, penaltyTimes, pinHash, pinMa, placeName, priceKind, pricesList, priceVnd, put, render, S, setDone,
+  isWeekly, keepFamilyInUrl, kidDelOps, kidName, kidsList, lessonHw, offLabel, penaltyTimes, pinHash, pinMa, placeName, priceKind, pricesList, priceVnd, put, render, S, setDone,
   setFamily, setRole, SETTINGS_ID, skipOn, SLOTS, stepMask, stepsAll, stepsOf, TEACH, tkbOf, TODAY_KID, UI, WEEK_BONUS, weekBonusOf, weekGain } from './du-lieu.js';
 import { avInner, photoOf, tipClose } from './giao-dien.js';
 import { timeClear, timeOpen } from './chon-gio.js';
 import { closeModal, daySet, dismissModal, longTitle, menuRow, menuSheet, openModal, radioVal, setModalDirty } from './form.js';
-import { dayOffForm, dueText, EVENT_HELP, EVENT_KINDS, eventForm, examForm, examIsNearest, examPlan, examSubjChips, lessonForm, missingYear, nextSubjectDay, openTasks, printTkb, readTkbForm, sampleLabel, sampleTkb,
+import { dayOffForm, dueText, EVENT_HELP, EVENT_KINDS, eventForm, eventPh, examForm, examIsNearest, examPlan, examSubjChips, lessonForm, missingYear, nextSubjectDay, openTasks, printTkb, readTkbForm, sampleLabel, sampleTkb, schoolHas,
   planRows, setLearn, taskForm, taskKidSet, taskOf, tasksList, tkbDraft, tkbForm, tkbOffer, yearForm } from './hoc-tap.js';
 import { ATT, attAdd, attClear, attDraw, attTake, bankForm, bookName, CHK, classesList, classForm, classLinkSheet, classLinksSheet, cleanFiles,
-  classesOf, cleanSteps, CLS, clsDrop, clsPatch, clsPut, delFiles, feeOf, fileOpen, growTitle, hwDueAfter, hwForm, hwList, hwRowInput, hwView, linkList,
+  classesOf, cleanSteps, CLS, clsDrop, clsPatch, clsPut, delFiles, feeFromShow, feeLogNext, feeOf, fileOpen, growTitle, hwDueAfter, hwForm, hwList, hwRowInput, hwView, linkList,
   nextClassDay, offOf, okDate, okId, paidOf, printAsk, printSo, sessDayTitle, sessDefaults, sessForm, sessView, soErase, soImportGo, soImportPick, soOf,
   soStats, subAdd, subMay } from './so-hoc.js';
 import { dayPlan, drawSheet, funNeedForm, markChore, printSheet, QA, QA_PAY, qaChips, qaData, qaReps, qaWho, quickAdd, readForm, todayMenu } from './hom-nay.js';
@@ -219,9 +219,9 @@ document.addEventListener('click', e => {
   if (a === 'task-form') return taskForm(id, b.dataset.kid, !!b.dataset.lock);
   if (a === 'task-subj') {
     $('#tsubj').value = b.dataset.v;
-    const nx = nextSubjectDay(radioVal('tkid') || document.querySelector('#modal input[name=tkid]')?.value, b.dataset.v);
+    const kid = radioVal('tkid') || document.querySelector('#modal input[name=tkid]')?.value, nx = nextSubjectDay(kid, b.dataset.v);
     if (nx && !$('#tdue').value) { $('#tdue').value = key(nx); $('#tdue-v').textContent = dueText(key(nx)); }
-    return toast(nx ? `Buổi ${b.dataset.v} tới: ${WDN(nx.getDay())} ${dm(nx)}.` : `Không thấy ${b.dataset.v} trong thời khoá biểu hay lịch học thêm.`);
+    return toast(nx ? `${schoolHas(kid, b.dataset.v) ? 'Tiết' : 'Buổi'} ${b.dataset.v} tới: ${WDN(nx.getDay())} ${dm(nx)}.` : `Không thấy ${b.dataset.v} trong thời khoá biểu hay lịch học thêm.`);
   }
   if (a === 'task-due') {
     const v = b.dataset.v, t = today(), kid = radioVal('tkid') || document.querySelector('#modal input[name=tkid]')?.value;
@@ -237,7 +237,8 @@ document.addEventListener('click', e => {
     const role = deviceRole(), kid = role !== 'parent' ? role : radioVal('tkid') || document.querySelector('#modal input[name=tkid]')?.value; if (!S.kids[kid]) return;
     const old = id ? S.tasks[id] : null, prev = old?.steps || [];
     const by = old ? old.by : role !== 'parent' ? role : $('#tby')?.value;
-    const steps = $('#tsteps').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 15).map(x => ({ t: x, done: !!prev.find(p => p.t === x)?.done }));
+    const steps = $('#tsteps').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => ({ t: x, done: !!prev.find(p => p.t === x)?.done }));
+    if (steps.length > 15) { $('#tsteps').focus(); return toast(`Mỗi bài tối đa 15 bước, đang có ${steps.length}. Gộp bớt rồi lưu nhé.`); }
     const data = { kid, title, kind: $('#tkind').value || 'bt', subj: $('#tsubj').value.trim(), due: $('#tdue').value || '', notes: $('#tnotes').value.trim(), steps,
       done: !!old?.done, doneAt: old?.doneAt || '' };
     if (by && S.kids[by]) data.by = by;
@@ -312,6 +313,8 @@ document.addEventListener('click', e => {
     const state = radioVal('sstate') === 'plan' ? 'plan' : 'done', date = $('#sdate').value || '';
     if (!date && !$('#scontent').value.trim()) return toast('Chọn ngày học nhé.');
     if (state === 'done' && !date) return toast('Chọn ngày học nhé. Buổi chưa có ngày thì để Chưa học (kế hoạch).');
+    // Buổi Đã học được tính ngay vào học phí, nên không nhận ngày chưa tới (thường là gõ nhầm tháng).
+    if (state === 'done' && date > key(today())) { $('#sdate').focus(); return toast(`Buổi ${dateTxt(date)} chưa tới ngày. Xem lại ngày học, hoặc để Chưa học nhé.`); }
     // Buổi đã học: Nội dung, Nhận xét học sinh và Bài tập về nhà là phần bắt buộc. Buổi chưa học (kế hoạch) thì không bắt buộc.
     const hwLines = [...document.querySelectorAll('#shw-list .hw-in')].map(x => x.value.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 10);
     const hasHw = id && hwList(soOf(TEACH)).some(t => t.session === id);
@@ -364,7 +367,8 @@ document.addEventListener('click', e => {
     const title = $('#htitle').value.replace(/\s+/g, ' ').trim(); if (!title) { $('#htitle').focus(); return toast('Nhập tên bài nhé.'); }
     if (ATT?.busy) return toast('Đợi file tải lên xong đã.');
     const old = id ? soOf(TEACH).tasks[id] : null, prev = cleanSteps(old?.steps);
-    const steps = $('#hsteps').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 15).map(x => ({ t: x, done: !!prev.find(p => p.t === x)?.done }));
+    const steps = $('#hsteps').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => ({ t: x, done: !!prev.find(p => p.t === x)?.done }));
+    if (steps.length > 15) { $('#hsteps').focus(); return toast(`Mỗi bài tối đa 15 bước, đang có ${steps.length}. Gộp bớt rồi lưu nhé.`); }
     const data = { title, notes: $('#hnotes').value.trim(), due: $('#hdue').value || '', session: $('#hsess')?.value || '', steps, links: linkList($('#hlinks').value), files: attTake(old?.files), at: old?.at || new Date().toISOString() };
     // Có điểm thì coi như cô đã nhận bài.
     if (old) { const score = $('#hscore').value.trim(), got = radioVal('hgot') === '1' || !!score; Object.assign(data, { got, gotAt: got ? old.gotAt || key(today()) : '', score, review: $('#hreview').value.trim() }); }
@@ -420,7 +424,7 @@ document.addEventListener('click', e => {
     const kid = radioVal('clkid') || document.querySelector('#modal input[name=clkid]')?.value; if (!S.kids[kid]) return;
     const old = id ? S.paid[id] : null, cid = id || 'lop-' + uid();
     const book = $('#clbook').value.trim();
-    const data = { lop: 1, kid, name, ...(book ? { book } : {}), ...(old?.dur ? { dur: old.dur } : {}), ...(old?.hwPen ? { hwPen: old.hwPen } : {}), ...(old?.hwFrom ? { hwFrom: old.hwFrom } : {}), ...(old?.xlAuto ? { xlAuto: old.xlAuto } : {}), ...(old?.paidFix ? { paidFix: old.paidFix } : {}), ...(old?.fix1711 ? { fix1711: old.fix1711 } : {}), ...(old?.fill1 ? { fill1: old.fill1 } : {}), teacher: $('#clteacher').value.trim(), code: old?.code || newFamilyCode(), at: old?.at || new Date().toISOString(),
+    const data = { lop: 1, kid, name, ...(book ? { book } : {}), ...(old?.dur ? { dur: old.dur } : {}), ...(old?.hwPen ? { hwPen: old.hwPen } : {}), ...(okDate($('#clhwfrom')?.value) ? { hwFrom: $('#clhwfrom').value } : {}), ...(feeLogNext(old).length ? { feeLog: feeLogNext(old) } : {}), ...(old?.xlAuto ? { xlAuto: old.xlAuto } : {}), ...(old?.paidFix ? { paidFix: old.paidFix } : {}), ...(old?.fix1711 ? { fix1711: old.fix1711 } : {}), ...(old?.fill1 ? { fill1: old.fill1 } : {}), teacher: $('#clteacher').value.trim(), code: old?.code || newFamilyCode(), at: old?.at || new Date().toISOString(),
       fee: Math.max(0, Math.round(Number($('#clfee').value) || 0)), feeOn: Math.max(0, Math.round(Number($('#clfeeon').value) || 0)), feeBy: $('#clfeeby').value === 'gio' ? 'gio' : 'buoi', feeOff: !$('#clfeeshow').checked };
     closeModal(); put('paid', cid, data);
     if (old) return toast('Đã lưu sổ học.');
@@ -472,14 +476,14 @@ document.addEventListener('click', e => {
   if (a === 'time-open') return timeOpen(b.dataset.t);
   if (a === 'time-clear') return timeClear(b.dataset.t);
   if (a === 'lesson-save') {
-    const name = $('#lname').value.trim(); if (!name) { $('#lname').focus(); return toast('Nhập tên lớp học thêm nhé.'); }
+    const name = $('#lname').value.trim(); if (!name) { $('#lname').focus(); return toast('Nhập tên buổi học thêm nhé.'); }
     const kid = radioVal('lkid'), days = [...document.querySelectorAll('#modal input[name=lday]:checked')].map(x => Number(x.value));
     const ls = $('#ls').value, le = $('#le').value;
     if (!kid || !S.kids[kid]) return toast('Chọn con nhé.');
     if (!days.length) return toast('Chọn ít nhất một ngày.');
     if (toMin(ls) === null || toMin(le) === null) return toast('Nhập đủ giờ bắt đầu và kết thúc.');
     if (toMin(le) <= toMin(ls)) return toast('Giờ kết thúc phải sau giờ bắt đầu.');
-    const where = $('#lwhere').value, trip = {}, at = placeName($('#lat').value);
+    const where = $('#lwhere').value, trip = $('#lhw').dataset.chon ? { hw: $('#lhw').checked } : {}, at = placeName($('#lat').value);
     if (at) trip.at = at;
     if (where === 'home') trip.home = true;
     if (where === 'out') Object.assign(trip, { home: false, go: $('#lgo').value.trim(), back: $('#lback').value.trim() });
@@ -508,7 +512,7 @@ document.addEventListener('click', e => {
   if (a === 'dayoff-form') return dayOffForm(b.dataset.d, b.dataset.kid);
   if (a === 'year-form') return yearForm();
   if (a === 'event-save') {
-    // Ngày nghỉ chưa ghi lý do thì lấy tên theo kiểu nghỉ (Nghỉ học, Nghỉ học thêm...).
+    // Ngày nghỉ chưa ghi lý do thì lấy tên theo kiểu nghỉ (Nghỉ học chính, Nghỉ học thêm, Nghỉ cả hai).
     const name = $('#ename').value.trim() || ($('#ekind').value === 'holiday' ? offLabel({ off: $('#eoff')?.value }) : ''); if (!name) { $('#ename').focus(); return toast('Nhập tên mốc nhé.'); }
     const from = $('#efrom').value, to = $('#eto').value;
     if (!from) { $('#efrom').focus(); return toast('Chọn ngày nhé.'); }
@@ -660,7 +664,7 @@ document.addEventListener('click', e => {
     if (a === 'goal-drop') return xoa('goals', id, `Đã xoá “${g.name}” khỏi danh sách Đã đạt.`);
     const paid = goalPaid(g); return lamXong([...(paid ? [{ col: 'ledger', id: paid, data: null }] : []), goalReopen(id)], `“${g.name}” lại là mục tiêu đang để dành.`);
   }
-  if (a === 'num-step') { const i = $('#' + b.dataset.t), min = b.dataset.min != null ? Number(b.dataset.min) : 1, max = b.dataset.max != null ? Number(b.dataset.max) : Infinity; i.value = Math.min(max, Math.max(min, Math.round(((Number(i.value) || 0) + Number(b.dataset.n)) * 100) / 100)); return; }
+  if (a === 'num-step') { const i = $('#' + b.dataset.t), min = b.dataset.min != null ? Number(b.dataset.min) : 1, max = b.dataset.max != null ? Number(b.dataset.max) : Infinity; i.value = Math.min(max, Math.max(min, Math.round(((Number(i.value) || 0) + Number(b.dataset.n)) * 100) / 100)); return feeFromShow(); }
   if (a === 'acct-go') { UI.acctKid = b.dataset.kid; UI.histAll = false; return; }
   if (a === 'hist-all') { UI.histAll = (Number(UI.histAll) || 0) + 1; return render(); }
   if (a === 'pend-all') { UI.pendAll = !UI.pendAll; return render(); }
@@ -754,7 +758,8 @@ document.addEventListener('click', e => {
     if (toMin(time) !== null) { data.time = time; if ($('#cby').checked) data.by = true; }
     const mins = Math.round(Number($('#cmin').value) || 0); if (mins > 0) data.minutes = mins;
     const pw = Number($('#cpw').value) || 0; if (pw) data.perWeek = Math.min(pw, days.length);
-    const steps = $('#csteps').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 12); if (steps.length) data.steps = steps;
+    const steps = $('#csteps').value.split('\n').map(x => x.trim()).filter(Boolean); if (steps.length) data.steps = steps;
+    if (steps.length > 12) { $('#csteps').focus(); return toast(`Mỗi việc tối đa 12 mục con, đang có ${steps.length}. Gộp bớt rồi lưu nhé.`); }
     const variants = $('#cvar').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 7); if (variants.length > 1) data.variants = variants;
     if ($('#cclaim').checked) data.claim = true; else if ($('#cshared').checked) data.shared = true;
     if ($('#cprepsch').checked) data.prep = 'school'; else if ($('#cprep').checked) data.prep = true;
@@ -1012,7 +1017,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'pkind') { const v = e.target.value; document.querySelectorAll('#modal .pall-f').forEach(x => (x.hidden = v !== 'penalty')); document.querySelectorAll('#modal .pgift-f').forEach(x => (x.hidden = v !== 'gift')); $('#pkind-help').textContent = PRICE_HELP[v] || ''; $('#pprice-help').textContent = v === 'fee' ? PRICE_FEE : ''; }
   // Mốc mới: đổi loại thì biểu tượng đổi theo, cho tới khi bố mẹ tự chọn một hình.
   if (e.target.id === 'ekind') {
-    $('#ekind-help').textContent = EVENT_HELP[e.target.value] || '';
+    $('#ekind-help').textContent = EVENT_HELP[e.target.value] || ''; $('#ename').placeholder = $('#ename').ariaLabel = eventPh(e.target.value);
     document.querySelectorAll('#modal .ehol-f').forEach(x => (x.hidden = e.target.value !== 'holiday'));
     const ic = EVENT_KINDS.find(x => x[0] === e.target.value)?.[2], r = $('#ename').dataset.new && [...document.querySelectorAll('#modal input[name=eico]')].find(x => x.value === ic);
     if (r) { r.checked = true; $('#modal .ico-now').innerHTML = icon(ic); }
@@ -1023,6 +1028,9 @@ document.addEventListener('change', e => {
   // Form con mua thời gian: thả thanh trượt (lúc đang kéo thì sự kiện input tính tiền).
   if (e.target.id === 'bmins') buySet(e.target.value);
   if (e.target.id === 'tdue') $('#tdue-v').textContent = dueText(e.target.value);
+  if (e.target.id === 'clfeeby') feeFromShow();
+  // Bố mẹ đã tự chọn thì không đổi theo tên buổi nữa.
+  if (e.target.id === 'lhw') e.target.dataset.chon = '1';
   if (e.target.id === 'lwhere') { const g = $('#modal .lgo'); if (g) g.hidden = e.target.value !== 'out'; }
   if ((e.target.id === 'tsat' || e.target.id === 'tlunch' || e.target.name === 'tday') && tkbDraft && !$('#modal').hidden) tkbForm(tkbDraft.kid, { ...readTkbForm(), keep: true });
   // Đọc xong thì bỏ file khỏi ô, để chọn lại đúng file đó vẫn được.
@@ -1037,6 +1045,9 @@ document.addEventListener('input', e => {
   if (e.target.classList?.contains('ft-long') || e.target.classList?.contains('grow')) growTitle(e.target);
   if (e.target.id === 'ttitle') e.target.classList.toggle('long', longTitle(e.target.value));
   if (e.target.id === 'shdue') e.target.dataset.touched = '1';
+  if (e.target.id === 'clfee' || e.target.id === 'clfeeon') feeFromShow();
+  // Form buổi học thêm: gõ tên môn thể thao, năng khiếu thì tự tắt Cần chuẩn bị tối hôm trước.
+  if (e.target.id === 'lname' && !$('#lhw').dataset.chon) $('#lhw').checked = lessonHw({ name: e.target.value });
   if (['pzoom', 'px', 'py'].includes(e.target.id)) photoRender();
   if (e.target.id === 'bmins') buySet(e.target.value);
   // Form buổi học: tên buổi đổi theo ngày học đang chọn.
