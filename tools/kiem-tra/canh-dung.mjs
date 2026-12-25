@@ -1166,6 +1166,76 @@ export const CANH_DUNG = [
       await c.dung('nhà mở ra đủ hai con', () => Object.keys(T.du('kids')).sort(), ['k-sa', 'k-su']);
     },
   },
+  // Firestore từ chối ghi: nói rõ là chưa lưu, số liệu trên màn về như cũ, và app không tự ghi đi ghi lại (chốt ngày cũ, sửa sổ học) làm treo máy, hết hạn mức.
+  {
+    ten: 'khong-ghi-duoc',
+    fb: ({ diem, firestoreFromLs }) => { const d = firestoreFromLs(diem.ls, FAM), k = `families/${FAM}/done/2026-11-22`; for (const kid of ['k-su', 'k-sa']) delete d[k][kid]['~need']; return d; }, loi: 'quyen-ghi',
+    async chay(c, { diem }) {
+      const hong = () => window.__ghiHong || 0;
+      c.choPhep = /Error: gia|permission-denied|resource-exhausted|unavailable/;
+      await c.go(`/?gd=${FAM}#hom-nay`);
+      await c.nghi(1500);
+      await c.dung('mỗi thứ chỉ thử ghi một lần rồi thôi', n => n < 10, true, await c.lay(hong));
+      const truoc = await c.lay(hong);
+      await c.nghi(1500);
+      await c.dung('để yên thì không ghi thêm lần nào', hong, truoc);
+      for (const [kieu, loi] of [['quyen-ghi', 'Không có quyền lưu. Kiểm tra Firestore Rules (xem README).'], ['het-han-muc', 'Đã hết hạn mức miễn phí hôm nay của Firebase.'], ['loi-ghi', 'Chưa lưu được. Kiểm tra mạng rồi thử lại.']]) {
+        await c.firebase(kieu);
+        await c.reload(kieu);
+        const dau = await anh(c), nhuCu = ten => c.dung(ten + ': không lưu được thì mọi dữ liệu trên màn về như cũ', t => T.lech(t), [], dau);
+        await c.hash('#hom-nay');
+        await c.click(act('tick', { kid: 'k-su', chore: 'mau-don-ban-hoc' }), { nth: 0 });
+        await bao(c, loi);
+        await nhuCu('đóng dấu');
+        await c.hash('#quy-dinh');
+        await c.click(act('chore-form', { id: 'mau-gap-chan-don-giuong' }));
+        await bamHaiLan(c, M + act('chore-del'), 'xoá một việc (ghi nhiều mục một lô)');
+        await bao(c, loi);
+        await nhuCu('xoá việc');
+      }
+      await soDu(c, 'không đổi', 140000, -40000);
+      // Sổ của cô cũng vậy: ghi không được thì báo và về như cũ.
+      await c.firebase('quyen-ghi');
+      await c.go('/?lop=' + lopCode(diem, 'lop-k-sa-3'), 'cô mở sổ');
+      const so = await c.lay(() => T.chu('#app'));
+      await c.click(act('sess-form'), { nth: 0 });
+      await c.fill({ '#scontent': 'Phân số', '#snote': 'Làm bài tốt', '#shw-list .hw-in': 'Bài tập trang 12' });
+      await c.click(M + act('sess-save'));
+      await bao(c, 'Không có quyền lưu. Kiểm tra Firestore Rules (xem README).');
+      await c.dung('sổ về như cũ', () => T.chu('#app'), so);
+      await c.nghi(1000);
+      await c.dung('màn của cô không tự ghi lại', n => n < 5, true, await c.lay(hong));
+    },
+  },
+  // Máy chỉ có bản lưu tạm (mở app lúc chưa nối được máy chủ): xem và đóng dấu được, có dòng báo; việc cần đủ dữ liệu mới (chốt ngày cũ, nhập sao lưu) thì chờ có mạng.
+  {
+    ten: 'ban-luu-tam',
+    fb: ({ diem, firestoreFromLs }) => { const d = firestoreFromLs(diem.ls, FAM), k = `families/${FAM}/done/2026-11-22`; for (const kid of ['k-su', 'k-sa']) delete d[k][kid]['~need']; return d; }, loi: 'cache',
+    async chay(c, { diem }) {
+      const chot = () => ['k-su', 'k-sa'].map(k => Array.isArray(T.du('done', '2026-11-22')[k]['~need'])), dong = () => T.chu('#app .topbar');
+      await c.go(`/?gd=${FAM}#hom-nay`);
+      await soDu(c, 'từ bản lưu tạm', 140000, -40000);
+      await c.nghi(3300, 'quá 3 giây vẫn là bản lưu tạm');
+      await c.dung('có dòng báo đang offline', dong, 'Đang offline, sẽ đồng bộ sau');
+      await c.dung('chưa chốt ngày hôm qua', chot, [false, false]);
+      await c.click(act('tick', { kid: 'k-su', chore: 'mau-don-ban-hoc' }), { nth: 0 });
+      await c.dung('dấu vẫn đóng được', () => T.du('done', '2026-11-23')['k-su']['mau-don-ban-hoc'], 0.5);
+      await c.hash('#gia-dinh');
+      await c.files('#import-file', [file('sao-luu.json', { app: 'be-cham-ngoan', version: 1, exportedAt: '2026-11-23T10:00:00.000Z', data: data(diem.ls) })], 'chọn bản sao lưu');
+      await bao(c, 'Đang offline. Có mạng rồi hãy nhập, để app biết nhà mình đang có những gì.');
+      await c.firebase();
+      await c.reload('có mạng lại');
+      await c.nghi(3300, 'dữ liệu mới từ máy chủ');
+      await c.dung('dòng báo mất', dong, '');
+      await c.dung('ngày hôm qua được chốt', chot, [true, true]);
+      await c.dung('dấu lúc offline còn nguyên', () => T.du('done', '2026-11-23')['k-su']['mau-don-ban-hoc'], 0.5);
+      await soDu(c, 'không đổi', 140000, -40000);
+      // Máy mới mở link mời lúc chưa có mạng: Firestore báo một nhà trống từ bản lưu tạm, app chưa tin.
+      await c.firebase('cache');
+      await c.go(`/?gd=${FAM.replace(/1$/, '3')}`, 'máy mới, chưa có mạng');
+      await c.dung('màn chờ, không có nút Thêm con', () => [T.chu('#app h2'), T.dem('[data-act="kid-form"]')], ['Đang mở Misa Misu…', 0]);
+    },
+  },
   // Link mời lệch một ký tự: hỏi lại, máy vẫn nhớ nhà đang dùng và về được; link sai dạng, link của cô, chữ không phải link thì nói rõ.
   {
     ten: 'link-sai',

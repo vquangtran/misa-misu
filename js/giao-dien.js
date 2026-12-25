@@ -44,8 +44,8 @@ export const lessonIcon = name => { const n = String(name).toLowerCase(); return
 // ---------- logo, đang tải, chưa có con ----------
 export const brand = () => `<div class="brand"><span class="brand-mark">${STAR}</span>Misa Misu</div>`;
 // Màn chờ dữ liệu. UI.net (app.js đặt): vì sao chưa có dữ liệu, [tên, lời giải thích]; có thì hiện lời đó kèm nút Thử lại, không bao giờ vẽ thành nhà trống.
-export const loading = () => UI.net ? `<div class="card empty"><div class="big">📡</div><h2>${UI.net[0]}</h2><p class="muted">${UI.net[1]}</p><div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" data-setup="retry">Thử lại</button></div></div>`
-  : `<div class="card empty"><div class="big">⏳</div><h2>Đang mở Misa Misu…</h2><p class="muted">Lịch học, việc nhà và tiền tiêu vặt cho các con.</p></div>`;
+export const loading = () => UI.net ? `<div class="empty nk"><div class="big">📡</div><h2>${UI.net[0]}</h2><p class="muted">${UI.net[1]}</p><div class="row" style="justify-content:center;margin-top:20px"><button class="btn primary" data-setup="retry">Thử lại</button></div></div>`
+  : `<div class="empty nk"><div class="big">⏳</div><h2>Đang mở Misa Misu…</h2><p class="muted">Lịch học, việc nhà và tiền tiêu vặt cho các con.</p></div>`;
 // Dòng báo mất mạng ở đầu màn, chỉ hiện khi có điều cần báo. con: màn của con, cho con biết bố chưa thấy việc con vừa làm. UI.offNow: app.js đặt.
 export function netBar(con) {
   const s = !store || !loaded || store.kind === 'local' ? '' : UI.offNow || !navigator.onLine ? (con ? 'Chưa có mạng. Con cứ làm, có mạng bố sẽ nhận được.' : 'Đang offline, sẽ đồng bộ sau')

@@ -73,7 +73,9 @@ export function firestoreFromLs(ls, family) {
 // cham: không bao giờ trả dữ liệu về, ghi vẫn được; cache: chỉ có bản lưu tạm; quyen-doc, quyen-ghi, het-han-muc, loi-ghi: bị từ chối đọc hay ghi;
 // tai: không tải được SDK (mất mạng lúc mở app); an-danh: Firebase chưa bật đăng nhập ẩn danh.
 const thay = (s, a, b) => { if (!s.includes(a)) throw new Error('không thấy đoạn cần thay: ' + a); return s.replace(a, b); };
-const loiGhi = code => s => thay(thay(s, 'export async function setDoc(ref, data, o) {', `export async function setDoc(ref, data, o) { throw Object.assign(new Error('gia'), { code: '${code}' });`), 'export async function deleteDoc(ref) {', `export async function deleteDoc(ref) { throw Object.assign(new Error('gia'), { code: '${code}' });`);
+// Bị từ chối ghi: như Firestore thật, nơi đang nghe được báo lại dữ liệu cũ, rồi lời hứa của lệnh ghi mới báo lỗi. Cả lô (writeBatch) hỏng cùng lúc. window.__ghiHong đếm số lần ghi hỏng.
+const loiGhi = code => s => { const nem = ` window.__ghiHong = (window.__ghiHong || 0) + 1; changed(ref.path); throw Object.assign(new Error('gia'), { code: '${code}' });`;
+  return [['export async function setDoc(ref, data, o) {', nem], ['export async function deleteDoc(ref) {', nem], ['commit: async () => {', ' await Promise.all(ops.map(f => f()));']].reduce((s, [a, them]) => thay(s, a, a + them), s); };
 export const KIEU_LOI = {
   cham: s => thay(s, 'setTimeout(() => subs.has(s) && next(snap(ref.path)), 0);', ''),
   cache: s => thay(s, 'metadata: { fromCache: false,', 'metadata: { fromCache: true,'),

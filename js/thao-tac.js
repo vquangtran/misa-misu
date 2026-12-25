@@ -162,7 +162,7 @@ document.addEventListener('click', e => {
   }
   // Mã khôi phục (khi quên mã PIN): tạo mới ở máy của bố mẹ, hiện một lần; gõ đúng ở máy nào thì máy đó thành máy của bố mẹ rồi đặt mã PIN mới.
   if (a === 'pin-ma') { if (pinMa() && !armed(b, 'Bấm lần nữa để tạo mã mới')) return; return newMa(); }
-  if (a === 'pin-ma-copy') { navigator.clipboard?.writeText(b.dataset.ma).then(() => toast('Đã sao chép mã khôi phục.'), () => toast('Máy này không cho sao chép. Ghi lại mã giúp em nhé.')); return; }
+  if (a === 'pin-ma-copy') { navigator.clipboard?.writeText(b.dataset.ma).then(() => toast('Đã sao chép mã khôi phục.'), () => toast('Máy này không cho sao chép. Ghi lại mã ra giấy nhé.')); return; }
   if (a === 'pin-lost') return pinLostForm();
   if (a === 'pin-ma-ok') {
     const i = $('#pinma'), ma = (i?.value || '').trim(); if (!ma) { i?.focus(); return toast('Gõ mã khôi phục nhé.'); }

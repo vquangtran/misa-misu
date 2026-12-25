@@ -51,7 +51,7 @@ export function writeErr(e) {
 // Những nhóm quyết định ngày nào con phải làm việc gì: sửa hay xoá một mục trong đó thì chốt các ngày đã qua trước (lockPast), để tiền thưởng cũ không đổi.
 const SHAPES = ['chores', 'timetables', 'lessons', 'stays', 'events'];
 const before = ops => { if (ops.some(o => SHAPES.includes(o.col))) lockPast(true); for (const o of ops) if (o.col === 'chores' && o.data === null) keepGone(o.id); };
-const write = ops => ops.length ? Promise.resolve(store.many(ops)).catch(writeErr) : Promise.resolve();
+const write = (ops, hong) => ops.length ? Promise.resolve(store.many(ops)).catch(e => { if (hong) hong(); writeErr(e); }) : Promise.resolve();
 export const put = (col, id, data) => { before([{ col, id, data }]); Promise.resolve(store.put(col, id, data)).catch(writeErr); };
 export const del = (col, id) => { before([{ col, id, data: null }]); Promise.resolve(store.del(col, id)).catch(writeErr); };
 export const setDone = (d, kid, chore, val) => { Promise.resolve(store.setDone(d, kid, chore, val)).catch(writeErr); };
@@ -266,9 +266,12 @@ function needList(kidId, d) {
 }
 // Chốt mọi ngày đã qua chưa chốt của từng con, từ đầu tuần con bắt đầu. Chỉ máy của bố mẹ làm, khi mở app và khi sang ngày mới, lúc dữ liệu đã tải mới từ máy chủ;
 // force: ngay trước khi chính máy này sửa bảng việc hay lịch (put, del), kể cả lúc đang offline.
+// Máy chủ đã từ chối nội dung nào (chotHong) thì không tự gửi lại nội dung đó: dữ liệu nhận về vẫn thiếu như cũ, cứ thế gửi lại là lặp mãi, treo máy và hết hạn mức.
+let chotHong = '';
 export function lockPast(force) {
   if (TEACH || !loaded || !store || store.broken || (stale && !force) || deviceRole() !== 'parent' || !Object.keys(S.kids).length) return;
-  const ops = lockOps(); if (ops.length) { write(ops); memo = {}; }
+  const ops = lockOps(), gui = JSON.stringify(ops); if (!ops.length || (!force && gui === chotHong)) return;
+  write(ops, () => { chotHong = gui; }); memo = {};
 }
 // Các mục cần ghi để chốt. Bản sao lưu đang nhập cũng được chốt bằng hàm này (readBackup trong sao-luu.js).
 export function lockOps() {
