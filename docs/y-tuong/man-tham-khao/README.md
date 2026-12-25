@@ -18,7 +18,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-10` | Giới thiệu tính năng trước khi bật (iOS, Thời gian sử dụng) | Hình lớn, tên và một câu mô tả, ba lợi ích có hình bên trái, hai nút sát đáy | Màn hỏi lại trước khi máy thành máy của con | Đã làm | [PR #54](https://github.com/vquangtran/misa-misu/pull/54) |
 | `TK-APP-11` | Form thêm sự kiện (Lịch iOS) | Tên nhóm trên thẻ, icon nét đầu dòng, giá trị là chữ xám kèm mũi tên lên xuống, ô nhập nằm thẳng trên dòng | Form buổi học thêm | Đã làm | [PR #55](https://github.com/vquangtran/misa-misu/pull/55) |
 | `TK-APP-12` | Form thêm lời nhắc (Lịch iOS) | Tên và ghi chú chung một thẻ; giá trị nằm ngay dưới tên dòng, bấm cả dòng để đổi | Form bài tập | Đã làm | [PR #56](https://github.com/vquangtran/misa-misu/pull/56) |
-| `TK-APP-13` | Cuối trang của app Ảnh (iOS) | Lưới ô ba hàng kéo ngang, mỗi ô một hình và một tên; nút gập tròn ở mép phải tên mục | Quy định | Lưới ô đã làm; nút gập tròn chờ bố trả lời | [PR #58](https://github.com/vquangtran/misa-misu/pull/58) |
+| `TK-APP-13` | Cuối trang của app Ảnh (iOS) | Lưới ô ba hàng kéo ngang, mỗi ô một hình và một tên; nút gập tròn ở mép phải tên mục | Quy định; mọi mục gập được | Đã làm | [PR #58](https://github.com/vquangtran/misa-misu/pull/58), [PR #60](https://github.com/vquangtran/misa-misu/pull/60) |
 | `TK-APP-14` | Trang đầu app Mật khẩu (iOS) | Thẻ hai cột: hình trắng trong vòng tròn màu, con số ở góc phải, tên ở dưới | Quy định › Phí sử dụng | Đã làm | [PR #59](https://github.com/vquangtran/misa-misu/pull/59) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
@@ -281,7 +281,8 @@ Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính
 - **Đã làm:** trang Quy định (`ruleGrid`, `ruleTile` ở `js/quy-dinh.js`, lớp `.rt`): tám nhóm việc nhà và mục giá thành lưới ô, chỗ ổ khoá của ảnh là số tiền, bấm ô để sửa. Trang ngắn đi khoảng một nửa. Ngày, buổi, ai làm, phạt nặng hơn từ lần 2 xem ở chữ Chi tiết cạnh tên màn (danh sách như trước). Màn từ 900 trở lên xếp hết ô ra, không phải kéo.
 - **Bỏ:** tên mục 22 đậm đen (bố đã chọn tên xám ở PR #50), Reorder (app không có chức năng xếp lại mục).
 - **Khác ảnh, cố ý:** hình 3D và biểu tượng của từng việc thay cho icon nét xám; lưới nằm trong thẻ trắng vì nền app màu xám; cột có tên dài thì rộng hơn 256 để khỏi cắt tên (rộng nhất bằng thẻ trừ 42, dài nữa thì ghi …); chữ số tiền đậm hơn màu ổ khoá cho đủ tương phản.
-- **Chờ bố trả lời:** đổi nút gập của mọi màn sang nút tròn 28 ở mép phải (nền xám nhạt, mũi tên xanh 11,7 × 7, nét 2), thay mũi tên 11 rất nhạt cạnh số đếm.
+- **Bố duyệt, đã làm** ([PR #60](https://github.com/vquangtran/misa-misu/pull/60)): mọi mục gập được, trên máy bố mẹ, máy con và màn của cô, có nút tròn ở mép phải (`.slot-pill[aria-expanded] .chev` trong styles.css). Bấm vào đâu trên dòng tên mục cũng gập, mở được; nút + và chữ Bây giờ đứng bên trái nút tròn. Mục không gập được thì không có nút tròn.
+- **Khác ảnh, cố ý (nút gập):** nền nút đậm hơn vì nền app màu xám; mũi tên màu xanh của app; tên mục giữ cỡ 17 màu xám.
 
 Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính từ mép trái ô):
 
@@ -296,6 +297,11 @@ Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính
 | Tên: cỡ, độ đậm, màu | 17 thường #000000 | 17 thường #1C1C1E | 17 thường #000000 |
 | Tâm chữ so với tâm ô | cao hơn 0,3 | không có | cao hơn 1 (font khác) |
 | Bên phải ô, cách mép | ổ khoá 8 × 11,3 #86858C · 13 | mũi tên | số tiền cỡ 15 #6A6A6F · 13 |
+| Nút gập: cỡ, nền trên nền màn | 28 · #EEEEF0 trên #FFFFFF | không có | 28 · #E3E3E9 trên #F2F2F7 |
+| Mũi tên gập: rộng × cao, nét | 11,7 × 7 · 2 | 6,7 × 3,9 · 1,2 | 12 × 7 · 2 |
+| Mũi tên gập: màu | #0088F9 | #C4C4C7 | #007AFF |
+| Nút gập cách mép màn | 20 | mũi tên ngay sau số đếm | 16 (lề chung) |
+| Tâm tên mục so với tâm nút | cao hơn 0,5 | cao hơn 1 | cao hơn 1 |
 
 ### TK-APP-14: Trang đầu app Mật khẩu (iOS)
 
@@ -339,6 +345,6 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 
 ## Làm tiếp
 
-- Chờ bố trả lời: nút gập tròn cho mọi màn (`TK-APP-13`); form bài tập trên máy bố mẹ chỉ hiện môn của con đang chọn. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
+- Bố đã duyệt, làm ở PR kế tiếp: thẻ hai cột của `TK-APP-14` cho Mua thời gian và Tài khoản › Chi tiêu; form bài tập trên máy bố mẹ chỉ hiện môn của con đang chọn. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
 - Mốc để so là main sau PR #59: bộ kiểm tra 1047 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
