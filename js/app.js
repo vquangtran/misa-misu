@@ -1,18 +1,18 @@
 // Điểm vào của app (index.html nạp file này): vẽ khung và các màn, điều hướng bằng #hash, mở dữ liệu của gia đình
 // (Firebase hoặc trên trình duyệt), màn mở đầu khi chưa có gia đình, màn của cô.
-import { firebaseConfig } from './config.js';
 import { autoIcons, iconSvg } from './icons.js';
-import { firebaseStore, localStore } from './store.js';
+import { firebaseConfig, firebaseStore, localStore } from './store.js';
 import { $, esc, key, newFamilyCode, nowMin, toast, today } from './chung.js';
-import { deviceRole, family, FAMILY_KEY, getFamily, getRole, keepFamilyInUrl, loaded, render, setData, setDraw, setFamily, setFamilyCode, setLoaded,
-  setRole, setStale, setStore, setTeach, slotAt, stale, store, TEACH, UI } from './du-lieu.js';
-import { brand, loading } from './giao-dien.js';
+import { deviceRole, family, FAMILY_KEY, getFamily, getRole, isNewFamily, keepFamilyInUrl, kidsList, loaded, lockPast, render, setData, setDraw, setFamily, setFamilyCode,
+  setLoaded, setNewFamily, setRole, setStale, setStore, setTeach, slotAt, store, TEACH, UI } from './du-lieu.js';
+import { brand, loading, netBar } from './giao-dien.js';
 import { viewSchedule } from './hoc-tap.js';
-import { drawTeacher, getLop, openClass, setLop, syncClasses } from './so-hoc.js';
+import { drawTeacher, fileXoaNot, getLop, openClass, setLop, syncClasses } from './so-hoc.js';
 import { drawSheet, viewToday } from './hom-nay.js';
 import { viewAccount } from './tai-khoan.js';
 import { keepRuleScroll, viewPrices } from './quy-dinh.js';
-import { autoSeed, viewFamily } from './gia-dinh.js';
+import { viewFamily } from './gia-dinh.js';
+import { autoSeed } from './sao-luu.js';
 import { drawKidMode } from './man-con.js';
 import { autoAdds, autoFill } from './mot-lan.js';
 import { tinDue, tinSeen, viewBanTin } from './ban-tin.js';
@@ -37,7 +37,7 @@ function draw() {
   const navHtml = cls => NAV.map(n => `<a href="#${n.id}" class="${cls} ${UI.view === n.id ? 'on' : ''}" ${UI.view === n.id ? 'aria-current="page"' : ''}>${iconSvg(n.ic)}<span>${n.label}</span></a>`).join('');
   $('#rail').innerHTML = brand() + navHtml('');
   $('#tabs').innerHTML = navHtml('tab');
-  const body = !loaded ? loading() : deviceRole() !== 'parent' ? '' : ({ 'hom-nay': UI.todayMode === 'tin' ? viewBanTin : viewToday, 'lich-hoc': viewSchedule, 'tai-khoan': viewAccount, 'quy-dinh': viewPrices, 'gia-dinh': viewFamily }[UI.view] || viewToday)();
+  const body = !loaded ? loading() : deviceRole() !== 'parent' ? '' : linkHoi() ? viewLinkHoi() : ({ 'hom-nay': UI.todayMode === 'tin' ? viewBanTin : viewToday, 'lich-hoc': viewSchedule, 'tai-khoan': viewAccount, 'quy-dinh': viewPrices, 'gia-dinh': viewFamily }[UI.view] || viewToday)();
   // Máy của con (hoặc máy chưa chọn là của ai): không vẽ phần của bố mẹ bên dưới.
   const ruleScroll = keepRuleScroll();
   $('#app').innerHTML = deviceRole() === 'parent' ? topbar() + body : '';
@@ -46,15 +46,11 @@ function draw() {
   drawKidMode();
   if (UI.sheet) drawSheet();
   const tb = $('#app .tabbar .on') || $('#km .tabbar .on'); if (tb) tb.parentElement.scrollLeft = Math.max(0, tb.offsetLeft - 60);
+  // Nhà đông con: hàng tên các con kéo ngang được, cuộn sẵn tới con đang chọn.
+  const kt = $('#app .kid-tabs .on'); if (kt) kt.parentElement.scrollLeft = Math.max(0, kt.offsetLeft - 60);
 }
-function topbar() {
-  let s;
-  // Chỉ hiện khi có điều cần báo (đang tải, mất mạng). Bình thường không chiếm chỗ; trạng thái lưu nằm ở mục Gia đình.
-  if (!store || !loaded) s = 'Đang tải…';
-  else if (store.kind !== 'local' && (stale || !navigator.onLine)) s = 'Đang offline, sẽ đồng bộ sau';
-  else return '';
-  return `<div class="topbar"><span class="sync wait"><i></i>${s}</span></div>`;
-}
+// Chỉ hiện khi có điều cần báo (đang tải, mất mạng). Bình thường không chiếm chỗ; trạng thái lưu nằm ở mục Gia đình.
+const topbar = () => store && loaded ? netBar() : UI.net ? '' : '<div class="topbar"><span class="sync wait"><i></i>Đang tải…</span></div>';
 
 // ---------- điều hướng bằng #hash ----------
 const viewOf = h => { h = NAV_ALIAS[h] || h; return NAV.some(n => n.id === h) ? h : 'hom-nay'; };
@@ -65,26 +61,46 @@ function parseHash() {
   return { view, so };
 }
 // Đang xem bản tin sáng mà sang tab khác (bấm một dòng trong bản tin, hay thanh điều hướng): coi như đã xem, quay lại Hôm nay là màn thường.
-function route() { UI.tinAuto = false; if (UI.todayMode === 'tin') { UI.todayMode = 'day'; tinSeen(); } const r = parseHash(); UI.view = r.view; UI.so = r.so; if (!r.so) UI.soBack = null; if (UI.view !== 'lich-hoc') UI.tkbDay = null; render(); window.scrollTo(0, 0); }
+function route() { UI.tinAuto = false; if (UI.todayMode === 'tin') { UI.todayMode = 'day'; tinSeen(); } const r = parseHash(); if (r.view !== UI.view) UI.histAll = false; UI.view = r.view; UI.so = r.so; if (!r.so) UI.soBack = null; if (UI.view !== 'lich-hoc') UI.tkbDay = null; render(); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', route);
-window.addEventListener('online', render);
+// Có mạng lại mà lúc nãy chưa tải được Firebase thì mở lại app (trình duyệt không tải lại được phần đã lỗi nếu không mở lại trang).
+window.addEventListener('online', () => UI.net === NET.loi ? location.reload() : render());
 window.addEventListener('offline', render);
 
-// Sang ngày mới khi app để mở qua đêm (ví dụ trên máy tính bảng). Sang buổi khác (12:00, 18:00) thì vẽ lại để buổi mới mở ra, buổi cũ thu gọn.
-let lastDay = key(today()), lastSlot = slotAt(nowMin());
-setInterval(() => {
-  const k = key(today()), sl = slotAt(nowMin());
-  if (k !== lastDay) { if (key(UI.date) === lastDay) UI.date = today(); lastDay = k; lastSlot = sl; return render(); }
-  if (sl !== lastSlot) { lastSlot = sl; if ($('#modal').hidden) render(); }
-}, 60000);
+// Sang ngày mới khi app để mở qua đêm (ví dụ trên máy tính bảng) hay nằm ở nền từ hôm trước. Sang buổi khác (12:00, 18:00) thì vẽ lại để buổi mới mở ra, buổi cũ thu gọn.
+// Bản tin sáng cũng xét lại như khi mở app, nhưng từ 5:00 và khi không có form nào đang mở, để không chen ngang lúc nhà còn đang dùng app quanh nửa đêm.
+let lastDay = key(today()), lastSlot = slotAt(nowMin()), tinDay = lastDay;
+function newDay() {
+  const k = key(today()), sl = slotAt(nowMin()), moi = k !== lastDay, tin = k !== tinDay && nowMin() >= 5 * 60 && $('#modal').hidden;
+  if (tin) { tinDay = k; UI.tinAuto = true; UI.kmTinAuto = true; }
+  if (moi && key(UI.date) === lastDay) UI.date = today();
+  if (moi || tin || (sl !== lastSlot && $('#modal').hidden)) render();
+  lastDay = k; lastSlot = sl; if (moi) lockPast();
+}
+setInterval(newDay, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) newDay(); });
 
 // ---------- màn mở đầu, mở gia đình trên Firebase ----------
 const cleanCode = v => String(v || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
-// Tách mã gia đình và mã của con (nếu là link riêng của một con, ...?gd=...&con=...) từ thứ được dán vào: cả link hoặc chỉ mã.
+// Mã gia đình và mã lớp đều gồm bốn nhóm năm ký tự (newFamilyCode trong chung.js).
+const okCode = v => /^[a-z0-9]{5}(-[a-z0-9]{5}){3}$/.test(v || '');
+// Tách mã gia đình và mã của con (nếu là link riêng của một con, ...?gd=...&con=...) từ thứ được dán vào: cả link, cả tin nhắn có link, hoặc chỉ mã.
 function parseInvite(v) {
   const s = String(v || '').trim(), gd = /[?&]gd=([^&#\s]*)/i.exec(s), con = /[?&]con=([\w-]{1,40})(?![\w-])/i.exec(s);
-  return { code: cleanCode(gd ? gd[1] : s), con: gd && con ? con[1] : null };
+  const ma = /(?:^|[^a-z0-9-])([a-z0-9]{5}(?:-[a-z0-9]{5}){3})(?![a-z0-9-])/i.exec(s);
+  return { code: cleanCode(gd ? gd[1] : ma ? ma[1] : ''), con: gd && con ? con[1] : null, lop: !gd && /[?&]lop=/i.test(s) };
 }
+// Nhớ mã gia đình trên máy. Máy đang nhớ một nhà khác thì chờ tới khi nhà vừa mở có con (hoặc bố mẹ nhận là nhà mới) mới đổi:
+// một link sai không làm máy rời khỏi nhà mình.
+function rememberFamily(sure) { const cu = getFamily(); if (sure || !cu || cu === family || (loaded && kidsList().length)) setFamily(family); }
+const otherHome = () => { const cu = getFamily(); return cu && cu !== family ? cu : ''; };
+const openLink = (code, con) => { location.href = location.pathname + '?gd=' + encodeURIComponent(code) + (con ? '&con=' + encodeURIComponent(con) : ''); };
+// Vào nhà bằng link mà nhà đó chưa có con nào: có thể link bị thiếu hay sai ký tự (mã nào cũng mở ra được một nhà trống), nên hỏi lại thay vì mời thêm con.
+const linkHoi = () => loaded && store?.kind === 'firebase' && !kidsList().length && !isNewFamily();
+const viewLinkHoi = () => `<div class="empty nk"><div class="big">🔗</div><h2>Chưa thấy dữ liệu của gia đình này</h2>
+  <p class="muted">Link mời có thể bị thiếu hoặc sai ký tự. Kiểm tra lại link, hoặc nhờ người gửi chia sẻ lại từ màn Gia đình trên máy của họ.</p>
+  <div class="row" style="justify-content:center;margin-top:20px"><button class="btn primary" data-setup="other">Dán link khác</button>${otherHome() ? '<button class="btn ghost" data-setup="back">Về nhà đang dùng trên máy này</button>' : ''}</div>
+  <p class="center"><button class="linkbtn" data-setup="fresh">Đây là nhà mới, bắt đầu thêm con</button></p></div>`;
 const STAR_D = 'M12 2.6l2.85 5.900 6.500.850-4.750 4.500 1.200 6.450L12 17.200l-5.800 3.100 1.200-6.450L2.650 9.350l6.500-.850z';
 // Ngôi sao của app, vẽ khối cho màn mở đầu; nửa dưới khuất sau nút đầu tiên.
 const BIG_STAR = `<svg class="op-star" viewBox="0 0 168 160" aria-hidden="true"><defs><linearGradient id="op-a" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#FFE98A"/><stop offset=".55" stop-color="#FFC62E"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="op-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E08A00"/><stop offset="1" stop-color="#B86400"/></linearGradient><radialGradient id="op-c" cx=".32" cy=".2" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
@@ -96,7 +112,7 @@ function showSetup(err) {
   const el = $('#setup'); el.hidden = false;
   el.innerHTML = `<div class="op"><div class="op-hero"><h1>Misa<br>Misu</h1><p>Bảng việc nhà<br>của gia đình</p>${BIG_STAR}</div>
     <div class="op-acts">${navigator.clipboard?.readText ? `<button class="op-btn" data-setup="paste">Dán link mời</button>` : ''}
-      <button class="op-btn" data-setup="new">Tạo gia đình mới</button></div>
+      ${otherHome() ? '<button class="op-btn" data-setup="back">Về nhà đang dùng trên máy này</button>' : '<button class="op-btn" data-setup="new">Tạo gia đình mới</button>'}</div>
     ${err ? `<div class="note">${esc(err)}</div>` : ''}
     <div class="op-sheet"><div class="op-sh"><label for="famcode">Link mời hoặc mã</label><button class="op-go" data-setup="join">Vào gia đình</button></div>
       <input id="famcode" class="input" placeholder="xxxxx-xxxxx-xxxxx-xxxxx" autocomplete="off" autocapitalize="off">
@@ -105,45 +121,65 @@ function showSetup(err) {
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-setup]'); if (!b) return;
-  if (b.dataset.setup === 'paste') {
+  const w = b.dataset.setup;
+  if (w === 'retry') return location.reload();
+  if (w === 'other') return showSetup();
+  if (w === 'back') return openLink(otherHome());
+  if (w === 'fresh') { setNewFamily(family); rememberFamily(true); return render(); }
+  if (w === 'paste') {
     try { $('#famcode').value = await navigator.clipboard.readText(); }
     catch (err) { return toast('Không đọc được bộ nhớ tạm. Bấm giữ vào ô bên dưới rồi chọn Dán.'); }
   }
-  let con = null;
-  if (b.dataset.setup === 'new') { setFamilyCode(newFamilyCode()); }
-  else {
-    const inv = parseInvite($('#famcode').value);
-    if (inv.code.length < 20) return toast('Mã gia đình chưa đúng. Hãy dán cả link mời hoặc mã 23 ký tự.');
-    setFamilyCode(inv.code); con = inv.con;
-  }
-  setFamily(family);
+  const moi = w === 'new', inv = moi ? { code: newFamilyCode() } : parseInvite($('#famcode').value);
+  if (inv.lop) return toast('Đây là link của cô dạy thêm. Mở thẳng link đó để vào sổ học.');
+  if (!okCode(inv.code)) return toast('Mã gia đình chưa đúng. Hãy dán cả link mời hoặc mã 23 ký tự.');
+  if (moi) setNewFamily(inv.code);
+  // Đang mở dở một nhà khác (link sai ở trên) thì mở lại trang với link mới, để không còn nghe dữ liệu của nhà kia.
+  if (store) return openLink(inv.code, inv.con);
+  setFamilyCode(inv.code); rememberFamily();
   // Dán link riêng của một con: máy chưa chọn là của ai thì thành máy của con đó, như khi mở thẳng link.
-  if (con && !getRole()) setRole(con);
+  if (inv.con && !getRole()) setRole(inv.con);
   $('#setup').hidden = true; $('#shell').hidden = false; $('#tabs').hidden = false;
   startFirebase();
 });
 
+// Chưa có dữ liệu thì giữ màn chờ và nói rõ vì sao (UI.net, vẽ ở loading() trong giao-dien.js), không vẽ như nhà chưa có gì: ở đó có nút Thêm con,
+// bấm vào là nhà thật có thêm một con trùng tên. Máy đã có gia đình cũng không bị đưa về màn mở đầu.
+const NET = {
+  cham: ['Mạng chậm, chưa tải được dữ liệu của nhà', 'App tự mở ngay khi tải được. Đợi lâu quá thì kiểm tra mạng rồi bấm Thử lại.'],
+  loi: ['Chưa kết nối được', 'Kiểm tra mạng rồi bấm Thử lại. Dữ liệu của nhà không bị ảnh hưởng.'],
+  quyen: ['Chưa đọc được dữ liệu của nhà', 'Firestore từ chối truy cập. Kiểm tra lại Rules theo hướng dẫn trong README.'],
+  andanh: ['Chưa đăng nhập được Firebase', 'Firebase chưa bật đăng nhập Ẩn danh (Anonymous). Vào Firebase Console → Authentication → Sign-in method để bật.'],
+  khoa: ['Chưa đăng nhập được Firebase', 'apiKey trong js/config.js chưa đúng.'],
+};
+let offT = 0;   // dữ liệu đang là bản lưu tạm quá 3 giây mới báo offline: lúc mở app, bản lưu tạm luôn về trước dữ liệu từ máy chủ một chút
+function markStale(cu) {
+  setStale(cu); clearTimeout(offT);
+  if (!cu) UI.offNow = false; else if (!UI.offNow) offT = setTimeout(() => { UI.offNow = true; render(); }, 3000);
+}
 async function startFirebase() {
   keepFamilyInUrl();
   render();
+  const wait = why => { if (!loaded) { UI.net = why; render(); } }, slow = setTimeout(() => wait(NET.cham), 10000);
   try {
     setStore(await firebaseStore(firebaseConfig, family, (data, meta) => {
-      setData(data); setLoaded(true); setStale(!!meta.fromCache); render(); autoSeed(); autoFill(); autoAdds(); syncClasses();
-    }, (type, err) => {
+      setData(data);
+      // Chưa nối được máy chủ mà máy cũng chưa có bản lưu tạm thì Firestore báo về một nhà trống: chưa tin, chờ tiếp.
+      if (!loaded && !kidsList().length && (meta.fromCache || meta.noKids)) return;
+      clearTimeout(slow); UI.net = null; setLoaded(true); markStale(!!meta.fromCache); rememberFamily();
+      render(); lockPast(); autoSeed(); autoFill(); autoAdds(); syncClasses();
+    }, (col, err) => {
       console.error(err);
-      if (err?.code === 'permission-denied') toast('Firestore từ chối truy cập. Kiểm tra Rules trong README.');
-      setStale(true); setLoaded(true); render();
+      const no = err?.code === 'permission-denied';
+      if (!loaded && col === 'kids') { clearTimeout(slow); return wait(no ? NET.quyen : NET.loi); }
+      if (no && loaded) toast('Firestore từ chối truy cập. Kiểm tra Rules trong README.');
+      setStale(true); render();
     }));
     store.start();
-    setTimeout(() => { if (!loaded) { setLoaded(true); setStale(true); render(); } }, 10000);
   } catch (err) {
-    console.error(err);
+    console.error(err); clearTimeout(slow);
     const c = err?.code || '';
-    const msg = c.includes('operation-not-allowed') || c.includes('admin-restricted')
-      ? 'Firebase chưa bật đăng nhập Ẩn danh (Anonymous). Vào Firebase Console → Authentication → Sign-in method để bật.'
-      : c.includes('api-key') ? 'apiKey trong js/config.js chưa đúng.'
-      : 'Không kết nối được Firebase. Kiểm tra mạng và file js/config.js.';
-    showSetup(msg);
+    wait(c.includes('operation-not-allowed') || c.includes('admin-restricted') ? NET.andanh : c.includes('api-key') ? NET.khoa : NET.loi);
   }
 }
 
@@ -157,27 +193,30 @@ setDraw(draw);
 { const r = parseHash(); UI.view = r.view; UI.so = r.so; UI.tinAuto = ['', 'hom-nay'].includes(location.hash.slice(1)); }
 // Link riêng của cô (…?lop=<mã lớp>): máy này chỉ mở sổ học của lớp đó, không mở phần của gia đình.
 // Máy nhớ mã lớp để biểu tượng trên màn hình chính (mở không kèm ?lop=) vẫn vào đúng sổ, trừ khi máy này cũng là máy của nhà.
-const QS = new URLSearchParams(location.search), qLop = cleanCode(QS.get('lop')), okLop = v => /^[a-z0-9]{5}(-[a-z0-9]{5}){3}$/.test(v || '');
+const QS = new URLSearchParams(location.search), qLop = cleanCode(QS.get('lop'));
 const hasHome = () => { try { return !!(localStorage.getItem(FAMILY_KEY) || localStorage.getItem('be-cham-ngoan-v1')); } catch (e) { return false; } };
-if (okLop(qLop)) setLop(qLop);
-setTeach(okLop(qLop) ? qLop : !QS.get('gd') && !hasHome() && okLop(getLop()) ? getLop() : null);
+if (okCode(qLop)) setLop(qLop);
+setTeach(okCode(qLop) ? qLop : !QS.get('gd') && !hasHome() && okCode(getLop()) ? getLop() : null);
 if (TEACH) {
-  if (!okLop(qLop)) history.replaceState(null, '', location.pathname + '?lop=' + encodeURIComponent(TEACH));
+  if (!okCode(qLop)) history.replaceState(null, '', location.pathname + '?lop=' + encodeURIComponent(TEACH));
   openClass(TEACH);
   render();
 } else if (firebaseConfig) {
-  const q = new URLSearchParams(location.search).get('gd');
-  if (q && cleanCode(q).length >= 20) setFamily(cleanCode(q));
-  setFamilyCode(getFamily());
   // Bản trước dán link riêng của con (...&con=...) vào màn mở đầu thì mã của con dính luôn vào mã gia đình, thành một gia đình trống: tách lại.
-  const glued = /^([a-z0-9]{5}(?:-[a-z0-9]{5}){3})con([a-z0-9-]{1,40})$/.exec(family || '');
-  if (glued) { setFamilyCode(glued[1]); setFamily(family); if (!getRole()) setRole(glued[2]); }
+  const tach = v => /^([a-z0-9]{5}(?:-[a-z0-9]{5}){3})con([a-z0-9-]{1,40})$/.exec(v || '');
+  // Link mời sai dạng thì mở nhà máy này đang nhớ (chưa có thì về màn mở đầu), kèm lời báo.
+  const q = cleanCode(QS.get('gd')), cu = getFamily(), ok = q && (okCode(q) || tach(q) || q === cu), goc = ok ? q : cu, glued = tach(goc);
+  setFamilyCode(glued ? glued[1] : goc);
+  if (family) rememberFamily(!!glued);
+  if (glued && !getRole()) setRole(glued[2]);
   // Link riêng của một con (?gd=...&con=...): máy chưa chọn là của ai thì thành máy của con đó. Máy đã chọn rồi thì giữ nguyên.
-  const con = new URLSearchParams(location.search).get('con');
-  if (family && con && /^[\w-]{1,40}$/.test(con) && !getRole()) setRole(con);
-  if (family) startFirebase(); else showSetup();
+  const con = QS.get('con');
+  if (family && (ok || !q) && con && /^[\w-]{1,40}$/.test(con) && !getRole()) setRole(con);
+  if (family) startFirebase(); else showSetup(q ? 'Link mời vừa mở bị thiếu hoặc sai ký tự. Nhờ người gửi chia sẻ lại, rồi dán link vào đây.' : '');
+  if (family && q && !ok) toast('Link vừa mở bị sai nên app mở lại nhà đang dùng trên máy này.');
 } else {
-  setStore(localStore((data) => { setData(data); setLoaded(true); render(); autoFill(); autoAdds(); syncClasses(); }));
+  setStore(localStore((data) => { setData(data); setLoaded(true); render(); lockPast(); autoFill(); autoAdds(); syncClasses(); }));
   store.start();
   autoSeed();
 }
+fileXoaNot();   // file của bài, buổi, sổ đã xoá mà lần trước app đóng sớm nên chưa kịp xoá

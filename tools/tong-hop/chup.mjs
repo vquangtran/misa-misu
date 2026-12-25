@@ -9,6 +9,7 @@
 //   node tools/tong-hop/chup.mjs                 chụp mọi ảnh ở hai khổ 390×844 và 1280×860, rồi gắn ảnh vào du-lieu.json
 //   node tools/tong-hop/chup.mjs --chi HN-01,TK-03   chỉ chụp ảnh có tên file này, hoặc ảnh của mã mục này
 //   node tools/tong-hop/chup.mjs --kho 390       chỉ chụp một khổ
+//   node tools/tong-hop/chup.mjs --song 4        chụp mấy ảnh cùng lúc (mặc định 6)
 //   node tools/tong-hop/chup.mjs --gan           không chụp, chỉ gắn lại ảnh đang có vào du-lieu.json
 //
 // Ảnh ghi vào docs/tong-hop/anh/<tên file>-<khổ>.webp, hoặc <tên file>-<khổ>-<tt>.webp khi ảnh có tt (độ nét 2x; màn dài chụp cả trang) và bản thu nhỏ ở
@@ -21,7 +22,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { newPage, settle, PIN, pinHash, GIO_CHAY, GIO_MO_DAU } from '../kiem-tra/chay.mjs';
-import { firestoreFromLs, firestoreFromData } from '../kiem-tra/firebase-gia.mjs';
+import { firestoreFromLs, firestoreFromData, giaLoi } from '../kiem-tra/firebase-gia.mjs';
 import { duLieuThu } from '../kiem-tra/du-lieu-thu.mjs';
 import { ANH } from './anh.mjs';
 
@@ -194,36 +195,38 @@ const tenFile = (a, kho) => `${a.file}-${kho}${a.tt ? '-' + a.tt : ''}.webp`;
 async function chup() {
   const chi = (opt('--chi') || '').split(',').map(s => s.trim()).filter(Boolean);
   const khos = opt('--kho') ? [Number(opt('--kho'))] : [390, 1280];
-  const list = ANH.filter(a => !chi.length || chi.includes(a.file) || (a.tt && chi.includes(`${a.file}-${a.tt}`)) || (a.ma || []).some(m => chi.includes(m)));
+  // Ảnh có cu (trước khi sửa một vấn đề) thì giữ ảnh đang có: lỗi đã hết nên không chụp lại được.
+  const list = ANH.filter(a => !a.cu && (!chi.length || chi.includes(a.file) || (a.tt && chi.includes(`${a.file}-${a.tt}`)) || (a.ma || []).some(m => chi.includes(m))));
   if (!list.length) { console.log('Không có ảnh nào khớp với --chi.'); return; }
   mkdirSync(NHO_DIR, { recursive: true });
   const diem = diemXuatPhat();
   const srv = await startServer(ROOT), browser = await chromium.launch();
-  const conv = await (await browser.newContext()).newPage();
-  const loi = []; let n = 0; const t0 = Date.now();
+  const loi = [], t0 = Date.now(); let n = 0;
+  // Bản in chỉ chụp một lần (khổ giấy); màn thường chụp ở từng khổ. Mỗi ảnh là một trình duyệt riêng nên chụp nhiều ảnh cùng lúc được.
+  const viec = list.flatMap(a => (a.in ? [1280] : (a.kho || khos).filter(k => khos.includes(k))).map(kho => ({ a, kho })));
+  const chupMot = async ({ a, kho }, conv) => {
+    const ls = a.fb ? a.ls || {} : a.duLieuThu ? { [MAIN]: JSON.stringify(duLieuThu()) } : a.sua ? a.sua(JSON.parse(JSON.stringify(diem.ls)), { pinHash, PIN }) : diem.ls;
+    const fb = a.fb ? a.fb({ diem, seed: duLieuThu(), firestoreFromLs, firestoreFromData, pinHash, PIN }) : null;
+    const { ctx, page, st } = await newPage(browser, srv.origin, { kho, ls, fb, dsf: 2, gio: a.gio === 'mo-dau' ? GIO_MO_DAU : a.gio || GIO_CHAY });
+    if (a.loi) await giaLoi(ctx, a.loi);
+    await dungPhong(ctx, srv.origin);
+    if (a.toi) await page.emulateMedia({ colorScheme: 'dark' });
+    const c = new May(page, st, kho, srv.origin);
+    const ten = a.in ? tenFile(a, 'A4') : tenFile(a, kho);
+    try {
+      await a.buoc(c, { diem, lop: id => lopCode(diem, id), PIN, pinHash, kho });
+      const png = a.in ? await chupBanIn(page, st) : await chupMan(page, st, kho, a);
+      const tu = a.in ? 0 : await diemCat(page, a);
+      const to = await sangWebp(conv, png, 0.76), nho = await sangWebp(conv, png, 0.7, a.in ? 520 : kho === 390 ? 390 : 640, a.in ? 1.2 : kho === 390 ? 1.7 : 0.68, tu);
+      writeFileSync(join(ANH_DIR, ten), to.buf); writeFileSync(join(NHO_DIR, ten), nho.buf);
+      n++; process.stdout.write(`${ten} ${to.w}×${to.h} ${Math.round(to.buf.length / 1024)}KB\n`);
+    } catch (e) { st.errs.push('bị dừng: ' + (e.stack || e.message)); }
+    if (st.errs.length) { loi.push(`${ten}: ${st.errs.join(' | ')}`); console.log(`  ! ${ten}: ${st.errs.join(' | ').slice(0, 500)}`); }
+    await ctx.close();
+  };
   try {
-    for (const a of list) {
-      // Bản in chỉ chụp một lần (khổ giấy); màn thường chụp ở từng khổ.
-      for (const kho of a.in ? [1280] : (a.kho || khos).filter(k => khos.includes(k))) {
-        const ls = a.fb ? a.ls || {} : a.duLieuThu ? { [MAIN]: JSON.stringify(duLieuThu()) } : a.sua ? a.sua(JSON.parse(JSON.stringify(diem.ls)), { pinHash, PIN }) : diem.ls;
-        const fb = a.fb ? a.fb({ diem, seed: duLieuThu(), firestoreFromLs, firestoreFromData, pinHash, PIN }) : null;
-        const { ctx, page, st } = await newPage(browser, srv.origin, { kho, ls, fb, dsf: 2, gio: a.gio === 'mo-dau' ? GIO_MO_DAU : a.gio || GIO_CHAY });
-        await dungPhong(ctx, srv.origin);
-        if (a.toi) await page.emulateMedia({ colorScheme: 'dark' });
-        const c = new May(page, st, kho, srv.origin);
-        const ten = a.in ? tenFile(a, 'A4') : tenFile(a, kho);
-        try {
-          await a.buoc(c, { diem, lop: id => lopCode(diem, id), PIN, pinHash, kho });
-          const png = a.in ? await chupBanIn(page, st) : await chupMan(page, st, kho, a);
-          const tu = a.in ? 0 : await diemCat(page, a);
-          const to = await sangWebp(conv, png, 0.76), nho = await sangWebp(conv, png, 0.7, a.in ? 520 : kho === 390 ? 390 : 640, a.in ? 1.2 : kho === 390 ? 1.7 : 0.68, tu);
-          writeFileSync(join(ANH_DIR, ten), to.buf); writeFileSync(join(NHO_DIR, ten), nho.buf);
-          n++; process.stdout.write(`${ten} ${to.w}×${to.h} ${Math.round(to.buf.length / 1024)}KB\n`);
-        } catch (e) { st.errs.push('bị dừng: ' + (e.stack || e.message)); }
-        if (st.errs.length) { loi.push(`${ten}: ${st.errs.join(' | ')}`); console.log(`  ! ${ten}: ${st.errs.join(' | ').slice(0, 500)}`); }
-        await ctx.close();
-      }
-    }
+    // Mỗi luồng có trang riêng (conv) để đổi PNG sang WebP.
+    await Promise.all(Array.from({ length: Math.max(1, Number(opt('--song')) || 6) }, async () => { const conv = await (await browser.newContext()).newPage(); while (viec.length) await chupMot(viec.shift(), conv); }));
   } finally { await browser.close(); srv.stop(); }
   console.log(`Đã chụp ${n} ảnh trong ${Math.round((Date.now() - t0) / 1000)} giây, ${loi.length} ảnh có lỗi.`);
   if (loi.length) process.exitCode = 1;

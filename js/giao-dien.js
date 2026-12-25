@@ -3,7 +3,7 @@ import { avatarPick, isSvgAvatar } from './avatars.js';
 import { icon } from './icons.js';
 import { CHEV, DOTS, DOWN, esc, money, PLUS, STAR } from './chung.js';
 import { AV_DEFAULT } from './nha-minh.js';
-import { balance, FEE_UNIT, priceVnd, RO, UI } from './du-lieu.js';
+import { balance, FEE_UNIT, loaded, priceVnd, RO, store, UI } from './du-lieu.js';
 
 // ---------- bong bóng gợi ý ----------
 // Bong bóng có mũi nhọn chỉ xuống thẻ ngay dưới nó, nói một lần cách dùng thẻ đó. Bấm × là không hiện lại trên máy này (chỉ nhớ trong trình duyệt).
@@ -18,7 +18,7 @@ export const tipBox = (id, ic, title, text) => tipMap()[id] ? '' : `<div class="
 export const editBtn = (act, id, name = '') => RO ? '' : `<button class="edit" data-act="${act}" data-id="${id}" aria-label="Sửa${name ? ': ' + esc(name) : ''}">${CHEV}</button>`;
 // Số dư của con, đỏ khi âm.
 export const moneyChip = (k, style = '') => `<span class="stars num ${balance(k.id) < 0 ? 'neg' : ''}" title="Số tiền trong tài khoản" ${style ? `style="${style}"` : ''}>${money(balance(k.id))}</span>`;
-// Màu nền thẻ của con: theo bộ hình (Su vàng, Sa be) nếu dùng bộ gà, ngựa; không thì theo màu đã chọn.
+// Màu nền thẻ của con: theo bộ hình (Su vàng, Sa be) nếu dùng bộ gà, ngựa; không thì theo số màu app chia cho con lúc thêm (tint).
 export const tintOf = k => { const p = avatarPick(avatarOf(k)); return p ? `var(--tint-${p.set})` : 'var(--t' + ((Number(k.tint) || 0) % 6) + ')'; };
 // Ảnh của con (data URL nhỏ, lưu trong dữ liệu của gia đình), không có thì dùng emoji.
 export const photoOf = k => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(k?.photo || '') ? k.photo : '';
@@ -43,7 +43,15 @@ export const lessonIcon = name => { const n = String(name).toLowerCase(); return
 
 // ---------- logo, đang tải, chưa có con ----------
 export const brand = () => `<div class="brand"><span class="brand-mark">${STAR}</span>Misa Misu</div>`;
-export const loading = () => `<div class="card empty"><div class="big">⏳</div><h2>Đang mở bảng việc nhà…</h2><p class="muted">Danh sách các con, việc nhà và phần thưởng sẽ hiện ở đây.</p></div>`;
+// Màn chờ dữ liệu. UI.net (app.js đặt): vì sao chưa có dữ liệu, [tên, lời giải thích]; có thì hiện lời đó kèm nút Thử lại, không bao giờ vẽ thành nhà trống.
+export const loading = () => UI.net ? `<div class="empty nk"><div class="big">📡</div><h2>${UI.net[0]}</h2><p class="muted">${UI.net[1]}</p><div class="row" style="justify-content:center;margin-top:20px"><button class="btn primary" data-setup="retry">Thử lại</button></div></div>`
+  : `<div class="empty nk"><div class="big">⏳</div><h2>Đang mở Misa Misu…</h2><p class="muted">Lịch học, việc nhà và tiền tiêu vặt cho các con.</p></div>`;
+// Dòng báo mất mạng ở đầu màn, chỉ hiện khi có điều cần báo. con: màn của con, cho con biết bố chưa thấy việc con vừa làm. UI.offNow: app.js đặt.
+export function netBar(con) {
+  const s = !store || !loaded || store.kind === 'local' ? '' : UI.offNow || !navigator.onLine ? (con ? 'Chưa có mạng. Con cứ làm, có mạng bố sẽ nhận được.' : 'Đang offline, sẽ đồng bộ sau')
+    : store.broken && !con ? 'Chưa đọc được hết dữ liệu, xem Rules trong README' : '';
+  return s && `<div class="topbar"><span class="sync wait"><i></i>${s}</span></div>`;
+}
 export function noKids() {
   return `<div class="empty nk"><div class="big">👧🧒</div><h2>Bắt đầu với các con</h2>
   <p class="muted">Thêm tên và hình đại diện cho từng con, sau đó giao việc nhà cho các con. Nếu có file sao lưu, vào mục Gia đình để nhập.</p>
@@ -65,7 +73,7 @@ export function secHead(ic, label, { cnt = '', key = '', closed = false, add = '
   return `<div class="slot-h ${sub ? 'sub' : ''}">${key ? `<button class="slot-pill" data-act="sec-toggle" data-key="${key}" aria-expanded="${secIsOpen(key, closed)}">${inner}${DOWN}</button>` : `<span class="slot-pill">${inner}</span>`}${side}${add}</div>`;
 }
 export const addBtn = (act, label, attr = '') => RO ? '' : `<button class="mini-add" data-act="${act}" ${attr} aria-label="${label}">${PLUS}</button>`;
-// Chỗ chưa có gì: ô nét đứt, bấm để thêm ngay tại chỗ. ro: câu hiện cho con (chỉ xem, không có nút thêm).
+// Chỗ chưa có gì: ô trống có dấu +, bấm để thêm ngay tại chỗ. ro: câu hiện cho con (chỉ xem, không có nút thêm).
 export const blankAdd = (text, act, attr = '', ro = '') => RO ? `<div class="slot-blank ro"><span>${ro || text}</span></div>` : `<button class="slot-blank" data-act="${act}" ${attr}><span>${text}</span>${PLUS}</button>`;
 // Thanh tiến độ có mốc. Đếm việc (tới 12 việc): mỗi việc một nét rời, xong việc nào sáng nét đó. Số lớn hơn hoặc phần trăm: thanh liền có khe mảnh ở 25, 50, 75%.
 export function bar(done, total, attr = '') {

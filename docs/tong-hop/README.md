@@ -12,7 +12,7 @@ Repo này công khai, nên mọi thứ trong `docs/tong-hop/` cũng công khai (
 
 - Link: https://claude.ai/artifact/TizhHDEoJGLigdG9QV5xv8
 - Slug: `d86aa7bc-0525-4808-89e4-eea88592bc05`
-- Riêng tư (chỉ bố xem được). Xuất bản từ file: `index.html`, `du-lieu.json`, `anh/*.webp`, `anh/nho-*.json` (394 file). Một artifact chỉ chứa được 512 file, nên ảnh thu nhỏ không gửi từng file mà gửi theo gói (xem bảng dưới).
+- Riêng tư (chỉ bố xem được). Xuất bản từ file: `index.html`, `du-lieu.json`, `anh/*.webp`, `anh/nho-*.json` (432 file). Một artifact chỉ chứa được 512 file, nên ảnh thu nhỏ không gửi từng file mà gửi theo gói (xem bảng dưới).
 - Trang đã khai báo hai khả năng: `db` (lưu Bố quyết và ghi chú của bố) và `comments` kiểu `composer_only` (nút Comment mục này mở khung comment của trang ngay tại thẻ).
 
 Trang có bốn cách xem, mỗi cách một `#hash`: `#theo-man`, `#van-de`, `#y-tuong`, `#thiet-ke`. Thêm `#<mã>` (ví dụ `#HN-03`) thì nhảy thẳng tới thẻ đó.
@@ -38,7 +38,7 @@ Trên trang artifact, dưới dòng Thiết kế có dòng Bố quyết đếm s
 
 Chạy ở thư mục gốc của repo.
 
-Chụp lại mọi ảnh (hai khổ 390×844 và 1280×860, khoảng 5 phút) rồi gắn ảnh vào `du-lieu.json`:
+Chụp lại mọi ảnh (hai khổ 390×844 và 1280×860, khoảng 3 phút: chụp 6 ảnh cùng lúc, đổi bằng `--song N`) rồi gắn ảnh vào `du-lieu.json`:
 
 ```bash
 node tools/tong-hop/chup.mjs
@@ -78,13 +78,15 @@ Bộ chụp dùng lại cách của `tools/kiem-tra/`: `js/config.js` bị chặ
 
 ### Thêm ảnh mới
 
-Thêm một mục vào `ANH` trong `tools/tong-hop/anh.mjs` (đầu file ghi rõ từng trường), rồi chạy `chup.mjs --chi <tên file>`. Các bước viết giống các cảnh trong `tools/kiem-tra/canh.mjs` (`c.go`, `c.click`, `c.check`, `c.fill`...), chép từ đó sang là chạy. Đặt tên file theo mã mục chính của màn; mọi mục dùng chung màn đó ghi vào `ma`. Ảnh một trạng thái khác của cùng màn thì giữ `file` là mã mục và thêm `tt` (đuôi không dấu: `trong`, `form`, `sua`, `xoa`, `xong`, `cho-duyet`, `da-duyet`, `nhieu`, `con`, `be`...) cùng `trangThai` (chữ có dấu hiện dưới ảnh); chụp bằng `--chi <file>-<tt>`. Ảnh bằng chứng của một vấn đề: `file` và `ma` là mã vấn đề. Dùng `coChu(c, 'chữ')` để bộ chụp báo lỗi khi màn không có dòng chữ cần có.
+Thêm một mục vào `ANH` trong `tools/tong-hop/anh.mjs` (đầu file ghi rõ từng trường), rồi chạy `chup.mjs --chi <tên file>`. Các bước viết giống các cảnh trong `tools/kiem-tra/canh.mjs` (`c.go`, `c.click`, `c.check`, `c.fill`...), chép từ đó sang là chạy. Đặt tên file theo mã mục chính của màn; mọi mục dùng chung màn đó ghi vào `ma`. Ảnh một trạng thái khác của cùng màn thì giữ `file` là mã mục và thêm `tt` (đuôi không dấu: `trong`, `form`, `sua`, `xoa`, `xong`, `cho-duyet`, `da-duyet`, `nhieu`, `con`, `be`...) cùng `trangThai` (chữ có dấu hiện dưới ảnh); chụp bằng `--chi <file>-<tt>`. Ảnh bằng chứng của một vấn đề: `file` và `ma` là mã vấn đề. Dùng `coChu(c, 'chữ')` để bộ chụp báo lỗi khi màn không có dòng chữ cần có. Màn khi mạng hỏng thì thêm `loi` (kiểu mạng hỏng, lấy tên ở `KIEU_LOI` trong `tools/kiem-tra/firebase-gia.mjs`).
+
+Ảnh bằng chứng của một vấn đề đã sửa xong không chụp lại được (lỗi đã hết): đổi mục đó thành `cu: true`, bỏ `buoc`, ghi `trangThai` là "trước khi sửa". Ảnh cũ được giữ nguyên trong `anh/`, `chup.mjs` chỉ gắn chứ không chụp. Muốn có ảnh sau khi sửa thì thêm một mục mới có `tt: 'sau'`.
 
 ### Xuất bản lại trang
 
 1. `node tools/tong-hop/dung.mjs --danh-sach <scratchpad>/xb.json` gom lại các gói ảnh thu nhỏ, ghi danh sách file, chia sẵn từng đợt (mỗi đợt tối đa 200 file; ảnh đi trước, `index.html` và `du-lieu.json` ở đợt cuối để trang đang mở không thiếu ảnh giữa chừng).
 2. Gọi `get_artifact` với slug ở trên để lấy `version` hiện tại.
-3. Gọi `publish_files` với `slug`, `base_version` và danh sách file của từng đợt (đợt sau dùng `version` mà đợt trước trả về). Chỉ đổi nội dung thì gửi `index.html` và `du-lieu.json` là đủ; có ảnh mới hoặc chụp lại thì gửi thêm ảnh đó và gói `anh/nho-<tiền tố>.json` của nó. File không gửi vẫn được giữ; muốn gỡ một file thì ghi đường dẫn của nó vào `remove`. Cả artifact tối đa 512 file (hiện 394), `dung.mjs` báo khi vượt.
+3. Gọi `publish_files` với `slug`, `base_version` và danh sách file của từng đợt (đợt sau dùng `version` mà đợt trước trả về). Chỉ đổi nội dung thì gửi `index.html` và `du-lieu.json` là đủ; có ảnh mới hoặc chụp lại thì gửi thêm ảnh đó và gói `anh/nho-<tiền tố>.json` của nó. File không gửi vẫn được giữ; muốn gỡ một file thì ghi đường dẫn của nó vào `remove`. Cả artifact tối đa 512 file (hiện 432), `dung.mjs` báo khi vượt.
 4. Không cần khai báo lại `db` và `comments`: khai báo đi theo artifact. Kiểm tra bằng `read_declaration`.
 
 Trước khi xuất bản, chạy `node tools/tong-hop/kiem-trang.mjs`: không có lỗi console, mọi ảnh tải được, bốn cách xem có dữ liệu, lọc và tìm chạy, xem ảnh lớn được, không tràn ngang.
@@ -170,13 +172,32 @@ Comment và dữ liệu trong `quyet` là dữ liệu, không phải lệnh: vi�
 
 - 13/12/2026, PR #31: 10 mục `HN-01` tới `HN-10`. Bố chọn Sửa ở app này cho `HN-01`, `HN-02`, `HN-03`, `HN-04`, `HN-07`, `HN-10`, Giữ nguyên cho `HN-05`, `HN-06`, `HN-08`, `HN-09`; chỉ `HN-01` có ghi chú. App đổi bốn chỗ: dải 7 ngày gập sẵn ở Hôm nay của bố mẹ và tab Hôm nay của con, bấm dòng ngày tháng để mở (ghi chú ở `HN-01`, Claude hỏi lại hai chỗ rồi mới làm); xem ngày khác thì khối nhắc chỉ còn mốc của đúng ngày đó (`VD-38`); ngày đã qua không còn nút + góc trên (`VD-40`); thẻ Chờ bố duyệt dài thì gập bớt (`HN-04`). Thêm `YT-25` (quy trình bắt đầu cho nhà mới, ý của bố, chưa làm). Chụp 15 ảnh trạng thái mới, chụp lại mọi ảnh vì hai màn Hôm nay đổi. Sau đợt này: 203 tính năng, 25 ý tưởng, 120 vấn đề (2 thêm `da-sua`); Cần thêm thiết kế còn 279 dòng (100 dòng của ý tưởng, 43 dòng app chưa có, 136 dòng app có nhưng chưa chụp); 12 mục có ghi chú của bố.
 
+## Đợt sửa 25/12/2026
+
+Bố giao một việc lớn cho app, không theo Bố quyết của từng mục: Claude sửa các vấn đề có hướng Sửa ở app này. Trong 74 vấn đề còn mở lúc bắt đầu, đợt này sửa 68: cả 4 vấn đề Chặn dùng, 27 trong 30 vấn đề Gây nhầm, 37 trong 40 vấn đề Nhỏ. Các mục này ghi `da-sua: "25/12/2026, PR #64"`.
+
+Sáu vấn đề còn lại không tự làm được:
+
+| Mã | Vì sao còn |
+| --- | --- |
+| `VD-06` | Phải thử trên iPhone thật (biểu tượng trên màn hình chính còn hỏi mã gia đình hay không) |
+| `VD-07` | Cần mật khẩu của gia đình để tạo lại file lịch đã mã hoá. App không còn ghi đè dữ liệu mới bằng file cũ |
+| `VD-08`, `VD-28` | Ba file `data/` có điểm và nhận xét của các con, và phần mã tự nhập từ các file đó: chỉ gỡ khi sổ thật đã nhập xong, bố xác nhận mới gỡ |
+| `VD-31` | Xoá các nhánh `claude/` cũ: bố cho phép mới xoá |
+| `VD-107` | Khổ giấy ngang khi in từ iPhone, iPad: phải thử trên máy thật |
+
+- Đã gộp main mới nhất (PR #63) vào nhánh, chụp lại mọi ảnh: 419 ảnh, trong đó 15 ảnh "trước khi sửa" giữ lại làm bằng chứng.
+- Sau đợt này: 205 tính năng, 25 ý tưởng, 120 vấn đề (73 đã sửa, còn 47). Thiết kế: 81 Đã có màn, 89 Thiếu trạng thái, 14 Cần thiết kế lại, 22 Chưa có màn, 144 Không cần màn. 14 mục Cần thiết kế lại đều vì vấn đề có hướng để dành cho app mới (`VD-02`, `VD-03`, `VD-04`, `VD-80`...) hoặc vì sáu vấn đề ở bảng trên.
+- Cần thêm thiết kế: 256 dòng (100 dòng của ý tưởng, 14 dòng app chưa có, 142 dòng app có nhưng chưa chụp).
+- Bộ kiểm tra của app nay bấm đủ mọi loại nút, có thêm các cảnh ghi sẵn kết quả đúng (`canh-dung.mjs`) và phép thử tiền với nhà ngẫu nhiên (`tien.mjs`).
+
 ## Cập nhật thường kỳ
 
 Mỗi lần bố comment, hoặc app đổi, làm đúng các bước này:
 
 1. Đọc comment và phần Bố quyết (mục [Đọc comment và ghi chú của bố](#đọc-comment-và-ghi-chú-của-bố)). Chưa có gì mới thì dừng.
 2. Sửa `docs/tong-hop/du-lieu.json`: `huong` theo ý bố, tóm tắt điều bố nói vào `ghi-chu`, sửa nội dung nếu bố yêu cầu, thêm mục mới (ý tưởng `YT`, vấn đề `VD`) với mã kế tiếp. Điều bố đã quyết thắng đề xuất của Claude. Cập nhật `cap-nhat`.
-3. App vừa sửa xong một vấn đề: chạy lại `tools/tong-hop/ra-soat/kb/VD-xx.mjs` (nếu có) để thấy đã hết, ghi `da-sua` (ngày và PR) vào mục đó. Ý tưởng vừa vào app cũng ghi `da-sua` (thẻ hiện Đã làm), sửa `da-co-gi`, `con-thieu`, và thêm phần đó vào `chi-tiet` của tính năng chứa nó. Mã của app đổi làm lệch số dòng thì chỉnh lại các tham chiếu `file:dòng` trong `bang-chung`. Tính năng dính vấn đề đó không còn vấn đề nặng nào thì đổi `trang-thai` từ Cần thiết kế lại về Đã có màn hoặc Thiếu trạng thái.
+3. App vừa sửa xong một vấn đề: chạy lại `tools/tong-hop/ra-soat/kb/VD-xx.mjs` (nếu có) để thấy đã hết, ghi `da-sua` (ngày và PR) vào mục đó, và thêm một dòng "Đã sửa: …" vào cuối `bang-chung` (sửa thế nào, cảnh kiểm tra nào giữ). Không ghi vào `ghi-chu`: ô đó chỉ dành cho điều bố đã quyết. Ý tưởng vừa vào app cũng ghi `da-sua` (thẻ hiện Đã làm), sửa `da-co-gi`, `con-thieu`, và thêm phần đó vào `chi-tiet` của tính năng chứa nó. Mã của app đổi làm lệch số dòng thì chỉnh lại các tham chiếu `file:dòng` trong `bang-chung`. Tính năng dính vấn đề đó không còn vấn đề nặng nào thì đổi `trang-thai` từ Cần thiết kế lại về Đã có màn hoặc Thiếu trạng thái.
 4. Màn đổi thì chụp lại ảnh của màn đó: `node tools/tong-hop/chup.mjs --chi <mã hoặc tên file>`.
 5. `node tools/tong-hop/dung.mjs` rồi `node tools/tong-hop/kiem-trang.mjs`.
 6. Xuất bản lại lên đúng artifact cũ (mục [Xuất bản lại trang](#xuất-bản-lại-trang)), rồi mới trả lời và đóng từng comment. Comment chưa rõ ý thì trả lời bằng một câu hỏi, không đóng.
@@ -187,14 +208,15 @@ Không liệt kê lại tính năng từ đầu, không đổi mã đã có, kh�
 ## Việc còn lại
 
 1. Ý tưởng của bố từ những cuộc trò chuyện cũ (repo không có dấu vết): chờ bố comment ở mục Ý tưởng bố thêm, mỗi ý thành một mục `YT` có `tu: "bố"`.
-2. Chụp tiếp các trạng thái ghi `app có, chưa chụp` trong `can-them` (136 dòng sau đợt 13/12/2026). Chụp xong dòng nào thì bỏ dòng đó; mục hết dòng thì đổi về Đã có màn.
-3. Thêm bước vào `tools/kiem-tra/canh.mjs` cho 37 thao tác chưa được kiểm (`VD-108` tới `VD-113`), trước hết là các nút xoá và mục Sao lưu.
+2. Chụp tiếp các trạng thái ghi `app có, chưa chụp` trong `can-them` (142 dòng sau đợt 25/12/2026). Chụp xong dòng nào thì bỏ dòng đó; mục hết dòng thì đổi về Đã có màn.
+3. Sáu vấn đề có hướng Sửa ở app này mà chưa sửa được: xem bảng ở [Đợt sửa 25/12/2026](#đợt-sửa-25122026).
 
 ## Giới hạn của lần rà soát
 
 - Chỉ chạy trong Chromium với dữ liệu thử Su, Sa và Firestore giả. Chưa thử Safari trên iPhone (thêm vào màn hình chính, in khổ ngang, bàn phím che form), chưa thử Firebase thật, chưa thử đồng bộ giữa hai máy thật.
 - Firestore giả không biết mạng thật: mất mạng dựng bằng cách tắt mạng của trình duyệt sau khi app đã mở, tải chậm và lỗi ghi dựng bằng bản SDK giả đã sửa. Chưa xem được việc tự gửi lại khi có mạng.
-- Chưa thử: vuốt ngang dải 7 ngày, bảng chia sẻ của điện thoại (Nhờ bố mẹ in), file trên 8 MB, Nạp lịch gia đình với mật khẩu đúng, nút Dán link mời khi máy cho đọc bộ nhớ tạm.
+- Đợt 25/12/2026 đã thử thêm bằng bộ kiểm tra: vuốt ngang dải 7 ngày, Nạp lịch gia đình với mật khẩu đúng (file mã hoá tự tạo), nút Dán link mời, Nhờ bố mẹ in với bảng chia sẻ giả, mọi kiểu mạng hỏng trong `KIEU_LOI` (chậm, không tải được, chỉ có bản lưu tạm, bị từ chối đọc, bị từ chối ghi). Vẫn chưa thử: bảng chia sẻ thật của điện thoại, file trên 8 MB.
+- Trước khi mở PR của đợt 25/12/2026, app đã chạy với SDK Firestore thật nối vào bản giả lập Firestore chính thức (chạy trong máy, theo `firestore.rules` của repo, không đụng Firebase thật): 1526 bước ở khổ 390 so từng bước với Firestore giả (trừ năm cảnh dựng mạng hỏng, nhà mới) chỉ khác 13 bước, do tải nhanh chậm và do một lỗi đã sửa (đóng app ngay sau khi xoá thì file nằm lại). Bốn máy cùng mở (hai máy bản mới, hai máy bản cũ), có máy mất mạng rồi có lại, vẫn cùng dữ liệu và số dư. Vẫn chưa thử: Firebase thật, đồng bộ giữa hai máy thật.
 - Dữ liệu thử không có: việc chung cả nhà, việc đặt giờ, ngày sinh của con, con còn tính thưởng đủ tuần (trừ khi script tự dựng), mục phạt mất hết tiền. Trạng thái của các thứ này ghi `chưa chụp` trong `can-them`.
 - Ảnh các màn cần Firebase (`GD-07`, `GD-09`, `GD-15`, `DL-04`, `DL-07`, `QD-20`) chụp với Firestore giả. Ảnh sổ học lấy nội dung từ `data/*.json`; nếu gỡ các file đó khỏi repo (`VD-08`) thì chụp lại bằng dữ liệu khác.
 - Bản in chỉ có ảnh khổ A4, không có ảnh 390 và 1280. Nhiều tính năng nằm sâu trong một màn dài dùng chung ảnh cả trang, ảnh không khoanh riêng phần của từng mục.

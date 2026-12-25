@@ -12,6 +12,8 @@ await c.go('/#gia-dinh'); await c.click(act('pin-set')); await c.fill({ '#pin': 
 let d = await m.du();
 console.log('2. Sau đó Sa đóng dấu Xếp bát vào máy (+10.000đ), bố đặt mã PIN. Dấu hôm nay:', JSON.stringify(d.done['2026-11-23']), '| có PIN:', !!d.paid.caidat.pin, '| số dư', await so());
 await c.go('/#gia-dinh'); await c.files('#import-file', [f]); await c.doi(300);
+// Từ khi sửa xong, app cho xem trước rồi mới nhập (nút Nhập); mọi thứ đã có đủ thì không hiện bảng xem trước.
+if (await c.eval(() => !!document.querySelector('#modal [data-act="import-go"]'))) { console.log('3a. Bảng xem trước:', (await m.chu()).split('--- #modal ---')[1]?.replace(/\s+/g, ' ').slice(0, 600)); await c.click(M + act('import-go')); }
 console.log('3. Nhập lại file vừa tải. Thông báo:', ((await m.chu()).split('--- #toast ---')[1] || '').trim());
 d = await m.du();
 console.log('   Dấu hôm nay:', JSON.stringify(d.done['2026-11-23']), '| có PIN:', !!d.paid.caidat?.pin, '| số dư', await so());

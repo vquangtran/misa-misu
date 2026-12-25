@@ -4,24 +4,27 @@ import { icon } from './icons.js';
 import { $, addDays, CHEV, confetti, dateTxt, daysTo, dm, dueLabel, durTxt, esc, hm, key, money, monthTxt, newFamilyCode, norm, parse, toast, today,
   toMin, uid, WDN, weekStart } from './chung.js';
 import { SAMPLE_YEAR } from './nha-minh.js';
-import { againVnd, balance, choresList, choreSlot, choreVnd, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_STEP, isDaily, isDone, isFun,
-  isWeekly, keepFamilyInUrl, kidName, kidsList, offLabel, penaltyTimes, pinHash, placeName, priceKind, pricesList, priceVnd, put, render, S, setDone,
+import { XOA } from './store.js';
+import { againVnd, balance, change, choresList, choreSlot, choreVnd, clearMemo, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_STEP, isDaily, isDone, isFun,
+  isWeekly, keepFamilyInUrl, kidDelOps, kidName, kidsList, lessonHw, offLabel, penaltyTimes, pinHash, pinMa, placeName, priceKind, pricesList, priceVnd, put, render, S, setDone,
   setFamily, setRole, SETTINGS_ID, skipOn, SLOTS, stepMask, stepsAll, stepsOf, TEACH, tkbOf, TODAY_KID, UI, WEEK_BONUS, weekBonusOf, weekGain } from './du-lieu.js';
 import { avInner, photoOf, tipClose } from './giao-dien.js';
 import { timeClear, timeOpen } from './chon-gio.js';
-import { closeModal, daySet, dismissModal, longTitle, menuRow, menuSheet, openModal, radioVal, setModalDirty } from './form.js';
-import { dayOffForm, dueText, EVENT_HELP, EVENT_KINDS, eventForm, examForm, examIsNearest, examPlan, examSubjChips, lessonForm, missingYear, nextSubjectDay, openTasks, printTkb, readTkbForm, sampleLabel, sampleTkb,
+import { closeModal, daySet, dismissModal, growTitle, longTitle, menuRow, menuSheet, openModal, radioVal, setModalDirty } from './form.js';
+import { dayOffForm, dueText, EVENT_HELP, EVENT_KINDS, eventForm, eventPh, examForm, examIsNearest, examPlan, examSubjChips, lessonForm, missingYear, nextSubjectDay, openTasks, printTkb, readTkbForm, sampleLabel, sampleTkb, schoolHas,
   planRows, setLearn, taskForm, taskKidSet, taskOf, tasksList, tkbDraft, tkbForm, tkbOffer, yearForm } from './hoc-tap.js';
 import { ATT, attAdd, attClear, attDraw, attTake, bankForm, bookName, CHK, classesList, classForm, classLinkSheet, classLinksSheet, cleanFiles,
-  cleanSteps, CLS, CLS_GONE, clsDel, clsPatch, clsPut, delFiles, feeOf, fileOpen, growTitle, hwDueAfter, hwForm, hwList, hwRowInput, hwView, linkList,
-  nextClassDay, offOf, okDate, okId, paidOf, printAsk, printSo, sessDayTitle, sessDefaults, sessForm, sessView, soImportGo, soImportPick, soOf,
+  classesOf, cleanSteps, CLS, clsDrop, clsPatch, clsPut, delFiles, feeFromShow, feeLogNext, feeOf, fileOpen, hwDueAfter, hwForm, hwList, hwRowInput, hwView, linkList,
+  nextClassDay, offOf, okDate, okId, paidOf, printAsk, printSo, sessDayTitle, sessDefaults, sessForm, soErase, soImportGo, soImportPick, soOf,
   soStats, subAdd, subMay } from './so-hoc.js';
 import { dayPlan, drawSheet, funNeedForm, markChore, printSheet, QA, QA_PAY, qaChips, qaData, qaReps, qaWho, quickAdd, readForm, todayMenu } from './hom-nay.js';
-import { balForm, buyCost, buyDone, buyForm, buyLeft, buyMins, buySet, extraAsks, extraForm, extraReview, extraVnd, jobForm, jobReview, KM_BACK, lateAsks, lateId, funAsks, funDiff, funForm, funOf, goalForm, goalsOf, meritForm, meritSheet, skipForm } from './tai-khoan.js';
-import { addSamples, CHORE_KIND_SUB, CHORE_KINDS, choreForm, guessIcon, kindHelp, meritList, PRICE_FEE, PRICE_HELP, PRICE_KINDS, priceForm,
-  printCoupons, printPrices, TABLE_VER, tableUpdate, tableUpdateForm, tableUpdateRun, weeklyCandidates } from './quy-dinh.js';
-import { decryptSeed, exportBackup, hashPin, importBackup, importData, inviteLink, kidDevMenu, kidForm, kidLink, photoEdit, photoLoad, photoRender, pinForm, pinMenu, roleKidForm,
-  seedForm, setPhotoEdit, setSeedChecked, setSeedMem, stayForm } from './gia-dinh.js';
+import { balForm, buyCost, buyDone, buyForm, buyLeft, buyMins, buySet, extraAsks, extraForm, extraReview, extraVnd, jobForm, jobReview, KM_BACK, lateAsks, lateId, funAsks, funDiff, funForm, funOf, goalDoneSheet, goalForm, goalNote, goalPaid, goalsOf, meritForm, meritSheet, skipForm, skipSay } from './tai-khoan.js';
+import { CHORE_KIND_SUB, CHORE_KINDS, choreForm, choreRows, guessIcon, kindHelp, meritList, ONE_OF, PRICE_FEE, PRICE_HELP, PRICE_KINDS, priceForm, priceRows,
+  printCoupons, printPrices, sampleAdds, sampleForm, sampleOps, skipOps, skipSample, TABLE_VER, tableUpdate, tableUpdateForm, tableUpdateRun, weeklyCandidates } from './quy-dinh.js';
+import { hashMa, hashPin, inviteLink, kidDelSheet, kidDevMenu, kidForm, kidLink, newPinMa, photoEdit, photoLoad, photoRender, pinForm, pinLostForm, pinMaSheet, pinMenu, roleKidForm,
+  setPhotoEdit, stayForm } from './gia-dinh.js';
+import { decryptSeed, exportBackup, importBackup, importGo, importPick, importSheet, seedForm, setSeedChecked, setSeedMem } from './sao-luu.js';
+import { addsAgain } from './mot-lan.js';
 import { kidTinSeen, tinSeen } from './ban-tin.js';
 import { quizAct } from './luyen-thi.js';
 
@@ -51,12 +54,15 @@ function pageAdd() {
 }
 
 // ---------- máy của con và màn của cô được làm gì ----------
-// Việc máy của con được làm: đánh dấu việc, bài tập của chính mình, gập mở các buổi, xin thêm hoặc xin sửa việc thích làm, xin thêm việc làm thêm (bố duyệt), và xin vào phần bố mẹ.
-// Thêm các nút chỉ để xem ở mục Học tập: đổi tab, chọn thứ, mở nhóm đã qua; và tick việc ôn thi của mình.
-const KID_ACTS = new Set(['close', 'tin-day', 'tick', 'step', 'read-save', 'slot-toggle', 'task-done', 'task-step', 'role-kid', 'role-kid-ok', 'role-parent', 'pin-ok',
-  'km-tin', 'km-tin-close', 'wk-toggle', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'sess-toggle', 'quiz-open', 'quiz-home', 'quiz-part', 'quiz-hint', 'quiz-pick', 'quiz-check', 'quiz-self', 'quiz-next', 'quiz-retry', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-min', 'buy-ok']);
+// Việc máy của con được làm, chỉ với phần của chính mình (kidMay):
+//   - đóng dấu việc, ghi đã đọc gì; bài tập tự ghi, tick bài, nộp file, nhờ bố mẹ in, tick việc ôn thi, làm bài thử;
+//   - những điều chờ bố duyệt: báo thành tích, báo việc tự do đã làm, xin việc thích làm, xin việc làm thêm, xin đóng dấu ngày cũ;
+//   - tự mua thời gian bằng tiền của mình;
+//   - các nút chỉ để xem: đổi tab, chọn ngày, chọn thứ, gập mở, bản tin, xem bài cô giao, lịch sử; và xin vào phần bố mẹ (nhập mã PIN).
+const KID_ACTS = new Set(['close', 'tin-day', 'tick', 'step', 'read-save', 'slot-toggle', 'task-done', 'task-step', 'role-kid', 'role-kid-ok', 'role-parent', 'pin-ok', 'pin-lost', 'pin-ma-ok',
+  'km-tin', 'km-tin-close', 'wk-toggle', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'sess-toggle', 'quiz-open', 'quiz-home', 'quiz-part', 'quiz-hint', 'quiz-pick', 'quiz-check', 'quiz-self', 'quiz-next', 'quiz-retry', 'hist-all', 'hist-row', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-min', 'buy-ok']);
 // Việc màn của cô được làm: chỉ những gì thuộc sổ học.
-const TEACH_ACTS = new Set(['close', 't-tab', 't-menu', 'sess-form', 'sess-view', 'sess-toggle', 'none', 'so-plan-more', 'so-off', 'sess-save', 'hw-row-add', 'so-import', 'so-import-go', 'sess-del', 'hw-form', 'hw-save', 'hw-del', 'hw-due', 'file-open', 'sub-dl', 'att-del', 'so-print', 'sec-toggle', 'num-step', 'bank-form', 'bank-save']);
+const TEACH_ACTS = new Set(['close', 't-tab', 't-menu', 'sess-form', 'sess-toggle', 'none', 'so-plan-more', 'so-off', 'sess-save', 'hw-row-add', 'so-import', 'so-import-go', 'sess-del', 'hw-form', 'hw-save', 'hw-del', 'hw-due', 'file-open', 'sub-dl', 'att-del', 'so-print', 'sec-toggle', 'num-step', 'bank-form', 'bank-save']);
 function kidMay(a, b) {
   const r = deviceRole(); if (r === 'parent') return true;
   if (!KID_ACTS.has(a)) return false;
@@ -93,17 +99,34 @@ function kidMay(a, b) {
 }
 
 // ---------- bộ xử lý data-act ----------
-// Nút xoá và các việc khó hoàn tác: bấm lần đầu thì đổi chữ trên nút, bấm lần nữa trong 4 giây mới làm.
-const confirmArm = {};
+// Nút xoá và các việc khó hoàn tác: bấm lần đầu thì đổi chữ trên nút, bấm lần nữa vào đúng nút đó trong 4 giây mới làm.
+// Hết 4 giây, bấm sang nút khác hay màn vẽ lại thì thôi: chữ trên nút về như cũ và lần sau lại hỏi từ đầu, nên không bao giờ làm nhầm cho con khác.
+let arm = null;   // nút đang chờ bấm lần nữa: { btn, el: chỗ ghi chữ, old: chữ lúc đầu, t: hẹn giờ }
+function disarm() { if (!arm) return; clearTimeout(arm.t); if (arm.el.isConnected) arm.el.innerHTML = arm.old; arm = null; }
+function armed(btn, label) {
+  const again = arm?.btn === btn; disarm(); if (again) return true;
+  const el = btn.querySelector(':scope>.txt>.t') || btn;
+  arm = { btn, el, old: el.innerHTML, t: setTimeout(disarm, 4000) }; el.textContent = label; return false;
+}
+// Xoá một mục, hoặc ghi một loạt ops (xem change ở du-lieu.js), rồi báo msg kèm nút Hoàn tác.
+const xoa = (col, id, msg) => lamXong([{ col, id, data: null }], msg);
+function lamXong(ops, msg, back = 'Đã hoàn tác.') { const undo = change(ops); return toast(msg, () => { undo(); toast(back); }); }
+// Việc đọc sách: hỏi đã đọc gì, bao nhiêu trang trước khi đánh dấu (readForm).
+const asksRead = cid => !!S.chores[cid]?.readLog && !isFun(S.chores[cid]);
+// Ghi mã PIN, mã khôi phục (đã băm) vào cài đặt của nhà, không đụng tới các cài đặt khác. newMa: tạo mã khôi phục mới rồi hiện cho bố mẹ ghi lại.
+const setPin = data => change([{ col: 'paid', id: SETTINGS_ID, data, merge: true }]);
+const newMa = first => { const ma = newPinMa(); return hashMa(ma).then(h => { setPin({ pinMa: h }); render(); pinMaSheet(ma, first); }); };
+// Cô xoá một buổi học hay một bài. File vừa tải lên trong form mà chưa lưu thì xoá luôn.
+function soXoa(col, id, msg) {
+  const at = attClear(); if (at) delFiles(TEACH, at.added);
+  closeModal(); const undo = clsDrop(TEACH, col, id); return undo && toast(msg, () => { undo(); toast('Đã hoàn tác.'); });
+}
+// Mục tiêu đã mua lại thành mục tiêu đang để dành.
+const goalReopen = id => ({ col: 'goals', id, data: { done: false, doneAt: XOA, lid: XOA }, merge: true });
 // Sao chép link; máy không cho sao chép thì hiện link để bấm giữ rồi chép.
 function copyLink(link, title, done) {
   const fallback = () => openModal(`<h2>${title}</h2><div class="fg ef"><input class="input" readonly value="${esc(link)}" onfocus="this.select()"></div><div class="foot"><button class="btn primary" data-act="close">Xong</button></div>`);
   if (navigator.clipboard) navigator.clipboard.writeText(link).then(() => { closeModal(); toast(done); }, fallback); else fallback();
-}
-function armed(btn, label) {
-  const k = btn.dataset.act + btn.dataset.id;
-  if (confirmArm[k]) return true;
-  confirmArm[k] = 1; (btn.querySelector(':scope>.txt>.t') || btn).textContent = label; setTimeout(() => { delete confirmArm[k]; }, 4000); return false;
 }
 
 document.addEventListener('click', e => {
@@ -111,7 +134,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act, id = b.dataset.id;
   if (TEACH ? !TEACH_ACTS.has(a) : !kidMay(a, b)) return;
   // Bản tin của con (ban-tin.js): bấm nút nào trong bản tin cũng đóng bản tin (hôm đó không tự mở nữa) rồi làm việc của nút đó.
-  if (UI.kmTin && b.closest('.km-tin')) { UI.kmTin = false; const kk = deviceRole() !== 'parent' ? deviceRole() : UI.km.kid; if (kk) kidTinSeen(kk); UI.kmDate = null; $('#km').scrollTop = 0; if (a === 'km-tin-close') return render(); }
+  if (UI.kmTin && b.closest('.km-tin')) { UI.kmTin = false; const kk = deviceRole() !== 'parent' ? deviceRole() : UI.km.kid; if (kk) kidTinSeen(kk); UI.kmDate = null; $('#km').scrollTop = 0; render(); if (a === 'km-tin-close') return; }
   if (a === 'km-tin') { UI.kmTin = true; UI.kmDate = null; $('#km').scrollTop = 0; return render(); }
   if (a === 'close') return closeModal();
   if (a.startsWith('quiz-')) return quizAct(a, b);
@@ -126,7 +149,7 @@ document.addEventListener('click', e => {
     if (!/^\d{4,8}$/.test(pin)) return toast('Mã PIN gồm 4 đến 8 chữ số.');
     if (set && deviceRole() !== 'parent') return;
     hashPin(pin).then(h => {
-      if (set) { put('paid', SETTINGS_ID, { ...(S.paid[SETTINGS_ID] || {}), pin: h }); setRole('parent'); closeModal(); render(); return toast('Đã đặt mã PIN. Máy này là máy của bố mẹ.'); }
+      if (set) { const first = !pinMa(); setPin({ pin: h }); setRole('parent'); closeModal(); render(); return first ? newMa(true) : toast('Đã đổi mã PIN. Mã khôi phục vẫn dùng được.'); }
       if (h !== pinHash()) { const i = $('#pin'); if (i) { i.value = ''; i.focus(); } return toast('Mã PIN chưa đúng.'); }
       setRole('parent'); closeModal(); keepFamilyInUrl(); render(); toast('Máy này là máy của bố mẹ.');
     }).catch(() => toast('Máy này không kiểm tra được mã PIN.'));
@@ -134,10 +157,20 @@ document.addEventListener('click', e => {
   }
   if (a === 'pin-clear') {
     if (!armed(b, 'Bấm lần nữa để bỏ mã PIN')) return;
-    const { pin, ...rest } = S.paid[SETTINGS_ID] || {};
-    Object.keys(rest).length ? put('paid', SETTINGS_ID, rest) : del('paid', SETTINGS_ID);
-    closeModal();
+    setPin({ pin: XOA, pinMa: XOA }); closeModal();
     return toast('Đã bỏ mã PIN. Mọi máy lại thấy như bố mẹ.');
+  }
+  // Mã khôi phục (khi quên mã PIN): tạo mới ở máy của bố mẹ, hiện một lần; gõ đúng ở máy nào thì máy đó thành máy của bố mẹ rồi đặt mã PIN mới.
+  if (a === 'pin-ma') { if (pinMa() && !armed(b, 'Bấm lần nữa để tạo mã mới')) return; return newMa(); }
+  if (a === 'pin-ma-copy') { navigator.clipboard?.writeText(b.dataset.ma).then(() => toast('Đã sao chép mã khôi phục.'), () => toast('Máy này không cho sao chép. Ghi lại mã ra giấy nhé.')); return; }
+  if (a === 'pin-lost') return pinLostForm();
+  if (a === 'pin-ma-ok') {
+    const i = $('#pinma'), ma = (i?.value || '').trim(); if (!ma) { i?.focus(); return toast('Gõ mã khôi phục nhé.'); }
+    hashMa(ma).then(h => {
+      if (h !== pinMa()) { i.select(); return toast('Mã khôi phục chưa đúng.'); }
+      setRole('parent'); keepFamilyInUrl(); render(); pinForm('set'); toast('Đúng mã rồi. Đặt mã PIN mới nhé.');
+    }).catch(() => toast('Máy này không kiểm tra được mã khôi phục.'));
+    return;
   }
   if (a === 'copy-kid-link') {
     const k = S.kids[b.dataset.kid]; if (!k) return;
@@ -147,14 +180,12 @@ document.addEventListener('click', e => {
   if (a === 'wk-toggle') { const f = b.dataset.km ? 'kmWkOpen' : 'wkOpen'; UI[f] = !UI[f]; return render(); }
   if (a === 'day') { const n = Number(b.dataset.n); UI.date = n === 0 ? today() : addDays(UI.date, n); return render(); }
   if (a === 'tick') {
-    const d = b.dataset.km ? today() : UI.date, kid = b.dataset.kid; if (!S.chores[b.dataset.chore]) return;
-    const on = isDone(d, kid, b.dataset.chore);
+    const d = b.dataset.km ? today() : UI.date, kid = b.dataset.kid, cid = b.dataset.chore, on = isDone(d, kid, cid);
     const sl = b.closest('.slot[data-slot]'); if (sl) UI.slotOpen[sl.dataset.slot] = true;
-    // Việc đọc sách: hỏi đã đọc gì, bao nhiêu trang trước khi đánh dấu.
-    if (!on && S.chores[b.dataset.chore].readLog && !isFun(S.chores[b.dataset.chore])) return readForm(d, kid, b.dataset.chore);
+    if (!on && asksRead(cid)) return readForm(d, kid, cid);
     const st = b.classList.contains('stamp') ? b : b.querySelector('.stamp');
     if (!on && st) st.classList.add('on', 'pop');
-    return markChore(d, kid, b.dataset.chore, !on);
+    return markChore(d, kid, cid, !on);
   }
   if (a === 'read-save') {
     const kid = b.dataset.kid, cid = b.dataset.chore, d = parse(b.dataset.d); if (!S.chores[cid] || !S.kids[kid]) return;
@@ -180,7 +211,7 @@ document.addEventListener('click', e => {
   if (a === 'tkb-go' && !$('#km').hidden) { e.preventDefault(); UI.kmTab = 'learn'; if (b.dataset.tab) setLearn(b.dataset.tab, true); UI.tkbDay = b.dataset.wd ? Number(b.dataset.wd) : null; $('#km').scrollTop = 0; return render(); }
   if (a === 'tkb-go') { UI.tkbKid = b.dataset.kid; if (b.dataset.tab) setLearn(b.dataset.tab); UI.tkbDay = b.dataset.wd ? Number(b.dataset.wd) : null; return; } // link tự chuyển sang #lich-hoc
   if (a === 'grid-week') { const n = Number(b.dataset.n); UI.gridWs = n ? addDays(UI.gridWs || weekStart(today()), n) : null; return render(); }
-  if (a === 'grid-tick') { const d = parse(b.dataset.d), cid = b.dataset.chore; if (!S.chores[cid] || d > today()) return; return markChore(d, b.dataset.kid, cid, !isDone(d, b.dataset.kid, cid)); }
+  if (a === 'grid-tick') { const d = parse(b.dataset.d), kid = b.dataset.kid, cid = b.dataset.chore, on = isDone(d, kid, cid); if (d > today()) return; return !on && asksRead(cid) ? readForm(d, kid, cid) : markChore(d, kid, cid, !on); }
   if (a === 'learn-tab') { setLearn(b.dataset.v, !$('#km').hidden); UI.histAll = false; UI.tkbDay = null; return render(); }
   if (a === 'tkb-day') {
     UI.tkbDay = Number(b.dataset.d); render();
@@ -191,9 +222,9 @@ document.addEventListener('click', e => {
   if (a === 'task-form') return taskForm(id, b.dataset.kid, !!b.dataset.lock);
   if (a === 'task-subj') {
     $('#tsubj').value = b.dataset.v;
-    const nx = nextSubjectDay(radioVal('tkid') || document.querySelector('#modal input[name=tkid]')?.value, b.dataset.v);
+    const kid = radioVal('tkid') || document.querySelector('#modal input[name=tkid]')?.value, nx = nextSubjectDay(kid, b.dataset.v);
     if (nx && !$('#tdue').value) { $('#tdue').value = key(nx); $('#tdue-v').textContent = dueText(key(nx)); }
-    return toast(nx ? `Buổi ${b.dataset.v} tới: ${WDN(nx.getDay())} ${dm(nx)}.` : `Không thấy ${b.dataset.v} trong thời khoá biểu hay lịch học thêm.`);
+    return toast(nx ? `${schoolHas(kid, b.dataset.v) ? 'Tiết' : 'Buổi'} ${b.dataset.v} tới: ${WDN(nx.getDay())} ${dm(nx)}.` : `Không thấy ${b.dataset.v} trong thời khoá biểu hay lịch học thêm.`);
   }
   if (a === 'task-due') {
     const v = b.dataset.v, t = today(), kid = radioVal('tkid') || document.querySelector('#modal input[name=tkid]')?.value;
@@ -209,14 +240,15 @@ document.addEventListener('click', e => {
     const role = deviceRole(), kid = role !== 'parent' ? role : radioVal('tkid') || document.querySelector('#modal input[name=tkid]')?.value; if (!S.kids[kid]) return;
     const old = id ? S.tasks[id] : null, prev = old?.steps || [];
     const by = old ? old.by : role !== 'parent' ? role : $('#tby')?.value;
-    const steps = $('#tsteps').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 15).map(x => ({ t: x, done: !!prev.find(p => p.t === x)?.done }));
+    const steps = $('#tsteps').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => ({ t: x, done: !!prev.find(p => p.t === x)?.done }));
+    if (steps.length > 15) { $('#tsteps').focus(); return toast(`Mỗi bài tối đa 15 bước, đang có ${steps.length}. Gộp bớt rồi lưu nhé.`); }
     const data = { kid, title, kind: $('#tkind').value || 'bt', subj: $('#tsubj').value.trim(), due: $('#tdue').value || '', notes: $('#tnotes').value.trim(), steps,
       done: !!old?.done, doneAt: old?.doneAt || '' };
     if (by && S.kids[by]) data.by = by;
     closeModal(); put('tasks', id || uid(), data); if (UI.view === 'lich-hoc') setLearn('bai-tap');
     return toast(data.due ? `Đã lưu. Hạn nộp: ${dueLabel(data.due)}.` : 'Đã lưu bài tập.');
   }
-  if (a === 'task-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('tasks', id); return toast('Đã xoá bài tập.'); }
+  if (a === 'task-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('tasks', id, 'Đã xoá bài tập.'); }
   if (a === 'task-done') {
     const t = taskOf(id); if (!t) return;
     const on = !t.done, steps = t.steps.map(x => ({ ...x, done: on ? true : x.done }));
@@ -284,6 +316,8 @@ document.addEventListener('click', e => {
     const state = radioVal('sstate') === 'plan' ? 'plan' : 'done', date = $('#sdate').value || '';
     if (!date && !$('#scontent').value.trim()) return toast('Chọn ngày học nhé.');
     if (state === 'done' && !date) return toast('Chọn ngày học nhé. Buổi chưa có ngày thì để Chưa học (kế hoạch).');
+    // Buổi Đã học được tính ngay vào học phí, nên không nhận ngày chưa tới (thường là gõ nhầm tháng).
+    if (state === 'done' && date > key(today())) { $('#sdate').focus(); return toast(`Buổi ${dateTxt(date)} chưa tới ngày. Xem lại ngày học, hoặc để Chưa học nhé.`); }
     // Buổi đã học: Nội dung, Nhận xét học sinh và Bài tập về nhà là phần bắt buộc. Buổi chưa học (kế hoạch) thì không bắt buộc.
     const hwLines = [...document.querySelectorAll('#shw-list .hw-in')].map(x => x.value.replace(/\s+/g, ' ').trim()).filter(Boolean).slice(0, 10);
     const hasHw = id && hwList(soOf(TEACH)).some(t => t.session === id);
@@ -309,10 +343,9 @@ document.addEventListener('click', e => {
     }
     closeModal();
     // Đính kèm file: mở bài vừa ghi (nhiệm vụ đầu tiên, hoặc bài đã giao của buổi này) để đính kèm.
-    if (b.dataset.hw) return hwForm(b.dataset.hw === 'new' ? newIds[0] || hwList(soOf(TEACH)).find(t => t.session === sid)?.id : b.dataset.hw, sid);
+    if (b.dataset.hw) return hwForm(b.dataset.hw === 'new' ? newIds[0] || hwList(soOf(TEACH)).find(t => t.session === sid)?.id : b.dataset.hw);
     return toast(hwLines.length ? `Đã lưu buổi học và giao ${hwLines.length} bài${due ? `, hạn nộp ${dueLabel(due)}` : ''}.` : 'Đã lưu buổi học.');
   }
-  if (a === 'sess-view') return sessView(id);
   if (a === 'none') return;
   if (a === 'so-plan-more') { UI.secOpen['so-plan-all'] = !UI.secOpen['so-plan-all']; return render(); }
   if (a === 'sess-toggle') {
@@ -330,28 +363,24 @@ document.addEventListener('click', e => {
   }
   if (a === 'sess-del') {
     if (!armed(b, 'Bấm lần nữa để xoá')) return;
-    const old = soOf(TEACH).sessions[id], at = attClear();
-    delFiles(TEACH, [...(old?.files || []), ...(at?.added || [])]);
-    closeModal(); clsDel(TEACH, 'sessions', id); return toast('Đã xoá buổi học.');
+    return soXoa('sessions', id, 'Đã xoá buổi học.');
   }
   if (a === 'hw-save') {
     const title = $('#htitle').value.replace(/\s+/g, ' ').trim(); if (!title) { $('#htitle').focus(); return toast('Nhập tên bài nhé.'); }
     if (ATT?.busy) return toast('Đợi file tải lên xong đã.');
-    const old = id ? soOf(TEACH).tasks[id] : null, prev = cleanSteps(old?.steps);
-    const steps = $('#hsteps').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 15).map(x => ({ t: x, done: !!prev.find(p => p.t === x)?.done }));
+    const old = soOf(TEACH).tasks[id], prev = cleanSteps(old?.steps); // máy khác vừa xoá bài này thì lưu là ghi lại bài
+    const steps = $('#hsteps').value.split('\n').map(x => x.trim()).filter(Boolean).map(x => ({ t: x, done: !!prev.find(p => p.t === x)?.done }));
+    if (steps.length > 15) { $('#hsteps').focus(); return toast(`Mỗi bài tối đa 15 bước, đang có ${steps.length}. Gộp bớt rồi lưu nhé.`); }
     const data = { title, notes: $('#hnotes').value.trim(), due: $('#hdue').value || '', session: $('#hsess')?.value || '', steps, links: linkList($('#hlinks').value), files: attTake(old?.files), at: old?.at || new Date().toISOString() };
     // Có điểm thì coi như cô đã nhận bài.
-    if (old) { const score = $('#hscore').value.trim(), got = radioVal('hgot') === '1' || !!score; Object.assign(data, { got, gotAt: got ? old.gotAt || key(today()) : '', score, review: $('#hreview').value.trim() }); }
+    const score = $('#hscore').value.trim(), got = radioVal('hgot') === '1' || !!score; Object.assign(data, { got, gotAt: got ? old?.gotAt || key(today()) : '', score, review: $('#hreview').value.trim() });
     // Chỉ ghi phần của cô, giữ nguyên phần con đã báo làm xong.
-    if (!clsPatch(TEACH, 'tasks', id || uid(), data)) return;
-    closeModal(); if (!old) UI.tTab = 'bai';
-    return toast(old ? 'Đã lưu bài tập.' : `Đã giao bài${data.due ? `, hạn nộp ${dueLabel(data.due)}` : ''}. Bài hiện ngay trên máy của con.`);
+    if (!clsPatch(TEACH, 'tasks', id, data)) return;
+    closeModal(); return toast('Đã lưu bài tập.');
   }
   if (a === 'hw-del') {
     if (!armed(b, 'Bấm lần nữa để xoá')) return;
-    const old = soOf(TEACH).tasks[id], at = attClear();
-    delFiles(TEACH, [...(old?.files || []), ...(at?.added || [])]);
-    closeModal(); clsDel(TEACH, 'tasks', id); return toast('Đã xoá bài tập.');
+    return soXoa('tasks', id, 'Đã xoá bài tập.');
   }
   if (a === 't-menu') return menuSheet('Báo cáo', [menuRow('data-act="so-print"', '🖨️', 'In báo cáo', 'Số buổi, học phí và nội dung từng buổi, khổ ngang', !soStats(soOf(TEACH)).done.length),
     menuRow('data-act="so-import"', '📥', 'Nhập từ file Excel', 'Chép các buổi từ file theo dõi tiến độ vào sổ')]);
@@ -396,7 +425,7 @@ document.addEventListener('click', e => {
     const kid = radioVal('clkid') || document.querySelector('#modal input[name=clkid]')?.value; if (!S.kids[kid]) return;
     const old = id ? S.paid[id] : null, cid = id || 'lop-' + uid();
     const book = $('#clbook').value.trim();
-    const data = { lop: 1, kid, name, ...(book ? { book } : {}), ...(old?.dur ? { dur: old.dur } : {}), ...(old?.hwPen ? { hwPen: old.hwPen } : {}), ...(old?.hwFrom ? { hwFrom: old.hwFrom } : {}), ...(old?.xlAuto ? { xlAuto: old.xlAuto } : {}), ...(old?.paidFix ? { paidFix: old.paidFix } : {}), ...(old?.fix1711 ? { fix1711: old.fix1711 } : {}), ...(old?.fill1 ? { fill1: old.fill1 } : {}), teacher: $('#clteacher').value.trim(), code: old?.code || newFamilyCode(), at: old?.at || new Date().toISOString(),
+    const data = { lop: 1, kid, name, ...(book ? { book } : {}), ...(old?.dur ? { dur: old.dur } : {}), ...(old?.hwPen ? { hwPen: old.hwPen } : {}), ...(okDate($('#clhwfrom')?.value) ? { hwFrom: $('#clhwfrom').value } : {}), ...(feeLogNext(old).length ? { feeLog: feeLogNext(old) } : {}), ...(old?.xlAuto ? { xlAuto: old.xlAuto } : {}), ...(old?.paidFix ? { paidFix: old.paidFix } : {}), ...(old?.fix1711 ? { fix1711: old.fix1711 } : {}), ...(old?.fill1 ? { fill1: old.fill1 } : {}), teacher: $('#clteacher').value.trim(), code: old?.code || newFamilyCode(), at: old?.at || new Date().toISOString(),
       fee: Math.max(0, Math.round(Number($('#clfee').value) || 0)), feeOn: Math.max(0, Math.round(Number($('#clfeeon').value) || 0)), feeBy: $('#clfeeby').value === 'gio' ? 'gio' : 'buoi', feeOff: !$('#clfeeshow').checked };
     closeModal(); put('paid', cid, data);
     if (old) return toast('Đã lưu sổ học.');
@@ -404,15 +433,11 @@ document.addEventListener('click', e => {
   }
   if (a === 'cls-del') {
     if (!armed(b, 'Bấm lần nữa để xoá cả sổ')) return;
-    const c = S.paid[id], k = c && CLS[c.code]; if (!c) return closeModal();
-    closeModal(); CLS_GONE.add(c.code);
-    // Xoá luôn nội dung sổ (buổi học, bài tập, file) để link của cô không còn mở được gì.
-    if (k?.st && k.loaded) {
-      for (const [sid, x] of Object.entries(k.data.sessions || {})) { delFiles(c.code, x.files); Promise.resolve(k.st.del('sessions', sid)).catch(() => {}); }
-      for (const [tid, x] of Object.entries(k.data.tasks || {})) { delFiles(c.code, x.files); Promise.resolve(k.st.del('tasks', tid)).catch(() => {}); }
-      for (const iid of ['lop', 'bank', 'paid']) Promise.resolve(k.st.del('info', iid)).catch(() => {});
-    }
-    del('paid', id); return toast('Đã xoá sổ học.');
+    const c = S.paid[id]; if (!c) return closeModal();
+    const undo = soErase([c.code], [{ col: 'paid', id, data: null }]); if (!undo) return;
+    // Đang đứng ở trang của sổ vừa xoá thì về tab Học thêm.
+    closeModal(); if (UI.so === id) { UI.learn = 'hoc-them'; location.hash = '#lich-hoc'; }
+    return toast('Đã xoá sổ học.', () => { undo(); toast('Đã hoàn tác, sổ học vẫn như trước.'); });
   }
   if (a === 'tkb-form') return tkbForm(b.dataset.kid, b.dataset.sample ? sampleTkb(tkbOffer(S.kids[b.dataset.kid])) : undefined);
   if (a === 'tkb-sample') { const sp = tkbDraft && tkbOffer(S.kids[tkbDraft.kid]); if (!sp) return; tkbForm(tkbDraft.kid, { ...sampleTkb(sp), keep: true }); return toast(`Đã điền ${sampleLabel(sp)}. Xem lại rồi bấm Lưu.`); }
@@ -447,19 +472,19 @@ document.addEventListener('click', e => {
     closeModal(); put('timetables', kidId, f); UI.tkbKid = kidId;
     return toast(`Đã lưu thời khoá biểu của ${kidName(kidId)}.`);
   }
-  if (a === 'tkb-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('timetables', id); return toast('Đã xoá thời khoá biểu.'); }
+  if (a === 'tkb-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('timetables', id, 'Đã xoá thời khoá biểu.'); }
   if (a === 'lesson-form') return lessonForm(id, b.dataset.kid);
   if (a === 'time-open') return timeOpen(b.dataset.t);
   if (a === 'time-clear') return timeClear(b.dataset.t);
   if (a === 'lesson-save') {
-    const name = $('#lname').value.trim(); if (!name) { $('#lname').focus(); return toast('Nhập tên lớp học thêm nhé.'); }
+    const name = $('#lname').value.trim(); if (!name) { $('#lname').focus(); return toast('Nhập tên buổi học thêm nhé.'); }
     const kid = radioVal('lkid'), days = [...document.querySelectorAll('#modal input[name=lday]:checked')].map(x => Number(x.value));
     const ls = $('#ls').value, le = $('#le').value;
     if (!kid || !S.kids[kid]) return toast('Chọn con nhé.');
     if (!days.length) return toast('Chọn ít nhất một ngày.');
     if (toMin(ls) === null || toMin(le) === null) return toast('Nhập đủ giờ bắt đầu và kết thúc.');
     if (toMin(le) <= toMin(ls)) return toast('Giờ kết thúc phải sau giờ bắt đầu.');
-    const where = $('#lwhere').value, trip = {}, at = placeName($('#lat').value);
+    const where = $('#lwhere').value, trip = $('#lhw').dataset.chon ? { hw: $('#lhw').checked } : {}, at = placeName($('#lat').value);
     if (at) trip.at = at;
     if (where === 'home') trip.home = true;
     if (where === 'out') Object.assign(trip, { home: false, go: $('#lgo').value.trim(), back: $('#lback').value.trim() });
@@ -475,7 +500,7 @@ document.addEventListener('click', e => {
     if (!crypto?.subtle) return toast('Trình duyệt này không giải mã được. Mở app bằng đường dẫn https.');
     b.disabled = true; b.textContent = 'Đang mở…';
     const mem = $('#seedmem').checked;
-    decryptSeed(pass).then(async ({ json, ver }) => { closeModal(); setSeedMem(mem ? { pass, ver } : null); setSeedChecked(true); await importData(json); confetti(); render(); })
+    decryptSeed(pass).then(({ json, ver }) => { closeModal(); setSeedMem(mem ? { pass, ver } : null); setSeedChecked(true); render(); importSheet(json, true); })
       .catch(e => {
         b.disabled = false; b.textContent = 'Nạp lịch';
         toast(e.code === 'wrong' ? 'Sai mật khẩu. Thử lại nhé.' : e.code === 'missing' ? 'App chưa có lịch gia đình nào được lưu sẵn.' : 'Không nạp được. Kiểm tra mạng rồi thử lại.');
@@ -488,7 +513,7 @@ document.addEventListener('click', e => {
   if (a === 'dayoff-form') return dayOffForm(b.dataset.d, b.dataset.kid);
   if (a === 'year-form') return yearForm();
   if (a === 'event-save') {
-    // Ngày nghỉ chưa ghi lý do thì lấy tên theo kiểu nghỉ (Nghỉ học, Nghỉ học thêm...).
+    // Ngày nghỉ chưa ghi lý do thì lấy tên theo kiểu nghỉ (Nghỉ học chính, Nghỉ học thêm, Nghỉ cả hai).
     const name = $('#ename').value.trim() || ($('#ekind').value === 'holiday' ? offLabel({ off: $('#eoff')?.value }) : ''); if (!name) { $('#ename').focus(); return toast('Nhập tên mốc nhé.'); }
     const from = $('#efrom').value, to = $('#eto').value;
     if (!from) { $('#efrom').focus(); return toast('Chọn ngày nhé.'); }
@@ -499,7 +524,7 @@ document.addEventListener('click', e => {
     if (data.kind === 'holiday' && ['lessons', 'both'].includes($('#eoff')?.value)) data.off = $('#eoff').value;
     closeModal(); put('events', id || uid(), data); return toast('Đã lưu mốc.');
   }
-  if (a === 'event-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('events', id); return toast('Đã xoá mốc.'); }
+  if (a === 'event-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('events', id, 'Đã xoá mốc.'); }
   if (a === 'year-add') {
     const kids = [...document.querySelectorAll('#modal input[name=ykid]:checked')].map(x => x.value), miss = missingYear();
     miss.forEach(e => put('events', uid(), { ...e, kids }));
@@ -544,7 +569,7 @@ document.addEventListener('click', e => {
     closeModal(); put('events', xid, data); if (UI.view === 'lich-hoc') setLearn('thi');
     return toast(`Đã lưu lịch thi${daysTo(from) > 0 ? `, còn ${daysTo(from)} ngày` : ''}.`);
   }
-  if (a === 'exam-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('events', id); return toast('Đã xoá lịch thi.'); }
+  if (a === 'exam-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('events', id, 'Đã xoá lịch thi.'); }
   if (a === 'exam-step') {
     const x = S.events[id]; if (!x || x.kind !== 'exam') return;
     const plan = examPlan(x), i = Number(b.dataset.i); if (!plan[i]) return;
@@ -563,7 +588,7 @@ document.addEventListener('click', e => {
   }
   if (a === 'fun-need') return funNeedForm(b.dataset.kid, b.dataset.chore, b.dataset.d);
   if (a === 'who-fill') { const i = $('#' + b.dataset.t); if (i) i.value = b.dataset.v; return; }
-  if (a === 'lesson-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('lessons', id); return toast('Đã xoá buổi học thêm.'); }
+  if (a === 'lesson-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('lessons', id, 'Đã xoá buổi học thêm.'); }
   if (a === 'km-open') { closeModal(); const ks = kidsList(); UI.km = { on: true, kid: ks.length === 1 ? ks[0].id : null }; UI.kmTab = 'today'; return render(); }
   if (a === 'km-kid') { UI.kmTin = false; UI.km.kid = b.dataset.kid || null; UI.kmTab = 'today'; UI.kmDate = null; return render(); }
   if (a === 'sheet-open') { UI.sheet = true; return render(); }
@@ -580,14 +605,20 @@ document.addEventListener('click', e => {
     `<a class="item nav" href="#quy-dinh" data-act="close"><span class="ico">🎁</span><span class="txt"><span class="t">Sửa quy định</span><span class="s">Mục phạt, phí sử dụng, phiếu thưởng</span></span>${CHEV}</a>`]);
   if (a === 'acct-mode') { closeModal(); UI.acctKind = b.dataset.v; render(); return setTimeout(() => { const i = $('#aamt'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); } }, 80); }
   if (a === 'rule-full') { UI.ruleFull = !UI.ruleFull; return render(); }
-  if (a === 'price-menu') return menuSheet('Quy định', [menuRow('data-act="prices-print"', '🖨️', 'In bảng giá', 'Một tờ để dán tủ lạnh'), menuRow('data-act="coupons-print"', '🎟️', 'In phiếu thưởng', 'Tờ phiếu cắt rời', !pricesList('gift').length),
+  if (a === 'price-menu') return menuSheet('Quy định', [...(kidsList().length && sampleAdds(true).length ? [menuRow('data-act="mau-form"', '📋', 'Thêm từ bảng mẫu', `${sampleAdds(true).length} mục nhà mình chưa có`)] : []),
+    menuRow('data-act="prices-print"', '🖨️', 'In bảng giá', 'Một tờ để dán tủ lạnh', !choresList().length && !pricesList().length), menuRow('data-act="coupons-print"', '🎟️', 'In phiếu thưởng', 'Tờ phiếu cắt rời', !pricesList('gift').length),
     menuRow('data-act="sheet-open"', '🗓️', 'In kế hoạch tuần', 'Mỗi con một trang A4 dán bàn học', !kidsList().length)]);
   if (a === 'today-menu') return todayMenu();
   // Bản tin sáng (ban-tin.js) là một cách xem của màn Hôm nay như Xem cả tuần. Rời bản tin thì hôm nay không tự mở lại nữa.
   if (a === 'today-mode') { closeModal(); if (UI.todayMode === 'tin') tinSeen(); UI.todayMode = ['week', 'tin'].includes(b.dataset.v) ? b.dataset.v : 'day'; render(); return window.scrollTo(0, 0); }
   // Bấm một con hay một việc chờ duyệt trong bản tin: sang màn Hôm nay của con đó.
   if (a === 'tin-day') { UI.tinDay = b.dataset.d; return render(); }
-  if (a === 'tin-kid') { tinSeen(); UI.todayMode = 'day'; UI.date = today(); UI.todayKid = UI.acctKid = b.dataset.kid; try { localStorage.setItem(TODAY_KID, UI.todayKid); } catch (err) {} render(); return window.scrollTo(0, 0); }
+  // Sang màn Hôm nay của một con: từ Bản tin sáng, hoặc từ dòng chờ bố duyệt ở Tài khoản.
+  if (a === 'tin-kid') {
+    tinSeen(); UI.todayMode = 'day'; UI.date = today(); UI.todayKid = UI.acctKid = b.dataset.kid; try { localStorage.setItem(TODAY_KID, UI.todayKid); } catch (err) {}
+    if (UI.view !== 'hom-nay') { location.hash = 'hom-nay'; return; }
+    render(); return window.scrollTo(0, 0);
+  }
   if (a === 'slot-toggle') { UI.slotOpen[b.dataset.slot] = b.getAttribute('aria-expanded') !== 'true'; return render(); }
   if (a === 'quick-add') return quickAdd(b.dataset.slot);
   if (a === 'qa-cycle') {
@@ -618,27 +649,35 @@ document.addEventListener('click', e => {
     closeModal(); put('goals', id || uid(), { ...(old || {}), kid, name, icon, price, order: old ? (old.order ?? 0) : Date.now(), done: !!old?.done });
     UI.acctKid = kid; return toast('Đã lưu mục tiêu.');
   }
-  if (a === 'goal-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('goals', id); return toast('Đã xoá mục tiêu.'); }
+  if (a === 'goal-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('goals', id, 'Đã xoá mục tiêu.'); }
   if (a === 'goal-up') {
     const g = S.goals[id]; if (!g) return;
     const list = goalsOf(g.kid), i = list.findIndex(x => x.id === id); if (i <= 0) return;
-    list.forEach((x, j) => { const o = j === i - 1 ? i : j === i ? i - 1 : j; if ((x.order ?? 0) !== o) { const { id: gid, ...rest } = x; put('goals', gid, { ...S.goals[gid], order: o }); } });
+    list.forEach((x, j) => { const o = j === i - 1 ? i : j === i ? i - 1 : j; if ((x.order ?? 0) !== o) put('goals', x.id, { ...S.goals[x.id], order: o }); });
     return;
   }
   if (a === 'goal-buy') {
-    const g = S.goals[id]; if (!g) return;
+    const g = S.goals[id]; if (!g || g.done) return;
     const p = Number(g.price) || 0, bal = balance(g.kid); if (bal < p) return toast(`Còn thiếu ${money(p - bal)}.`);
     if (!armed(b, `Bấm lần nữa: trừ ${money(p)}`)) return;
-    put('ledger', uid(), { kid: g.kid, amount: -p, kind: 'spend', note: `Mua ${g.name} (mục tiêu tiết kiệm)`, icon: g.icon || '🎁', at: new Date().toISOString() });
-    put('goals', id, { ...g, done: true, doneAt: key(today()) });
-    confetti(); return toast(`${kidName(g.kid)} đã đạt mục tiêu “${g.name}”! 🎉`);
+    const lid = uid();
+    confetti(); return lamXong([{ col: 'ledger', id: lid, data: { kid: g.kid, amount: -p, kind: 'spend', note: goalNote(g), icon: g.icon || '🎁', at: new Date().toISOString() } },
+      { col: 'goals', id, data: { ...g, done: true, doneAt: key(today()), lid } }], `${kidName(g.kid)} đã đạt mục tiêu “${g.name}”! 🎉`, `Đã hoàn tác. ${kidName(g.kid)} vẫn còn ${money(bal)}.`);
   }
-  if (a === 'num-step') { const i = $('#' + b.dataset.t), min = b.dataset.min != null ? Number(b.dataset.min) : 1, max = b.dataset.max != null ? Number(b.dataset.max) : Infinity; i.value = Math.min(max, Math.max(min, Math.round(((Number(i.value) || 0) + Number(b.dataset.n)) * 100) / 100)); return; }
+  // Mục trong nhóm Đã đạt: đưa về đang để dành (huỷ luôn khoản mua) hoặc xoá khỏi danh sách.
+  if (a === 'goal-done') return goalDoneSheet(id);
+  if (a === 'goal-back' || a === 'goal-drop') {
+    const g = S.goals[id]; closeModal(); if (!g?.done) return;
+    if (a === 'goal-drop') return xoa('goals', id, `Đã xoá “${g.name}” khỏi danh sách Đã đạt.`);
+    const paid = goalPaid(g); return lamXong([...(paid ? [{ col: 'ledger', id: paid, data: null }] : []), goalReopen(id)], `“${g.name}” lại là mục tiêu đang để dành.`);
+  }
+  if (a === 'num-step') { const i = $('#' + b.dataset.t), min = b.dataset.min != null ? Number(b.dataset.min) : 1, max = Number(b.dataset.max ?? i.max) || Infinity; i.value = Math.min(max, Math.max(min, Math.round(((Number(i.value) || 0) + Number(b.dataset.n)) * 100) / 100)); return feeFromShow(); }
   if (a === 'acct-go') { UI.acctKid = b.dataset.kid; UI.histAll = false; return; }
-  if (a === 'hist-all') { UI.histAll = true; return render(); }
+  if (a === 'hist-all') { UI.histAll = (Number(UI.histAll) || 0) + 1; return render(); }
   if (a === 'pend-all') { UI.pendAll = !UI.pendAll; return render(); }
   if (a === 'ico-toggle') { const pk = $('#modal .ico-pick'), open = pk.hidden; pk.hidden = !open; b.setAttribute('aria-expanded', open); if (open) pk.querySelector('input:checked')?.focus({ preventScroll: true }); return; }
   if (a === 'export') return exportBackup();
+  if (a === 'import-go') return importGo(addsAgain);
   // Đóng bong bóng gợi ý: con trỏ sang dòng mà bong bóng đang chỉ vào.
   if (a === 'tip-x') { const g = b.closest('.goi-y'), to = g.nextElementSibling?.querySelector('.item'); tipClose(b.dataset.id); g.remove(); to?.focus({ preventScroll: true }); return; }
   if (a === 'copy-invite') return copyLink(inviteLink(), 'Link mời người nhà', 'Đã sao chép link mời.');
@@ -646,11 +685,7 @@ document.addEventListener('click', e => {
     if (!armed(b, 'Bấm lần nữa để rời')) return;
     setFamily(null); location.href = location.pathname; return;
   }
-  if (a === 'seed') {
-    const kidIds = kidsList().map(k => k.id);
-    addSamples(kidIds);
-    return toast('Đã thêm việc nhà và các mục thưởng, phạt mẫu.');
-  }
+  if (a === 'seed') return lamXong(sampleOps(sampleAdds(true)), 'Đã thêm việc nhà và các mục thưởng, phạt mẫu.');
   if (a === 'weekly-convert') {
     const cand = weeklyCandidates(), wk = key(weekStart(today())); if (!cand.length) return;
     for (const { id: cid, ...c } of cand) put('chores', cid, { ...c, money: 0, weeklyFrom: wk });
@@ -668,9 +703,13 @@ document.addEventListener('click', e => {
     closeModal(); if (!undo) return;
     return toast(a === 'table-apply' ? `Đã cập nhật quy định: ${n} thay đổi${bals.length ? ', đã khớp số dư' : ''}.` : 'Đã bỏ qua bản này, quy định giữ nguyên.', () => { undo(); toast('Đã hoàn tác, quy định như trước.'); });
   }
-  if (a === 'seed-prices') {
-    const n = addSamples(kidsList().map(k => k.id));
-    return toast(n ? `Đã thêm ${n} mục mẫu. Sửa lại tuỳ ý nhé.` : 'Đã có đủ các mục mẫu.');
+  // Thêm từ bảng mẫu: thêm các mục đang bật; mục để tắt (hay bấm Không cần mục nào) thì nhớ lại để không mời thêm nữa.
+  if (a === 'mau-form') return sampleForm();
+  if (a === 'mau-add' || a === 'mau-skip') {
+    const all = sampleAdds(true), pick = a === 'mau-add' ? all.filter(o => $('#m-' + o.nid)?.checked) : [], ids = pick.map(o => o.nid);
+    if (a === 'mau-add' && !pick.length) return toast('Bật mục muốn thêm, hoặc bấm Không cần mục nào.');
+    closeModal();
+    return lamXong([...sampleOps(pick), ...skipOps(all.map(o => o.nid).filter(x => !ids.includes(x)), ids)], pick.length ? `Đã thêm ${pick.length} mục của bảng mẫu.` : 'App không mời thêm các mục này nữa.');
   }
 
   if (a === 'kid-save') {
@@ -701,17 +740,11 @@ document.addEventListener('click', e => {
     if (photoEdit.out !== undefined) { if (photoEdit.out) data.photo = photoEdit.out; else delete data.photo; }
     closeModal(); put('kids', id || uid(), data); return toast(old ? 'Đã lưu.' : `Đã thêm ${name}.`);
   }
-  if (a === 'kid-del') {
-    if (!armed(b, 'Bấm lần nữa để xoá')) return;
-    closeModal(); del('kids', id);
-    if (S.timetables[id]) del('timetables', id);
-    for (const l of Object.entries(S.lessons || {})) if (l[1].kid === id) del('lessons', l[0]);
-    for (const [tid, t] of Object.entries(S.tasks || {})) if (t.kid === id) del('tasks', tid);
-    for (const [gid, g] of Object.entries(S.goals || {})) if (g.kid === id) del('goals', gid);
-    for (const [pid, c] of Object.entries(S.paid || {})) if ((pid.startsWith('lop-') || pid.startsWith('xin-')) && c.kid === id) del('paid', pid);
-    for (const [eid, ev] of Object.entries(S.events || {})) if ((ev.kids || []).includes(id)) put('events', eid, { ...ev, kids: ev.kids.filter(x => x !== id) });
-    for (const c of choresList()) if ((c.kids || []).includes(id)) { const { id: cid, ...rest } = c; put('chores', cid, { ...rest, kids: rest.kids.filter(x => x !== id) }); }
-    return toast('Đã xoá.');
+  if (a === 'kid-del') return kidDelSheet(id);
+  if (a === 'kid-del-ok') {
+    const k = S.kids[id]; if (!k) return closeModal();
+    const undo = soErase(classesOf(id).map(c => c.code), kidDelOps(id)); if (!undo) return;
+    closeModal(); return toast(`Đã xoá ${k.name}.`, () => { undo(); toast(`Đã hoàn tác, ${k.name} vẫn như trước.`); });
   }
   if (a === 'chore-save') {
     const name = $('#cname').value.trim(); if (!name) { $('#cname').focus(); return toast('Nhập tên việc nhé.'); }
@@ -723,27 +756,28 @@ document.addEventListener('click', e => {
     const sel = $('#ckind').value, kind = ['fun', 'extra'].includes(sel) ? sel : 'must';
     const pay = kind === 'fun' || sel === 'week' ? 0 : Math.max(0, Math.round(Number($('#cmoney').value) || 0));
     // Việc được thưởng mà tiền 0 sẽ thành Việc phải làm: hỏi lại thay vì tự đổi loại.
-    if (sel === 'each' && !pay) { $('#cmoney').focus(); return toast('Nhập số tiền mỗi lần, hoặc chọn Loại việc là Việc phải làm.'); }
+    if (['each', 'extra'].includes(sel) && !pay) { $('#cmoney').focus(); return toast(sel === 'each' ? 'Nhập số tiền mỗi lần, hoặc chọn Loại việc là Việc phải làm.' : 'Nhập số tiền mỗi lần làm.'); }
     const data = { name, icon: radioVal('cico') || '✅', money: pay, kids, days, order: old ? (old.order ?? 0) : Object.keys(S.chores).length,
-      kind, slot: $('#cslot').value || '' };
+      kind, slot: sel === 'extra' ? '' : $('#cslot').value || '' };
     // Việc mới chỉ tính từ hôm nay. Việc được thưởng chuyển sang Việc phải làm thì tính từ tuần này.
     if (!old) data.since = key(today()); else if (old.since) data.since = old.since;
     if (kind === 'must' && !data.money) { if (old && !isWeekly(old)) data.weeklyFrom = key(weekStart(today())); else if (old?.weeklyFrom) data.weeklyFrom = old.weeklyFrom; }
     if (toMin(time) !== null) { data.time = time; if ($('#cby').checked) data.by = true; }
     const mins = Math.round(Number($('#cmin').value) || 0); if (mins > 0) data.minutes = mins;
     const pw = Number($('#cpw').value) || 0; if (pw) data.perWeek = Math.min(pw, days.length);
-    const steps = $('#csteps').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 12); if (steps.length) data.steps = steps;
+    const steps = $('#csteps').value.split('\n').map(x => x.trim()).filter(Boolean); if (steps.length) data.steps = steps;
+    if (steps.length > 12) { $('#csteps').focus(); return toast(`Mỗi việc tối đa 12 mục con, đang có ${steps.length}. Gộp bớt rồi lưu nhé.`); }
     const variants = $('#cvar').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 7); if (variants.length > 1) data.variants = variants;
     if ($('#cclaim').checked) data.claim = true; else if ($('#cshared').checked) data.shared = true;
     if ($('#cprepsch').checked) data.prep = 'school'; else if ($('#cprep').checked) data.prep = true;
-    if ($('#cimp').checked) data.imp = true;
+    if (kind === 'must' && $('#cimp').checked) data.imp = true;
     if (kind !== 'fun' && $('#cunlock').checked) data.unlock = true;
     if (kind !== 'fun' && $('#cread').checked) data.readLog = true;
     const place = placeName($('#cplace').value); if (place) data.place = place;
-    closeModal(); put('chores', id || uid(), data);
+    closeModal(); change([{ col: 'chores', id: id || uid(), data }, ...(old && norm(old.name) !== norm(name) ? skipSample('chores', id) : [])]);
     return toast('Đã lưu việc.');
   }
-  if (a === 'chore-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('chores', id); return toast('Đã xoá việc.'); }
+  if (a === 'chore-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return lamXong([{ col: 'chores', id, data: null }, ...skipSample('chores', id)], 'Đã xoá việc.'); }
   if (a === 'price-save') {
     const name = $('#pname').value.trim(); if (!name) { $('#pname').focus(); return toast('Nhập tên nhé.'); }
     const kind = PRICE_KINDS.some(x => x[0] === $('#pkind').value) ? $('#pkind').value : 'penalty';
@@ -751,14 +785,14 @@ document.addEventListener('click', e => {
     if (kind === 'penalty' && $('#pall').checked) data.all = true;
     else if (kind === 'penalty' && $('#pweek').checked) data.week = true;
     else if (kind === 'penalty') { const ag = Math.max(0, Math.round(Number($('#pagain').value) || 0)); if (ag) data.again = ag; }
-    if (kind === 'gift') { const nt = $('#pnote').value.trim(); if (nt) data.note = nt; if ($('#pskip').checked) data.skip = true; }
+    if (kind === 'gift') { const nt = $('#pnote').value.trim().replace(/\s*\n\s*/g, ' '); if (nt) data.note = nt; if ($('#pskip').checked) data.skip = true; }
     if (!data.price && !data.all && !data.week && kind !== 'gift') { $('#pprice').focus(); return toast('Nhập số tiền nhé.'); }
-    closeModal(); put('rewards', id || uid(), data);
+    closeModal(); change([{ col: 'rewards', id: id || uid(), data }, ...(S.rewards[id] && norm(S.rewards[id].name) !== norm(name) ? skipSample('rewards', id) : [])]);
     return toast('Đã lưu.');
   }
-  if (a === 'price-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('rewards', id); return toast('Đã xoá.'); }
+  if (a === 'price-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return lamXong([{ col: 'rewards', id, data: null }, ...skipSample('rewards', id)], 'Đã xoá mục này.'); }
   if (a === 'acct-preset' || a === 'acct-custom') {
-    const kid = radioVal('akid') || (S.kids[UI.acctKid] ? UI.acctKid : kidsList()[0]?.id); if (!kid || !S.kids[kid]) return;
+    const kid = S.kids[UI.acctKid] ? UI.acctKid : kidsList()[0]?.id; if (!kid) return;
     UI.acctKid = kid;
     const bal = balance(kid), at = new Date().toISOString(), who = kidName(kid);
     let e;
@@ -771,9 +805,9 @@ document.addEventListener('click', e => {
         e = { amount: -bal, kind: 'penalty', note: r.name + ' (mất hết tiền)' };
       } else if (k === 'penalty' && r.week) {
         const g = weekGain(kid);
-        if (g <= 0) return toast(`Tuần này ${who} chưa được thưởng đồng nào, không có gì để trừ.`);
+        if (g <= 0) return toast(`Tuần này ${who} chưa kiếm được đồng nào, không có gì để trừ.`);
         if (!armed(b, `Bấm lần nữa: ${who} mất ${money(g)}`)) return;
-        e = { amount: -g, kind: 'penalty', note: r.name + ' (mất tiền thưởng của tuần)', wipe: key(weekStart(today())) };
+        e = { amount: -g, kind: 'penalty', note: r.name + ' (mất tiền cả tuần)', wipe: key(weekStart(today())) };
       } else if (k === 'penalty' && againVnd(r)) { const n = penaltyTimes(id, kid); e = { amount: -(n ? againVnd(r) : p), kind: 'penalty', note: `${r.name} (lần ${n + 1} trong tuần)`, rid: id }; }
       else if (k === 'penalty') e = { amount: -p, kind: 'penalty', note: r.name };
       else if (k === 'merit') e = { amount: p, kind: 'bonus', note: r.name };
@@ -781,13 +815,16 @@ document.addEventListener('click', e => {
         // Giá của mục là đồng mỗi 30 phút (FEE_MIN), mua từng 15 phút (FEE_STEP), mỗi mục mỗi ngày tối đa 1 giờ; qty vẫn ghi số giờ như các khoản cũ.
         const mins = buyMins($('#amins')?.value), left = buyLeft(kid, id);
         if (left < mins) return toast(left ? `Hôm nay ${who} chỉ còn mua được ${durTxt(left)} ${r.name} (mỗi ngày tối đa ${durTxt(FEE_DAY_MAX)}).` : `Hôm nay ${who} đã mua đủ ${durTxt(FEE_DAY_MAX)} ${r.name} rồi.`);
+        if (bal < buyCost(r, mins)) return toast(`${who} chỉ còn ${money(bal)}, chưa đủ để mua ${r.name} ${durTxt(mins)} (${money(buyCost(r, mins))}).`);
         e = { amount: -buyCost(r, mins), kind: 'fee', note: `${r.name} ${durTxt(mins)}`, qty: Math.round(mins / 60 * 100) / 100, rid: id, mins };
       } else {
-        if (bal < p) return toast(`${who} còn thiếu ${money(p - bal)} để đổi “${r.name}”.`);
+        if (p && bal < p) return toast(`${who} còn thiếu ${money(p - bal)} để đổi “${r.name}”.`);
         e = { amount: p ? -p : 0, kind: 'reward', note: r.name };
         if (r.skip) {
           if (!b.dataset.go) return skipForm(id, kid);
-          const sd = $('#askip')?.value || key(today()), d = parse(sd);
+          const sd = okDate($('#askip')?.value), d = parse(sd || key(today()));
+          if (!sd || sd < key(today())) return toast('Phiếu nghỉ chỉ dùng cho hôm nay hoặc một ngày sau.');
+          if (skipSay(kid) && !armed(b, 'Bấm lần nữa để đổi')) return;
           if (skipOn(kid, d)) return toast(`${who} đã dùng phiếu nghỉ cho ${WDN(d.getDay())} ${dm(d)} rồi.`);
           e.skip = sd; e.note = `${r.name} (${WDN(d.getDay())} ${dm(d)})`;
           closeModal();
@@ -803,9 +840,10 @@ document.addEventListener('click', e => {
     }
     const lid = uid();
     put('ledger', lid, { kid, ...e, at });
+    clearMemo(); const left = balance(kid);   // tính lại sau khi ghi: phiếu nghỉ có thể làm mất thưởng của ngày được nghỉ
     if (e.amount > 0) confetti();
     if (a === 'acct-custom') { $('#aamt').value = ''; $('#anote').value = ''; }
-    return toast(e.amount ? `${e.amount > 0 ? 'Đã cộng' : 'Đã trừ'} ${money(Math.abs(e.amount))} ${e.amount > 0 ? 'vào' : 'của'} ${who} (${e.note}). Còn ${money(bal + e.amount)}.` : `Đã đổi “${e.note}” cho ${who}, miễn phí.`,
+    return toast(e.amount ? `${e.amount > 0 ? 'Đã cộng' : 'Đã trừ'} ${money(Math.abs(e.amount))} ${e.amount > 0 ? 'vào' : 'của'} ${who} (${e.note}). Còn ${money(left)}.` : `Đã đổi “${e.note}” cho ${who}, miễn phí.`,
       () => { del('ledger', lid); toast(`Đã hoàn tác. ${who} vẫn còn ${money(bal)}.`); });
   }
   if (a === 'bal-form') return balForm();
@@ -821,6 +859,7 @@ document.addEventListener('click', e => {
     closeModal();
     return toast(done.length ? `Đã khớp số dư: ${done.join(', ')}.` : 'Số dư đã đúng, không cần đổi.');
   }
+  if (a === 'hist-row') return b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
   if (a === 'km-acct') { UI.kmTab = 'acct'; UI.histAll = false; UI.secOpen['acct-hist'] = true; $('#km').scrollTop = 0; return render(); }
   if (a === 'merit-open') return meritSheet(b.dataset.kid);
   if (a === 'merit-pick') return meritForm(b.dataset.kid, id);
@@ -855,7 +894,7 @@ document.addEventListener('click', e => {
     closeModal(); put('paid', old ? old.id : 'xin-' + uid(), x);
     return toast(c ? 'Đã gửi. Bố duyệt thì việc này mới đổi nhé.' : 'Đã gửi. Bố duyệt thì việc này mới có trong lịch của con nhé.');
   }
-  if (a === 'fun-cancel') { const x = S.paid[id]; if (!String(id).startsWith('xin-') || !x || !armed(b, 'Chắc chưa?')) return; closeModal(); del('paid', id); return toast('Đã huỷ yêu cầu.'); }
+  if (a === 'fun-cancel') { const x = S.paid[id]; if (!String(id).startsWith('xin-') || !x || !armed(b, 'Chắc chưa?')) return; closeModal(); return xoa('paid', id, 'Đã huỷ yêu cầu.'); }
   if (a === 'fun-ok' || a === 'fun-no') {
     const x = funAsks().find(y => y.id === id); if (!x) return;
     const { id: _, ...raw } = x, who = kidName(x.kid);
@@ -887,7 +926,7 @@ document.addEventListener('click', e => {
     closeModal(); put('paid', old ? old.id : 'xin-' + uid(), x);
     return toast(`Đã gửi. Bố duyệt thì “${name}” mới có trong lịch của con nhé.`);
   }
-  if (a === 'extra-cancel') { const x = S.paid[id]; if (!String(id).startsWith('xin-') || x?.xin !== 'extra' || !armed(b, 'Chắc chưa?')) return; closeModal(); del('paid', id); return toast('Đã huỷ yêu cầu.'); }
+  if (a === 'extra-cancel') { const x = S.paid[id]; if (!String(id).startsWith('xin-') || x?.xin !== 'extra' || !armed(b, 'Chắc chưa?')) return; closeModal(); return xoa('paid', id, 'Đã huỷ yêu cầu.'); }
   if (a === 'extra-review') return extraReview(id);
   if (a === 'extra-ok' || a === 'extra-no') {
     const x = extraAsks().find(y => y.id === id); if (!x) return closeModal();
@@ -919,7 +958,7 @@ document.addEventListener('click', e => {
     closeModal(); put('paid', lateId(dk, kid, cid), { xin: 'tick', kid, chore: cid, d: dk, at: new Date().toISOString(), ...(read ? { read } : {}) });
     return toast(`Đã gửi. Bố duyệt thì “${c.name}” ngày ${dm(d)} mới được tính.`);
   }
-  if (a === 'late-cancel') { const x = S.paid[id]; if (x?.xin !== 'tick' || !armed(b, 'Bấm lần nữa để huỷ')) return; del('paid', id); return toast('Đã huỷ yêu cầu.'); }
+  if (a === 'late-cancel') { const x = S.paid[id]; if (x?.xin !== 'tick' || !armed(b, 'Bấm lần nữa để huỷ')) return; return xoa('paid', id, 'Đã huỷ yêu cầu.'); }
   if (a === 'late-ok' || a === 'late-no') {
     const x = lateAsks().find(y => y.id === id); if (!x) return;
     const { id: _, ...raw } = x, who = kidName(x.kid), c = S.chores[x.chore], d = parse(x.d), again = () => { put('paid', id, raw); toast('Đã hoàn tác, mục này lại chờ duyệt.'); };
@@ -950,7 +989,7 @@ document.addEventListener('click', e => {
     confetti();
     return toast(`Đã duyệt: cộng ${money(vnd)} cho ${who} (${note}). Còn ${money(bal + vnd)}.`, () => { put('ledger', id, l); toast('Đã hoàn tác, mục này lại chờ duyệt.'); });
   }
-  if (a === 'merit-cancel') { const l = S.ledger[id]; if (!l?.pending || !armed(b, 'Chắc chưa?')) return; del('ledger', id); return toast('Đã huỷ mục này.'); }
+  if (a === 'merit-cancel') { const l = S.ledger[id]; if (!l?.pending || !armed(b, 'Chắc chưa?')) return; return xoa('ledger', id, 'Đã huỷ mục này.'); }
   if (a === 'merit-ok' || a === 'merit-no') {
     const l = S.ledger[id]; if (!l?.pending) return;
     const who = kidName(l.kid), vnd = Math.max(0, Math.round(Number(l.ask) || 0)), back = () => { put('ledger', id, l); toast('Đã hoàn tác, mục này lại chờ duyệt.'); };
@@ -960,7 +999,12 @@ document.addEventListener('click', e => {
     confetti();
     return toast(`Đã duyệt: cộng ${money(vnd)} cho ${who} (${l.note}). Còn ${money(bal + vnd)}.`, back);
   }
-  if (a === 'ledger-undo') { if (!armed(b, 'Chắc chưa?')) return; del('ledger', id); return toast('Đã huỷ mục này.'); }
+  if (a === 'ledger-undo') {
+    if (!S.ledger[id] || !armed(b, 'Chắc chưa?')) return;
+    // Huỷ khoản mua một mục tiêu: mục tiêu đó lại đang để dành.
+    const g = kidsList().flatMap(k => goalsOf(k.id, true)).find(x => goalPaid(x) === id);
+    return g ? lamXong([{ col: 'ledger', id, data: null }, goalReopen(g.id)], `Đã huỷ mục này, “${g.name}” lại là mục tiêu đang để dành.`) : xoa('ledger', id, 'Đã huỷ mục này.');
+  }
 });
 
 // ---------- ô chọn, ô gõ ----------
@@ -968,24 +1012,27 @@ document.addEventListener('change', e => {
   // Bài tập buổi trước: chọn Thiếu thì hiện mức thiếu.
   if (e.target.name?.startsWith('chk-')) { const lv = e.target.closest('.hw-chk')?.querySelector('.hw-lv'); if (lv) lv.hidden = e.target.value !== 'thieu'; }
   if (e.target.name === 'akind') { UI.acctKind = e.target.value; render(); }
+  if (e.target.id === 'askip') skipSay(UI.acctKid);
   if (e.target.name === 'planw') { UI.planNext = e.target.value === '1'; drawSheet(); }
   if (e.target.id === 'day-pick' && e.target.value) { UI.date = parse(e.target.value); render(); }
   if (e.target.name === 'kmtab') { UI.kmTab = e.target.value; UI.kmDate = null; UI.histAll = false; $('#km').scrollTop = 0; render(); }
   if (e.target.name === 'truong') { if ($('#km').hidden) UI.truong = e.target.value; else UI.kmTruong = e.target.value; UI.tkbDay = null; render(); }
   if (e.target.id === 'ckind') {
-    const kind = e.target.value;
-    $('#modal .cmoney-f').hidden = kind === 'fun' || kind === 'week';
-    $('#ckind-help').textContent = kindHelp(kind, $('#cname').dataset.wbs);
+    choreRows();
+    $('#ckind-help').textContent = kindHelp(e.target.value, $('#cname').dataset.wbs);
   }
+  // Hai công tắc chỉ dùng được một thì bật cái này, cái kia tự tắt.
+  if (e.target.checked && ONE_OF[e.target.id] && $('#' + ONE_OF[e.target.id])) $('#' + ONE_OF[e.target.id]).checked = false;
   if (e.target.id === 'cslot') e.target.className = 'pillsel s-' + (e.target.value || 'any');
   // Lặp lại: chọn sẵn một nhóm ngày, hoặc bấm từng thứ bên dưới.
   if (e.target.id === 'cdays' && e.target.value !== 'custom') { const v = e.target.value.split(','); document.querySelectorAll('#modal input[name=cday]').forEach(x => (x.checked = v.includes(x.value))); }
   if (e.target.name === 'cday') $('#cdays').value = daySet([...document.querySelectorAll('#modal input[name=cday]:checked')].map(x => x.value));
   if (e.target.closest('.ico-pick')) { const n = $('#modal .ft-input'); delete n.dataset.new; $('#modal .ico-now').innerHTML = icon(e.target.value); $('#modal .ico-pick').hidden = true; $('#modal .ico-btn').setAttribute('aria-expanded', 'false'); }
-  if (e.target.id === 'pkind') { const v = e.target.value; document.querySelectorAll('#modal .pall-f').forEach(x => (x.hidden = v !== 'penalty')); document.querySelectorAll('#modal .pgift-f').forEach(x => (x.hidden = v !== 'gift')); $('#pkind-help').textContent = PRICE_HELP[v] || ''; $('#pprice-help').textContent = v === 'fee' ? PRICE_FEE : ''; }
+  if (e.target.id === 'pkind') { $('#pkind-help').textContent = PRICE_HELP[e.target.value] || ''; $('#pprice-help').textContent = e.target.value === 'fee' ? PRICE_FEE : ''; }
+  if (['pkind', 'pall', 'pweek'].includes(e.target.id)) priceRows();
   // Mốc mới: đổi loại thì biểu tượng đổi theo, cho tới khi bố mẹ tự chọn một hình.
   if (e.target.id === 'ekind') {
-    $('#ekind-help').textContent = EVENT_HELP[e.target.value] || '';
+    $('#ekind-help').textContent = EVENT_HELP[e.target.value] || ''; $('#ename').placeholder = $('#ename').ariaLabel = eventPh(e.target.value);
     document.querySelectorAll('#modal .ehol-f').forEach(x => (x.hidden = e.target.value !== 'holiday'));
     const ic = EVENT_KINDS.find(x => x[0] === e.target.value)?.[2], r = $('#ename').dataset.new && [...document.querySelectorAll('#modal input[name=eico]')].find(x => x.value === ic);
     if (r) { r.checked = true; $('#modal .ico-now').innerHTML = icon(ic); }
@@ -996,18 +1043,28 @@ document.addEventListener('change', e => {
   // Form con mua thời gian: thả thanh trượt (lúc đang kéo thì sự kiện input tính tiền).
   if (e.target.id === 'bmins') buySet(e.target.value);
   if (e.target.id === 'tdue') $('#tdue-v').textContent = dueText(e.target.value);
+  if (e.target.id === 'clfeeby') feeFromShow();
+  // Bố mẹ đã tự chọn thì không đổi theo tên buổi nữa.
+  if (e.target.id === 'lhw') e.target.dataset.chon = '1';
   if (e.target.id === 'lwhere') { const g = $('#modal .lgo'); if (g) g.hidden = e.target.value !== 'out'; }
   if ((e.target.id === 'tsat' || e.target.id === 'tlunch' || e.target.name === 'tday') && tkbDraft && !$('#modal').hidden) tkbForm(tkbDraft.kid, { ...readTkbForm(), keep: true });
-  if (e.target.id === 'import-file' && e.target.files[0]) importBackup(e.target.files[0]);
+  // Đọc xong thì bỏ file khỏi ô, để chọn lại đúng file đó vẫn được.
+  if (e.target.id === 'import-file' && e.target.files[0]) { importBackup(e.target.files[0]); e.target.value = ''; }
+  { const g = e.target.closest('#modal [data-im]'); if (g) importPick(g.dataset.im, e.target.checked); }
   if (e.target.id === 'att-file' && e.target.files.length) attAdd(e.target.files);
   if (e.target.id === 'sub-file' && e.target.files.length) subAdd(e.target.dataset.tid, e.target.files);
   if (e.target.id === 'kphoto' && e.target.files[0]) photoLoad(e.target.files[0]);
   if (e.target.name === 'kava' && !photoEdit.img && !(photoEdit.out ?? photoOf(S.kids[$('#modal [data-act=kid-save]')?.dataset.id]))) { const pv = $('#modal .photo-prev'); if (pv) pv.innerHTML = avInner(e.target.value); }
 });
 document.addEventListener('input', e => {
+  // Tên trong form chỉ có một dòng chữ: dán vào mà có xuống dòng thì đổi thành dấu cách.
+  if (e.target.matches?.('.ft-input[enterkeyhint=done]') && e.target.value.includes('\n')) e.target.value = e.target.value.replace(/\s*\n\s*/g, ' ');
   if (e.target.classList?.contains('ft-long') || e.target.classList?.contains('grow')) growTitle(e.target);
-  if (e.target.id === 'ttitle') e.target.classList.toggle('long', longTitle(e.target.value));
+  if (e.target.id === 'ttitle' || e.target.matches?.('.ft-input[list]')) e.target.classList.toggle('long', longTitle(e.target.value));
   if (e.target.id === 'shdue') e.target.dataset.touched = '1';
+  if (e.target.id === 'clfee' || e.target.id === 'clfeeon') feeFromShow();
+  // Form buổi học thêm: gõ tên môn thể thao, năng khiếu thì tự tắt Cần chuẩn bị tối hôm trước.
+  if (e.target.id === 'lname' && !$('#lhw').dataset.chon) $('#lhw').checked = lessonHw({ name: e.target.value });
   if (['pzoom', 'px', 'py'].includes(e.target.id)) photoRender();
   if (e.target.id === 'bmins') buySet(e.target.value);
   // Form buổi học: tên buổi đổi theo ngày học đang chọn.
@@ -1031,6 +1088,7 @@ document.addEventListener('input', e => {
 document.addEventListener('mousedown', e => { if (e.target.closest('.qa-chip, .qa-go') && document.activeElement?.id === 'qname') e.preventDefault(); });
 // Bấm vào ngày tháng ở đầu màn Hôm nay thì mở ô chọn ngày của máy.
 document.addEventListener('click', e => { if (e.target.matches?.('.day-pick input')) { try { e.target.showPicker(); } catch (err) {} } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.matches?.('.ft-input[enterkeyhint=done]')) { e.preventDefault(); e.target.blur(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'qname') { e.preventDefault(); $('#modal [data-act="qa-save"]')?.click(); } });
 // Làm bài thử: gõ đáp số rồi Enter là kiểm tra.
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'quiz-in') { e.preventDefault(); $('#modal [data-act="quiz-check"]')?.click(); } });
@@ -1051,6 +1109,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#modal').hidden) dismissModal();
   if (e.key === 'Enter' && e.target.id === 'seedpass') $('#modal [data-act="seed-load"]')?.click();
   if (e.key === 'Enter' && e.target.id === 'pin') $('#modal [data-act="pin-ok"]')?.click();
+  if (e.key === 'Enter' && e.target.id === 'pinma') $('#modal [data-act="pin-ma-ok"]')?.click();
 });
 
 // Giữ nút để thoát chế độ cho bé
@@ -1058,7 +1117,7 @@ let holdT = 0;
 document.addEventListener('pointerdown', e => {
   const h = e.target.closest('[data-hold]'); if (!h || deviceRole() !== 'parent') return;
   h.classList.add('holding');
-  holdT = setTimeout(() => { UI.km = { on: false, kid: null }; render(); }, 1200);
+  holdT = setTimeout(() => { UI.km = { on: false, kid: null }; UI.kmTin = false; UI.kmDate = null; render(); }, 1200);
 });
 const cancelHold = () => { clearTimeout(holdT); document.querySelectorAll('.hold.holding').forEach(x => x.classList.remove('holding')); };
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => document.addEventListener(t, cancelHold, true));

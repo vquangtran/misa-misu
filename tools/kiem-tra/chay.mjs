@@ -1,6 +1,8 @@
 // Bộ kiểm tra của Misa Misu: mở app trong Chromium (Playwright), đi qua mọi màn ở hai khổ màn hình, ghi lại
 // innerHTML của #app, #km, #modal (kèm thanh tab, thông báo, bản in) và localStorage sau từng bước. So hai lần chạy
 // (ví dụ bản main và bản đang sửa) để biết giao diện và dữ liệu có giống hệt nhau không.
+// Ngoài so hai lần chạy, các cảnh ở canh-dung.mjs kiểm tra kết quả ngay trong một lần chạy: số dư, dữ liệu, lời báo phải đúng như đã ghi (c.dung).
+// Cuối một lần chạy đủ, app ghi các loại nút (data-act) chưa cảnh nào bấm tới, để biết chỗ nào còn trống.
 //
 // Không bao giờ chạm vào Firebase thật: js/config.js bị chặn và trả về `export const firebaseConfig = null;`
 // nên app chỉ lưu trên trình duyệt. Mọi request ra ngoài máy đều bị chặn. Các cảnh firebase-… (canh.mjs) chạy đường Firebase
@@ -14,12 +16,14 @@
 //   node tools/kiem-tra/chay.mjs tao-diem-xuat-phat                   chụp lại diem-xuat-phat.json (chỉ khi đổi dữ liệu thử)
 //   node tools/kiem-tra/chay.mjs liet-ke '#lich-hoc'                  liệt kê các nút data-act trên một màn (để viết thêm bước)
 // Tuỳ chọn: --goc <thư mục app> (mặc định: thư mục gốc của repo), --kho 390 hoặc --kho 1280 (chỉ chạy một khổ),
-//           --canh <tên> (chỉ chạy một cảnh), --tu-dau (cảnh mở đầu chạy cả ở khổ thứ hai).
+//           --canh <tên> (chỉ chạy một cảnh, hoặc vài cảnh cách nhau bằng dấu phẩy), --tu-dau (cảnh mở đầu chạy cả ở khổ thứ hai),
+//           --song <số> (số cảnh chạy cùng lúc, mặc định gấp đôi số nhân của máy, nhiều nhất 8; kết quả luôn xếp theo thứ tự cảnh).
 //
 // Mỗi lần chạy bắt đầu từ diem-xuat-phat.json: localStorage chụp sau lần mở đầu tiên với dữ liệu thử (du-lieu-thu.mjs).
 // Riêng cảnh "mo-dau" chạy lại lần mở đầu từ dữ liệu thử, để kiểm tra phần app tự thêm và tự sửa dữ liệu (js/mot-lan.js).
 // Trước khi mở trình duyệt, chay còn kiểm tra tĩnh các module trong js/ (module.mjs): import, tên chưa khai báo, vòng import.
-// Các bước của từng cảnh nằm trong canh.mjs.
+// Các bước của từng cảnh nằm trong canh.mjs (đi qua mọi màn) và canh-dung.mjs (kết quả phải đúng).
+// Tiền của con còn được thử riêng bằng nhiều nhà ngẫu nhiên: tien.mjs (chạy trong Node, không cần trình duyệt).
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
@@ -27,10 +31,12 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { availableParallelism } from 'node:os';
 import { duLieuThu } from './du-lieu-thu.mjs';
-import { CANH } from './canh.mjs';
+import { CANH as CANH_MAN } from './canh.mjs';
+import { CANH_DUNG } from './canh-dung.mjs';
 import { kiemTraModule } from './module.mjs';
-import { FAKE_APP, FAKE_AUTH, FAKE_CONFIG, FAKE_FIRESTORE, firestoreFromData, firestoreFromLs } from './firebase-gia.mjs';
+import { FAKE_APP, FAKE_AUTH, FAKE_CONFIG, FAKE_FIRESTORE, firestoreFromData, firestoreFromLs, giaLoi } from './firebase-gia.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '../..');
@@ -68,6 +74,26 @@ function initScript() {
   const bytes = prng(97);
   crypto.getRandomValues = a => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); for (let i = 0; i < u.length; i++) u[i] = Math.floor(bytes() * 256); return a; };
   window.print = () => {};
+  // Firestore thật không nhận undefined, hàm, mảng lồng mảng, đối tượng lạ, tên trường hay mã rỗng, và lưu Date, NaN khác đi; còn bộ nhớ trình duyệt thì nuốt êm (JSON tự bỏ undefined).
+  // Nên soi mỗi lần app lưu, và mỗi lệnh ghi vào Firestore giả: mã chạy êm lúc thử mà sẽ hỏng trên dữ liệu thật thì báo lỗi ngay ở bước đó.
+  window.__soat = function soat(v, cho, trongMang) {
+    if (v === undefined || ['function', 'symbol', 'bigint'].includes(typeof v)) return `${cho} là ${typeof v}`;
+    if (typeof v === 'number' && !Number.isFinite(v)) return `${cho} là ${v}`;
+    if (!v || typeof v !== 'object' || v.__bytes) return '';
+    const mang = Array.isArray(v), goc = Object.getPrototypeOf(v);
+    if (mang && trongMang) return `${cho} là mảng lồng trong mảng`;
+    if (!mang && goc && goc !== Object.prototype) return `${cho} là đối tượng ${v.constructor?.name}`;
+    for (const [k, x] of mang ? v.entries() : Object.entries(v)) { const e = !mang && (!k || /^__.*__$/.test(k)) ? `${cho} có tên trường "${k}"` : soat(x, `${cho}/${k}`, mang); if (e) return e; }
+    return '';
+  };
+  const luu = JSON.stringify, daBao = new Set();
+  JSON.stringify = function (v, ...r) {
+    if (v && typeof v === 'object' && ((v.kids && v.chores && v.ledger) || (v.info && v.sessions && v.tasks))) for (const [nhom, muc] of Object.entries(v)) for (const [id, x] of Object.entries(muc || {})) {
+      const e = !id || id.includes('/') || /^\.\.?$|^__.*__$/.test(id) ? `mã "${id}" ở ${nhom}` : window.__soat(x, `${nhom}/${id}`);
+      if (e && !daBao.has(e)) { daBao.add(e); console.error('Ghi sai kiểu dữ liệu: ' + e); }
+    }
+    return luu.call(this, v, ...r);
+  };
   try { if (navigator.clipboard) navigator.clipboard.writeText = () => Promise.resolve(); } catch (e) {}
 }
 
@@ -149,11 +175,40 @@ const CAPTURE = () => {
 };
 
 // ---------- một cảnh: chuỗi thao tác, chụp lại sau mỗi thao tác ----------
+// Đồ nghề T để đọc trong trang: đúng dữ liệu và cách tính của app đang mở (cùng module với app).
+const DO_NGHE = async () => {
+  if (window.T) return;
+  const L = await import('/js/du-lieu.js'), sach = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+  const xep = v => Array.isArray(v) ? v.map(xep) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, xep(v[k])])) : v;
+  // Mục còn lại rỗng ({}) sau khi hoàn tác cũng như chưa có. Danh sách việc phải làm của ngày cũ (~need, chot) máy bố mẹ tự chốt thêm thì không sao, đổi hay mất mới là khác.
+  const CHOT = ['~need', 'chot'], rong = (v, them) => v === undefined || (!!v && typeof v === 'object' && Object.entries(v).every(([k, x]) => (them && CHOT.includes(k)) || (typeof x === 'object' && rong(x, them))));
+  const lech = (a, b, p, ra) => { if (JSON.stringify(a) === JSON.stringify(b) || (rong(a) && rong(b, true))) return ra;
+    if (a && b && typeof a === 'object' && typeof b === 'object') { for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (k in a || !CHOT.includes(k)) lech(a[k], b[k], p ? p + '/' + k : k, ra); return ra; }
+    ra.push(`${p}: ${JSON.stringify(a)?.slice(0, 80)} → ${JSON.stringify(b)?.slice(0, 80)}`); return ra; };
+  window.T = {
+    L, so: kid => { L.clearMemo(); return L.balance(kid); },                                              // số dư
+    du: (col, id) => id === undefined ? L.S[col] || {} : (L.S[col] || {})[id] ?? null,                     // dữ liệu đang có
+    chu: sel => [...document.querySelectorAll(sel)].map(x => sach(x.textContent)).join(' | '),             // chữ của mọi chỗ khớp
+    dem: sel => document.querySelectorAll(sel).length,
+    lop: id => { const c = L.S.paid[id]; return c && JSON.parse(localStorage.getItem('misa-misu-so:lop-' + c.code) || 'null'); },   // cả sổ học của một cô (sổ lưu trên máy)
+    bao: () => sach(document.getElementById('toast').textContent).replace(/Hoàn tác$/, '').trim(),                // lời báo gần nhất
+    // Mọi dữ liệu của nhà và các sổ học trên máy, khoá xếp theo thứ tự: chụp trước, sau một việc rồi so.
+    anh: () => JSON.stringify({ nha: xep(L.S), so: Object.fromEntries(Object.keys(localStorage).filter(k => /^misa-misu-(so|tep):/.test(k)).sort().map(k => { const v = localStorage.getItem(k); try { return [k, xep(JSON.parse(v))]; } catch (e) { return [k, v]; } })) }),
+    lech: cu => lech(JSON.parse(cu), JSON.parse(window.T.anh()), '', []).slice(0, 6),                     // khác gì so với ảnh chụp trước
+  };
+};
 class Canh {
   constructor(run, name, page, st, kho, origin) { Object.assign(this, { run, name, page, st, kho, origin, n: 0 }); }
+  // Đọc trong trang bằng đồ nghề T. dung: đọc được phải đúng bằng can, sai thì thành lỗi của cảnh (không cần lần chạy trước để so).
+  async lay(f, a) { await this.page.evaluate(DO_NGHE); return this.page.evaluate(f, a); }
+  async dung(ten, f, can = true, a) {
+    const v = await this.lay(f, a); this.run.tk.dung++;
+    if (JSON.stringify(v) !== JSON.stringify(can)) this.st.errs.push(`SAI: ${ten}: phải là ${JSON.stringify(can)}, đang là ${JSON.stringify(v)}`);
+  }
+  // choPhep: regex của những lỗi mà cảnh cố ý gây ra (file hỏng, mất mạng), không tính là lỗi.
   async snap(label) {
     const c = await this.page.evaluate(CAPTURE);
-    const rec = { canh: this.name, kho: this.kho, buoc: `${String(++this.n).padStart(3, '0')} ${label}`, loi: this.st.errs.splice(0) };
+    const rec = { canh: this.name, kho: this.kho, buoc: `${String(++this.n).padStart(3, '0')} ${label}`, loi: this.st.errs.splice(0).filter(x => !this.choPhep?.test(x)) };
     // Cổng của máy chủ thử đổi mỗi lần chạy: thay địa chỉ bằng một tên cố định để so được.
     for (const [k, v] of Object.entries(c)) rec[k] = this.run.blob(String(v ?? '').split(this.origin).join('http://may-thu'));
     this.run.steps.push(rec);
@@ -169,8 +224,10 @@ class Canh {
   async click(sel, { text, nth = 0, label, optional = false } = {}) {
     const ok = await this.page.evaluate(([sel, text, nth]) => {
       const list = [...document.querySelectorAll(sel)].filter(el => !text || el.textContent.includes(text));
-      const el = list[nth]; if (!el) return false; el.click(); return true;
+      const el = list[nth]; if (!el) return false;
+      const n = el.closest('[data-act],[data-setup]'), ten = n?.dataset.act || n?.dataset.setup || true; el.click(); return ten;
     }, [sel, text || '', nth]);
+    if (typeof ok === 'string') this.run.tk.bam.add(ok);
     if (!ok) { if (optional) return null; this.st.errs.push(`không thấy ${sel}${text ? ` có chữ "${text}"` : ''}${nth ? ` thứ ${nth + 1}` : ''}`); }
     await settle(this.page, this.st);
     return this.snap(label || `bấm ${sel}${text ? ` "${text}"` : ''}${nth ? ` #${nth + 1}` : ''}`);
@@ -206,6 +263,43 @@ class Canh {
     await settle(this.page, this.st);
     return this.snap(label || `chọn ${list.length} file cho ${sel}`);
   }
+  // Bấm một nút mở ô chọn file của máy (ví dụ Nhập từ file Excel) rồi chọn file.
+  async chonFile(sel, list, label) {
+    const cho = this.page.waitForEvent('filechooser', { timeout: 5000 }).catch(() => null);
+    await this.click(sel); const fc = await cho;
+    if (!fc) this.st.errs.push('không mở được ô chọn file từ ' + sel); else await fc.setFiles(list);
+    await sleep(200); await settle(this.page, this.st);
+    return this.snap(label || `chọn file từ ${sel}`);
+  }
+  // Vuốt ngang một chỗ (dx âm: sang trái).
+  async vuot(sel, dx, label) {
+    const ok = await this.page.evaluate(([sel, dx]) => {
+      const el = document.querySelector(sel); if (!el) return false; const p = x => [{ clientX: x, clientY: 300 }];
+      el.dispatchEvent(Object.assign(new Event('touchstart', { bubbles: true }), { touches: p(200), changedTouches: p(200) }));
+      el.dispatchEvent(Object.assign(new Event('touchend', { bubbles: true }), { touches: [], changedTouches: p(200 + dx) })); return true;
+    }, [sel, dx]);
+    if (!ok) this.st.errs.push('không thấy ' + sel);
+    await settle(this.page, this.st);
+    return this.snap(label || `vuốt ${sel} ${dx}`);
+  }
+  // Đồng hồ của máy sang giờ khác, app đang nằm ở nền thì được mở lại.
+  async gio(iso, label = 'lúc ' + iso) {
+    await this.page.clock.setFixedTime(new Date(iso));
+    await this.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await settle(this.page, this.st); return this.snap(label);
+  }
+  // Mất mạng, có mạng lại. firebase(kieu): từ lần tải sau, Firestore giả chạy kiểu đó (xem KIEU_LOI ở firebase-gia.mjs), bỏ trống là về bình thường.
+  async mang(on, label = on ? 'có mạng lại' : 'mất mạng') { await this.page.context().setOffline(!on); await settle(this.page, this.st); return this.snap(label); }
+  firebase(kieu) { return giaLoi(this.page.context(), kieu); }
+  // Tờ đang in ra mấy trang giấy: cho Chromium in ra PDF rồi đếm trang.
+  async soTrang() {
+    await this.page.evaluate(() => { document.body.classList.add('printing'); return document.fonts.ready; });
+    const pdf = (await this.page.pdf({ preferCSSPageSize: true, format: 'A4' })).toString('latin1');
+    await this.page.evaluate(() => document.body.classList.remove('printing'));
+    return (pdf.match(/\/Type\s*\/Page(?!s)/g) || []).length;
+  }
+  // Chờ một lúc bằng đồng hồ thật (đồng hồ của trang đứng yên, chỉ setTimeout vẫn chạy).
+  async nghi(ms, label = `sau ${ms / 1000} giây`) { await sleep(ms); await settle(this.page, this.st); return this.snap(label); }
   // Giữ nút (chế độ cho bé: Giữ để thoát).
   async hold(sel, ms = 1400, label) {
     const ok = await this.page.evaluate(sel => { const el = document.querySelector(sel); if (!el) return false; el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return true; }, sel);
@@ -243,34 +337,39 @@ export async function moDau(c) {
 
 async function runAll() {
   const goc = resolve(opt('--goc') || ROOT), out = opt('--ra');
-  const khos = opt('--kho') ? [Number(opt('--kho'))] : [390, 1280], only = opt('--canh');
+  const khos = opt('--kho') ? [Number(opt('--kho'))] : [390, 1280], only = opt('--canh')?.split(',');
   const diem = diemXuatPhat();
   // Kiểm tra tĩnh các module trước (import, biến chưa khai báo, vòng import), xem module.mjs.
   const mk = kiemTraModule(join(goc, 'js'));
   if (mk.skip) console.log(mk.skip);
   else console.log(`Kiểm tra module: ${mk.files} file, ${mk.errors.length} lỗi, ${mk.warns.length} cảnh báo.` + [...mk.errors.map(e => '\n  LỖI: ' + e), ...mk.warns.map(w => '\n  Cảnh báo: ' + w)].join(''));
   const srv = await startServer(goc), browser = await chromium.launch();
-  const run = { blobs: {}, steps: [], blob(v) { const h = sha(v); this.blobs[h] = v; return h; } };
+  const run = { blobs: {}, steps: [] }, tk = { dung: 0, bam: new Set() };   // tk: số điều đã kiểm, các nút đã bấm
   const t0 = Date.now();
-  try {
-    for (const kho of khos) {
-      for (const canh of CANH) {
-        if (only && canh.ten !== only) continue;
-        if (canh.ten === 'mo-dau' && kho !== khos[0] && !args.includes('--tu-dau')) continue;
-        const ls = canh.fb ? canh.ls || {} : canh.ten === 'mo-dau' ? seedLs() : canh.sua ? canh.sua(JSON.parse(JSON.stringify(diem.ls)), { pinHash, PIN }) : diem.ls;
-        const fb = canh.fb ? canh.fb({ diem, seed: duLieuThu(), firestoreFromLs, firestoreFromData, pinHash, PIN }) : null;
-        const { ctx, page, st } = await newPage(browser, srv.origin, { kho, ls, fb, gio: canh.ten === 'mo-dau' || canh.gio === 'mo-dau' ? GIO_MO_DAU : canh.gio || GIO_CHAY });
-        const c = new Canh(run, canh.ten, page, st, kho, srv.origin);
-        process.stdout.write(`${canh.ten} [${kho}] `);
-        try { await canh.chay(c, { diem, moDau, pinHash, PIN }); } catch (e) { st.errs.push('cảnh bị dừng: ' + (e.stack || e.message)); await c.snap('cảnh bị dừng').catch(() => {}); }
-        if (st.errs.length) await c.snap('lỗi còn lại').catch(() => {});
-        console.log(`${c.n} bước`);
-        await ctx.close();
-      }
-    }
-  } finally { await browser.close(); srv.stop(); }
+  // Mỗi cảnh có trang riêng, bộ nhớ riêng, không dính gì đến cảnh khác nên chạy được nhiều cảnh cùng lúc. Kết quả của từng cảnh giữ riêng rồi ghép lại theo thứ tự.
+  const jobs = khos.flatMap(kho => [...CANH_MAN, ...CANH_DUNG].filter(canh => (!only || only.includes(canh.ten)) && !(canh.ten === 'mo-dau' && kho !== khos[0] && !args.includes('--tu-dau'))).map(canh => ({ kho, canh, steps: [] })));
+  const motCanh = async ({ kho, canh, steps }) => {
+    const ls = canh.fb ? canh.ls || {} : canh.ten === 'mo-dau' ? seedLs() : canh.sua ? canh.sua(JSON.parse(JSON.stringify(diem.ls)), { pinHash, PIN }) : diem.ls;
+    const fb = canh.fb ? canh.fb({ diem, seed: duLieuThu(), firestoreFromLs, firestoreFromData, pinHash, PIN }) : null;
+    const { ctx, page, st } = await newPage(browser, srv.origin, { kho, ls, fb, gio: canh.ten === 'mo-dau' || canh.gio === 'mo-dau' ? GIO_MO_DAU : canh.gio || GIO_CHAY });
+    if (canh.loi) await giaLoi(ctx, canh.loi);
+    const c = new Canh({ steps, tk, blob: v => { const h = sha(v); run.blobs[h] = v; return h; } }, canh.ten, page, st, kho, srv.origin), t1 = Date.now();
+    try { await canh.chay(c, { diem, moDau, pinHash, PIN }); } catch (e) { st.errs.push('cảnh bị dừng: ' + (e.stack || e.message)); await c.snap('cảnh bị dừng').catch(() => {}); }
+    if (st.errs.length) await c.snap('lỗi còn lại').catch(() => {});
+    console.log(`${canh.ten} [${kho}] ${c.n} bước, ${Math.round((Date.now() - t1) / 1000)} giây`);
+    await ctx.close();
+  };
+  const song = Math.max(1, Number(opt('--song')) || Math.min(8, availableParallelism() * 2)), cho = [...jobs];
+  try { await Promise.all(Array.from({ length: Math.min(song, jobs.length) }, async () => { while (cho.length) await motCanh(cho.shift()); })); }
+  finally { await browser.close(); srv.stop(); }
+  run.steps = jobs.flatMap(j => j.steps);
   const loi = run.steps.reduce((a, s) => a + s.loi.length, 0);
-  console.log(`Xong ${run.steps.length} bước trong ${Math.round((Date.now() - t0) / 1000)} giây, ${loi} lỗi.`);
+  console.log(`Xong ${run.steps.length} bước, ${tk.dung} điều phải đúng, trong ${Math.round((Date.now() - t0) / 1000)} giây, ${loi} lỗi.`);
+  // Các nút app có xử lý mà không cảnh nào bấm: thêm nút mới thì thêm cảnh bấm nút đó.
+  if (!only) {
+    const co = new Set(['thao-tac.js', 'luyen-thi.js', 'app.js'].flatMap(f => existsSync(join(goc, 'js', f)) ? [...readFileSync(join(goc, 'js', f), 'utf8').matchAll(/\b[aw] === '([\w-]+)'/g)].map(m => m[1]) : [])), chua = [...co].filter(x => !tk.bam.has(x));
+    console.log(`Đã bấm ${co.size - chua.length}/${co.size} loại nút.${chua.length ? ' Chưa cảnh nào bấm: ' + chua.join(', ') + '.' : ''}`);
+  }
   const res = { goc, gio: GIO_CHAY, diem: sha(JSON.stringify(diem.ls)), steps: run.steps, blobs: run.blobs };
   if (out) { mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(out, JSON.stringify(res)); console.log('Đã ghi ' + out); }
   let bad = loi > 0 || mk.errors.length > 0;
@@ -321,7 +420,7 @@ export function compare(A, B) {
 async function taoDiem() {
   const goc = resolve(opt('--goc') || ROOT);
   const srv = await startServer(goc), browser = await chromium.launch();
-  const run = { blobs: {}, steps: [], blob(v) { const h = sha(v); this.blobs[h] = v; return h; } };
+  const run = { blobs: {}, steps: [], tk: { dung: 0, bam: new Set() }, blob(v) { const h = sha(v); this.blobs[h] = v; return h; } };
   try {
     const { ctx, page, st } = await newPage(browser, srv.origin, { kho: 390, ls: seedLs(), gio: GIO_MO_DAU });
     const c = new Canh(run, 'mo-dau', page, st, 390, srv.origin);

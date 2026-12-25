@@ -1,22 +1,24 @@
 // Các cảnh của bộ kiểm tra: mỗi cảnh mở app từ điểm xuất phát (hoặc từ dữ liệu thử, với cảnh mo-dau) rồi bấm qua
 // một nhóm màn. Mỗi thao tác được chụp lại (innerHTML và localStorage) để so giữa hai lần chạy.
 // Thêm tính năng mới thì thêm bước vào cảnh tương ứng; dùng `node tools/kiem-tra/chay.mjs liet-ke '#màn'` để xem các nút.
+// Bước mới thêm ở cuối cảnh (hay thành cảnh mới), để số thứ tự của các bước cũ không đổi, so được với lần chạy trước.
+// Điều phải đúng sau một thao tác (số dư, dữ liệu, lời báo, hoàn tác) thì ghi ở canh-dung.mjs.
 //
 // c.go(đường dẫn), c.hash('#...'), c.click(selector, { text, nth }), c.check(selector), c.fill({ selector: giá trị }),
 // c.hold(selector), c.files(selector, [{ name, mimeType, buffer }]), c.reload(), c.snap(tên). Con: k-su (Su), k-sa (Sa). Sổ học: lop-k-su-0 (Tiếng Việt của Su, đã nhập
 // từ data/so-tieng-viet-su.json), lop-k-su-1 (Toán của Su), lop-k-sa-2 (Tiếng Việt của Sa), lop-k-sa-3 (Toán của Sa, sổ trống).
 
-const MAIN = 'be-cham-ngoan-v1';
-const data = ls => JSON.parse(ls[MAIN]);
-const lopCode = (diem, id) => data(diem.ls).paid[id].code;
-const sua = f => ls => { const d = JSON.parse(ls[MAIN]); f(d, ls); ls[MAIN] = JSON.stringify(d); return ls; };
-const X = '#modal [data-act="close"]';
+export const MAIN = 'be-cham-ngoan-v1';
+export const data = ls => JSON.parse(ls[MAIN]);
+export const lopCode = (diem, id) => data(diem.ls).paid[id].code;
+export const sua = f => ls => { const d = JSON.parse(ls[MAIN]); f(d, ls); ls[MAIN] = JSON.stringify(d); return ls; };
+export const X = '#modal [data-act="close"]';
 // Mã gia đình của Firestore giả (các cảnh firebase-…).
-const FAM = 'gia01-gia01-gia01-gia01';
-const act = (a, attrs = {}) => `[data-act="${a}"]` + Object.entries(attrs).map(([k, v]) => `[data-${k}="${v}"]`).join('');
+export const FAM = 'gia01-gia01-gia01-gia01';
+export const act = (a, attrs = {}) => `[data-act="${a}"]` + Object.entries(attrs).map(([k, v]) => `[data-${k}="${v}"]`).join('');
 // Dải 7 ngày ở màn Hôm nay (của bố mẹ và của con) gập sẵn: mở ra trước khi bấm một ngày. Không tính là một bước, để số bước của các cảnh
 // có từ trước không đổi; cảnh dai-ngay thử riêng nút mở, gập. km: dải trên màn của con.
-const moDai = (c, km) => c.eval(km => new Promise(ok => { const b = document.querySelector((km ? '#km ' : '#app ') + '[data-act="wk-toggle"][aria-expanded="false"]');
+export const moDai = (c, km) => c.eval(km => new Promise(ok => { const b = document.querySelector((km ? '#km ' : '#app ') + '[data-act="wk-toggle"][aria-expanded="false"]');
   if (!b) return ok(); b.click(); requestAnimationFrame(() => setTimeout(ok, 0)); }), !!km); // chờ app vẽ lại màn (render chạy ở khung hình kế tiếp)
 
 export const CANH = [
@@ -709,7 +711,7 @@ export const CANH = [
       await c.click(act('acct-preset', { id: 'pen-hw' }), { label: 'ghi phạt Thiếu BTVN lần 1' });
       await c.click(act('acct-preset', { id: 'pen-hw' }), { label: 'ghi phạt Thiếu BTVN lần 2' });
       await c.click(act('acct-preset', { id: 'gia-danh-nhau' }));
-      await c.click(act('acct-preset', { id: 'gia-danh-nhau' }), { label: 'bấm lần nữa: mất tiền thưởng tuần' });
+      await c.click(act('acct-preset', { id: 'gia-danh-nhau' }), { label: 'bấm lần nữa: mất tiền cả tuần' });
       await c.fill({ '#aamt': '7000', '#anote': 'Làm vỡ cốc' });
       await c.click(act('acct-custom'));
       await c.check('input[name="akind"][value="bonus"]');
@@ -733,7 +735,9 @@ export const CANH = [
       await c.click(act('ledger-undo'), { nth: 0 });
       await c.click(act('ledger-undo'), { nth: 0, label: 'bấm lần nữa để huỷ' });
       await c.click(act('acct-kid', { kid: 'k-sa' }));
+      await c.click('#app ' + act('tin-kid'), { label: 'dòng Chờ bố duyệt của Sa: sang đầu màn Hôm nay để duyệt' });
       await c.click(act('merit-ok', { id: 'l4' }));
+      await c.hash('#tai-khoan');
       await c.click(act('acct-menu'));
       await c.click('#modal ' + act('bal-form'));
       await c.fill({ '[data-bal="k-sa"]': '120000' });
@@ -1084,8 +1088,6 @@ export const CANH = [
       await c.click(act('sess-toggle'), { nth: 0 });
       await c.click(act('so-plan-more'));
       await c.click(act('sec-toggle', { key: 'so-m-2026-10' }));
-      await c.click(act('sess-view'), { nth: 0, optional: true });
-      await c.click(X, { optional: true });
       await c.click(act('sess-form', { id: 'xl-12' }));
       await c.click(X);
       await c.click(act('sess-form'), { nth: 0 });
@@ -1297,7 +1299,7 @@ export const CANH = [
   },
 
   // Thẻ Chờ bố duyệt có 23 mục: chỉ hiện 5 mục đầu, nút Xem thêm 18 mục mở hết, Thu gọn gập lại; duyệt một mục thì mục kế tiếp hiện lên.
-  // Thẻ chỉ dư một hai mục (tới 7 mục) thì hiện hết, không có nút. Thẻ ở Tài khoản (chỉ của con đang chọn) gập cùng cách.
+  // Thẻ chỉ dư một hai mục (tới 7 mục) thì hiện hết, không có nút. Tài khoản chỉ có một dòng đếm số mục đang chờ của con đang chọn, bấm thì sang thẻ này.
   {
     ten: 'cho-duyet-nhieu',
     sua: sua(d => { for (let i = 0; i < 20; i++) d.ledger['l-nhieu' + String(i).padStart(2, '0')] = { kid: i % 2 ? 'k-sa' : 'k-su', amount: 0, ask: 5000, kind: 'bonus', note: 'Thành tích thử ' + (i + 1), icon: '⭐', at: `2026-11-${13 + Math.floor(i / 2)}T${10 + i % 2}:00:00.000Z`, pending: true }; }),
@@ -1306,8 +1308,9 @@ export const CANH = [
       await c.click(act('pend-all'), { label: 'Xem thêm 18 mục' });
       await c.click(act('pend-all'), { label: 'Thu gọn' });
       await c.click(act('merit-ok', { id: 'l-nhieu00' }), { label: 'duyệt mục đầu: mục thứ sáu hiện lên, còn Xem thêm 17 mục' });
-      await c.hash('#tai-khoan');
-      await c.click(act('pend-all'), { label: 'Tài khoản của Su (10 mục): thẻ Chờ bố duyệt cũng gập, bấm Xem thêm 5 mục' });
+      await c.hash('#tai-khoan', 'Tài khoản của Su: một dòng mấy mục chờ bố duyệt, không có nút Duyệt');
+      if (await c.eval(() => !!document.querySelector('#app [data-act="merit-ok"], #app [data-act="pend-all"]'))) throw new Error('Tài khoản vẫn còn thẻ duyệt riêng');
+      await c.click('#app ' + act('tin-kid'), { label: 'bấm dòng đó: sang thẻ Chờ bố duyệt đầu màn Hôm nay' });
     },
   },
 

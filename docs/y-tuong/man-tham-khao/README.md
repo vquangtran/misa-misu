@@ -373,5 +373,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #63: bộ kiểm tra 1056 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
-- Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
+- Mốc để so là PR #64 (đã gộp main sau PR #63): bộ kiểm tra có thêm các cảnh ghi sẵn kết quả đúng, 3307 bước cho cả hai khổ, 0 lỗi.
+- Ảnh trong `docs/tong-hop/anh/` đã chụp lại ngày 25/12/2026, đúng giao diện sau PR #63, dùng để so được.

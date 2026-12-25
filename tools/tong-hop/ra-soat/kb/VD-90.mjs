@@ -10,6 +10,13 @@ console.log('1. Máy đang nhớ mã', FAM, ', mở app lúc không tải đư�
 console.log('  ', (await c.eval(() => document.querySelector('#setup').innerText)).replace(/\n+/g, ' | '));
 console.log('   Có nút Thử lại không:', await c.eval(() => /thử lại/i.test(document.querySelector('#setup').innerText)));
 chan = false;
+// Từ khi sửa xong thì có màn riêng với nút Thử lại, không về màn mở đầu.
+if (await c.eval(() => !!document.querySelector('[data-setup="retry"]'))) {
+  console.log('   Màn đang hiện:', (await m.chu()).replace(/\n+/g, ' | ').slice(0, 200));
+  await c.click('[data-setup="retry"]'); await c.doi(800);
+  console.log('2. Có mạng lại, bấm Thử lại:', (await m.chu()).replace(/\n+/g, ' | ').slice(0, 120), '| mã máy nhớ:', (await m.ls())['be-cham-ngoan-family']);
+  console.log('ĐÃ SỬA: máy vẫn ở nhà mình.'); await dong(); process.exit();
+}
 await c.click('[data-setup="new"]'); await c.doi(500);
 const sau = (await m.ls())['be-cham-ngoan-family'];
 console.log('2. Có mạng lại, bấm Tạo gia đình mới. Mã máy nhớ bây giờ:', sau, '| màn:', (await m.chu()).replace(/\n+/g, ' | ').slice(0, 120));

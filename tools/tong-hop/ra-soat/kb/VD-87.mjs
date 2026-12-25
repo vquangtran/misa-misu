@@ -8,10 +8,20 @@ const so = async () => Object.keys(await m.ls()).filter(k => k.startsWith('misa-
 console.log('TRƯỚC khi xoá Su:', JSON.stringify(dem(await m.du())), '| nội dung sổ đang lưu:', await so());
 await c.click(act('kid-form', { id: 'k-su' }));
 await c.click(M + act('kid-del'));
-console.log('Nút xoá sau lần bấm đầu:', await c.eval(() => document.querySelector('#modal [data-act=kid-del]').textContent), '(không nói sẽ xoá những gì)');
-await c.click(M + act('kid-del'));
-console.log('Thông báo:', ((await m.chu()).split('--- #toast ---')[1] || '').trim(), '(không có Hoàn tác)');
-console.log('SAU khi xoá Su:', JSON.stringify(dem(await m.du())), '| nội dung sổ đang lưu:', await so());
+// Từ khi sửa xong, bấm Xoá thì mở bảng nói rõ sẽ mất gì, bấm Xoá Su (kid-del-ok) mới xoá. Bản cũ thì chính nút đó đổi thành Bấm lần nữa để xoá.
+const moi = await c.eval(() => !!document.querySelector('#modal [data-act="kid-del-ok"]'));
+console.log('Bấm Xoá lần đầu:', moi ? (await m.chu()).split('--- #modal ---')[1].trim().replace(/\n+/g, ' | ') : await c.eval(() => document.querySelector('#modal [data-act=kid-del]').textContent));
+const truoc = JSON.stringify(await m.du());
+await c.click(M + act(moi ? 'kid-del-ok' : 'kid-del'));
+console.log('Thông báo:', ((await m.chu()).split('--- #toast ---')[1] || '').trim().replace(/\n+/g, ' | '));
+if (moi) {
+  await c.eval(() => document.querySelector('#toast button').click()); await c.doi(200);
+  const xep = v => Array.isArray(v) ? v.map(xep) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, xep(v[k])])) : v;
+  console.log('Hoàn tác xong dữ liệu y như trước:', JSON.stringify(xep(await m.du())) === JSON.stringify(xep(JSON.parse(truoc))), '| nội dung sổ đang lưu:', await so());
+  await c.click(act('kid-form', { id: 'k-su' })); await c.click(M + act('kid-del')); await c.click(M + act('kid-del-ok'));
+}
+const rong = async () => Object.entries(await m.ls()).filter(([k, v]) => k.startsWith('misa-misu-so:') && v === '{"info":{},"sessions":{},"tasks":{}}').length;
+console.log('SAU khi xoá Su:', JSON.stringify(dem(await m.du())), '| nội dung sổ đang lưu:', await so(), '| sổ đã rỗng:', await rong());
 await c.go('/#hom-nay');
 console.log('Màn Hôm nay của Sa có dòng:', (await m.chu()).split('\n').filter(l => l.includes('Kiểm tra giữa kì Toán')));
 await c.go('/#lich-hoc'); await c.click(act('learn-tab', { v: 'thi' }));

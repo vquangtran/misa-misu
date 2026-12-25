@@ -84,9 +84,19 @@ export function confetti() {
   for (let i = 0; i < 60; i++) { const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.background = cols[i % cols.length]; s.style.animationDelay = Math.random() * 0.5 + 's'; s.style.animationDuration = 1.2 + Math.random() + 's'; box.appendChild(s); }
   document.body.appendChild(box); setTimeout(() => box.remove(), 2600);
 }
+// In ra giấy A4 (cls 'landscape': khổ ngang). Mỗi khối .pg trong html là một trang: dài quá thì thu nhỏ cho vừa đúng một trang, đã vừa thì giữ nguyên cỡ chữ.
+// Kích thước phần in được (mm) lấy theo lề đặt ở @page trong styles.css, trừ hao vài mm vì mỗi máy in một khác.
+const A4 = { '': [190, 272], landscape: [273, 182] };
+function fitPages(pa, cls) {
+  const [w, h] = A4[cls] || A4[''];
+  pa.classList.add('measure'); pa.style.width = w + 'mm';
+  for (const pg of pa.querySelectorAll('.pg')) for (let z = 98; z >= 50 && pg.offsetHeight > h * 96 / 25.4; z -= 2) pg.firstElementChild.style.zoom = z / 100;
+  pa.classList.remove('measure'); pa.style.width = '';
+}
 export function printHtml(html, cls = '') {
   const pa = $('#print-area');
   pa.className = cls; pa.innerHTML = html; iconify(pa); // thay emoji ngay, vì window.print() chặn trang trước khi autoIcons kịp chạy
+  fitPages(pa, cls);
   document.body.classList.add('printing');
   const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
   window.addEventListener('afterprint', done);

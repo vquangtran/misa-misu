@@ -3,7 +3,7 @@
 // gửi gì ra ngoài. Dữ liệu ban đầu đặt ở window.__FS_GIA__ = { 'families/<mã>/<nhóm>/<id>': {...} }.
 // Chỉ có những hàm js/store.js dùng. Ghi xong thì báo cho các nơi đang nghe ở lượt sau (như Firestore thật, không báo ngay).
 
-export const FAKE_CONFIG = 'export const firebaseConfig = { apiKey: "gia", authDomain: "gia.invalid", projectId: "gia", appId: "gia" };\n';
+export const FAKE_CONFIG = 'export const firebaseConfig = { apiKey: "gia", authDomain: "gia.invalid", projectId: "gia", appId: "gia", localhost: true };\n';
 
 export const FAKE_APP = 'export function initializeApp(config) { return { config }; }\n';
 
@@ -20,7 +20,10 @@ const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fro
 window.__fsGiaDump = () => JSON.stringify(Object.fromEntries([...docs].sort((a, b) => a[0] < b[0] ? -1 : 1)), (k, x) => x && x.__bytes ? { __bytes: x.__bytes } : x);
 const subs = new Set();
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v) && !v.__bytes;
-function merge(a, b) { const out = isObj(a) ? { ...a } : {}; for (const [k, v] of Object.entries(b)) out[k] = isObj(v) && isObj(out[k]) ? merge(out[k], v) : v; return out; }
+const BO = '__bo_truong__';
+export const deleteField = () => BO;
+// Ghi gộp như Firestore thật: đối tượng thì gộp từng trường, riêng đối tượng rỗng {} thì thay hẳn cái đang có.
+function merge(a, b) { const out = isObj(a) ? { ...a } : {}; for (const [k, v] of Object.entries(b)) if (v === BO) delete out[k]; else out[k] = isObj(v) && Object.keys(v).length ? merge(out[k], v) : v; return out; }
 function snap(path) {
   const pre = path + '/', list = [];
   for (const [k, v] of docs) if (k.startsWith(pre) && !k.slice(pre.length).includes('/')) list.push({ id: k.slice(pre.length), data: () => clone(v) });
@@ -41,10 +44,15 @@ export const getFirestore = () => ({ db: 'gia' });
 export const collection = (db, ...p) => ({ path: p.join('/') });
 export const doc = (db, ...p) => ({ path: p.join('/') });
 export function onSnapshot(ref, opt, next) { const s = { path: ref.path, next }; subs.add(s); setTimeout(() => subs.has(s) && next(snap(ref.path)), 0); return () => subs.delete(s); }
-export async function setDoc(ref, data, o) { docs.set(ref.path, o && o.merge ? merge(docs.get(ref.path), clone(data)) : clone(data)); changed(ref.path); }
-export async function deleteDoc(ref) { docs.delete(ref.path); changed(ref.path); }
+// Dữ liệu Firestore thật không nhận (__soat ở chay.mjs) thì hỏng ngay ở lệnh ghi, trước khi gửi đi, như SDK thật.
+const soat = (ref, data) => { const e = window.__soat ? window.__soat(data, ref.path) : ''; if (e) throw new Error('Ghi sai kiểu dữ liệu: ' + e); };
+export function setDoc(ref, data, o) { soat(ref, data); return ghi(ref, data, o); }
+// Trang đang đóng thì lệnh ghi, lệnh xoá không kịp gửi lên máy chủ, như SDK thật.
+let dong = false; addEventListener('pagehide', () => { dong = true; });
+async function ghi(ref, data, o) { if (dong) return new Promise(() => {}); docs.set(ref.path, o && o.merge ? merge(docs.get(ref.path), clone(data)) : clone(data)); changed(ref.path); }
+export async function deleteDoc(ref) { if (dong) return new Promise(() => {}); docs.delete(ref.path); changed(ref.path); }
 export async function getDoc(ref) { const v = docs.get(ref.path); return { exists: () => v !== undefined, data: () => clone(v) }; }
-export function writeBatch() { const ops = []; return { set: (ref, v) => ops.push([ref, v]), commit: async () => { for (const [ref, v] of ops) await setDoc(ref, v); } }; }
+export function writeBatch() { const ops = []; return { set: (ref, v, o) => { soat(ref, v); ops.push(() => ghi(ref, v, o)); }, delete: ref => ops.push(() => deleteDoc(ref)), commit: async () => { for (const f of ops) f(); } }; }
 export const Bytes = { fromArray: a => ({ __bytes: a, toUint8Array() { return Uint8Array.from(this.__bytes); } }), fromUint8Array: u => Bytes.fromArray(Array.from(u)) };
 `;
 
@@ -65,4 +73,25 @@ export function firestoreFromLs(ls, family) {
     for (const [col, fcol] of Object.entries(CLASS)) for (const [id, x] of Object.entries(d[col] || {})) out[`families/${m[1]}/${fcol}/${id}`] = x;
   }
   return out;
+}
+
+// Firebase giả có lỗi (vẫn chạy trong trang, không gửi gì ra ngoài). giaLoi(ctx, kiểu): từ lần tải trang sau, Firebase giả chạy kiểu đó; bỏ trống thì về bình thường.
+// cham: không bao giờ trả dữ liệu về, ghi vẫn được; cache: chỉ có bản lưu tạm; quyen-doc, quyen-ghi, het-han-muc, loi-ghi: bị từ chối đọc hay ghi;
+// tai: không tải được SDK (mất mạng lúc mở app); an-danh: Firebase chưa bật đăng nhập ẩn danh.
+const thay = (s, a, b) => { if (!s.includes(a)) throw new Error('không thấy đoạn cần thay: ' + a); return s.replace(a, b); };
+// Bị từ chối ghi: như Firestore thật, nơi đang nghe được báo lại dữ liệu cũ, rồi lời hứa của lệnh ghi mới báo lỗi. Cả lô (writeBatch) hỏng cùng lúc. window.__ghiHong đếm số lần ghi hỏng.
+const loiGhi = code => s => { const nem = ` window.__ghiHong = (window.__ghiHong || 0) + 1; changed(ref.path); throw Object.assign(new Error('gia'), { code: '${code}' });`;
+  return [['async function ghi(ref, data, o) {', nem], ['export async function deleteDoc(ref) {', nem], ['commit: async () => {', ' await Promise.all(ops.map(f => f()));']].reduce((s, [a, them]) => thay(s, a, a + them), s); };
+export const KIEU_LOI = {
+  cham: s => thay(s, 'setTimeout(() => subs.has(s) && next(snap(ref.path)), 0);', ''),
+  cache: s => thay(s, 'metadata: { fromCache: false,', 'metadata: { fromCache: true,'),
+  'quyen-ghi': loiGhi('permission-denied'), 'het-han-muc': loiGhi('resource-exhausted'), 'loi-ghi': loiGhi('unavailable'),
+  'quyen-doc': s => thay(s, 'export function onSnapshot(ref, opt, next) { const s = { path: ref.path, next }; subs.add(s); setTimeout(() => subs.has(s) && next(snap(ref.path)), 0);', `export function onSnapshot(ref, opt, next, err) { const s = { path: ref.path, next }; setTimeout(() => err(Object.assign(new Error('gia'), { code: 'permission-denied' })), 0);`),
+};
+export async function giaLoi(ctx, kieu = '') {
+  const chuaBat = `export function getAuth(app) { return { app }; }\nexport async function signInAnonymously() { throw Object.assign(new Error('gia'), { code: 'auth/operation-not-allowed' }); }\n`;
+  const sdk = { 'firebase-app.js': FAKE_APP, 'firebase-auth.js': kieu === 'an-danh' ? chuaBat : FAKE_AUTH, 'firebase-firestore.js': KIEU_LOI[kieu] ? KIEU_LOI[kieu](FAKE_FIRESTORE) : FAKE_FIRESTORE };
+  if (kieu && !KIEU_LOI[kieu] && !['tai', 'an-danh'].includes(kieu)) throw new Error('không có kiểu lỗi ' + kieu);
+  for (const [ten, body] of Object.entries(sdk)) await ctx.route('https://www.gstatic.com/firebasejs/**/' + ten, r => kieu === 'tai' ? r.abort()
+    : r.fulfill({ status: 200, contentType: 'text/javascript; charset=utf-8', headers: { 'Access-Control-Allow-Origin': '*' }, body }));
 }

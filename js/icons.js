@@ -208,18 +208,17 @@ const RX_SRC = Object.keys(BY_EMOJI).sort((a, b) => b.length - a.length).map(e =
 const RX = new RegExp(RX_SRC, 'gu'), RX_ONE = new RegExp(RX_SRC, 'u');
 
 const cache = {};
-export const ICON_NAMES = Object.keys(I);
 export function iconSvg(name, cls = '') {
   if (!I[name]) return '';
   cache[name] = cache[name] || I[name].replace(/"@(\w+)"/g, '"url(#ig-$1)"');
   return `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${cache[name]}</svg>`;
 }
 const escHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const iconName = v => BY_EMOJI[String(v ?? '').replace(VS, '')] || '';
+const iconName = v => BY_EMOJI[String(v ?? '').replace(VS, '')] || '';
 export const icon = (v, cls = '') => iconSvg(iconName(v), cls) || escHtml(v);
 
 // Màu chuyển sắc dùng chung cho mọi hình: một thẻ <svg> ẩn ở đầu trang.
-export function iconDefs() {
+function iconDefs() {
   if (document.getElementById('ic-defs')) return;
   document.body.insertAdjacentHTML('afterbegin', `<svg id="ic-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>${DEFS}</defs></svg>`);
 }

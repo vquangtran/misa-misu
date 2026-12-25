@@ -9,6 +9,13 @@ const man = async () => (await m.chu()).replace(/\n+/g, ' | ').slice(0, 230);
 console.log('Lúc mới mở:', await man());
 await c.doi(10500);
 console.log('Sau 10 giây:', await man());
+// Từ khi sửa xong thì vẫn là màn chờ, có nút Thử lại, không có nút Thêm con.
+if (await c.eval(() => !!document.querySelector('[data-setup="retry"]'))) {
+  await c.hash('#gia-dinh'); console.log('Màn Gia đình:', await man());
+  console.log('Có nút Thêm con:', await c.eval(() => !!document.querySelector('[data-act="kid-form"]')));
+  await c.click('[data-setup="retry"]'); await c.doi(500); console.log('Bấm Thử lại:', await man());
+  console.log('ĐÃ SỬA: chưa có dữ liệu thì giữ màn chờ và nói rõ vì sao.'); await dong(); process.exit();
+}
 await c.hash('#gia-dinh');
 console.log('Màn Gia đình:', await man());
 await c.click(act('kid-form'), { nth: 0 }); await c.fill({ '#kname': 'Su' }); await c.click(M + act('kid-save')); await c.doi(300);

@@ -1,12 +1,12 @@
 // Màn của con: máy của con (nhà có mã PIN) và Chế độ cho bé dùng chung màn này, với ba tab Hôm nay, Học tập, Tài khoản.
-import { $, addDays, CHEV, dm, DOWN, durTxt, esc, key, money, norm, nowMin, parse, PLUS, PREV, signed, STAR, today, WD, WDS, weekStart } from './chung.js';
+import { $, addDays, CHEV, dm, DOWN, durTxt, esc, key, money, norm, nowMin, parse, PLUS, PREV, signed, STAR, today, WD, WDN, WDS, weekStart } from './chung.js';
 import { againVnd, balance, dayBonusAt, dayBonuses, dayFull, deviceRole, FEE_DAY_MAX, FEE_STEP, FEE_UNIT, isBirthday, isDaily, isDone, isFun, kidSince, kidsList,
   ledgerVnd, mustFor, placeLow, pricesList, priceVnd, S, setRO, shortPlace, slotAt, stayNow, stepMask, stepsShow, streakOf, UI, weekBonusOf, weekStats } from './du-lieu.js';
-import { ava, barCount, feeCard, loading, moneyChip, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
+import { ava, barCount, feeCard, loading, moneyChip, netBar, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
 import { eventLines, learnPage, openTasks, studyRow, studySoon, taskRow, tasksSoon } from './hoc-tap.js';
 import { choreMeta, dayPlan, markRow, needLine, stepOff, schoolNow, SEC_LABEL, skipNote, slotCount, slotMissed, slotOpenDefault, slotSecs, subHead } from './hom-nay.js';
 import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, gainSection, goalProgress, goalsCard, histSection, KM_BACK, lateAsks, lateGain, moneyNote, pendingList, usedSection } from './tai-khoan.js';
-import { HW_PENALTY, meritList } from './quy-dinh.js';
+import { HW_PENALTY, meritList, priceTag } from './quy-dinh.js';
 import { kidTinDue, viewKidTin } from './ban-tin.js';
 
 // ---------- thành tích, tin mới, bảng phạt, tài khoản của con ----------
@@ -37,10 +37,10 @@ function kidRules() {
   const ms = meritList(), ps = pricesList('penalty'), gs = pricesList('gift'), n = ms.length + ps.length + gs.length;
   if (!n) return '';
   const part = (label, list, html, note) => list.length ? `${secHead('', label, { cnt: list.length, sub: true })}<div class="slot-list list">${list.map(html).join('')}</div>${note ? `<p class="foot-note" style="margin:0 6px">${note}</p>` : ''}` : '';
-  return `<section class="slot">${secHead('⚖️', 'Thưởng phạt', { cnt: n, key: 'kr-pen' })}${secIsOpen('kr-pen') ? part('Thành tích được thưởng', ms, r => row(r, '🏅', '+' + money(priceVnd(r)), 'plus'), 'Được khen, được điểm tốt thì con bấm Báo thành tích để báo bố. Bố duyệt xong là được cộng tiền.')
-    + part('Lỗi bị phạt', ps, r => row(r, '⚠️', r.all ? 'Mất hết tiền' : r.week ? 'Mất thưởng tuần' : '−' + money(priceVnd(r)), 'minus',
+  return `<section class="slot">${secHead('⚖️', 'Thưởng phạt', { cnt: n, key: 'kr-pen' })}${secIsOpen('kr-pen') ? part('Thành tích được thưởng', ms, r => row(r, '🏅', '+' + money(priceVnd(r)), 'plus'), 'Được khen, được điểm tốt thì con báo bố ở mục Thành tích học tập. Bố duyệt xong là được cộng tiền.')
+    + part('Lỗi bị phạt', ps, r => row(r, '⚠️', priceTag(r), 'minus',
       r.all ? 'Trừ hết số tiền con đang có' : r.week ? 'Mất tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc bị phạt' : againVnd(r) ? `Từ lần 2 trong tuần: <b class="num minus">−${money(againVnd(r))}</b>` : ''), 'Mỗi lần mắc lỗi là bị trừ một lần.')
-    + part('Phiếu thưởng', gs, r => row(r, '🎁', priceVnd(r) ? money(priceVnd(r)) : 'miễn phí', '', r.note ? esc(r.note) : ''), 'Con dùng tiền của mình để đổi. Muốn đổi thì nhờ bố.') : ''}</section>`;
+    + part('Phiếu thưởng', gs, r => row(r, '🎁', priceTag(r), '', r.note ? esc(r.note) : ''), 'Con dùng tiền của mình để đổi. Muốn đổi thì nhờ bố.') : ''}</section>`;
 }
 // Tab Hôm nay của con: dưới Bài cần nộp nhắc mức phạt Thiếu BTVN; trong Thành tích học tập ghi mỗi thành tích được thưởng bao nhiêu.
 const hwPenalty = () => pricesList('penalty').find(r => r.id === HW_PENALTY[0] || norm(r.name) === norm(HW_PENALTY[1].name));
@@ -69,7 +69,7 @@ function kidAcct(k) {
 
 // ---------- xem lại ngày cũ ----------
 // Dải KM_BACK ngày trước và hôm nay trên màn của con (tab Hôm nay, và mục Xem lại ngày cũ ở tab Tài khoản): ✓ đủ việc, ✕ còn thiếu,
-// chấm cam là ngày có việc đang chờ bố duyệt. Bấm một ngày để xem ngày đó ở tab Hôm nay (UI.kmDate).
+// chấm xanh là ngày có việc đang chờ bố duyệt. Bấm một ngày để xem ngày đó ở tab Hôm nay (UI.kmDate).
 // Ở tab Hôm nay dải gập sẵn cho gọn: con bấm dòng ngày tháng trên thẻ đầu để mở, gập (UI.kmWkOpen). Đang xem một ngày cũ thì dải luôn hiện.
 function kmStrip(k, sel) {
   const t = today(), since = kidSince(k.id), lates = lateAsks(k.id);
@@ -77,7 +77,7 @@ function kmStrip(k, sel) {
     const l = d < since ? [] : mustFor(k.id, d), n = l.filter(c => isDone(d, k.id, c.id)).length, isT = key(d) === key(t), on = !!sel && key(d) === key(sel);
     const pct = l.length ? Math.round(n / l.length * 100) : 0, st = !l.length ? 'rest' : n >= l.length ? 'ok' : isT ? 'now' : 'miss', wait = lates.some(x => x.d === key(d));
     const lbl = { ok: 'đủ việc', miss: 'còn thiếu việc', rest: 'không có việc', now: `xong ${pct}%` }[st] + (wait ? ', có việc chờ bố duyệt' : '');
-    return `<button class="wd ${st} ${isT ? 'today' : ''} ${on ? 'on' : ''}" data-act="km-day" data-d="${key(d)}" aria-label="${isT ? 'Hôm nay' : `${WD[d.getDay()]} ${dm(d)}`}: ${lbl}" ${on ? 'aria-current="date"' : ''}>
+    return `<button class="wd ${st} ${isT ? 'today' : ''} ${on ? 'on' : ''}" data-act="km-day" data-d="${key(d)}" aria-label="${isT ? 'Hôm nay' : `${WDN(d.getDay())} ${dm(d)}`}: ${lbl}" ${on ? 'aria-current="date"' : ''}>
       <span>${isT ? 'Nay' : WDS[d.getDay()]}</span><b class="num">${d.getDate()}</b><i class="wd-s ${wait ? 'wait' : ''}" ${st === 'now' ? `style="--p:${pct}%"` : ''}>${wait ? '●' : { ok: '✓', miss: '✕' }[st] || ''}</i></button>`;
   }).join('')}</div>`;
 }
@@ -86,11 +86,12 @@ function kmStrip(k, sel) {
 function kmPast(k, d) {
   const t = today(), list = mustFor(k.id, d), n = list.filter(c => isDone(d, k.id, c.id)).length, asks = lateAsks(k.id).filter(x => x.d === key(d));
   const groups = dayPlan(k.id, d).map(g => ({ ...g, items: g.items.filter(x => x.type === 'chore' && !isFun(x.c)) })).filter(g => g.items.length);
-  const miss = groups.some(g => g.items.some(x => !isDone(d, k.id, x.c.id)));
+  const miss = groups.some(g => g.items.some(x => !x.c.gone && !isDone(d, k.id, x.c.id)));
   const row = c => {
     const ico = `<span class="ico">${esc(c.icon || '✅')}</span>`, meta = choreMeta(c, k.id, d, false), ask = asks.find(x => x.chore === c.id);
     if (isDone(d, k.id, c.id)) return `<div class="big-item done">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">Đã đóng dấu${meta ? ` · ${meta}` : ''}</span></span><span class="stamp on">${STAR}</span></div>`;
     if (ask) return `<button class="big-item pend" data-act="late-cancel" data-id="${ask.id}">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">⏳ Chờ bố duyệt · ${lateGain(c)} · bấm để huỷ</span></span><span class="stamp">${STAR}</span></button>`;
+    if (c.gone) return `<div class="big-item off-row">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">${meta}</span></span></div>`;
     return `<button class="big-item" data-act="late-ask" data-kid="${k.id}" data-chore="${c.id}" data-d="${key(d)}">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">${meta}</span></span><span class="stamp">${STAR}</span></button>`;
   };
   return `${kmStrip(k, d)}<div class="day-head"><h1>${WD[d.getDay()]}, ${d.getDate()} tháng ${d.getMonth() + 1}</h1><div class="day-side"><button class="linkbtn" data-act="km-day" data-d="${key(t)}">Về hôm nay</button></div></div>
@@ -111,32 +112,32 @@ export function drawKidMode() {
   if (role === 'wait') { el.innerHTML = `<div class="wrap">${loading()}</div>`; return; }
   if (role === 'ask') {
     // Nhà có mã PIN mà máy này chưa chọn: hỏi một lần. Không hiện tiền hay việc của ai, để con không xem được phần của nhau.
-    el.innerHTML = `<div class="wrap"><div class="km-top"><span></span></div><div class="day-head"><h1>Máy này của ai?</h1></div>
+    el.innerHTML = `<div class="wrap"><div class="km-top"><span></span></div>${netBar(true)}<div class="day-head"><h1>Máy này của ai?</h1></div>
     <div class="who-grid">${kids.map(x => `<button class="who-btn" data-act="role-kid" data-kid="${x.id}">${ava(x)}<b>${esc(x.name)}</b></button>`).join('')}</div>
     <button class="btn ghost role-parent" data-act="role-parent">🔒 Bố mẹ</button>
     <p class="foot-note center">Chỉ chọn một lần. Máy của con chỉ hiện phần của con; muốn đổi phải có mã PIN của bố mẹ.</p></div>`;
     return;
   }
-  const hold = lock ? `<button class="hold" data-act="role-parent"><span>🔒 Bố mẹ</span></button>` : `<button class="hold" data-hold="1"><span>Giữ để thoát</span></button>`;
+  const off = netBar(true), hold = lock ? `<button class="hold" data-act="role-parent"><span>🔒 Bố mẹ</span></button>` : `<button class="hold" data-hold="1"><span>Giữ để thoát</span></button>`;
   const kmKid = lock ? role : UI.km.kid;
   const k = kmKid && S.kids[kmKid] ? kids.find(x => x.id === kmKid) : null;
   if (!k) {
     // Chọn bạn nào: mỗi con một thẻ to, kèm hôm nay còn mấy việc và số dư.
     const who = x => { const l = mustFor(x.id, t), n = l.filter(c => isDone(t, x.id, c.id)).length; return `<button class="who-btn" data-act="km-kid" data-kid="${x.id}">${ava(x)}<b>${esc(x.name)}</b><span class="who-s ${l.length && n === l.length ? 'full' : ''}">${!l.length ? 'Hôm nay được nghỉ' : n === l.length ? '✓ Xong hết rồi' : `Còn ${l.length - n} việc`}</span>${moneyChip(x)}</button>`; };
-    el.innerHTML = `<div class="wrap"><div class="km-top"><span></span>${hold}</div><div class="day-head"><h1>Ai đang làm việc nhà?</h1></div>
+    el.innerHTML = `<div class="wrap"><div class="km-top"><span></span>${hold}</div>${off}<div class="day-head"><h1>Ai đang làm việc nhà?</h1></div>
     <div class="who-grid">${kids.map(who).join('')}</div></div>`;
     return;
   }
   // Ba tab của con: việc hôm nay, Học tập (Trên lớp, Học thêm, Thi) và Tài khoản (số dư, lịch sử cộng trừ). Hai tab sau là của riêng con, chỉ xem.
   const tab = ['learn', 'acct'].includes(UI.kmTab) ? UI.kmTab : 'today';
-  const top = `<div class="km-top">${kids.length > 1 && !lock ? `<button class="linkbtn back" data-act="km-kid" data-kid="">${PREV}Đổi bạn</button>` : '<span></span>'}${hold}</div>
+  const top = `<div class="km-top">${kids.length > 1 && !lock ? `<button class="linkbtn back" data-act="km-kid" data-kid="">${PREV}Đổi bạn</button>` : '<span></span>'}${hold}</div>${off}
   <div class="seg modes km-tabs" role="tablist" aria-label="Chọn màn">${[['today', '☀️ Hôm nay'], ['learn', '📚 Học tập'], ['acct', '💰 Tài khoản']].map(([v, l]) => `<label><input type="radio" name="kmtab" value="${v}" ${v === tab ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
   el.classList.toggle('plain', tab !== 'today');
   // Bản tin của con (ban-tin.js): máy của con mở app lần đầu trong ngày, trước 12:00, thì tự mở (chỉ xét một lần mỗi lần mở app).
   // Chế độ cho bé trên máy bố mẹ thì con bấm nút Bản tin ở đầu tab Hôm nay.
   if (lock && UI.kmTinAuto !== false) { UI.kmTinAuto = false; if (tab === 'today' && kidTinDue(k.id)) UI.kmTin = true; }
   if (UI.kmTin && tab === 'today') {
-    el.innerHTML = `<div class="wrap km-tin"><div class="km-top"><button class="linkbtn back" data-act="km-tin-close">${PREV}Hôm nay</button>${hold}</div>${viewKidTin(k)}</div>`;
+    el.innerHTML = `<div class="wrap km-tin"><div class="km-top"><button class="linkbtn back" data-act="km-tin-close">${PREV}Hôm nay</button>${hold}</div>${off}${viewKidTin(k)}</div>`;
     return;
   }
   if (tab !== 'today') {

@@ -18,7 +18,7 @@
 import { addDays, DAILY, key, money, newFamilyCode, norm, parse, slug, toast, today } from './chung.js';
 import { HK1_LOP4, HK1_LOP7, HK1_NHOM2, isSa, isSu, isSuTV, NGHI_2411, SA, SA_TV_HW_FROM, SAMPLE_CLASSES, SU, SU_TV_BOOK, SU_TV_DUR, SU_TV_HW_FROM, SU_TV_MODE, TBC_2511 } from './nha-minh.js';
 import { choresList, del, deviceRole, eventsList, isDaily, isDone, isFun, isWeekly, kidName, kidsList, lessonsList, loaded, offOf, placeName,
-  pricesList, priceVnd, put, S, setDone, SETTINGS_ID, stale, stepMask, stepText, TEACH } from './du-lieu.js';
+  pricesList, priceVnd, put, S, setDone, SETTINGS_ID, stale, stepMask, stepText, store, TEACH } from './du-lieu.js';
 import { classesList, classesOf, classLessons, classTitle, CLS, clsPut, fixedFor, okDate, onSoData, paidOf, parseSoRows, sessList, soImportApply,
   soImportPlan } from './so-hoc.js';
 import { FUN_DEFAULT, HW_CHORES, HW_PENALTY, SAMPLE_MERITS, sampleAdds, TABLE_VER, WATER_CHORE } from './quy-dinh.js';
@@ -29,7 +29,7 @@ import { FUN_DEFAULT, HW_CHORES, HW_PENALTY, SAMPLE_MERITS, sampleAdds, TABLE_VE
 // Chỉ làm một lần cho mỗi nhà (k.tableFull): sau đó bố mẹ xoá việc nào thì việc đó không tự quay lại.
 let fillChecked = false;
 export function autoFill() {
-  if (fillChecked || !loaded || stale) return;
+  if (fillChecked || !loaded || stale || store?.broken) return;
   const kids = kidsList(); if (!kids.length) return;
   fillChecked = true;
   const ver = k => Number(k.tableVer) || 0, full = k => Number(k.tableFull) || 0;
@@ -67,8 +67,9 @@ const classSamples = () => kidsList().flatMap(k => SAMPLE_CLASSES.map((sp, i) =>
 //   hk1q: việc ôn của hai lịch thi trên gắn thêm phần bài thử (q) để nút Làm bài thử của việc ôn mở đúng phần.
 //   Các cờ còn lại ghi ngay ở từng đoạn bên dưới.
 let addsChecked = false;
+export const addsAgain = () => { addsChecked = false; autoAdds(); };
 export function autoAdds() {
-  if (addsChecked || !loaded || stale || deviceRole() !== 'parent' || !kidsList().length) return;
+  if (addsChecked || !loaded || stale || store?.broken || deviceRole() !== 'parent' || !kidsList().length) return;
   addsChecked = true;
   const set = S.paid[SETTINGS_ID] || {}, flags = {}, hadChores = choresList().length > 0;
   if (!set.merit) {
@@ -124,7 +125,6 @@ export function autoAdds() {
     for (const c of choresList()) if (!isFun(c) && ['đọc sách 30 phút', 'đọc sách'].includes(norm(c.name)) && !c.unlock) edit(c.id, { unlock: true });
     flags.read = 1;
   }
-  // Việc đọc sách, đọc báo: bấm xong thì con ghi đã đọc gì, bao nhiêu trang (một lần; bố mẹ tắt được ở form việc).
   // Uống đủ 1200ml nước lọc đã thêm là việc phải làm: đổi sang việc được thưởng 5.000đ (một lần). Hôm nay con đã tick thì tính luôn tiền của hôm nay.
   if (!set.water5k) {
     const names = [WATER_CHORE.name, ...WATER_CHORE.also].map(norm), tk = key(today());
@@ -134,6 +134,7 @@ export function autoAdds() {
     }
     flags.water5k = 1;
   }
+  // Việc đọc sách, đọc báo: bấm xong thì con ghi đã đọc gì, bao nhiêu trang (một lần; bố mẹ tắt được ở form việc).
   if (!set.readlog) {
     for (const c of choresList()) if (!isFun(c) && /^đọc (sách|báo|truyện)/.test(norm(c.name)) && !c.readLog) edit(c.id, { readLog: true });
     flags.readlog = 1;
@@ -288,7 +289,7 @@ export function autoAdds() {
     for (const [id, l] of Object.entries(S.ledger)) if (l && l.icon === '💯') put('ledger', id, { ...l, icon: '🌟' });
     flags.sao10 = 1;
   }
-  if (Object.keys(flags).length) put('paid', SETTINGS_ID, { ...set, ...flags });
+  if (Object.keys(flags).length) put('paid', SETTINGS_ID, { ...(S.paid[SETTINGS_ID] || {}), ...flags });
 }
 
 // ---------- sổ học: tự nhập, tự sửa từ data/*.json (cờ trong info/fixes của sổ) ----------

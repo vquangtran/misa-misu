@@ -1,15 +1,14 @@
 // Sổ học của cô: danh sách sổ của nhà, trang sổ học, học phí, bài cô giao, màn của cô (?lop=), file đính kèm, nhập từ file Excel.
-import { firebaseConfig } from './config.js';
 import { icon, iconify, iconSvg } from './icons.js';
-import { firebaseClass, localClass } from './store.js';
+import { firebaseClass, firebaseConfig, localClass } from './store.js';
 import { excelDate, readXlsx } from './xlsx.js';
 import { $, addDays, CHEV, dateTxt, daysBetween, daysTo, dm, DOWN, dueLabel, durTxt, esc, key, money, monthTxt, norm, pad, parse, PLUS, PREV,
   printHtml, toast, today, toMin, uid, WDS } from './chung.js';
 import { FIXED_SCHED, isSuTV, SU_TV_BOOK } from './nha-minh.js';
-import { againVnd, del, deviceRole, kidName, kidsList, lessonsList, lessonsOf, loaded, penaltyTimes, pricesList, priceVnd, put, render, RO, S, stale,
+import { againVnd, change, del, deviceRole, kidName, kidsList, lessonsList, lessonsOf, loaded, penaltyTimes, pricesList, priceVnd, put, render, RO, S, stale,
   TEACH, UI, writeErr } from './du-lieu.js';
 import { addBtn, ava, barCount, blankAdd, brand, lessonIcon, moreBtn, partBar, pillBar, secHead, secIsOpen, subjDot } from './giao-dien.js';
-import { areaCard, closeModal, efF, efH, ei, formFoot, frow, kidRow, onCloseModal, openModal, pillNum, pillSel, titleCard, toggle } from './form.js';
+import { areaCard, closeModal, efF, efH, ei, formFoot, frow, growTitle, kidRow, onCloseModal, openModal, pillNum, pillSel, titleCard, toggle } from './form.js';
 import { HW_PENALTY } from './quy-dinh.js';
 
 // ---------- sổ học của cô ----------
@@ -50,11 +49,18 @@ const teacherLink = code => location.origin + location.pathname + '?lop=' + enco
 // Học phí do bố mẹ ghi ở sổ: fee (đồng), feeBy 'buoi' = mỗi buổi, 'gio' = mỗi giờ; feeOn: mức riêng cho buổi Online (0 = như buổi thường).
 // Chép sang sổ để màn của cô tính cùng một con số.
 // feeOff: tạm ẩn cả phần học phí của sổ này (bảng số buổi và học phí theo tháng), ở màn của cô, phần bố mẹ xem và bản in.
-export const feeOf = x => ({ fee: Math.max(0, Math.round(Number(x?.fee) || 0)), on: Math.max(0, Math.round(Number(x?.feeOn) || 0)), by: x?.feeBy === 'gio' ? 'gio' : 'buoi', off: !!x?.feeOff });
-// Học phí của một buổi: buổi cô ghi là Online thì tính mức Online (nếu có), còn lại tính mức thường.
-const sessFee = (f, s) => { const rate = s.mode === 'on' && f.on ? f.on : f.fee; return f.by === 'gio' ? rate * (Number(s.mins) || 0) / 60 : rate; };
+// feeLog: các mức cũ [{ to: 'YYYY-MM', fee, feeOn, feeBy }], mỗi mức dùng cho các buổi đến hết tháng `to`: đổi học phí từ tháng này thì các tháng trước giữ nguyên.
+const feeRate = x => ({ fee: Math.max(0, Math.round(Number(x?.fee) || 0)), on: Math.max(0, Math.round(Number(x?.feeOn) || 0)), by: x?.feeBy === 'gio' ? 'gio' : 'buoi' });
+export const feeOf = x => ({ ...feeRate(x), off: !!x?.feeOff, log: (Array.isArray(x?.feeLog) ? x.feeLog : []).filter(e => /^\d{4}-\d{2}$/.test(e?.to)).map(e => ({ to: e.to, ...feeRate(e) })).sort((a, b) => a.to.localeCompare(b.to)) });
+const feeHas = f => !!(f.fee || f.on || f.log.length);
+// Học phí của một buổi, theo mức của tháng đó: buổi cô ghi là Online thì tính mức Online (nếu có), còn lại tính mức thường.
+const sessFee = (f, s) => { const x = f.log.find(e => s.date.slice(0, 7) <= e.to) || f, rate = s.mode === 'on' && x.on ? x.on : x.fee; return x.by === 'gio' ? rate * (Number(s.mins) || 0) / 60 : rate; };
 const feeTxt = f => { const u = f.by === 'gio' ? 'giờ' : 'buổi'; return !f.off && (f.fee || f.on) ? (f.on ? `${money(f.fee)} mỗi ${u} Offline, ${money(f.on)} mỗi ${u} Online` : `${money(f.fee)} mỗi ${u}`) : ''; };
-const classInfo = c => ({ name: c.name, book: String(c.book || '').trim(), teacher: c.teacher || '', student: kidName(c.kid), fee: feeOf(c).fee, feeOn: feeOf(c).on, feeBy: feeOf(c).by, feeOff: feeOf(c).off, days: classLessons(c).map(l => ({ day: Number(l.day) || 0, s: l.s || '', e: l.e || '' })).sort((a, b) => a.day - b.day || String(a.s).localeCompare(String(b.s))), dur: durOf(c) });
+// Kèm các mức cũ, mức mới nhất ở trước.
+const feeAll = f => [feeTxt(f), ...f.log.slice().reverse().map(e => `đến hết tháng ${Number(e.to.slice(5))}: ${feeTxt(e)}`)].filter(Boolean).join('; ');
+// Phần chỉ ghi vào sổ khi có: các mức học phí cũ và ngày bắt đầu nhắc bài (hwFrom), để màn của cô tính và hiện giống phần của nhà.
+const infoMore = x => ({ ...(feeOf(x).log.length ? { feeLog: feeOf(x).log.map(e => ({ to: e.to, fee: e.fee, feeOn: e.on, feeBy: e.by })) } : {}), ...(okDate(x?.hwFrom) ? { hwFrom: x.hwFrom } : {}) });
+const classInfo = c => ({ name: c.name, book: String(c.book || '').trim(), teacher: c.teacher || '', student: kidName(c.kid), fee: feeOf(c).fee, feeOn: feeOf(c).on, feeBy: feeOf(c).by, feeOff: feeOf(c).off, days: classLessons(c).map(l => ({ day: Number(l.day) || 0, s: l.s || '', e: l.e || '' })).sort((a, b) => a.day - b.day || String(a.s).localeCompare(String(b.s))), dur: durOf(c), ...infoMore(c) });
 
 // Việc làm thêm mỗi khi một sổ có dữ liệu (sửa dữ liệu một lần trong js/mot-lan.js), thêm vào bằng onSoData.
 const soHooks = [];
@@ -87,7 +93,7 @@ function classHeal(code) {
   // Firestore trả các trường của một mục theo thứ tự bảng chữ cái, khác thứ tự lúc ghi, nên từng buổi trong days phải dựng lại đúng thứ tự mới so được.
   // So lệch thứ tự thì lần nào cũng thấy "khác", ghi lại, nhận về, lại ghi: vòng lặp làm app vẽ lại liên tục, không bấm được gì và đốt hết hạn mức ghi.
   const days = (Array.isArray(have?.days) ? have.days : []).map(d => ({ day: Number(d?.day) || 0, s: d?.s || '', e: d?.e || '' }));
-  if (have && ws === JSON.stringify({ name: have.name, book: String(have.book || '').trim(), teacher: have.teacher || '', student: have.student, fee: feeOf(have).fee, feeOn: feeOf(have).on, feeBy: feeOf(have).by, feeOff: feeOf(have).off, days, dur: durOf({ dur: have.dur }) })) return;
+  if (have && ws === JSON.stringify({ name: have.name, book: String(have.book || '').trim(), teacher: have.teacher || '', student: have.student, fee: feeOf(have).fee, feeOn: feeOf(have).on, feeBy: feeOf(have).by, feeOff: feeOf(have).off, days, dur: durOf({ dur: have.dur }), ...infoMore(have) })) return;
   // Chốt chặn: cùng một nội dung chỉ ghi một lần. Ghi rồi mà dữ liệu nhận về vẫn khác thì không ghi nữa, để không bao giờ lặp.
   if (HEALED[code] === ws) return;
   HEALED[code] = ws; clsPut(code, 'info', 'lop', want);
@@ -126,37 +132,43 @@ function clsWrite(code, op, col, id, data) {
   const k = CLS[code];
   if (!k || !k.st) { toast('Sổ học đang mở, thử lại sau giây lát.'); return false; }
   const cur = k.data[col] || (k.data[col] = {});
-  if (op === 'del') delete cur[id]; else cur[id] = op === 'patch' ? { ...(cur[id] || {}), ...data } : data;
-  Promise.resolve(op === 'del' ? k.st.del(col, id) : k.st[op](col, id, data)).catch(writeErr);
+  cur[id] = op === 'patch' ? { ...(cur[id] || {}), ...data } : data;
+  Promise.resolve(k.st[op](col, id, data)).catch(writeErr);
   render();
   return true;
 }
 export const clsPut = (code, col, id, data) => clsWrite(code, 'put', col, id, data);
 export const clsPatch = (code, col, id, data) => clsWrite(code, 'patch', col, id, data);
-export const clsDel = (code, col, id) => clsWrite(code, 'del', col, id);
 
 // Sổ học do người ngoài nhà (cô, hoặc ai đó có link của cô) ghi, nên đọc ra là lọc lại: mã chỉ gồm chữ và số, ngày đúng dạng,
 // danh sách file và các bước đúng kiểu. Nhờ vậy dữ liệu lạ trong sổ không chen được gì vào trang của nhà.
+// Mỗi buổi, mỗi bài, mỗi lần nộp tối đa FILES_MAX file; đọc ra thì lấy tới 20 vì bài nộp từ trước có thể đã có nhiều hơn.
+const FILES_MAX = 10;
 export const okId = v => typeof v === 'string' && /^[\w-]{1,40}$/.test(v), okDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
-export const cleanFiles = l => (Array.isArray(l) ? l : []).filter(f => f && okId(f.id)).slice(0, 10).map(f => ({ id: f.id, n: Math.min(20, Math.max(1, Math.round(Number(f.n)) || 1)), name: String(f.name || 'file').slice(0, 120), type: String(f.type || '').slice(0, 100), size: Math.max(0, Number(f.size) || 0) }));
+export const cleanFiles = l => (Array.isArray(l) ? l : []).filter(f => f && okId(f.id)).slice(0, 20).map(f => ({ id: f.id, n: Math.min(20, Math.max(1, Math.round(Number(f.n)) || 1)), name: String(f.name || 'file').slice(0, 120), type: String(f.type || '').slice(0, 100), size: Math.max(0, Number(f.size) || 0) }));
 export const cleanSteps = l => (Array.isArray(l) ? l : []).filter(x => x && typeof x.t === 'string' && x.t).slice(0, 15).map(x => ({ t: x.t.slice(0, 200), done: !!x.done }));
 // Buổi học xếp theo ngày, buổi chưa có ngày (kế hoạch) nằm cuối; số buổi đếm theo thứ tự đó.
 export function sessList(d) {
   return Object.entries(d.sessions || {}).filter(([id, s]) => okId(id) && s).map(([id, s]) => ({ id, ...s, topic: String(s.topic || ''), date: okDate(s.date), files: cleanFiles(s.files) })).filter(s => s.topic || s.date || s.content)
     .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || String(a.at || '').localeCompare(String(b.at || ''))).map((s, i) => ({ ...s, no: i + 1 }));
 }
-export const hwList = d => Object.entries(d.tasks || {}).filter(([id, t]) => okId(id) && t).map(([id, t]) => ({ id, ...t, title: String(t.title || ''), due: okDate(t.due), doneAt: okDate(t.doneAt), gotAt: okDate(t.gotAt),
-  session: okId(t.session) ? t.session : '', sub: cleanFiles(t.sub), subAt: okDate(t.subAt), chk: CHK[t.chk] ? t.chk : '', chkBy: okId(t.chkBy) ? t.chkBy : '', score: String(t.score || '').slice(0, 30), steps: cleanSteps(t.steps), files: cleanFiles(t.files) })).filter(t => t.title)
+// Bài cũ (old): không nhắc con, không hiện ở phần của con. Gồm bài có hạn trước ngày bố mẹ chọn ở form Sửa sổ (hwFrom) và bài nhập từ file Excel (mã xl-…)
+// mà lúc nhập đã quá hạn. Bài cũ vẫn nằm trong sổ, trang sổ và màn của cô ghi rõ "bài cũ, không nhắc con"; đổi hạn nộp sang ngày sau thì con lại thấy bài.
+const hwOld = (t, from) => !t.done && !t.got && !!t.due && ((!!from && t.due < from) || (t.id.startsWith('xl-') && /^\d{4}-/.test(t.at || '') && t.due < key(new Date(t.at))));
+// from: ngày hwFrom; để trống thì lấy ngày nhà đã ghi vào sổ (màn của cô).
+export const hwList = (d, from = okDate(d.info?.lop?.hwFrom)) => Object.entries(d.tasks || {}).filter(([id, t]) => okId(id) && t).map(([id, t]) => ({ id, ...t, title: String(t.title || ''), due: okDate(t.due), doneAt: okDate(t.doneAt), gotAt: okDate(t.gotAt),
+  session: okId(t.session) ? t.session : '', sub: cleanFiles(t.sub), subAt: okDate(t.subAt), chk: CHK[t.chk] ? t.chk : '', chkBy: okId(t.chkBy) ? t.chkBy : '', score: String(t.score || '').slice(0, 30), steps: cleanSteps(t.steps), files: cleanFiles(t.files) })).filter(t => t.title).map(t => hwOld(t, from) ? { ...t, old: true } : t)
   .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || String(a.at || '').localeCompare(String(b.at || '')));
 const SESS_MODES = [['', 'Chưa ghi'], ['off', 'Offline'], ['on', 'Online']];
 // Tên buổi học lấy theo ngày học, cô không phải gõ tên. Buổi ghi từ bản trước có tên riêng (topic) thì vẫn giữ tên đó.
 export const sessDayTitle = dk => dk ? `Buổi học ngày ${dm(parse(dk))}/${dk.slice(0, 4)}` : 'Buổi học chưa có ngày';
 const sessName = s => s.topic || (s.date ? dateTxt(s.date) : 'Chưa có ngày');
 const sessMeta = s => [s.topic ? (s.date ? dateTxt(s.date) : 'chưa có ngày') : '', (SESS_MODES.find(x => x[0] === s.mode && x[0]) || [])[1], Number(s.mins) ? durTxt(Number(s.mins)) : ''].filter(Boolean).join(' · ');
-// Bài cô giao đang ở bước nào: cô đã nhận (kèm điểm), con báo đã làm xong, quá hạn, hay mới giao.
+// Bài cô giao đang ở bước nào: cô đã nhận (kèm điểm), con báo đã làm xong, bài cũ, quá hạn, hay mới giao.
 export function hwState(t) {
   if (t.got) return { k: 'got', txt: `${t.chk ? CHK[t.chk].toLowerCase() : 'cô đã nhận'}${t.score ? ' · ' + t.score : ''}` };
   if (t.done) return { k: 'done', txt: `con báo đã xong${t.doneAt ? ' ' + dm(parse(t.doneAt)) : ''}` };
+  if (t.old) return { k: 'old', txt: 'bài cũ, không nhắc con' };
   if (t.due && daysTo(t.due) < 0) return { k: 'late', txt: `quá hạn ${-daysTo(t.due)} ngày` };
   return { k: 'open', txt: t.due ? `hạn ${dueLabel(t.due)}` : 'chưa có hạn' };
 }
@@ -173,13 +185,14 @@ export function nextClassDay(d) {
   const nx = sessList(d).find(s => s.date && s.date > key(t));
   return nx ? parse(nx.date) : null;
 }
-// Bài cô giao, đổi sang dạng bài tập của nhà để hiện chung với bài bố mẹ và con tự ghi. id "L~<mã lớp>~<mã bài>".
-// hwFrom (do nhà ghi ở sổ): bài có hạn nộp trước ngày này không hiện ở phần của con và màn Hôm nay (vẫn còn trong sổ của cô),
-// để bài cũ nhập từ file không hiện quá hạn. Sổ Tiếng Việt của Su: chỉ tính bài từ ngày 22/11/2026.
-export const classTasks = () => classesList().flatMap(c => hwList(soOf(c.code)).filter(t => !c.hwFrom || !t.due || t.due >= c.hwFrom).map(t => ({ id: `L~${c.code}~${t.id}`, kid: c.kid, title: t.title, kind: 'bt', subj: classSubj(c), due: t.due || '', notes: t.notes || '',
-  steps: t.steps, done: !!(t.done || t.got), doneAt: t.doneAt || t.gotAt || '', cls: c, hw: t })));
+// Bài cô giao, đổi sang dạng bài tập của nhà để hiện chung với bài bố mẹ và con tự ghi. id "L~<mã lớp>~<mã bài>". Bài cũ (hwOld) thì bỏ qua.
+export const classTasks = () => classesList().flatMap(famHw).filter(t => !t.hw.old);
+// Một bài theo mã, kể cả bài cũ: bố mẹ mở từ trang sổ.
+export const classTask = id => classesList().filter(c => String(id).startsWith(`L~${c.code}~`)).flatMap(famHw).find(t => t.id === id);
+const famHw = c => hwList(soOf(c.code), okDate(c.hwFrom)).map(t => ({ id: `L~${c.code}~${t.id}`, kid: c.kid, title: t.title, kind: 'bt', subj: classSubj(c), due: t.due || '', notes: t.notes || '',
+  steps: t.steps, done: !!(t.done || t.got), doneAt: t.doneAt || t.gotAt || '', cls: c, hw: t }));
 
-// ----- file đính kèm -----
+// ---------- file đính kèm ----------
 // File nằm trong sổ của lớp, cắt khúc (xem js/store.js). Ảnh được thu nhỏ trước khi tải lên.
 const FILE_MAX = 8 * 1024 * 1024;
 const fileSize = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
@@ -268,8 +281,8 @@ export const attDraw = () => { const el = $('#att-box'); if (el && ATT) { el.inn
 export async function attAdd(list) {
   const a = ATT, st = a && CLS[a.code]?.st; if (!a || !st) return;
   if (!navigator.onLine && st.kind !== 'local') return toast('Cần có mạng để tải file lên.');
-  for (const raw of [...list].slice(0, 10)) {
-    if (a.files.length + a.busy >= 10) { toast('Mỗi bài tối đa 10 file.'); break; }
+  for (const raw of list) {
+    if (a.files.length + a.busy >= FILES_MAX) { toast(`Mỗi bài tối đa ${FILES_MAX} file.`); break; }
     a.busy++; attDraw();
     try {
       const file = await shrinkImage(raw);
@@ -301,22 +314,72 @@ function attCancel() {
 onCloseModal(attCancel);
 export const delFiles = (code, files) => { for (const f of cleanFiles(files)) Promise.resolve(CLS[code]?.st?.delFile(f.id, f.n)).catch(() => {}); };
 
-// ----- hiển thị sổ: dùng chung cho màn của cô và phần bố mẹ xem -----
+// ---------- xoá trong sổ: một buổi, một bài, cả sổ ----------
+// File chờ xoá, ghi nhớ trên máy này: { 'mã lớp/mã file': [số khúc, lúc xoá] }. Đóng app trước khi hết giờ bấm Hoàn tác thì trang không kịp gửi lệnh
+// xoá file lên máy chủ, nên lần mở app sau xoá nốt (fileXoaNot). Xoá xong hay hoàn tác thì thôi nhớ.
+const FILE_XOA = 'misa-misu-file-xoa';
+function fileXoa(sua) {
+  try {
+    const m = JSON.parse(localStorage.getItem(FILE_XOA) || '{}') || {}; if (!sua) return m;
+    sua(m); if (Object.keys(m).length) localStorage.setItem(FILE_XOA, JSON.stringify(m)); else localStorage.removeItem(FILE_XOA);
+  } catch (e) { /* máy không cho ghi nhớ: chỉ xoá được lúc app còn mở */ }
+  return {};
+}
+const xoaFile = (code, st, id, n) => Promise.resolve(st.delFile(id, n)).then(() => fileXoa(m => { delete m[`${code}/${id}`]; })).catch(() => {});
+// Gọi lúc mở app. File vừa xoá chưa tới 10 giây thì để lần sau: ở một tab khác có thể còn bấm Hoàn tác được. Chưa có mạng cũng để lần sau.
+export async function fileXoaNot() {
+  try {
+    for (const [k, [n, at]] of Object.entries(fileXoa())) if (Date.now() - at > 10000) {
+      const [code, id] = k.split('/'), trong = () => {};
+      xoaFile(code, firebaseConfig ? await firebaseClass(firebaseConfig, 'lop-' + code, trong) : localClass('lop-' + code, trong), id, n);
+    }
+  } catch (e) { /* chưa mở được Firebase */ }
+}
+// Xoá các mục list ([nhóm, mã, nội dung]) của một sổ cùng file của chúng: file cô đính kèm và bài con đã nộp. File xoá rồi thì không lấy lại được,
+// nên chỉ xoá khi hết giờ bấm Hoàn tác, hoặc khi đóng app. Trả về hàm hoàn tác.
+function soDrop(code, st, list) {
+  const files = list.flatMap(([, , x]) => [...cleanFiles(x?.files), ...cleanFiles(x?.sub)]);
+  if (files.length) fileXoa(m => { for (const f of files) m[`${code}/${f.id}`] = [f.n, Date.now()]; });
+  for (const [col, id] of list) Promise.resolve(st.del(col, id)).catch(writeErr);
+  const stop = () => { clearTimeout(t); window.removeEventListener('pagehide', go); };
+  const go = () => { stop(); for (const f of files) xoaFile(code, st, f.id, f.n); };
+  const t = setTimeout(go, 8000); window.addEventListener('pagehide', go);
+  return () => { stop(); if (files.length) fileXoa(m => { for (const f of files) delete m[`${code}/${f.id}`]; }); for (const [col, id, x] of list) Promise.resolve(st.put(col, id, x)).catch(writeErr); };
+}
+// Cô xoá một buổi học hay một bài đã giao.
+export function clsDrop(code, col, id) {
+  const k = CLS[code], x = k?.data[col]?.[id]; if (!x) return null;
+  if (!k.st) { toast('Sổ học đang mở, thử lại sau giây lát.'); return null; }
+  delete k.data[col][id]; const undo = soDrop(code, k.st, [[col, id, x]]); render();
+  return () => { k.data[col][id] = x; undo(); render(); };
+}
+// Bố mẹ xoá hẳn sổ của các lớp codes (mọi buổi học, bài tập, thông tin trong sổ, để link của cô không còn mở được gì), cùng lúc ghi ops vào dữ liệu của nhà
+// (gỡ sổ, hay xoá cả một con). Sổ còn đang tải thì chưa xoá được vì chưa biết trong sổ có gì. Trả về hàm hoàn tác.
+export function soErase(codes, ops) {
+  if (codes.some(code => CLS[code] && !CLS[code].loaded)) { toast('Sổ học đang mở, thử lại sau giây lát.'); return null; }
+  const so = codes.filter(code => CLS[code]?.st).map(code => [code, CLS[code].st, Object.entries(CLS[code].data).flatMap(([col, m]) => Object.entries(m || {}).map(([id, x]) => [col, id, x]))]);
+  for (const code of codes) CLS_GONE.add(code);
+  const undo = change(ops); syncClasses();   // gỡ khỏi nhà và thôi nghe sổ trước, để không bước tự sửa nào ghi lại vào sổ đang xoá
+  const back = so.map(([code, st, list]) => soDrop(code, st, list));
+  render();
+  return () => { for (const code of codes) { CLS_GONE.delete(code); delete HEALED[code]; } back.forEach(f => f()); undo(); syncClasses(); render(); };
+}
+
+// ---------- hiển thị sổ: dùng chung cho màn của cô và phần bố mẹ xem ----------
 // mode 'edit': màn của cô, bấm vào dòng để sửa. mode 'view': bố mẹ xem, bài tập bấm để mở chi tiết.
-function hwLine(code, t, mode) {
+function hwLine(t) {
   const st = hwState(t);
   return `<div class="hw-line"><span class="hw-t">📝 ${esc(t.title)}</span> <span class="hw-st ${t.got && t.chk ? { ok: 'got', wait: 'done', owe: 'late' }[chkKind(t.chk)] : st.k}">${esc(st.txt)}</span>${t.review ? `<div class="hw-rv">${esc(t.review)}</div>` : ''}</div>`;
 }
-// Một buổi trong danh sách: gọn một dòng (tên buổi, ngày, hình thức, thời lượng, tóm tắt), bấm vào thì xổ ra chi tiết ngay tại chỗ
-// (nội dung, nhận xét, sách, mục tiêu buổi sau, bài tập, tài liệu); màn của cô có thêm nút Sửa. Máy nhớ buổi nào đang mở (UI.secOpen).
 // Chi tiết của một buổi: mỗi mục một khối, nhãn nhỏ ở trên, nội dung ở dưới. Nội dung học dạng "Lý thuyết: …" thì tách nhãn ra cho dễ đọc.
 const sbField = (label, html) => html ? `<div class="sb-f"><div class="sb-l">${label}</div><div class="sb-v">${html}</div></div>` : '';
 const sbContent = s => String(s.content || '').split('\n').map(x => x.trim()).filter(Boolean).map(x => { const m = /^([^:]{2,32}):\s*(.+)$/.exec(x); return m ? `<div class="sb-line"><span class="sb-k">${esc(m[1])}</span> ${esc(m[2])}</div>` : `<div class="sb-line">${esc(x)}</div>`; }).join('');
+// Một buổi trong danh sách: gọn một dòng (tên buổi, ngày, hình thức, thời lượng, tóm tắt), bấm vào thì xổ ra chi tiết ngay tại chỗ
+// (nội dung, nhận xét, sách, mục tiêu buổi sau, bài tập, tài liệu); màn của cô có thêm nút Sửa. Máy nhớ buổi nào đang mở (UI.secOpen).
 function sessRow(code, s, hws, mode, inNeed) {
   const edit = mode === 'edit', k = `ss-${code}-${s.id}`, open = !!UI.secOpen[k], att = attView(code, s.files, s.links);
-  const field = sbField, contentHtml = sbContent(s);
-  const body = [field('Nội dung học', contentHtml), field('Nhận xét học sinh', s.note ? esc(s.note) : ''), field('Bài tập về nhà', hws.map(t => hwLine(code, t, mode)).join('')),
-    field('Sách, nguồn tham khảo', s.src ? esc(s.src) : ''), field('Mục tiêu buổi sau', s.next ? esc(s.next) : ''), field('Slide, tài liệu', att)].join('');
+  const body = [sbField('Nội dung học', sbContent(s)), sbField('Nhận xét học sinh', s.note ? esc(s.note) : ''), sbField('Bài tập về nhà', hws.map(hwLine).join('')),
+    sbField('Sách, nguồn tham khảo', s.src ? esc(s.src) : ''), sbField('Mục tiêu buổi sau', s.next ? esc(s.next) : ''), sbField('Slide, tài liệu', att)].join('');
   const sum = [hws.length ? `${hws.length} bài tập` : '', s.note ? 'có nhận xét' : '', att ? 'có tài liệu' : ''].filter(Boolean).join(' · ');
   // Nhãn Thiếu nhận xét chỉ hiện trong mục Cần điền, danh sách theo tháng giữ gọn.
   // Trong mục Cần điền: ghi rõ cô cần ghi thêm gì cho buổi này, trong một khối nền xám chiếm cả bề ngang dưới dòng (không bị nhãn, mũi tên bên phải ép hẹp).
@@ -328,23 +391,26 @@ function sessRow(code, s, hws, mode, inNeed) {
     <div class="acts">${badge}<span class="sess-chev">${inNeed && edit ? CHEV : DOWN}</span></div>${needTxt ? `<div class="need-txt">${esc(needTxt)}</div>` : ''}
     <div class="sess-body" data-act="none" ${open && !inNeed ? '' : 'hidden'}>${body || '<div class="sb-v muted">Buổi này chưa ghi nội dung.</div>'}${edit ? `<button class="btn sm so-edit" data-act="sess-form" data-id="${s.id}">✏️ Sửa buổi này</button>` : ''}</div></div>`;
 }
-const HW_BADGE = { got: 'ok', done: 'wait', late: 'owe', open: '' };
-const hwBadgeHtml = t => { const st = hwState(t); if (!t.got && t.done && cleanFiles(t.sub).length) return `<span class="badge wait">Đã nộp ${cleanFiles(t.sub).length} file</span>`; return `<span class="badge ${st.k === 'got' && t.chk ? chkKind(t.chk) : HW_BADGE[st.k]}">${esc(st.k === 'got' ? (t.chk ? CHK[t.chk] : 'Cô đã nhận') + (t.score ? ' · ' + t.score : '') : st.k === 'done' ? 'Chờ cô nhận' : st.k === 'late' ? st.txt : 'Đang làm')}</span>`; };
+const HW_BADGE = { got: 'ok', done: 'wait', late: 'owe', open: '', old: '' };
+const hwBadgeHtml = t => { const st = hwState(t); if (!t.got && t.done && cleanFiles(t.sub).length) return `<span class="badge wait">Đã nộp ${cleanFiles(t.sub).length} file</span>`; return `<span class="badge ${st.k === 'got' && t.chk ? chkKind(t.chk) : HW_BADGE[st.k]}">${esc(st.k === 'got' ? (t.chk ? CHK[t.chk] : 'Cô đã nhận') + (t.score ? ' · ' + t.score : '') : st.k === 'done' ? 'Chờ cô nhận' : st.k === 'late' ? st.txt : st.k === 'old' ? 'Bài cũ, không nhắc con' : 'Đang làm')}</span>`; };
 // grouped: dòng nằm trong nhóm đã mang tên trạng thái (Đang làm, Chờ cô nhận, Cô đã nhận) thì không lặp lại nhãn đó; nhãn có tin riêng (quá hạn, đã nộp file, kết quả, điểm) vẫn hiện.
 function hwRow(code, t, d, mode, grouped) {
   const st = hwState(t), s = t.session ? sessList(d).find(x => x.id === t.session) : null, nd = t.steps.filter(x => x.done).length;
   const meta = [t.due ? `hạn ${dm(parse(t.due))}` : 'chưa có hạn', s ? `buổi ${s.no}` : '', t.steps.length ? `${nd}/${t.steps.length} bước` : ''].filter(Boolean).join(' · ');
   const act = mode === 'edit' ? `data-act="hw-form" data-id="${t.id}"` : `data-act="hw-view" data-id="L~${code}~${t.id}"`;
-  const plain = grouped && !(!t.got && t.done && cleanFiles(t.sub).length) && (st.k === 'open' || st.k === 'done' || (st.k === 'got' && !t.chk && !t.score));
+  const plain = grouped && !(!t.got && t.done && cleanFiles(t.sub).length) && (st.k === 'open' || st.k === 'old' || st.k === 'done' || (st.k === 'got' && !t.chk && !t.score));
   return `<div class="item sess"><span class="ico">📝</span><div class="txt"><div class="t">${esc(t.title)}</div><div class="s">${meta}</div>${t.notes ? `<div class="s snip">${esc(String(t.notes).slice(0, 160))}</div>` : ''}
     ${t.review ? `<div class="s cmt"><b>Nhận xét bài làm:</b> ${esc(t.review)}</div>` : ''}${attView(code, t.files, t.links)}${t.sub.length ? `<div class="s sub-l"><b>Bài con nộp${t.subAt ? ' ' + dm(parse(t.subAt)) : ''}:</b></div>${attView(code, t.sub)}` : ''}</div>
     <div class="acts">${plain ? '' : hwBadgeHtml(t)}<button class="edit" ${act} aria-label="${mode === 'edit' ? 'Sửa' : 'Xem'}: ${esc(t.title)}">${CHEV}</button></div></div>`;
 }
 const sessMonths = ss => [...new Set(ss.map(s => (s.date || '').slice(0, 7)))].sort().reverse();
-export function soStats(d) {
-  const ss = sessList(d), done = ss.filter(s => s.state !== 'plan' && s.date), mk = key(today()).slice(0, 7), hw = hwList(d);
-  return { ss, done, month: done.filter(s => s.date.startsWith(mk)).length, mins: done.reduce((a, s) => a + (Number(s.mins) || 0), 0), hw, got: hw.filter(t => t.got).length, wait: hw.filter(t => t.done && !t.got).length, open: hw.filter(t => !t.done && !t.got).length };
+// old: bài cũ không nhắc con, không tính vào bài đang làm. from: như hwList.
+export function soStats(d, from) {
+  const ss = sessList(d), done = ss.filter(s => s.state !== 'plan' && s.date), mk = key(today()).slice(0, 7), hw = hwList(d, from);
+  return { ss, done, month: done.filter(s => s.date.startsWith(mk)).length, mins: done.reduce((a, s) => a + (Number(s.mins) || 0), 0), hw, got: hw.filter(t => t.got).length, wait: hw.filter(t => t.done && !t.got).length, open: hw.filter(t => !t.done && !t.got && !t.old).length, old: hw.filter(t => t.old).length };
 }
+// Như trên, cho một sổ của nhà (bài cũ tính theo ngày bố mẹ chọn ở form Sửa sổ).
+export const clsStats = c => soStats(soOf(c.code), okDate(c.hwFrom));
 // Tài khoản nhận học phí do cô tự ghi (info/bank): { bank, number, holder, note }. Bố mẹ xem để chuyển khoản.
 const bankOf = d => { const b = d.info?.bank || {}, t = (v, n) => String(v || '').trim().slice(0, n); return { bank: t(b.bank, 40), number: t(b.number, 30), holder: t(b.holder, 60), note: t(b.note, 200) }; };
 // Các tháng bố mẹ đã xác nhận chuyển khoản học phí (info/paid): { "YYYY-MM": { at: ngày xác nhận, amount } }. Bố mẹ bấm, cô chỉ xem.
@@ -356,14 +422,29 @@ export function soFees(d, f) {
   return sessMonths(done).map(mk => { const l = done.filter(s => s.date.startsWith(mk));
     return { mk, n: l.length, on: l.filter(s => s.mode === 'on').length, unk: l.filter(s => s.mode !== 'on' && s.mode !== 'off').length, mins: l.reduce((a, s) => a + (Number(s.mins) || 0), 0), amount: Math.round(l.reduce((a, s) => a + sessFee(f, s), 0)) }; });
 }
+// Một tháng r (dòng của soFees) so với lần bố mẹ xác nhận đã chuyển p (paidOf): due = còn phải chuyển, over = chuyển thừa. Cô ghi thêm, sửa hay xoá buổi
+// sau khi bố mẹ chuyển thì số tiền của tháng đổi, nên phải so số tiền chứ không chỉ xem đã xác nhận chưa.
+// Xác nhận lúc sổ chưa ghi mức học phí thì không có số tiền để so: coi như đã đóng đủ.
+export const feeLeft = (r, p) => !p ? { due: r.amount, over: 0 } : !p.amount ? { due: 0, over: 0 } : { due: Math.max(0, r.amount - p.amount), over: Math.max(0, p.amount - r.amount) };
+// Các tháng đã qua nhà còn phải chuyển học phí cho cô, cũ nhất ở trước: dòng của soFees kèm p (lần đã chuyển, nếu có) và due. Sổ đang ẩn học phí hay chưa ghi
+// mức học phí thì không có tháng nào. Bản tin sáng, Hôm nay và Học thêm cùng dùng hàm này nên không chỗ nào nói khác chỗ nào.
+export function soOwe(c) {
+  if (!hasFee(c)) return [];
+  const d = soOf(c.code), paid = paidOf(d), mk = key(today()).slice(0, 7);
+  return soFees(d, feeOf(c)).filter(r => r.mk < mk).map(r => ({ ...r, p: paid[r.mk], due: feeLeft(r, paid[r.mk]).due })).filter(r => r.due > 0).reverse();
+}
+export const leftTxt = ({ due, over }) => due ? `còn thiếu ${money(due)}` : over ? `thừa ${money(over)}` : '';
 // cls: sổ của nhà (phần bố mẹ xem), có thì mỗi tháng có nút xác nhận đã chuyển khoản. Màn của cô (không có cls) chỉ xem tình trạng.
 function feeSection(d, f, cls) {
-  const rows = soFees(d, f), has = f.fee || f.on, unk = f.on ? rows.reduce((a, r) => a + r.unk, 0) : 0, paid = paidOf(d); if (!rows.length || f.off) return '';
-  const pay = r => { const p = paid[r.mk];
-    if (p) return `<span class="fee-ok">✓ ${cls ? 'Đã đóng' : 'Phụ huynh đã chuyển'} ${dm(parse(p.at))}</span>${cls ? `<button class="linkbtn undo" data-act="fee-unpaid" data-id="${cls.id}" data-mk="${r.mk}">Huỷ</button>` : ''}`;
-    return cls ? `<span class="muted small">Chưa đóng</span><button class="btn quiet sm" data-act="fee-paid" data-id="${cls.id}" data-mk="${r.mk}" data-amount="${r.amount}">Xác nhận đã chuyển</button>` : '<span class="muted small">Chưa đóng</span>'; };
-  return `<section class="slot tn3">${secHead('💰', 'Số buổi và học phí theo tháng')}<div class="slot-list list">${rows.map(r => `<div class="item fee-row"><span class="ico">🗓️</span><div class="txt"><div class="t">${monthTxt(r.mk)}</div><div class="s"><b class="num">${r.n} buổi</b>${f.on ? ` · ${r.n - r.on} Offline, ${r.on} Online` : ''}${r.mins ? ` · ${durTxt(r.mins)}` : ''}</div></div><div class="acts col">${has ? `<span class="delta num">${money(r.amount)}</span>` : ''}${pay(r)}</div></div>`).join('')}</div>
-    <p class="foot-note">${has ? `Học phí ${feeTxt(f)}, tính theo các buổi cô ghi là Đã học.${unk ? ` Có ${unk} buổi chưa ghi Offline hay Online, đang tính theo mức Offline.` : ''}` : cls ? 'Muốn app tính luôn học phí thì bấm Sửa ở trên rồi ghi học phí mỗi buổi hoặc mỗi giờ.' : 'Số buổi tính theo các buổi cô ghi là Đã học. Phụ huynh ghi mức học phí thì app tính luôn số tiền mỗi tháng.'}${cls ? ' Chuyển khoản xong thì bấm Xác nhận đã chuyển, cô sẽ thấy ngay.' : ' Phụ huynh chuyển khoản xong sẽ bấm xác nhận ở đây.'}</p></section>`;
+  const rows = soFees(d, f), has = feeHas(f), unk = f.on ? rows.reduce((a, r) => a + r.unk, 0) : 0, paid = paidOf(d); if (!rows.length || f.off) return '';
+  const pay = r => { const p = paid[r.mk], x = feeLeft(r, p), btn = t => cls ? `<button class="btn quiet sm" data-act="fee-paid" data-id="${cls.id}" data-mk="${r.mk}" data-amount="${r.amount}">${t}</button>` : '';
+    const undo = cls && p ? `<button class="linkbtn undo" data-act="fee-unpaid" data-id="${cls.id}" data-mk="${r.mk}">Huỷ</button>` : '';
+    if (p) return (x.due ? btn('Đã chuyển nốt') : x.over ? '' : `<span class="fee-ok">✓ ${cls ? 'Đã đóng' : 'Phụ huynh đã chuyển'} ${dm(parse(p.at))}</span>`) + undo;
+    return (r.amount ? '<span class="muted small">Chưa đóng</span>' : '') + btn('Xác nhận đã chuyển'); };
+  // Đã chuyển nhưng số tiền của tháng đã đổi: ghi rõ đã chuyển bao nhiêu, còn thiếu hay thừa bao nhiêu.
+  const diff = r => { const p = paid[r.mk], x = feeLeft(r, p); return p && (x.due || x.over) ? `<div class="s">${cls ? 'Đã đóng' : 'Phụ huynh đã chuyển'} ${money(p.amount)} ngày ${dm(parse(p.at))}, <span class="${x.due ? 'late' : ''}">${leftTxt(x)}</span></div>` : ''; };
+  return `<section class="slot tn3">${secHead('💰', 'Số buổi và học phí theo tháng')}<div class="slot-list list">${rows.map(r => `<div class="item fee-row"><span class="ico">🗓️</span><div class="txt"><div class="t">${monthTxt(r.mk)}</div><div class="s"><b class="num">${r.n} buổi</b>${f.on ? ` · ${r.n - r.on} Offline, ${r.on} Online` : ''}${r.mins ? ` · ${durTxt(r.mins)}` : ''}</div>${diff(r)}</div><div class="acts col">${has ? `<span class="delta num">${money(r.amount)}</span>` : ''}${pay(r)}</div></div>`).join('')}</div>
+    <p class="foot-note">${has ? `Học phí ${feeAll(f)}, tính theo các buổi cô ghi là Đã học.${unk ? ` Có ${unk} buổi chưa ghi Offline hay Online, đang tính theo mức Offline.` : ''}` : cls ? `Muốn app tính luôn học phí thì <button class="linkbtn" data-act="cls-form" data-id="${cls.id}">ghi học phí</button> mỗi buổi hoặc mỗi giờ.` : 'Số buổi tính theo các buổi cô ghi là Đã học. Phụ huynh ghi mức học phí thì app tính luôn số tiền mỗi tháng.'}${cls ? ' Chuyển khoản xong thì bấm Xác nhận đã chuyển, cô sẽ thấy ngay.' : ' Phụ huynh chuyển khoản xong sẽ bấm xác nhận ở đây.'}</p></section>`;
 }
 // Tài khoản nhận học phí. Màn của cô (edit): bấm để ghi, sửa. Phần bố mẹ xem (clsId): nút sao chép số tài khoản,
 // bố mẹ cũng ghi, sửa được (ví dụ chép từ mã QR cô gửi qua Zalo).
@@ -392,11 +473,11 @@ export function bankForm(clsId) {
   $('#modal .dialog')?.focus();
 }
 // Thẻ tóm tắt đầu sổ, cùng kiểu thẻ ở màn Tài khoản: bên trái số buổi tháng này (kèm học phí), bên phải bài tập cô đã nhận (kèm thanh tiến độ).
-const soTiles = (st, f, d) => { const cur = soFees(d, f).find(r => r.mk === key(today()).slice(0, 7)), fee = cur && (f.fee || f.on) && !f.off;
+const soTiles = (st, f, d) => { const mk = key(today()).slice(0, 7), cur = soFees(d, f).find(r => r.mk === mk), fee = cur && feeHas(f) && !f.off, n = st.hw.length - st.old;
   return `<section class="stat2"><div class="stat"><b class="stat-n num">${st.month} buổi</b><span class="cap">Tháng ${today().getMonth() + 1}</span>
-      <span class="stat-c">${fee ? `học phí <b class="num">${money(cur.amount)}</b> · ${paidOf(d)[key(today()).slice(0, 7)] ? 'đã đóng' : 'chưa đóng'}` : cur && cur.mins ? durTxt(cur.mins) : st.month ? '' : 'Chưa có buổi đã học trong tháng'}</span></div>
-    <div class="stat"><b class="stat-n num ${st.hw.length && st.got === st.hw.length ? 'plus' : ''}">${st.got}/${st.hw.length}</b><span class="cap">Bài tập cô đã nhận</span>
-      ${st.hw.length ? `${barCount(st.got, st.hw.length)}<span class="stat-c">${[st.wait ? `${st.wait} bài chờ cô nhận` : '', st.open ? `${st.open} bài đang làm` : ''].filter(Boolean).join(' · ') || 'Đã nhận hết'}</span>` : '<span class="stat-c">Chưa giao bài tập</span>'}</div></section>`; };
+      <span class="stat-c">${fee ? `học phí <b class="num">${money(cur.amount)}</b> · ${paidOf(d)[mk] ? leftTxt(feeLeft(cur, paidOf(d)[mk])) || 'đã đóng' : 'chưa đóng'}` : cur && cur.mins ? durTxt(cur.mins) : st.month ? '' : 'Chưa có buổi đã học trong tháng'}</span></div>
+    <div class="stat"><b class="stat-n num ${n && st.got === n ? 'plus' : ''}">${st.got}/${n}</b><span class="cap">Bài tập cô đã nhận</span>
+      ${st.hw.length ? `${n ? barCount(st.got, n) : ''}<span class="stat-c">${[st.wait ? `${st.wait} bài chờ cô nhận` : '', st.open ? `${st.open} bài đang làm` : '', st.old ? `${st.old} bài cũ, không nhắc con` : ''].filter(Boolean).join(' · ') || 'Đã nhận hết'}</span>` : '<span class="stat-c">Chưa giao bài tập</span>'}</div></section>`; };
 // Buổi cần điền: ngày có lịch học (theo lịch học thêm của nhà) đã qua mà cô chưa ghi buổi nào, và buổi ghi trước (Chưa học) mà ngày đã qua.
 // Tính từ buổi đã học đầu tiên trong sổ (sổ mới chưa có buổi nào thì không nhắc), tối đa 60 ngày gần nhất; hôm nay chỉ tính khi đã qua giờ học.
 // Buổi học ngoài lịch (đổi lịch, học bù) bù cho ngày có lịch gần nhất trong vòng 3 ngày. Ngày cô bấm Nghỉ (info/off) thì không nhắc nữa.
@@ -425,8 +506,8 @@ export function soMissing(d) {
 }
 // Các buổi theo tháng, tháng mới nhất ở trên, mỗi tháng đếm số buổi đã học (để tính học phí).
 // Màn của cô (edit): buổi ghi trước (Chưa học) gom vào mục Sắp tới; các tháng đã qua gập lại, chỉ mở sẵn tháng mới nhất. Bấm vào buổi để xem chi tiết.
-function soMonths(code, d, mode) {
-  const all = sessList(d), hws = hwList(d), edit = mode === 'edit', ss = all.filter(s => s.state !== 'plan'), plan = edit ? all.filter(s => s.state === 'plan') : [];
+function soMonths(code, d, mode, hws) {
+  const all = sessList(d), edit = mode === 'edit', ss = all.filter(s => s.state !== 'plan'), plan = edit ? all.filter(s => s.state === 'plan') : [];
   const row = s => sessRow(code, s, hws.filter(t => t.session === s.id), mode), months = sessMonths(ss);
   const mi = edit ? soMissing(d) : { miss: [], stale: [] }, staleIds = new Set(mi.stale.map(x => x.id));
   const slotTxt = dk => schedSlots(d.info?.lop).filter(x => Number(x.day) === parse(dk).getDay()).map(x => [x.s, x.e].filter(Boolean).join(' – ')).join(', ');
@@ -443,7 +524,7 @@ function soMonths(code, d, mode) {
     + months.map((mk, i) => { const l = ss.filter(s => (s.date || '').slice(0, 7) === mk).reverse(), key = edit ? 'so-m-' + (mk || 'none') : '';
       return `<section class="slot">${!edit && i === 0 ? secHead('📒', 'Các buổi đã học', { cnt: ss.length }) : ''}${secHead('', monthTxt(mk), { cnt: `${l.length} buổi`, key, closed: i > 0, sub: true })}${secIsOpen(key, i > 0) ? `<div class="slot-list list">${l.map(row).join('')}</div>` : ''}</section>`; }).join('');
 }
-// ----- nhập sổ từ file Excel theo dõi tiến độ -----
+// ---------- nhập sổ từ file Excel theo dõi tiến độ ----------
 // Mẫu file: mỗi hàng một buổi, hàng tiêu đề có các cột Buổi, Hình thức, Thời lượng (phút), Ngày học, Chuyên đề / mục tiêu, Lý thuyết / đọc hiểu,
 // Thực hành trên lớp, Bài tập về nhà, SGK / nguồn tham khảo, Trạng thái, Điểm bài tập, Nhận xét BTVN, BTVN (Đã nộp / Đã giao / Chưa giao),
 // Nhận xét học viên, Link slide, Mục tiêu buổi sau. Thiếu cột nào thì bỏ qua cột đó.
@@ -466,7 +547,7 @@ export function parseSoRows(rows) {
     note: col('nhận xét học'), link: col('link'), next: col('mục tiêu buổi sau') };
   const get = (r, k) => C[k] >= 0 ? r[C[k]] : null, t0 = Date.now();
   const list = rows.slice(hi + 1).filter(r => r && cellTxt(get(r, 'no'))).map((r, i) => {
-    const no = Number((/\d+/.exec(cellTxt(get(r, 'no'))) || [])[0]) || i + 1, date = xlDay(get(r, 'date')), done = norm(get(r, 'state')).startsWith('đã') && !!date;
+    const no = Number((/\d+/.exec(cellTxt(get(r, 'no'))) || [])[0]) || i + 1, date = xlDay(get(r, 'date')), done = norm(get(r, 'state')).startsWith('đã') && !!date && date <= key(today());
     return { no, i, date, done, mode: /online/i.test(cellTxt(get(r, 'mode'))) ? 'on' : /offline/i.test(cellTxt(get(r, 'mode'))) ? 'off' : '', mins: Math.max(0, Math.round(Number(get(r, 'mins')) || 0)),
       topic: cellTxt(get(r, 'topic')).replace(/\s+/g, ' ').slice(0, 300), theory: cellTxt(get(r, 'theory')), practice: cellTxt(get(r, 'practice')), hw: cellTxt(get(r, 'hw')), src: cellTxt(get(r, 'src')).slice(0, 200),
       score: xlScore(get(r, 'score')), hwRv: cellTxt(get(r, 'hwRv')), hwSt: norm(get(r, 'hwSt')), note: cellTxt(get(r, 'note')), link: cellTxt(get(r, 'link')), next: cellTxt(get(r, 'next')).slice(0, 300) };
@@ -502,7 +583,7 @@ export function soImportPick(clsId) {
     <div class="fg ef">${frow('Buổi đã học', `<span class="fv-val num">${done}</span>`)}${frow('Buổi kế hoạch', `<span class="fv-val num">${fresh.length - done}</span>`)}${frow('Bài tập về nhà', `<span class="fv-val num">${tasks.length}</span>`)}
       ${parsed.sessions.length > fresh.length ? frow('Bỏ qua', `<span class="fv-val num">${parsed.sessions.length - fresh.length}</span>`, { sub: 'Buổi đã có trong sổ (cùng ngày hoặc đã nhập trước), giữ nguyên' }) : ''}</div>
     ${months.length ? `<div class="fg ef"><div class="fr">${toggle('so-imp-paid', `Đánh dấu đã đóng học phí ${months.map(m => 'tháng ' + Number(m.slice(5))).join(', ')} <span class="fs">Tháng này (tháng ${today().getMonth() + 1}) vẫn để chưa đóng</span>`, true)}</div></div>` : ''}
-    <p class="muted small lead">Bài tập Đã nộp được tính là cô đã nhận, kèm điểm và nhận xét. Bài nhập từ file không bị trừ tiền phạt.</p>
+    <p class="muted small lead">Bài tập Đã nộp được tính là cô đã nhận, kèm điểm và nhận xét. Bài đã quá hạn là bài cũ, không nhắc con. Bài nhập từ file không bị trừ tiền phạt.</p>
     <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="so-import-go"${fresh.length ? '' : ' disabled'}>Nhập ${fresh.length} buổi</button></div>`);
   };
   inp.click();
@@ -527,10 +608,8 @@ export function soImportGo() {
 const monthAfter = mk => { const [y, m] = mk.split('-').map(Number); return m === 12 ? `${y + 1}-01-01` : `${y}-${pad(m + 1)}-01`; };
 export function soImportApply(x, paid) {
   for (const s of x.sessions) if (!clsPut(x.code, 'sessions', s.id, s.data)) return false;
+  // Bài trong file mà lúc nhập đã quá hạn là bài cũ (hwOld): không nhắc con, dù cô hay bố mẹ nhập.
   for (const t of x.tasks) clsPut(x.code, 'tasks', t.id, t.data);
-  // Bài cũ trong file đã qua hạn: chỉ hiện ở phần của con các bài có hạn từ hôm nay trở đi.
-  const cx = x.clsId && classesList().find(y => y.id === x.clsId);
-  if (cx && !cx.hwFrom && x.tasks.length) { const { id, ...o } = cx; put('paid', id, { ...o, hwFrom: key(today()) }); }
   if (paid) {
     const c = classesList().find(y => y.id === x.clsId), fees = soFees(soOf(x.code), feeOf(c)), next = { ...paidOf(soOf(x.code)) };
     for (const mk of x.months) if (!next[mk]) next[mk] = { at: monthAfter(mk), amount: fees.find(r => r.mk === mk)?.amount || 0 };
@@ -538,32 +617,13 @@ export function soImportApply(x, paid) {
   }
   return true;
 }
-// Chi tiết một buổi (màn của cô, chỉ xem): mọi thứ cô đã ghi, bài giao trong buổi và kết quả bài tập buổi trước cô đã tick. Có nút Sửa.
-export function sessView(id) {
-  const d = soOf(TEACH), s = sessList(d).find(x => x.id === id); if (!s) return;
-  const hws = hwList(d), mine = hws.filter(t => t.session === id), chk = hws.filter(t => t.chkBy === id);
-  const para = (label, v) => v ? `${efH(label)}<div class="fg ef"><div class="fr col"><div class="so-p">${esc(v)}</div></div></div>` : '';
-  const hwItem = t => `<div class="item"><span class="ico">📝</span><div class="txt"><div class="t">${esc(t.title)}</div><div class="s">${esc([t.due ? `hạn ${dm(parse(t.due))}` : '', t.steps.length ? `${t.steps.filter(x => x.done).length}/${t.steps.length} bước` : ''].filter(Boolean).join(' · '))}</div>${t.review ? `<div class="s cmt"><b>Nhận xét bài làm:</b> ${esc(t.review)}</div>` : ''}${attView(TEACH, t.files, t.links)}</div><div class="acts">${hwBadgeHtml(t)}</div></div>`;
-  openModal(`<h2>Buổi ${s.no}</h2>
-  <div class="fg f-title"><div class="ft"><div class="hw-title">${esc(s.topic || sessDayTitle(s.date))}</div></div></div>
-  <div class="fg ef">${frow('Ngày học', `<span class="fv-val">${esc(s.date ? dateTxt(s.date) : 'Chưa có ngày')}</span>`)}
-    ${frow('Trạng thái', `<span class="fv-val">${s.state === 'plan' ? '<span class="badge wait">Chưa học</span>' : 'Đã học'}</span>`)}
-    ${s.mode ? frow('Hình thức', `<span class="fv-val">${esc((SESS_MODES.find(x => x[0] === s.mode) || [])[1] || '')}</span>`) : ''}
-    ${Number(s.mins) ? frow('Thời lượng', `<span class="fv-val">${esc(durTxt(Number(s.mins)))}</span>`) : ''}</div>
-  ${para('Nội dung học', s.content)}${para('Nhận xét học sinh', s.note)}
-  ${mine.length ? `${efH('Bài tập về nhà')}<div class="slot-list list">${mine.map(hwItem).join('')}</div>` : ''}
-  ${chk.length ? `${efH('Bài tập buổi trước')}<div class="slot-list list">${chk.map(hwItem).join('')}</div>` : ''}
-  ${para('Sách, nguồn tham khảo', s.src)}${para('Mục tiêu buổi sau', s.next)}
-  ${attView(TEACH, s.files, s.links) ? `${efH('Slide, tài liệu')}<div class="fg ef"><div class="fr col">${attView(TEACH, s.files, s.links)}</div></div>` : ''}
-  <div class="foot"><button class="btn quiet" data-act="close">Đóng</button><button class="btn primary" data-act="sess-form" data-id="${s.id}">Sửa</button></div>`);
-}
 export function printSo(code, title, student, teacher, f) {
   const d = soOf(code), fees = soFees(d, f).reverse(), paid = paidOf(d), ss = sessList(d).filter(s => s.state !== 'plan' && s.date), hws = hwList(d), free = hws.filter(t => !ss.some(s => s.id === t.session));
   const hwCell = l => l.map(t => `<div>${esc(t.title)}${t.due ? ` (hạn ${dm(parse(t.due))})` : ''}</div>`).join(''), rvCell = l => l.map(t => `<div>${esc([hwState(t).txt, t.review].filter(Boolean).join('. '))}</div>`).join('');
   printHtml(`<h1 style="font-family:var(--display);margin:0;font-size:28px">${esc(title)}</h1>
     <div style="font-size:14px;margin:2px 0 10px">Học sinh: ${esc(student)}${teacher ? ' · ' + esc(teacher) : ''} · đã học ${ss.length} buổi · in ngày ${dm(today())}/${today().getFullYear()}</div>
-    ${f.off ? '' : `<table class="ptable so-table so-fee"><thead><tr><th>Tháng</th><th>Số buổi</th><th>Thời lượng</th>${f.fee || f.on ? `<th>Học phí (${esc(feeTxt(f))})</th>` : ''}<th>Đã đóng</th></tr></thead><tbody>
-      ${fees.map(r => `<tr><td>${monthTxt(r.mk)}</td><td class="num">${r.n}${f.on ? ` (${r.n - r.on} Offline, ${r.on} Online)` : ''}</td><td class="num">${r.mins ? durTxt(r.mins) : ''}</td>${f.fee || f.on ? `<td class="num">${money(r.amount)}</td>` : ''}<td class="num">${paid[r.mk] ? '✓ ' + dm(parse(paid[r.mk].at)) : ''}</td></tr>`).join('')}
+    ${f.off ? '' : `<table class="ptable so-table so-fee"><thead><tr><th>Tháng</th><th>Số buổi</th><th>Thời lượng</th>${f.fee || f.on ? `<th>Học phí (${esc(feeAll(f))})</th>` : ''}<th>Đã đóng</th></tr></thead><tbody>
+      ${fees.map(r => `<tr><td>${monthTxt(r.mk)}</td><td class="num">${r.n}${f.on ? ` (${r.n - r.on} Offline, ${r.on} Online)` : ''}</td><td class="num">${r.mins ? durTxt(r.mins) : ''}</td>${f.fee || f.on ? `<td class="num">${money(r.amount)}</td>` : ''}<td class="num">${paid[r.mk] ? (x => x ? `${money(paid[r.mk].amount)} ngày ${dm(parse(paid[r.mk].at))}, ${x}` : '✓ ' + dm(parse(paid[r.mk].at)))(leftTxt(feeLeft(r, paid[r.mk]))) : ''}</td></tr>`).join('')}
       <tr><td><b>Tổng</b></td><td class="num"><b>${fees.reduce((a, r) => a + r.n, 0)}</b></td><td class="num">${durTxt(fees.reduce((a, r) => a + r.mins, 0))}</td>${f.fee || f.on ? `<td class="num"><b>${money(fees.reduce((a, r) => a + r.amount, 0))}</b></td>` : ''}<td></td></tr></tbody></table>`}
     ${sessMonths(ss).reverse().map(mk => { const l = ss.filter(s => s.date.startsWith(mk));
       return `<h2 style="font-family:var(--display);margin:12px 0 4px;font-size:17px">${monthTxt(mk)} · ${l.length} buổi</h2><table class="ptable so-table"><thead><tr><th>Buổi</th><th>Ngày</th><th>Nội dung</th><th>Nhận xét</th><th>Bài tập về nhà</th><th>Kết quả bài tập</th></tr></thead><tbody>
@@ -571,10 +631,9 @@ export function printSo(code, title, student, teacher, f) {
     ${free.length ? `<h2 style="font-family:var(--display);margin:12px 0 4px;font-size:17px">Bài tập khác</h2><table class="ptable so-table"><thead><tr><th>Bài tập</th><th>Kết quả</th></tr></thead><tbody>${free.map(t => `<tr><td>${hwCell([t])}</td><td>${rvCell([t])}</td></tr>`).join('')}</tbody></table>` : ''}`, 'landscape');
 }
 
-// ----- màn của cô -----
+// ---------- màn của cô ----------
 // Thẻ tên ở đầu form của cô: nội dung buổi học và tên bài thường dài nên là ô nhiều dòng, tự cao theo chữ.
 const longTitle = (id, val, ph) => `<div class="fg f-title"><div class="ft"><textarea id="${id}" class="input ft-input ft-long" rows="1" maxlength="300" placeholder="${ph}" aria-label="${ph}">${esc(val || '')}</textarea></div></div>`;
-export const growTitle = el => { if (el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; } };
 // Form mới thì đặt con trỏ vào ô tên; form sửa thì không bật bàn phím.
 const teachFocus = (id, isNew) => { growTitle($('#' + id)); (isNew ? $('#' + id) : $('#modal .dialog'))?.focus(); };
 // Màn của cô dùng cùng khung với màn của nhà: máy tính có thanh bên trái (logo và ba mục), điện thoại có thanh tab nổi ở đáy,
@@ -607,16 +666,16 @@ export function drawTeacher() {
     <p class="so-sub">Học sinh: <b>${esc(info.student)}</b>${info.teacher ? ` · ${esc(info.teacher)}` : ''}${days ? ` · lịch học ${esc(days)}` : ''}</p>${soTiles(st, feeOf(info), d)}`;
   if (tab === 'buoi') {
     h += `<section class="slot">${secHead('📒', 'Buổi học', { cnt: st.ss.length || '', add: `<button class="mini-add has-txt" data-act="sess-form">${PLUS}<span>Thêm buổi</span></button>` })}${st.ss.length ? '' : blankAdd('Ghi buổi học: hôm nay học gì, nhận xét, bài tập về nhà', 'sess-form')}</section>`;
-    h += st.ss.length ? `<div class="slots">${soMonths(TEACH, d, 'edit')}</div>` : `<p class="foot-note" style="margin-top:0">Mỗi buổi cô ghi nội dung, nhận xét và giao bài tập. Phụ huynh xem được ngay, bài tập tự hiện trên máy của ${esc(info.student)}.</p>`;
+    h += st.ss.length ? `<div class="slots">${soMonths(TEACH, d, 'edit', st.hw)}</div>` : `<p class="foot-note" style="margin-top:0">Mỗi buổi cô ghi nội dung, nhận xét và giao bài tập. Phụ huynh xem được ngay, bài tập tự hiện trên máy của ${esc(info.student)}.</p>`;
   } else if (tab === 'bai') {
     // Bài tập giao kèm từng buổi học (form Ghi buổi học), tab này chỉ để xem, nhận bài và cho điểm.
     h += `<section class="slot">${secHead('✏️', 'Bài tập', { cnt: st.hw.length || '' })}${st.hw.length ? '' : blankAdd('Bài tập giao kèm buổi học: bấm để ghi buổi học và giao bài', 'sess-form')}</section>`;
-    const groups = [['Con báo đã làm xong, chờ cô nhận', t => t.done && !t.got, 'tn3', ''], ['Đang làm', t => !t.done && !t.got, 'tn0', ''], ['Cô đã nhận', t => t.got, '', 'so-got']];
+    const groups = [['Con báo đã làm xong, chờ cô nhận', t => t.done && !t.got, 'tn3', ''], ['Đang làm', t => !t.done && !t.got && !t.old, 'tn0', ''], ['Bài cũ, không nhắc con', t => t.old, '', 'so-old'], ['Cô đã nhận', t => t.got, '', 'so-got']];
     h += st.hw.length ? `<div class="slots">${groups.map(([label, f, tint, k]) => { const l = st.hw.filter(f); if (k) l.reverse();
-      return l.length ? `<section class="slot ${tint}">${secHead('', label, { cnt: l.length, key: k, closed: l.length > 5, sub: true })}${secIsOpen(k, l.length > 5) ? `<div class="slot-list list">${l.map(t => hwRow(TEACH, t, d, 'edit', true)).join('')}</div>` : ''}</section>` : ''; }).join('')}</div>`
-      : `<p class="foot-note" style="margin-top:0">Bài cô giao hiện ngay trong mục Bài tập trên máy của ${esc(info.student)}, kèm file cô đính kèm. Con tick làm xong thì cô thấy ở đây.</p>`;
+      return l.length ? `<section class="slot ${tint}">${secHead('', label, { cnt: l.length, key: k, closed: l.length > 5, sub: true })}${secIsOpen(k, l.length > 5) ? `<div class="slot-list list">${l.map(t => hwRow(TEACH, t, d, 'edit', true)).join('')}</div>${k === 'so-old' ? '<p class="foot-note">Hạn nộp đã qua từ trước khi sổ bắt đầu nhắc con. Muốn con làm bài nào thì mở bài đó, đổi hạn nộp.</p>' : ''}` : ''}</section>` : ''; }).join('')}</div>`
+      : `<p class="foot-note" style="margin-top:0">Bài cô giao hiện ngay ở tab Học thêm trên máy của ${esc(info.student)}, kèm file cô đính kèm. Con tick làm xong thì cô thấy ở đây.</p>`;
   } else {
-    h += (st.done.length ? `<div class="slots">${feeSection(d, feeOf(info), null)}${bankSection(d, true)}${soMonths(TEACH, d, 'view')}</div>` : `<p class="foot-note" style="margin-top:0">Báo cáo theo tháng (số buổi đã dạy để tính học phí, nội dung, nhận xét, bài tập) sẽ hiện ở đây sau buổi học đầu tiên. Phụ huynh xem được đúng phần này.</p><div class="slots">${bankSection(d, true)}</div>`);
+    h += (st.done.length ? `<div class="slots">${feeSection(d, feeOf(info), null)}${bankSection(d, true)}${soMonths(TEACH, d, 'view', st.hw)}</div>` : `<p class="foot-note" style="margin-top:0">Báo cáo theo tháng (số buổi đã dạy để tính học phí, nội dung, nhận xét, bài tập) sẽ hiện ở đây sau buổi học đầu tiên. Phụ huynh xem được đúng phần này.</p><div class="slots">${bankSection(d, true)}</div>`);
   }
   shell(nav, h);
 }
@@ -644,12 +703,12 @@ export function sessDefaults(d, dk) {
 }
 export function sessForm(id, preDate) {
   if (id && !okId(id)) return;
-  const d = soOf(TEACH), s = id ? d.sessions[id] : null, ss = sessList(d), last = ss.filter(x => x.state !== 'plan').pop(), info = d.info.lop || {};
+  const d = soOf(TEACH), s = id ? d.sessions[id] : null, ss = sessList(d), info = d.info.lop || {};
   const day0 = okDate(preDate) || key(today()), hws = id ? hwList(d).filter(t => t.session === id) : [], def = sessDefaults(d, day0);
   const mins = s ? Number(s.mins) || 0 : def.mins, sdk = s ? okDate(s.date) : day0, due0 = hwDueAfter(d, sdk), dueDef = due0 ? key(due0) : '';
-  // Bài tập buổi trước để cô tick: bài chưa kiểm tra của buổi liền trước, hoặc đã tới hạn; bài cô đã tick ở buổi này thì hiện lại để sửa.
+  // Bài tập buổi trước để cô tick: bài chưa kiểm tra của buổi liền trước, hoặc đã tới hạn (trừ bài cũ không nhắc con); bài cô đã tick ở buổi này thì hiện lại để sửa.
   const prev = ss.filter(x => x.id !== id && x.state !== 'plan' && x.date && (!sdk || x.date < sdk)).pop();
-  const prevHw = hwList(d).filter(t => t.session !== (id || '~') && (t.chkBy ? t.chkBy === id : !t.got && ((prev && t.session === prev.id) || (t.due && sdk && t.due <= sdk))));
+  const prevHw = hwList(d).filter(t => t.session !== (id || '~') && (t.chkBy ? t.chkBy === id : !t.got && ((prev && t.session === prev.id) || (!t.old && t.due && sdk && t.due <= sdk))));
   attStart(TEACH, s?.files);
   openModal(`<h2>${s ? `Buổi ${ss.find(x => x.id === id)?.no || ''}` : 'Ghi buổi học'}</h2>
   <div class="fg f-title"><div class="ft"><div class="hw-title" id="stitle">${esc(s?.topic || sessDayTitle(sdk))}</div></div></div>
@@ -678,32 +737,32 @@ export function sessForm(id, preDate) {
   ${formFoot(s ? 'sess-del' : '', id, 'sess-save')}`);
   $('#modal .dialog')?.focus();
 }
-export function hwForm(id, sessPre) {
-  if (id && !okId(id)) return;
-  const d = soOf(TEACH), t = id ? d.tasks[id] : null, ss = sessList(d).reverse(), nx = nextClassDay(d);
-  const sess = t ? t.session || '' : sessPre || '';
-  attStart(TEACH, t?.files);
-  openModal(`<h2>${t ? 'Bài tập' : 'Giao bài tập'}</h2>
-  ${longTitle('htitle', t?.title, 'Bài gì?')}
+// Sửa một bài cô đã giao: hạn nộp, hướng dẫn, đính kèm, nhận bài, chấm điểm. Giao bài mới thì ghi ở form buổi học.
+export function hwForm(id) {
+  const d = soOf(TEACH), t = okId(id) ? d.tasks[id] : null, ss = sessList(d).reverse(); if (!t) return;
+  attStart(TEACH, t.files);
+  openModal(`<h2>Bài tập</h2>
+  ${longTitle('htitle', t.title, 'Bài gì?')}
   <div class="fg ef">
-    <div class="fr col">${frow('Hạn nộp', `<input id="hdue" class="pillin num" type="date" value="${esc(t ? okDate(t.due) : nx ? key(nx) : '')}">`, { id: 'hdue', cls: 'in' })}
+    <div class="fr col">${frow('Hạn nộp', `<input id="hdue" class="pillin num" type="date" value="${esc(okDate(t.due))}">`, { id: 'hdue', cls: 'in' })}
       <div class="row"><button class="btn quiet sm" data-act="hw-due" data-v="next">Buổi học tới</button><button class="btn quiet sm" data-act="hw-due" data-v="1">Ngày mai</button><button class="btn quiet sm" data-act="hw-due" data-v="7">Một tuần nữa</button><button class="btn quiet sm" data-act="hw-due" data-v="">Không có hạn</button></div></div>
-    ${ss.length ? frow('Của buổi', pillSel('hsess', [['', 'Không gắn buổi'], ...ss.map(s => [s.id, `Buổi ${s.no}${s.date ? ' · ' + dm(parse(s.date)) : ''}`])], ss.some(s => s.id === sess) ? sess : ''), { id: 'hsess' }) : ''}
+    ${ss.length ? frow('Của buổi', pillSel('hsess', [['', 'Không gắn buổi'], ...ss.map(s => [s.id, `Buổi ${s.no}${s.date ? ' · ' + dm(parse(s.date)) : ''}`])], ss.some(s => s.id === t.session) ? t.session : ''), { id: 'hsess' }) : ''}
   </div>
-  <div class="fg ef ef-w">${frow('Hướng dẫn', `<textarea id="hnotes" class="input" rows="3" maxlength="2000" placeholder="Làm vào vở nào, trang mấy, cần chú ý gì…">${esc(t?.notes || '')}</textarea>`, { id: 'hnotes', cls: 'col', ic: 'note' })}
-    ${frow('Các bước', `<textarea id="hsteps" class="input" rows="2" placeholder="Ôn lại lý thuyết&#10;Làm phiếu bài tập">${esc(cleanSteps(t?.steps).map(x => x.t).join('\n'))}</textarea>`, { id: 'hsteps', cls: 'col', ic: 'steps', sub: 'Không bắt buộc. Mỗi dòng một bước, con tick từng bước.' })}</div>
+  ${hwList(d).find(x => x.id === id)?.old ? efF('Đây là bài cũ nên không nhắc con. Muốn con làm bài này thì đổi hạn nộp sang ngày sắp tới.') : ''}
+  <div class="fg ef ef-w">${frow('Hướng dẫn', `<textarea id="hnotes" class="input" rows="3" maxlength="2000" placeholder="Làm vào vở nào, trang mấy, cần chú ý gì…">${esc(t.notes || '')}</textarea>`, { id: 'hnotes', cls: 'col', ic: 'note' })}
+    ${frow('Các bước', `<textarea id="hsteps" class="input" rows="2" placeholder="Ôn lại lý thuyết&#10;Làm phiếu bài tập">${esc(cleanSteps(t.steps).map(x => x.t).join('\n'))}</textarea>`, { id: 'hsteps', cls: 'col', ic: 'steps', sub: 'Không bắt buộc. Mỗi dòng một bước, con tick từng bước.' })}</div>
   <div class="fg ef ef-w">${frow('Đính kèm', attBox(), { cls: 'col', ic: 'clip', sub: 'Phiếu bài tập, ảnh chụp đề… con mở được ngay trong bài. Mỗi file tối đa 8 MB.' })}
-    ${frow('Link', `<textarea id="hlinks" class="input" rows="2" maxlength="2000" placeholder="https://…">${esc(linkList(t?.links).join('\n'))}</textarea>`, { id: 'hlinks', cls: 'col', ic: 'link', sub: 'Canva, Google Drive… mỗi dòng một link' })}</div>
-  ${t && cleanFiles(t.sub).length ? `<div class="fg ef">${frow('Bài con nộp', subFiles(TEACH, id, cleanFiles(t.sub), false) + `<div class="row"><button class="btn quiet sm" data-act="sub-dl" data-id="${esc(id)}">⬇️ Tải tất cả ${cleanFiles(t.sub).length} file về máy</button></div>`, { cls: 'col', sub: `${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' · nộp ngày ' + dm(parse(t.subAt)) : ''} · bấm vào file để xem` })}</div>` : ''}
-  ${t ? `<div class="fg ef ef-w">${frow('Nhận bài', segPick('hgot', [['0', 'Chưa nhận'], ['1', 'Đã nhận']], t.got ? '1' : '0'), { sub: cleanFiles(t.sub).length && t.done ? `Con đã nộp ${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' ngày ' + dm(parse(t.subAt)) : ''}. Xem xong thì chọn Đã nhận` : cleanFiles(t.sub).length ? `Con đã tải lên ${cleanFiles(t.sub).length} file nhưng chưa bấm Nộp bài` : t.done ? `Con báo đã làm xong${okDate(t.doneAt) ? ' ngày ' + dm(parse(t.doneAt)) : ''}` : 'Con chưa báo làm xong. Ghi điểm thì bài tự tính là đã nhận' })}
+    ${frow('Link', `<textarea id="hlinks" class="input" rows="2" maxlength="2000" placeholder="https://…">${esc(linkList(t.links).join('\n'))}</textarea>`, { id: 'hlinks', cls: 'col', ic: 'link', sub: 'Canva, Google Drive… mỗi dòng một link' })}</div>
+  ${cleanFiles(t.sub).length ? `<div class="fg ef">${frow('Bài con nộp', subFiles(TEACH, id, cleanFiles(t.sub), false) + `<div class="row"><button class="btn quiet sm" data-act="sub-dl" data-id="${esc(id)}">⬇️ Tải tất cả ${cleanFiles(t.sub).length} file về máy</button></div>`, { cls: 'col', sub: `${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' · nộp ngày ' + dm(parse(t.subAt)) : ''} · bấm vào file để xem` })}</div>` : ''}
+  <div class="fg ef ef-w">${frow('Nhận bài', segPick('hgot', [['0', 'Chưa nhận'], ['1', 'Đã nhận']], t.got ? '1' : '0'), { sub: cleanFiles(t.sub).length && t.done ? `Con đã nộp ${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' ngày ' + dm(parse(t.subAt)) : ''}. Xem xong thì chọn Đã nhận` : cleanFiles(t.sub).length ? `Con đã tải lên ${cleanFiles(t.sub).length} file nhưng chưa bấm Nộp bài` : t.done ? `Con báo đã làm xong${okDate(t.doneAt) ? ' ngày ' + dm(parse(t.doneAt)) : ''}` : 'Con chưa báo làm xong. Ghi điểm thì bài tự tính là đã nhận' })}
     ${frow('Điểm', `<input id="hscore" class="pillin txt" maxlength="30" value="${esc(t.score || '')}" placeholder="9/10">`, { id: 'hscore' })}
-    ${frow('Nhận xét bài làm', `<textarea id="hreview" class="input" rows="3" maxlength="2000" placeholder="Con làm tốt phần nào, cần sửa gì…">${esc(t.review || '')}</textarea>`, { id: 'hreview', cls: 'col', ic: 'note', sub: 'Con và phụ huynh đều đọc được' })}</div>` : ''}
-  ${formFoot(t ? 'hw-del' : '', id, 'hw-save', t ? 'Lưu' : 'Giao bài')}`);
-  teachFocus('htitle', !t);
+    ${frow('Nhận xét bài làm', `<textarea id="hreview" class="input" rows="3" maxlength="2000" placeholder="Con làm tốt phần nào, cần sửa gì…">${esc(t.review || '')}</textarea>`, { id: 'hreview', cls: 'col', ic: 'note', sub: 'Con và phụ huynh đều đọc được' })}</div>
+  ${formFoot('hw-del', id, 'hw-save')}`);
+  teachFocus('htitle');
   loadThumbs();
 }
 
-// ----- phần của nhà: danh sách sổ, tạo sổ, gửi link cho cô, xem sổ -----
+// ---------- phần của nhà: danh sách sổ, tạo sổ, gửi link cho cô, xem sổ ----------
 // Tab Học thêm: mỗi sổ một thẻ, cô ghi gì trong sổ thì hiện ngay ở đây: buổi vừa học (nội dung học, nhận xét học sinh, mục tiêu buổi sau, tài liệu)
 // và bài tập về nhà con chưa xong; bài đã xong (xem điểm, nhận xét của cô, nộp thêm ảnh) gập lại bên dưới.
 // hwRows(c): { open, nDone, done() } các dòng bài tập của sổ đó, do hoc-tap.js vẽ (cùng kiểu với bài tập ở tab Trên lớp, tick được).
@@ -713,7 +772,7 @@ export function classesSection(ks, hwRows = () => ({ open: '', nDone: 0, done: (
   const ids = ks.map(k => k.id), list = classesList().filter(c => ids.includes(c.kid)), multi = ks.length > 1, kidAttr = `data-kid="${multi ? '' : ids[0]}"`;
   if (RO && !list.length) return '';
   const offers = RO ? [] : classOffers(ks);
-  const card = c => { const k = CLS[c.code], d = soOf(c.code), st = soStats(d), last = st.done[st.done.length - 1], mi = RO ? 0 : soMissing(d).n;
+  const card = c => { const k = CLS[c.code], d = soOf(c.code), st = clsStats(c), last = st.done[st.done.length - 1], mi = RO ? 0 : soMissing(d).n;
     const sub = !k || !k.loaded ? 'Đang mở sổ…' : !st.ss.length && !st.hw.length ? (RO ? 'Cô chưa ghi buổi học nào.' : `Sổ còn trống${feeTxt(feeOf(c)) ? ' · ' + feeTxt(feeOf(c)) : ''}. Gửi link cho cô để cô bắt đầu ghi.`)
       : [`${st.done.length} buổi đã học`, st.wait ? `${st.wait} bài chờ cô nhận` : '', mi ? `${mi} buổi cô chưa ghi` : ''].filter(Boolean).join(' · ');
     const inner = `${multi ? ava({ id: c.kid, ...S.kids[c.kid] }, 'sm') : `<span class="ico">${lessonIcon(c.name) === '📚' ? '📒' : lessonIcon(c.name)}</span>`}<span class="txt"><span class="t">${multi ? esc(kidName(c.kid)) + ' · ' : ''}${esc(classTitle(c))}</span><span class="s">${esc(sub)}</span></span>`;
@@ -729,7 +788,7 @@ export function classesSection(ks, hwRows = () => ({ open: '', nDone: 0, done: (
     ${list.length ? '' : '<p class="foot-note">Mỗi cô một link riêng, cô chỉ thấy sổ học của lớp mình. Cô ghi buổi học và giao bài thì hiện ngay ở đây.</p>'}</section>${RO ? '' : feeSummary(list, multi)}`;
 }
 export function classForm(id, kidPre, namePre) {
-  const c = id ? S.paid[id] : null, kids = kidsList(); if (!kids.length) return;
+  const c = id ? S.paid[id] : null, kids = kidsList(), f = feeOf(c), mk = key(today()).slice(0, 7); if (!kids.length) return;
   const kid = c?.kid || (S.kids[kidPre] ? kidPre : S.kids[UI.tkbKid] ? UI.tkbKid : kids[0].id);
   const names = [...new Set([...lessonsList().map(l => String(l.name || '').trim()).filter(Boolean), 'Toán', 'Tiếng Việt', 'Ngữ văn', 'Tiếng Anh'])];
   openModal(`<h2>${c ? 'Sửa sổ học' : 'Sổ học của cô'}</h2>
@@ -741,13 +800,28 @@ export function classForm(id, kidPre, namePre) {
     ${frow('Tên sổ', `<input id="clbook" class="pillin txt" maxlength="40" value="${esc(c?.book || '')}" placeholder="Nhật ký học ${esc(c?.name || namePre || 'Toán')}">`, { id: 'clbook', sub: 'Không bắt buộc. Để trống thì gọi là Nhật ký học và tên môn.' })}
   </div>
   <div class="fg ef">
-    ${frow('Học phí', pillNum('clfee', feeOf(c).fee || '', { step: 10000, ph: '0' }), { id: 'clfee', sub: 'Không bắt buộc. App đếm số buổi cô đã dạy mỗi tháng rồi nhân ra học phí; cô cũng thấy con số này.' })}
-    ${frow('Buổi Online', pillNum('clfeeon', feeOf(c).on || '', { step: 5000, ph: '0' }), { id: 'clfeeon', sub: 'Chỉ ghi khi buổi Online có mức khác. App tính theo hình thức cô ghi ở từng buổi.' })}
-    ${frow('Tính theo', pillSel('clfeeby', [['buoi', 'Mỗi buổi'], ['gio', 'Mỗi giờ']], feeOf(c).by), { id: 'clfeeby' })}
-    <div class="fr">${toggle('clfeeshow', 'Hiện phần học phí <span class="fs">Bảng số buổi và học phí theo tháng, ở màn của cô và phần bố mẹ xem. Tắt để tạm ẩn</span>', !feeOf(c).off)}</div>
+    ${frow('Học phí', pillNum('clfee', f.fee || '', { step: 10000, ph: '0' }), { id: 'clfee', sub: 'Không bắt buộc. App đếm số buổi cô đã dạy mỗi tháng rồi nhân ra học phí; cô cũng thấy con số này.' })}
+    ${frow('Buổi Online', pillNum('clfeeon', f.on || '', { step: 5000, ph: '0' }), { id: 'clfeeon', sub: 'Chỉ ghi khi buổi Online có mức khác. App tính theo hình thức cô ghi ở từng buổi.' })}
+    ${frow('Tính theo', pillSel('clfeeby', [['buoi', 'Mỗi buổi'], ['gio', 'Mỗi giờ']], f.by), { id: 'clfeeby' })}
+    ${c && (f.fee || f.on) && soFees(soOf(c.code), f).some(r => r.mk < mk) ? frow('Mức mới tính từ', pillSel('clfeefrom', [['nay', `Tháng ${today().getMonth() + 1} này`], ['het', 'Mọi tháng']], 'nay'), { id: 'clfeefrom', cls: 'clfrom-f', hidden: true, sub: 'Từ tháng này thì học phí các tháng trước giữ nguyên' }) : ''}
+    <div class="fr">${toggle('clfeeshow', 'Hiện phần học phí <span class="fs">Bảng số buổi và học phí theo tháng, ở màn của cô và phần bố mẹ xem. Tắt để tạm ẩn</span>', !f.off)}</div>
   </div>
+  ${c ? `<div class="fg ef">${frow('Nhắc bài từ ngày', `<input id="clhwfrom" class="pillin num" type="date" value="${esc(okDate(c.hwFrom))}">`, { id: 'clhwfrom', sub: 'Bài cô giao có hạn trước ngày này là bài cũ: vẫn ở trong sổ nhưng không nhắc con. Để trống thì nhắc mọi bài.' })}</div>` : ''}
   ${efF('Lưu xong app tạo một link riêng cho cô. Cô mở link là ghi được buổi học, nhận xét và giao bài tập; cô không thấy việc nhà, tiền hay phần khác của gia đình. Đặt tên môn trùng với buổi học thêm (ví dụ Toán) thì hạn nộp bài tự đặt vào buổi học tới.')}
   ${formFoot(c ? 'cls-del' : '', id, 'cls-save', 'Lưu', 'Xoá sổ')}`);
+}
+// Form sổ: bố mẹ đổi mức học phí thì hiện dòng hỏi mức mới tính từ tháng nào.
+export function feeFromShow() {
+  const r = $('#modal .clfrom-f'); if (!r) return;
+  const a = feeOf(S.paid[$('#modal [data-act="cls-save"]').dataset.id]), b = feeRate({ fee: $('#clfee').value, feeOn: $('#clfeeon').value, feeBy: $('#clfeeby').value });
+  r.hidden = a.fee === b.fee && a.on === b.on && a.by === b.by;
+}
+// Các mức cũ sau khi lưu form: mức mới tính từ tháng này thì mức đang dùng được giữ cho các tháng trước; tính cho mọi tháng thì bỏ hết mức cũ.
+export function feeLogNext(old) {
+  const log = Array.isArray(old?.feeLog) ? old.feeLog : [], r = $('#modal .clfrom-f'); if (!r || r.hidden) return log;
+  if ($('#clfeefrom').value === 'het') return [];
+  const was = feeOf(old), to = key(addDays(parse(key(today()).slice(0, 7) + '-01'), -1)).slice(0, 7);
+  return was.log.some(e => e.to >= to) ? log : [...log, { to, fee: was.fee, feeOn: was.on, feeBy: was.by }];
 }
 export function classLinkSheet(id, c = classesList().find(x => x.id === id)) {
   if (!c) return;
@@ -771,22 +845,22 @@ export function classLinksSheet(kidId) {
 // Đã chuyển ngay tại đây (kèm nút sao chép số tài khoản của cô); dưới là học phí tháng này đến nay: tổng, thanh chia theo từng cô, rồi từng cô, nhiều tiền
 // ở trên (xem riêng một con thì kèm số giờ). Bấm một dòng thì mở sổ của cô đó. Sổ tạm ẩn học phí hoặc chưa ghi học phí thì không tính.
 const FEE_COLORS = 5;
-const hasFee = c => { const f = feeOf(c); return !f.off && !!(f.fee || f.on); };
+export const hasFee = c => { const f = feeOf(c); return !f.off && feeHas(f); };
 function feeSummary(list, multi) {
   const mk = key(today()).slice(0, 7), due = [], cur = [], all = classesList().filter(hasFee);
   for (const c of list.filter(hasFee)) {
     const d = soOf(c.code), fees = soFees(d, feeOf(c)), paid = paidOf(d);
-    for (const r of fees.filter(r => r.mk < mk && !paid[r.mk]).reverse()) due.push({ c, r, b: bankOf(d) });
+    for (const r of soOwe(c)) due.push({ c, r, b: bankOf(d) });
     // Màu đi theo sổ (thứ tự trong cả nhà), không đổi khi xem riêng từng con; từ sổ thứ sáu dùng chung màu xám.
     const now = fees.find(r => r.mk === mk); if (now) cur.push({ c, r: now, paid: paid[mk], k: Math.min(FEE_COLORS, all.findIndex(x => x.id === c.id)) });
   }
   if (!due.length && !cur.length) return '';
   const ico = c => `<span class="ico">${lessonIcon(c.name) === '📚' ? '📒' : lessonIcon(c.name)}</span>`, who = c => esc(c.teacher || 'Cô'), what = c => esc(c.name) + (multi ? ` · ${esc(kidName(c.kid))}` : '');
   const open = (c, inner) => `<button class="item nav" data-act="cls-open" data-id="${c.id}">${ico(c)}${inner}${CHEV}</button>`;
-  const dueCard = ({ c, r, b }) => `<div class="slot-list list set fee due">${open(c, `<span class="txt"><span class="t">${who(c)}</span></span><b class="val num">${money(r.amount)}</b>`)}
-    <div class="due-b"><p><span class="late">${monthTxt(r.mk)} chưa đóng</span><br>${what(c)} · <span class="num">${r.n} buổi</span></p>
+  const dueCard = ({ c, r, b }) => `<div class="slot-list list set fee due">${open(c, `<span class="txt"><span class="t">${who(c)}</span></span><b class="val num">${money(r.due)}</b>`)}
+    <div class="due-b"><p><span class="late">${monthTxt(r.mk)} ${r.p ? 'còn thiếu' : 'chưa đóng'}</span><br>${what(c)} · <span class="num">${r.n} buổi</span>${r.p ? `<br>Học phí ${money(r.amount)}, đã đóng ${money(r.p.amount)} ngày ${dm(parse(r.p.at))}` : ''}</p>
     <div class="due-a">${b.number ? `<button class="linkbtn" data-act="cls-copy" data-link="${esc(b.number)}" data-msg="Đã sao chép số tài khoản của ${esc(c.teacher || 'cô')}.">Sao chép STK</button>` : ''}<button class="linkbtn strong" data-act="fee-paid" data-id="${c.id}" data-mk="${r.mk}" data-amount="${r.amount}">Đã chuyển</button></div></div></div>`;
-  const curRow = ({ c, r, paid }) => open(c, `<span class="txt"><span class="t">${who(c)}</span><span class="s">${what(c)} · <span class="num">${r.n} buổi</span>${r.mins && !multi ? ` · <span class="nb">${durTxt(r.mins)}</span>` : ''}${paid ? ` · <span class="fee-ok">✓ đã đóng ${dm(parse(paid.at))}</span>` : ''}</span></span><span class="val num">${money(r.amount)}</span>`);
+  const curRow = ({ c, r, paid }) => open(c, `<span class="txt"><span class="t">${who(c)}</span><span class="s">${what(c)} · <span class="num">${r.n} buổi</span>${r.mins && !multi ? ` · <span class="nb">${durTxt(r.mins)}</span>` : ''}${!paid ? '' : (x => x ? ` · đã đóng ${money(paid.amount)}, ${x}` : ` · <span class="fee-ok">✓ đã đóng ${dm(parse(paid.at))}</span>`)(leftTxt(feeLeft(r, paid)))}</span></span><span class="val num">${money(r.amount)}</span>`);
   // Thanh chia theo từng cô: chỉ vẽ khi có từ hai cô trở lên. Cô dạy hai sổ thì tên kèm môn (và con).
   const total = cur.reduce((a, x) => a + x.r.amount, 0), segs = cur.filter(x => x.r.amount > 0).sort((a, b) => a.k - b.k);
   const name = c => who(c) + (cur.filter(x => x.c.teacher === c.teacher).length > 1 ? ` · ${what(c)}` : '');
@@ -800,14 +874,14 @@ function feeSummary(list, multi) {
 // Trang sổ học của một cô (phần bố mẹ xem, #lich-hoc/so/<mã sổ>), mở từ Học tập › Học thêm hoặc từ màn Hôm nay. Nút quay lại ở góc trái.
 // Sửa sổ, ghi tài khoản của cô, xem bài tập mở form nổi trên trang, đóng form là về đúng trang này. In, nhập Excel, sửa sổ nằm trong menu ⋯.
 export function soPage(c) {
-  const k = CLS[c.code], d = soOf(c.code), st = soStats(d), free = st.hw.filter(t => !st.ss.some(s => s.id === t.session && s.state !== 'plan'));
+  const k = CLS[c.code], d = soOf(c.code), st = clsStats(c), free = st.hw.filter(t => !st.ss.some(s => s.id === t.session && s.state !== 'plan'));
   const back = String(UI.soBack || '').startsWith('#hom-nay') ? 'Hôm nay' : 'Học thêm';
   return `<div class="tbar"><button class="linkbtn back" data-act="so-back">${PREV}${back}</button><span style="flex:1"></span>${pillBar(moreBtn('so-menu', 'In, nhập từ Excel, sửa sổ'))}</div>
   <div class="day-head"><h1>${esc(bookName(c))}</h1></div>
   <div class="row">${ava({ id: c.kid, ...S.kids[c.kid] }, 'sm')}<span><b>${esc(kidName(c.kid))}</b>${c.teacher ? ` · ${esc(c.teacher)}` : ''}</span><span style="flex:1"></span><button class="btn primary sm" data-act="cls-link" data-id="${c.id}">🔗 Link cho cô</button></div>
   ${!k || !k.loaded ? '<p class="muted">Đang mở sổ…</p>' : k.err ? '<div class="note">Chưa mở được sổ học. Kiểm tra mạng rồi thử lại.</div>'
     : !st.ss.length && !st.hw.length ? `<div class="card empty"><div class="big">📒</div><h2>Sổ còn trống</h2><p class="muted">Gửi link cho ${esc(c.teacher || 'cô')}. Cô ghi buổi học và giao bài thì hiện ngay ở đây.</p></div><div class="slots">${bankSection(d, false, c.teacher, c.id)}</div>`
-    : `${soTiles(st, feeOf(c), d)}<div class="slots">${feeSection(d, feeOf(c), c)}${bankSection(d, false, c.teacher, c.id)}${free.length ? `<section class="slot tn0">${secHead('', 'Bài tập', { cnt: free.length })}<div class="slot-list list">${free.map(t => hwRow(c.code, t, d, 'view')).join('')}</div></section>` : ''}${soMonths(c.code, d, 'view')}</div>`}`;
+    : `${soTiles(st, feeOf(c), d)}<div class="slots">${feeSection(d, feeOf(c), c)}${bankSection(d, false, c.teacher, c.id)}${free.length ? `<section class="slot tn0">${secHead('', 'Bài tập', { cnt: free.length })}<div class="slot-list list">${free.map(t => hwRow(c.code, t, d, 'view')).join('')}</div></section>` : ''}${soMonths(c.code, d, 'view', st.hw)}</div>`}`;
 }
 // Bài cô giao, mở từ tab Học thêm, màn Hôm nay hoặc máy của con: hướng dẫn, file đính kèm, điểm và nhận xét của cô. Chỉ xem, tick xong ở ngoài danh sách.
 // Nhờ bố mẹ in file cô gửi (máy của con): tải sẵn các file khi mở bài, bấm Nhờ bố mẹ in thì mở bảng chia sẻ của điện thoại
@@ -825,7 +899,7 @@ async function printPrefetch(tid, code, files) {
   } catch (e) { console.error(e); delete PRINT_FILES[tid]; }
 }
 export function printAsk(tid, who = 'bố mẹ') {
-  const t = classTasks().find(x => x.id === tid); if (!t || !t.cls) return;
+  const t = classTask(tid); if (!t) return;
   const w = t.hw, c = t.cls, got = PRINT_FILES[tid]?.files;
   const links = linkList(w.links);
   // Máy của bố mẹ (Gửi file in): lời nhắn chỉ ghi bài gì, bố mẹ tự chọn người nhận.
@@ -835,8 +909,8 @@ export function printAsk(tid, who = 'bố mẹ') {
     if (navigator.canShare && navigator.canShare({ files: got })) { navigator.share({ files: got, title: w.title, text: txt }).then(() => toast('Đã gửi file.'), e => { if (e?.name !== 'AbortError') printFallback(got, txt, 'người nhận'); }); return; }
     return printFallback(got, txt, 'người nhận');
   }
-  // Máy của con (Nhờ bố mẹ in): lời nhắn ngắn, file gửi kèm. Bài có link thì ghi link ở dòng dưới để mẹ mở được.
-  const text = `Mẹ in hộ con với ạ${links.length ? '\n' + links.join('\n') : ''}`;
+  // Máy của con (Nhờ bố mẹ in): lời nhắn ngắn, file gửi kèm. Bài có link thì ghi link ở dòng dưới để bố mẹ mở được.
+  const text = `Bố mẹ in hộ con với ạ${links.length ? '\n' + links.join('\n') : ''}`;
   if (!got) { printPrefetch(tid, c.code, w.files); return toast('Đang tải file, bấm lại sau vài giây nhé.'); }
   if (navigator.canShare && navigator.canShare({ files: got })) {
     navigator.share({ files: got, title: w.title, text }).then(() => toast(`Đã gửi cho ${who}.`), e => { if (e?.name !== 'AbortError') printFallback(got, text, who); });
@@ -860,17 +934,19 @@ function subSection(tid, code, w) {
   return `${efH('Nộp bài')}<div class="fg ef"><div class="fr col">
     ${subFiles(code, tid, files, !w.got)}
     ${busy ? `<div class="att-busy" role="status">Đang nộp ${busy} file…</div>` : ''}
-    ${w.got ? '' : `<label class="btn ${files.length ? 'quiet' : 'primary'} sm file-btn sub-btn">📷 ${files.length ? 'Thêm ảnh hoặc file' : 'Chụp ảnh hoặc chọn file'}<input type="file" id="sub-file" data-tid="${esc(tid)}" accept="image/*,application/pdf" multiple></label>`}</div></div>${efF(`${!files.length ? 'Chụp ảnh từng trang bài làm hoặc chọn ảnh, file PDF. Đủ hết các trang thì bấm nút Nộp bài.'
-      : w.done ? `Đã nộp ${files.length} file${okDate(w.subAt) ? ' ngày ' + dm(parse(w.subAt)) : ''}. Cô xem được ngay.` : `Đã tải lên ${files.length} file, <b>chưa nộp</b>. Còn trang nào thì chụp thêm, đủ rồi bấm nút Nộp bài.`}`)}`;
+    ${w.got || files.length + busy >= FILES_MAX ? '' : `<label class="btn ${files.length ? 'quiet' : 'primary'} sm file-btn sub-btn">📷 ${files.length ? 'Thêm ảnh hoặc file' : 'Chụp ảnh hoặc chọn file'}<input type="file" id="sub-file" data-tid="${esc(tid)}" accept="image/*,application/pdf" multiple></label>`}</div></div>${efF(`${!files.length ? 'Chụp ảnh từng trang bài làm hoặc chọn ảnh, file PDF. Đủ hết các trang thì bấm nút Nộp bài.'
+      : w.done ? `Đã nộp ${files.length} file${okDate(w.subAt) ? ' ngày ' + dm(parse(w.subAt)) : ''}. Cô xem được ngay.` : `Đã tải lên ${files.length} file, <b>chưa nộp</b>. Còn trang nào thì chụp thêm, đủ rồi bấm nút Nộp bài.`}${!w.got && files.length >= FILES_MAX ? ` Mỗi bài nộp tối đa ${FILES_MAX} file, muốn thêm thì bỏ bớt file cũ.` : ''}`)}`;
 }
 export const subMay = t => !!t && (deviceRole() === 'parent' || t.kid === deviceRole());
 export async function subAdd(tid, list) {
-  const t = classTasks().find(x => x.id === tid); if (!t || !t.cls || !subMay(t)) return;
+  const t = classTask(tid); if (!t || !subMay(t)) return;
   const code = t.cls.code, st = CLS[code]?.st; if (!st) return toast('Sổ học đang mở, thử lại sau giây lát.');
   if (t.hw.got) return toast('Cô đã nhận bài này rồi.');
   if (!navigator.onLine && st.kind !== 'local') return toast('Cần có mạng để nộp bài.');
+  const picked = [...list], room = FILES_MAX - cleanFiles(t.hw.sub).length - (SUB_BUSY[tid] || 0), over = picked.length - Math.max(0, room);
+  if (room <= 0) return toast(`Mỗi bài nộp tối đa ${FILES_MAX} file. Muốn thêm thì bỏ bớt file cũ.`);
   const added = [];
-  for (const raw of [...list].slice(0, 10)) {
+  for (const raw of picked.slice(0, room)) {
     SUB_BUSY[tid] = (SUB_BUSY[tid] || 0) + 1; if (!$('#modal').hidden) hwView(tid);
     try {
       const file = await shrinkImage(raw);
@@ -881,20 +957,20 @@ export async function subAdd(tid, list) {
     finally { SUB_BUSY[tid]--; }
   }
   if (!added.length) { if (!$('#modal').hidden) hwView(tid); return; }
-  const cur = soOf(code).tasks[t.hw.id] || {}, sub = [...cleanFiles(cur.sub), ...added].slice(0, 20);
+  const cur = soOf(code).tasks[t.hw.id] || {}, sub = [...cleanFiles(cur.sub), ...added];
   if (!clsPatch(code, 'tasks', t.hw.id, { sub, subAt: key(today()) })) return;
   if (!$('#modal').hidden) hwView(tid);
-  toast(cur.done ? `Đã nộp thêm ${added.length} file. Cô xem được ngay.` : `Đã tải lên ${added.length} file (tất cả ${sub.length} file). Còn trang nào thì chụp thêm, đủ rồi bấm Nộp bài.`);
+  toast(over > 0 ? `Mỗi bài nộp tối đa ${FILES_MAX} file: đã nhận ${added.length} file, còn ${over} file chưa thêm được.` : cur.done ? `Đã nộp thêm ${added.length} file. Cô xem được ngay.` : `Đã tải lên ${added.length} file (tất cả ${sub.length} file). Còn trang nào thì chụp thêm, đủ rồi bấm Nộp bài.`);
 }
 export function hwView(tid) {
-  const t = classTasks().find(x => x.id === tid); if (!t || !t.cls) return;
+  const t = classTask(tid); if (!t) return;
   const w = t.hw, c = t.cls, st = hwState(w), subs = cleanFiles(w.sub).length;
   if (cleanFiles(w.files).length) printPrefetch(tid, c.code, w.files);
   openModal(`<h2>Bài cô giao</h2>
   <div class="fg f-title"><div class="ft"><div class="hw-title">${esc(w.title)}</div></div></div>
   <div class="fg ef">${frow('Môn', `<span class="fv-val">${subjDot(t.subj)}${esc(c.name)}${c.teacher ? ' · ' + esc(c.teacher) : ''}</span>`)}
-    ${frow('Hạn nộp', `<span class="fv-val ${st.k === 'late' ? 'late' : ''}">${w.due ? esc(`${dateTxt(w.due)}${w.got || w.done ? '' : ' · ' + (daysTo(w.due) < 0 ? st.txt : daysTo(w.due) < 2 ? dueLabel(w.due) : `còn ${daysTo(w.due)} ngày`)}`) : 'Chưa có hạn'}</span>`)}
-    ${frow('Tình trạng', `<span class="fv-val hw-st ${st.k}">${esc(w.got ? (w.chk ? 'Cô đã kiểm tra: ' + CHK[w.chk] : 'Cô đã nhận bài') : w.done ? (subs ? 'Đã nộp bài, chờ cô nhận' : 'Đã báo làm xong, chờ cô nhận') : subs ? 'Chưa nộp' : 'Đang làm')}</span>`)}
+    ${frow('Hạn nộp', `<span class="fv-val ${st.k === 'late' ? 'late' : ''}">${w.due ? esc(`${dateTxt(w.due)}${w.got || w.done || w.old ? '' : ' · ' + (daysTo(w.due) < 0 ? st.txt : daysTo(w.due) < 2 ? dueLabel(w.due) : `còn ${daysTo(w.due)} ngày`)}`) : 'Chưa có hạn'}</span>`)}
+    ${frow('Tình trạng', `<span class="fv-val hw-st ${st.k}">${esc(w.got ? (w.chk ? 'Cô đã kiểm tra: ' + CHK[w.chk] : 'Cô đã nhận bài') : w.done ? (subs ? 'Đã nộp bài, chờ cô nhận' : 'Đã báo làm xong, chờ cô nhận') : subs ? 'Chưa nộp' : w.old ? 'Bài cũ, không nhắc con' : 'Đang làm')}</span>`)}
     ${w.score ? frow('Điểm', `<span class="fv-val"><b class="num">${esc(w.score)}</b></span>`) : ''}</div>
   ${w.review ? `${efH('Cô nhận xét')}<div class="fg ef"><div class="fr col"><div class="so-p">${esc(w.review)}</div></div></div>` : ''}
   ${w.notes ? `${efH('Cô dặn')}<div class="fg ef"><div class="fr col"><div class="so-p">${esc(w.notes)}</div></div></div>` : ''}

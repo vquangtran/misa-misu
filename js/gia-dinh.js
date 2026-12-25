@@ -1,11 +1,13 @@
-// Màn Gia đình: các con, các con ở đâu, chia sẻ và máy của con (link mời, mã PIN), sao lưu, lịch gia đình mã hoá.
+// Màn Gia đình: các con, các con ở đâu, chia sẻ và máy của con (link mời, mã PIN, mã khôi phục). Phần sao lưu nằm ở sao-luu.js.
 import { AVATAR_SETS } from './avatars.js';
 import { icon } from './icons.js';
-import { $, CHEV, daysBetween, dm, esc, key, money, norm, parse, toast, today, WDN, WDS, WEEK_ORDER } from './chung.js';
-import { ageOf, DAY_BONUS, dayBonusOf, family, hasStays, isDaily, kidName, kidsList, modeLabel, pinHash, placeName, placeNames, render, RO, S, SETTINGS_ID,
+import { $, CHEV, dm, esc, money, parse, toast, today, WDN, WDS, WEEK_ORDER } from './chung.js';
+import { ageOf, balance, DAY_BONUS, dayBonusOf, family, hasStays, isDaily, kidsList, modeLabel, pinHash, pinMa, placeName, placeNames, RO, S,
   shortPlace, stayInfo, stayLine, store, weekBonusOf } from './du-lieu.js';
 import { addBtn, ava, avatarOf, avInner, blankAdd, editBtn, photoOf, pillBar, plusBtn, secHead, subjTint, tintOf, tipBox } from './giao-dien.js';
 import { efF, efH, formFoot, frow, menuRow, menuSheet, openModal, pillNum, titleCard, toggle } from './form.js';
+import { getSeedMem, lastBackup } from './sao-luu.js';
+import { classesOf } from './so-hoc.js';
 
 // ---------- các con ở đâu ----------
 function stayStrip() {
@@ -57,18 +59,22 @@ export function viewFamily() {
     ${kids.length ? `${tip}<div class="slot-list list set">${devs}</div>` : ''}
     ${share.length ? `<div class="slot-list list set">${share.join('')}</div>` : ''}
     ${fb ? '' : '<p class="foot-note set-n">Dữ liệu đang lưu trên trình duyệt của máy này. Muốn đồng bộ giữa điện thoại của bố, mẹ và máy của con, hãy bật Firebase theo hướng dẫn trong README của repo.</p>'}</section>`;
+  // Lịch lưu sẵn chỉ để dựng nhà mới: nhà đã có con và đồng bộ qua Firebase thì lịch đang dùng luôn mới hơn, nên không hiện dòng này.
+  // Máy đã nhớ mật khẩu thì vẫn hiện để biết và quên được.
   const mem = getSeedMem(), saved = lastBackup();
   h += `<section class="slot">${secHead('🔐', 'Sao lưu')}<div class="slot-list list set">
-    ${menuRow('data-act="seed-form"', '🔐', 'Nạp lịch gia đình', mem ? 'Lịch lưu sẵn có bản mới thì tự nạp lúc mở app' : 'Lịch lưu sẵn, mở bằng mật khẩu', false, mem ? 'Tự nạp' : '')}
+    ${fb && kids.length && !mem ? '' : menuRow('data-act="seed-form"', '🔐', 'Nạp lịch gia đình', mem ? 'Lịch lưu sẵn có bản mới thì tự nạp lúc mở app' : 'Lịch lưu sẵn, mở bằng mật khẩu', false, mem ? 'Tự nạp' : '')}
     ${menuRow('data-act="export"', '⬇️', 'Tải bản sao lưu', saved ? 'Trên máy này' : '', false, saved)}
-    <label class="item nav file-btn"><span class="ico">⬆️</span><span class="txt"><span class="t">Nhập từ file sao lưu</span></span>${CHEV}<input type="file" id="import-file" accept=".json,application/json"></label></div>
+    <label class="item nav file-btn"><span class="ico">⬆️</span><span class="txt"><span class="t">Nhập từ file sao lưu</span><span class="s">Chỉ thêm thứ còn thiếu, xem trước rồi mới nhập</span></span>${CHEV}<input type="file" id="import-file" accept=".json,application/json"></label></div>
     ${mem ? '<p class="foot-note set-n">Máy này đã nhớ mật khẩu lịch gia đình. <button class="linkbtn" data-act="seed-forget">Quên mật khẩu</button></p>' : ''}</section>`;
   return h;
 }
-export async function hashPin(pin) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('misa-misu:' + pin));
-  return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
-}
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, '0')).join('');
+export const hashPin = pin => sha('misa-misu:' + pin);
+// Mã khôi phục: 8 ký tự app tự tạo, không có chữ và số dễ đọc nhầm (I, L, O, 0, 1). Hiện một lần cho bố mẹ ghi lại, trong dữ liệu chỉ lưu bản đã băm (caidat.pinMa).
+const MA_CHU = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export const newPinMa = () => [...crypto.getRandomValues(new Uint8Array(8))].map((x, i) => (i === 4 ? '-' : '') + MA_CHU[x % MA_CHU.length]).join('');
+export const hashMa = v => sha('misa-misu-ma:' + String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
 
 // ---------- mã PIN, máy của con ----------
 export const kidLink = id => inviteLink() + '&con=' + encodeURIComponent(id);
@@ -78,7 +84,29 @@ export function pinForm(mode) {
   openModal(`<h2>${set ? (pinHash() ? 'Đổi mã PIN' : 'Đặt mã PIN bố mẹ') : 'Bố mẹ'}</h2>
   <p class="muted small lead">${set ? 'Từ 4 đến 8 chữ số. Có mã PIN rồi thì máy nào cũng phải chọn một lần: máy của bố mẹ (nhập mã này) hay máy của một con. Đừng cho các con biết mã.' : 'Nhập mã PIN của bố mẹ để máy này thấy và sửa được mọi thứ.'}</p>
   <div class="fg ef">${frow('Mã PIN', `<input id="pin" class="pillin txt num" type="${set ? 'text' : 'password'}" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="••••">`, { id: 'pin' })}</div>
+  ${set ? '' : efF('<button class="linkbtn" data-act="pin-lost">Quên mã PIN?</button>')}
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="pin-ok" data-mode="${set ? 'set' : 'unlock'}">${set ? 'Lưu' : 'Mở'}</button></div>`);
+}
+// Mã khôi phục vừa tạo: hiện một lần cho bố mẹ ghi lại. first: vừa đặt mã PIN.
+export function pinMaSheet(ma, first) {
+  openModal(`<h2>Mã khôi phục</h2>
+  <p class="muted small lead">${first ? 'Đã đặt mã PIN, máy này là máy của bố mẹ. ' : ''}Quên mã PIN thì dùng mã này để đặt lại. Ghi ra giấy hoặc chụp màn hình rồi cất đi, đừng để trên máy của con. App không xem lại được mã này.</p>
+  <div class="fg ef">${frow(`<b class="num pin-ma">${ma}</b>`, `<button class="linkbtn" data-act="pin-ma-copy" data-ma="${ma}">Sao chép</button>`)}</div>
+  <div class="foot"><button class="btn primary" data-act="close">Đã ghi lại</button></div>`);
+}
+// Quên mã PIN: gõ mã khôi phục thì máy này thành máy của bố mẹ, rồi đặt mã PIN mới. Nhà chưa có mã khôi phục thì chỉ cách khác.
+export function pinLostForm() {
+  if (!pinMa()) return openModal(`<h2>Quên mã PIN</h2>
+  <p class="muted small lead">Nhà mình chưa tạo mã khôi phục nên phải đặt lại mã PIN bằng cách khác.</p>
+  <div class="fg ef">${store?.kind === 'firebase' ? frow('Còn máy khác là máy của bố mẹ', '', { sub: 'Trên máy đó mở Gia đình, bấm Mã PIN bố mẹ rồi chọn Đổi mã PIN' })
+    + frow('Không còn máy nào của bố mẹ', '', { sub: 'Vào Firebase Console, mở Firestore Database, tìm mã gia đình, nhóm paid, mục caidat, rồi xoá riêng dòng pin. Đừng xoá cả mục caidat' })
+    : frow('Thử lại các mã nhà mình hay dùng', '', { sub: 'Dữ liệu chỉ lưu trên trình duyệt của máy này nên không có máy khác để đặt lại' })
+    + frow('Có bản sao lưu', '', { sub: 'Mở app ở một trình duyệt khác rồi nhập bản sao lưu vào đó, bản sao lưu không kèm mã PIN' })}</div>
+  <div class="foot"><button class="btn primary" data-act="close">Đã hiểu</button></div>`);
+  openModal(`<h2>Quên mã PIN</h2>
+  <p class="muted small lead">Gõ mã khôi phục, là mã 8 ký tự app đưa cho bố mẹ ghi lại lúc đặt mã PIN. Đúng mã thì máy này thành máy của bố mẹ và đặt được mã PIN mới.</p>
+  <div class="fg ef">${frow('Mã khôi phục', '<input id="pinma" class="pillin txt num" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">', { id: 'pinma' })}</div>
+  <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="pin-ma-ok">Tiếp tục</button></div>`);
 }
 // Màn giới thiệu trước khi máy thành máy của con (theo màn tham khảo TK-APP-10): hình của con, máy này làm được gì, hai nút ở đáy.
 export function roleKidForm(id, fromParent) {
@@ -98,7 +126,7 @@ export function roleKidForm(id, fromParent) {
 function roleRows(kids, fb) {
   return [...kids.map(k => fb ? menuRow(`data-act="kid-dev" data-kid="${k.id}"`, k, `Máy của ${esc(k.name)}`, 'Gửi link hoặc khoá máy này')
     : menuRow(`data-act="role-kid" data-kid="${k.id}"`, k, `Dùng máy này cho ${esc(k.name)}`, 'Khoá máy đang cầm vào phần của con')),
-  menuRow('data-act="pin-menu"', '🔑', 'Mã PIN bố mẹ', '', false, 'Đã đặt')];
+  menuRow('data-act="pin-menu"', '🔑', 'Mã PIN bố mẹ', pinMa() ? '' : 'Chưa có mã khôi phục', false, 'Đã đặt')];
 }
 // Hướng dẫn theo từng loại máy (theo màn tham khảo TK-APP-09): hình là nút cần tìm trên máy đó.
 const SHARE_ICO = '<svg viewBox="0 0 26 32" width="26" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 11.5H5a2.5 2.5 0 0 0-2.5 2.5v13A2.5 2.5 0 0 0 5 29.5h16a2.5 2.5 0 0 0 2.5-2.5V14a2.5 2.5 0 0 0-2.5-2.5h-3.5M13 20V2.5M7.8 7.5 13 2.300l5.200 5.200"/></svg>';
@@ -111,7 +139,9 @@ export function kidDevMenu(id) {
   guide(SHARE_ICO, 'Trên iPhone, iPad', [`Gửi link sang máy của ${esc(k.name)}, mở bằng Safari.`, `Đợi hiện phần của ${esc(k.name)}, bấm nút Chia sẻ (có máy nằm trong nút&nbsp;⋯), chọn Thêm vào MH chính.`])
   + guide(DOTS_ICO, 'Trên máy Android', [`Gửi link sang máy của ${esc(k.name)}, mở bằng Chrome.`, 'Bấm nút ba chấm, chọn Thêm vào màn hình chính.']));
 }
-export const pinMenu = () => menuSheet('Mã PIN bố mẹ', [menuRow('data-act="pin-set"', '🔑', 'Đổi mã PIN'), menuRow('data-act="pin-clear"', '🔓', 'Bỏ mã PIN', 'Mọi máy lại thấy và sửa được như bố mẹ')]);
+export const pinMenu = () => menuSheet('Mã PIN bố mẹ', [menuRow('data-act="pin-set"', '🔑', 'Đổi mã PIN'),
+  menuRow('data-act="pin-ma"', '🗝️', pinMa() ? 'Tạo mã khôi phục mới' : 'Tạo mã khôi phục', pinMa() ? 'Mã cũ sẽ hết dùng được' : 'Để đặt lại được khi quên mã PIN'),
+  menuRow('data-act="pin-clear"', '🔓', 'Bỏ mã PIN', 'Mọi máy lại thấy và sửa được như bố mẹ')]);
 
 // ---------- form thông tin của con: ảnh, hình đại diện ----------
 // Cắt ảnh vuông theo mức phóng to và vị trí đã chọn, thu về 320px JPEG (khoảng 20–40KB).
@@ -145,6 +175,20 @@ function avatarGrid(val) {
   if (!val) h = h.replace('name="kava" value="set:ga"', 'name="kava" value="set:ga" checked');
   return h;
 }
+// Xoá một con: nói rõ sẽ mất những gì trước khi xoá (kid-del-ok ở thao-tac.js), xoá xong còn hoàn tác được ngay lúc đó.
+export function kidDelSheet(id) {
+  const k = S.kids[id]; if (!k) return;
+  const n = col => Object.values(S[col]).filter(x => x.kid === id).length, marks = Object.values(S.done).filter(d => Object.entries(d?.[id] || {}).some(([c, v]) => !c.includes('~') && Number(v) > 0)).length;
+  const own = Object.values(S.events).filter(e => e.kids?.length === 1 && e.kids[0] === id).length, led = n('ledger'), so = classesOf(id).length;
+  const rows = [['Tiền đang có', led || marks ? money(balance(id)) : ''], ['Sổ tài khoản', led && `${led} khoản`], ['Việc đã đóng dấu', marks && `${marks} ngày`], ['Thời khoá biểu', S.timetables[id] && 'đã nhập'],
+    ['Buổi học thêm', n('lessons') && `${n('lessons')} buổi mỗi tuần`], ['Sổ học của cô', so && `${so} sổ`, 'Link của cô hết dùng được'], ['Lịch thi, mốc của riêng con', own && `${own} mục`],
+    ['Bài tập', n('tasks') && `${n('tasks')} bài`], ['Mục tiêu tiết kiệm', n('goals') && `${n('goals')} mục tiêu`]].filter(x => x[1]);
+  openModal(`<h2>Xoá ${esc(k.name)}?</h2>
+  <p class="muted small lead">${rows.length ? `Xoá ${esc(k.name)} là xoá luôn mọi thứ của ${esc(k.name)} trên tất cả các máy của nhà:` : `${esc(k.name)} chưa có dấu, khoản tiền hay lịch nào.`}</p>
+  ${rows.length ? `<div class="fg ef">${rows.map(([l, v, sub]) => frow(l, `<span class="fv-val num">${v}</span>`, { sub })).join('')}</div>` : ''}
+  ${efF(`Việc nhà của ${esc(k.name)} vẫn còn ở Quy định.${rows.length ? ' Tải bản sao lưu trước thì sau này vẫn thêm lại được. <button class="linkbtn" data-act="export">Tải bản sao lưu</button>' : ''}`)}
+  <div class="foot"><button class="btn danger left" data-act="kid-del-ok" data-id="${id}">Xoá ${esc(k.name)}</button><button class="btn quiet" data-act="close">Huỷ</button></div>`);
+}
 export function kidForm(id) {
   const k = id ? S.kids[id] : null;
   photoEdit = { img: null, out: undefined };
@@ -165,121 +209,4 @@ export function kidForm(id) {
   ${efH('Hình đại diện')}
   <div class="fg ef"><div class="fr col"><div>${avatarGrid(k ? avatarOf(k) : '')}</div></div></div>
   ${formFoot(k ? 'kid-del' : '', id, 'kid-save')}`);
-}
-
-
-// ---------- sao lưu ----------
-// Ngày tải bản sao lưu gần nhất, theo từng gia đình. Chỉ nhớ trên máy đã tải, không ghi vào dữ liệu chung.
-const BACKUP_KEY = 'be-cham-ngoan-sao-luu';
-const backupMap = () => { try { return JSON.parse(localStorage.getItem(BACKUP_KEY) || '{}') || {}; } catch (e) { return {}; } };
-function lastBackup() {
-  const d = backupMap()[family || 'local']; if (!/^\d{4}-\d\d-\d\d$/.test(d || '')) return '';
-  const n = daysBetween(key(today()), d);
-  return n <= 0 ? 'Hôm nay' : n === 1 ? 'Hôm qua' : `${n} ngày trước`;
-}
-export function exportBackup() {
-  const data = { app: 'be-cham-ngoan', version: 1, exportedAt: new Date().toISOString(), data: S };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'misa-misu-sao-luu-' + key(today()) + '.json';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  try { localStorage.setItem(BACKUP_KEY, JSON.stringify({ ...backupMap(), [family || 'local']: key(today()) })); } catch (e) {}
-  render();
-}
-// Con trong file nhập mà trùng tên với con đã có (khác mã) thì gộp vào con đó,
-// không tạo thêm một con nữa. Đổi mã con ở mọi nhóm dữ liệu trong file. Trả về tên các con đã gộp.
-function matchKidsByName(data) {
-  const byName = {};
-  for (const [id, k] of Object.entries(S.kids)) byName[norm(k.name)] ??= id;
-  const map = {};
-  for (const [id, k] of Object.entries(data.kids)) if (!S.kids[id] && byName[norm(k.name)]) map[id] = byName[norm(k.name)];
-  if (!Object.keys(map).length) return [];
-  const m = id => map[id] || id;
-  for (const id of Object.keys(map)) delete data.kids[id]; // giữ thông tin con đang có
-  for (const c of Object.values(data.chores || {})) if (Array.isArray(c.kids)) c.kids = c.kids.map(m);
-  for (const day of Object.values(data.done || {})) for (const id of Object.keys(day || {})) if (map[id]) { day[map[id]] = { ...(day[map[id]] || {}), ...day[id] }; delete day[id]; }
-  for (const l of Object.values(data.ledger || {})) if (l) l.kid = m(l.kid);
-  for (const l of Object.values(data.lessons || {})) if (l) l.kid = m(l.kid);
-  for (const t of Object.values(data.tasks || {})) if (t) t.kid = m(t.kid);
-  for (const g of Object.values(data.goals || {})) if (g) g.kid = m(g.kid);
-  for (const ev of Object.values(data.events || {})) if (ev && Array.isArray(ev.kids)) ev.kids = ev.kids.map(m);
-  if (data.paid) data.paid = Object.fromEntries(Object.entries(data.paid).filter(([id]) => id !== SETTINGS_ID).map(([id, p]) => { if (id.startsWith('lop-')) return [id, { ...p, kid: m(p.kid) }]; const [kid, w] = id.split('_'); return [m(kid) + '_' + w, { ...p, kid: m(p.kid) }]; }));
-  if (data.timetables) data.timetables = Object.fromEntries(Object.entries(data.timetables).map(([id, t]) => [m(id), t]));
-  return [...new Set(Object.values(map))].map(kidName);
-}
-export async function importBackup(file) {
-  try {
-    await importData(JSON.parse(await file.text()));
-  } catch (e) {
-    console.error(e);
-    toast('File này không phải bản sao lưu của Misa Misu.');
-  }
-}
-export async function importData(j, quiet = false) {
-  {
-    const data = j && j.data;
-    if (!data || typeof data !== 'object' || !data.kids) throw new Error('bad');
-    const matched = matchKidsByName(data);
-    await store.importAll(data);
-    const n = Object.keys(data.kids).length, parts = [];
-    if (n) parts.push(`${n} con mới`);
-    if (matched.length) parts.push(`gộp vào ${matched.join(', ')}`);
-    for (const [c, label] of [['chores', 'việc nhà'], ['timetables', 'thời khoá biểu'], ['lessons', 'buổi học thêm'], ['stays', 'ngày trong lịch ở nhà nào'], ['events', 'mốc năm học'], ['tasks', 'bài tập'], ['goals', 'mục tiêu tiết kiệm']]) { const m = Object.keys(data[c] || {}).length; if (m) parts.push(`${m} ${label}`); }
-    if (!quiet) toast(`Đã nhập: ${parts.join(', ') || 'không có gì mới'}.`);
-  }
-}
-
-
-// ---------- lịch gia đình mã hoá ----------
-// data/gia-dinh.enc.json là một bản sao lưu đã mã hoá (AES-GCM, khoá sinh từ mật khẩu bằng PBKDF2-SHA256),
-// để repo công khai mà người ngoài không đọc được. Tạo file bằng tools/ma-hoa.mjs.
-const SEED_URL = 'data/gia-dinh.enc.json';
-const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-// Nhớ mật khẩu trên máy này để tự nạp lịch mới mỗi khi file mã hoá đổi (mỗi lần mã hoá có salt/iv mới).
-const SEED_KEY = 'be-cham-ngoan-seed';
-const getSeedMem = () => { try { return JSON.parse(localStorage.getItem(SEED_KEY) || 'null'); } catch (e) { return null; } };
-export const setSeedMem = v => { try { v ? localStorage.setItem(SEED_KEY, JSON.stringify(v)) : localStorage.removeItem(SEED_KEY); } catch (e) {} };
-const seedVer = f => f.salt + '.' + f.iv;
-async function fetchSeed() {
-  const r = await fetch(SEED_URL, { cache: 'no-store' });
-  if (!r.ok) throw Object.assign(new Error('missing'), { code: 'missing' });
-  return r.json();
-}
-export async function decryptSeed(pass, f) {
-  f = f || await fetchSeed();
-  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
-  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(f.salt), iterations: f.iter }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  let plain;
-  try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(f.iv) }, key, b64(f.ct)); }
-  catch (e) { throw Object.assign(new Error('wrong'), { code: 'wrong' }); }
-  return { json: JSON.parse(new TextDecoder().decode(plain)), ver: seedVer(f) };
-}
-// Lúc mở app: nếu máy này đã nhớ mật khẩu và lịch lưu sẵn có bản mới thì tự nạp.
-let seedChecked = false;
-export const setSeedChecked = v => { seedChecked = v; };
-export async function autoSeed() {
-  if (seedChecked) return; seedChecked = true;
-  const mem = getSeedMem(); if (!mem?.pass || !crypto?.subtle) return;
-  try {
-    const f = await fetchSeed();
-    if (seedVer(f) === mem.ver) return;
-    const { json, ver } = await decryptSeed(mem.pass, f);
-    await importData(json, true);
-    setSeedMem({ ...mem, ver });
-    toast('Đã tự nạp lịch gia đình bản mới.');
-  } catch (e) {
-    if (e.code === 'wrong') { setSeedMem(null); toast('Lịch gia đình đã đổi mật khẩu. Vào Gia đình để nạp lại.'); }
-    else console.warn('Không tự nạp được lịch gia đình', e);
-  }
-}
-export function seedForm() {
-  openModal(`<h2>Nạp lịch gia đình</h2>
-  <p class="muted small lead">Lịch của các con được lưu sẵn trong app dưới dạng mã hoá. Gõ mật khẩu gia đình để nạp vào máy này. Dữ liệu được gộp vào bảng hiện có, không xoá gì.</p>
-  <div class="fg ef">
-    ${frow('Mật khẩu', `<input id="seedpass" class="input" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Gõ mật khẩu gia đình">`, { id: 'seedpass', cls: 'col' })}
-    <div class="fr">${toggle('seedmem', 'Nhớ trên máy này <span class="fs">Tự nạp khi lịch có bản mới</span>', true)}</div>
-  </div>
-  <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="seed-load">Nạp lịch</button></div>`);
 }
