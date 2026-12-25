@@ -19,6 +19,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-11` | Form thêm sự kiện (Lịch iOS) | Tên nhóm trên thẻ, icon nét đầu dòng, giá trị là chữ xám kèm mũi tên lên xuống, ô nhập nằm thẳng trên dòng | Form buổi học thêm | Đã làm | [PR #55](https://github.com/vquangtran/misa-misu/pull/55) |
 | `TK-APP-12` | Form thêm lời nhắc (Lịch iOS) | Tên và ghi chú chung một thẻ; giá trị nằm ngay dưới tên dòng, bấm cả dòng để đổi | Form bài tập | Đã làm | [PR #56](https://github.com/vquangtran/misa-misu/pull/56) |
 | `TK-APP-13` | Cuối trang của app Ảnh (iOS) | Lưới ô ba hàng kéo ngang, mỗi ô một hình và một tên; nút gập tròn ở mép phải tên mục | Quy định | Lưới ô đã làm; nút gập tròn chờ bố trả lời | [PR #58](https://github.com/vquangtran/misa-misu/pull/58) |
+| `TK-APP-14` | Trang đầu app Mật khẩu (iOS) | Thẻ hai cột: hình trắng trong vòng tròn màu, con số ở góc phải, tên ở dưới | Quy định › Phí sử dụng | Đã làm | [PR #59](https://github.com/vquangtran/misa-misu/pull/59) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -296,6 +297,29 @@ Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính
 | Tâm chữ so với tâm ô | cao hơn 0,3 | không có | cao hơn 1 (font khác) |
 | Bên phải ô, cách mép | ổ khoá 8 × 11,3 #86858C · 13 | mũi tên | số tiền cỡ 15 #6A6A6F · 13 |
 
+### TK-APP-14: Trang đầu app Mật khẩu (iOS)
+
+- **Màn gì:** sáu thẻ hai cột (mỗi loại mật khẩu một thẻ), dưới là nhóm chia sẻ, thẻ gợi ý và thanh tìm kiếm.
+- **Điểm đặc biệt:** mỗi thẻ đúng ba thứ: hình, con số, tên. Nhìn màu là nhận ra mục.
+- **Điểm yếu:** chỉ hợp khi có vài mục và một con số ngắn; con số khá nhạt.
+- **Đã làm:** bố chọn kiểu này cho Quy định › Phí sử dụng (`feeTile`, `FEE_ART` ở `js/quy-dinh.js`, lớp `.ct`), thay lưới ô của `TK-APP-13`. Chỗ con số là giá mỗi 30 phút.
+- **Bỏ:** thẻ gợi ý có nút × (đã có từ `TK-APP-01` và `02`), thanh tìm kiếm, nhóm chia sẻ.
+- **Khác ảnh, cố ý:** hình tự vẽ cho năm biểu tượng của Phí sử dụng (chơi game, điện thoại, TV, máy tính, tai nghe), biểu tượng khác giữ emoji trên nền xám; không dùng vòng đỏ vì đỏ trong app là quá hạn, bị phạt, tiền trừ; "/30 phút" cỡ 13 để vừa một dòng, ở khổ 390 giá cỡ 16; chữ giá đậm hơn cho đủ tương phản; lề 16 như mọi màn nên thẻ rộng hơn 4.
+
+Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí tính từ góc trên trái thẻ):
+
+| Chỗ | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Thẻ: rộng, cao | 191 · 84,3 | 270 · 38 | 195 · 84 |
+| Khoảng cách ngang, dọc | 8 · 8 | 6 | 8 · 8 |
+| Bo góc (lùi vào ở 2, 4, 6, 8pt từ đỉnh) | 10 · 6,7 · 4,7 · 3 | 8 | 18 (9,7 · 6,7 · 4,7 · 3) |
+| Vòng tròn: cỡ, vị trí | 30 · 13, 12 | không có | 30 · 13, 12 |
+| Hình trong vòng tròn | rộng 17 đến 24, trắng | hình 3D 18 | khung 22, trắng |
+| Màu vòng tròn | #0070F5 #1DC337 #F5C200 #41AFDC #F58B00 | không có | như ảnh gốc |
+| Con số: cỡ, màu, cách mép phải | 17 · #8A8A8D · 10,6 | 15 · #6A6A6F · 13 | 17 · #737378 · 11 |
+| Tâm con số so với tâm vòng tròn | bằng | không có | bằng |
+| Tên: cỡ, màu, chân chữ | 17 thường #000000 · 67 | 17 thường #000000 | 17 thường #000000 · 67 |
+
 ### Kiểu form của TK-APP-11 và 12 cho mọi form
 
 Anh đồng ý dùng kiểu này cho mọi form ([PR #57](https://github.com/vquangtran/misa-misu/pull/57)): việc nhà, mục giá, mốc năm học và ngày nghỉ, lịch thi, thời khoá biểu, thông tin con, mục tiêu, việc thích làm, việc làm thêm, việc con đã làm, thành tích, đọc sách, phiếu nghỉ, khớp số dư, mã PIN, nạp lịch, sổ học, link cho cô, và các form của cô (buổi học, bài tập, tài khoản nhận học phí, nhập Excel), bài cô giao.
@@ -316,5 +340,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chờ bố trả lời: nút gập tròn cho mọi màn (`TK-APP-13`); form bài tập trên máy bố mẹ chỉ hiện môn của con đang chọn. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #58: bộ kiểm tra 1047 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #59: bộ kiểm tra 1047 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.

@@ -881,6 +881,18 @@ button.rt:active{background:var(--fill-2)}
 .rt .t{flex:1;min-width:0;font-size:1.0625rem;line-height:22px;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rt .v{flex:none;margin-left:10px;font-size:0.9375rem;color:var(--muted)}
 @media (min-width:900px){.rt-grid{grid-auto-flow:row;grid-template:none/repeat(auto-fill,minmax(256px,1fr));grid-auto-rows:38px;overflow:visible}.rt{min-width:0;max-width:none}}
+/* thẻ của Phí sử dụng, đúng số đo của app Mật khẩu (iOS): cao 84, bo góc 18, cách nhau 8, vòng tròn 30 */
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.ct{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:84px;border:0;border-radius:18px;padding:12px 11px 11px 13px;background:var(--surface);text-align:left}
+button.ct:active{background:var(--fill-2)}
+.ct-top{display:flex;align-items:flex-start;gap:6px}
+.ct-ico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--c,var(--fill));font-size:1rem;line-height:1}
+.ct-ico>svg:not(.ic){width:22px;height:22px;fill:#fff}
+.ct-ico .ic{width:20px;height:20px}
+.ct .v{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;flex:1;min-width:0;padding-top:1px;font-size:1.0625rem;line-height:30px;color:var(--ef-val)}
+.ct .v small{font-size:0.8125rem;line-height:14px}
+.ct .t{font-size:1.0625rem;line-height:22px;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:413px){.ct-top{gap:2px}.ct .v{font-size:1rem}.ct .v small{font-size:0.75rem}}
 @media (max-width:413px){.gcard{padding:17px 14px 14px}.presets{gap:10px}.preset b{font-size:0.84375rem}}
 .delta{font-family:var(--display);font-size:0.9375rem;font-weight:500;white-space:nowrap}
 /* thành tích chờ duyệt: số tiền còn mờ vì chưa được cộng */
