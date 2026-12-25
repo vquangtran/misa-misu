@@ -19,9 +19,14 @@ const origin = `http://127.0.0.1:${port}`;
 for (let i = 0; i < 100; i++) { try { if ((await fetch(origin + '/index.html')).ok) break; } catch (e) {} await sleep(100); }
 const D = JSON.parse(readFileSync(DIR + '/du-lieu.json', 'utf8'));
 const browser = await chromium.launch();
-let loi = 0; const bao = (ok, s) => { if (!ok) loi++; console.log((ok ? '  ok  ' : '  LỖI ') + s); };
-for (const [w, h] of [[390, 844], [1280, 860]]) {
-  console.log(`--- khổ ${w} ---`);
+// Ba phần (khổ 390, khổ 1280, bộ lọc Bố quyết) không dính nhau nên chạy cùng lúc. Mỗi phần gom dòng báo của mình, xong hết mới in ra theo thứ tự.
+let loi = 0;
+const phan = async (ten, chay) => {
+  const dong = [`--- ${ten} ---`], bao = (ok, s) => { if (!ok) loi++; dong.push((ok ? '  ok  ' : '  LỖI ') + s); };
+  try { await chay(bao); } catch (e) { bao(false, 'dừng giữa chừng: ' + e.message.split('\n')[0]); }
+  return dong;
+};
+const xemKho = (w, h) => phan(`khổ ${w}`, async bao => {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, locale: 'vi-VN' });
   const errs = [];
   await ctx.route('**/*', r => { const u = new URL(r.request().url()); if (u.origin === origin) return r.fallback(); if (u.hostname === 'fonts.googleapis.com') return r.fulfill({ status: 200, contentType: 'text/css', body: '' }); errs.push('request ra ngoài: ' + u.href); return r.abort(); });
@@ -84,12 +89,11 @@ for (const [w, h] of [[390, 844], [1280, 860]]) {
   await page.evaluate(() => { location.hash = '#thiet-ke'; scrollTo(0, 0); }); await sleep(300);
   await page.screenshot({ path: join(TAM, `trang-${w}-thiet-ke.png`) });
   await ctx.close();
-}
+});
 // Bộ lọc Bố chưa quyết: chỉ có trên trang artifact (cần kho dữ liệu của trang). Ở đây giả kho đó trong trang, có sẵn hai mục bố đã chọn.
 // Thử trên bốn tính năng du-lieu.json chưa ghi ý bố (mục đã có ghi-chu thì trang tính sẵn là đã quyết).
-{
+const xemBoQuyet = () => phan('bộ lọc Bố quyết (kho dữ liệu giả)', async bao => {
   const [A, B, C, E] = D.muc.filter(m => m.loai === 'tinh-nang' && !m['ghi-chu']).map(m => m.ma);
-  console.log('--- bộ lọc Bố quyết (kho dữ liệu giả) ---');
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'vi-VN' });
   await ctx.route('**/*', r => { const u = new URL(r.request().url()); if (u.origin === origin) return r.fallback(); if (u.hostname === 'fonts.googleapis.com') return r.fulfill({ status: 200, contentType: 'text/css', body: '' }); return r.abort(); });
   await ctx.addInitScript(([A, B, C]) => {
@@ -121,6 +125,7 @@ for (const [w, h] of [[390, 844], [1280, 860]]) {
   bao(!errs.length, 'không có lỗi JS' + (errs.length ? ': ' + errs.join(' | ') : ''));
   await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: join(TAM, 'trang-390-bo-quyet.png') });
   await ctx.close();
-}
+});
+for (const dong of await Promise.all([xemKho(390, 844), xemKho(1280, 860), xemBoQuyet()])) console.log(dong.join('\n'));
 await browser.close(); proc.kill();
 console.log(loi ? `${loi} LỖI` : `Trang ổn. Ảnh chụp trang ở ${TAM}.`); process.exitCode = loi ? 1 : 0;

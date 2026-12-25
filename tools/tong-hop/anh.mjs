@@ -15,8 +15,10 @@
 //   in: true   bản in: chụp tờ in ở khổ giấy A4, ra anh/<file>-A4.webp
 //   cao: 'man' chỉ chụp đúng một màn hình (mặc định chụp cả trang)
 //   toi        tối: chụp ở giao diện tối
+//   cu: true   ảnh chụp trước khi sửa một vấn đề: lỗi đã hết nên không chụp lại được, chỉ giữ ảnh đang có trong docs/tong-hop/anh/ (không có buoc)
+//   loi        kiểu mạng hỏng của Firestore giả (KIEU_LOI trong tools/kiem-tra/firebase-gia.mjs: cham, tai, an-danh, quyen-doc…)
 //   tam        ảnh thu nhỏ trên thẻ cắt ở đâu: 'day' là phần cuối ảnh (form mở từ dưới lên), một dòng chữ là từ chỗ có dòng chữ đó
-// coChu(c, 'chữ') báo lỗi nếu màn không có dòng chữ đó, để biết ngay khi app đổi mà ảnh không còn đúng.
+// coChu(c, 'chữ') báo lỗi nếu màn không có dòng chữ đó, khongChu nếu màn vẫn còn dòng chữ đó: để biết ngay khi app đổi mà ảnh không còn đúng.
 // Thêm ảnh mới: thêm một mục vào ANH rồi chạy `node tools/tong-hop/chup.mjs --chi <file>`.
 
 const MAIN = 'be-cham-ngoan-v1';
@@ -76,15 +78,17 @@ const conXinRoiBoMo = async c => {
   await c.click(M + act('job-ask'));
   await tabCon(c, 'acct');
   await c.click('#km ' + act('buy-form', { id: 'gia-choi-game' }));
-  await c.check('#modal input[name="bmins"][value="60"]');
+  await c.fill({ '#bmins': '60' });
   await c.click(M + act('buy-ok'));
   await c.click(M + act('close'));
   await c.click('#km ' + act('role-parent'));
   await c.fill({ '#pin': '1234' });
   await c.click(M + act('pin-ok'));
+  await c.doi(3000); await khongChu(c, 'Máy này là máy của bố mẹ.'); // chờ thông báo này ẩn đi rồi mới bấm tiếp
 };
 // Dải 7 ngày ở màn Hôm nay (của bố mẹ và của con) gập sẵn: mở ra trước khi bấm một ngày. km: dải trên màn của con.
 const moDai = (c, km) => c.click((km ? '#km ' : '#app ') + act('wk-toggle') + '[aria-expanded="false"]', { optional: true });
+const khongChu = async (c, chu) => { if (await c.eval(t => document.body.innerText.toLowerCase().includes(t.toLowerCase()), chu)) c.st.errs.push(`màn vẫn còn chữ "${chu}"`); };
 const coChu = async (c, chu) => { if (!(await c.eval(t => document.body.innerText.toLowerCase().includes(t.toLowerCase()), chu))) c.st.errs.push(`màn không có chữ "${chu}"`); };
 // Mở hết các buổi đang gập của màn Hôm nay (mỗi lần bấm app vẽ lại màn nên phải tìm lại nút).
 const moHetBuoi = async c => { for (let i = 0; i < 8; i++) if (!(await c.click('#app [data-act="slot-toggle"][aria-expanded="false"]', { optional: true }))) break; };
@@ -115,16 +119,24 @@ const coBaiCoFile = (d, ls) => { const code = d.paid['lop-k-su-1'].code, k = 'mi
 const toiChu = (c, chu) => c.eval(t => { const w = document.createTreeWalker(document.getElementById('km'), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.trim().toLowerCase().startsWith(t.toLowerCase()) && n.parentElement.getClientRects().length) { n.parentElement.scrollIntoView({ block: 'start' }); document.getElementById('km').scrollTop -= 70; return; } }, chu);
 // ----- hàm phụ của nhóm gia-dinh-du-lieu (bản 2) -----
 import { readFileSync as docFile } from 'node:fs';
-import { FAKE_FIRESTORE as FS_GIA } from '../kiem-tra/firebase-gia.mjs';
 // Nhà dùng Firebase (Firestore giả) với dữ liệu thử; bản có mã PIN.
 const fbNha = ({ diem, firestoreFromLs }) => firestoreFromLs(diem.ls, FAM);
 const fbNhaPin = ({ diem, firestoreFromLs, pinHash, PIN }) => { const d = firestoreFromLs(diem.ls, FAM), k = `families/${FAM}/paid/caidat`; d[k] = { ...d[k], pin: pinHash(PIN) }; return d; };
-// Firestore giả bản chậm: không bao giờ trả dữ liệu về cho máy (vẫn chạy trong trang, không gửi gì ra ngoài). Gọi trước c.go.
-const fsCham = c => c.page.context().route('https://www.gstatic.com/firebasejs/**/firebase-firestore.js', r => r.fulfill({ status: 200, contentType: 'text/javascript; charset=utf-8',
-  headers: { 'Access-Control-Allow-Origin': '*' }, body: FS_GIA.replace('setTimeout(() => subs.has(s) && next(snap(ref.path)), 0);', '') }));
+// Chọn một bản sao lưu có vài thứ nhà mình chưa có (khoản tiền, việc nhà, dấu, giá khác): app hiện màn xem trước.
+const nhapFile = async c => {
+  await c.go('/#gia-dinh'); const d = JSON.parse(await c.eval(k => localStorage.getItem(k), MAIN));
+  d.ledger['l-cu'] = { kid: 'k-su', amount: 30000, kind: 'bonus', note: 'Bà ngoại cho', icon: '⭐', at: '2026-11-17T05:00:00.000Z' };
+  d.done['2026-11-17']['k-su']['mau-xep-bat-vao-may'] = 10000; d.chores['mau-lau-ban'].money = 2500;
+  d.chores['viec-rieng'] = { name: 'Gấp tất', icon: '🧦', money: 1000, kids: ['k-su'], days: [0, 6], kind: 'must', slot: '', order: 90, since: '2026-11-16' };
+  await c.files('#import-file', [{ name: 'misa-misu-sao-luu-2026-11-22.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'be-cham-ngoan', version: 1, exportedAt: '2026-11-22T10:00:00.000Z', data: d })) }]);
+};
 // Bỏ các lỗi đã biết trước của một trạng thái lỗi cố ý dựng (app tự ghi console.error khi không kết nối được).
 const boLoi = (c, re) => { for (let i = c.st.errs.length - 1; i >= 0; i--) if (re.test(c.st.errs[i])) c.st.errs.splice(i, 1); };
 // Bản của file lịch gia đình mã hoá đang có trong repo (máy "đã nhớ mật khẩu" bản này thì không tự nạp lại).
+// 400 khoản nhỏ để Lịch sử của Su có hơn 300 dòng; rồi cuộn tới dòng cũ nhất, sau khi đã bấm Xem thêm hết.
+const nhieuDong = d => { for (let i = 0; i < 400; i++) d.ledger['x' + i] = { kid: 'k-su', amount: 1000, kind: 'bonus', note: 'Thưởng thử ' + (i + 1), at: new Date(Date.UTC(2026, 6, 1) + i * 216e5).toISOString() }; };
+const cuoiLichSu = async (c, goc) => { const n = await c.eval(goc => [document.querySelectorAll(goc + ' [data-act="hist-row"]').length, document.querySelectorAll(goc + ' [data-act="hist-all"]').length], goc);
+  if (n[0] < 401 || n[1]) c.st.errs.push(`lịch sử mới hiện ${n[0]} dòng, còn ${n[1]} nút Xem thêm`); await c.eval(goc => { const l = document.querySelectorAll(goc + ' [data-act="hist-row"]'); l[l.length - 1].scrollIntoView({ block: 'center' }); }, goc); };
 const banLich = () => { const f = JSON.parse(docFile(new URL('../../data/gia-dinh.enc.json', import.meta.url), 'utf8')); return f.salt + '.' + f.iv; };
 
 export const ANH = [
@@ -190,7 +202,7 @@ export const ANH = [
     async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-tab', { v: 'hoc-them' })); } },
   { file: 'HT-16', ma: ['HT-16', 'HT-20'], vai: BM, man: 'Học tập › Học thêm của Su', sua: sua(coBaiCo),
     async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-kid', { kid: 'k-su' })); await c.click(act('learn-tab', { v: 'hoc-them' })); } },
-  { file: 'HT-17', ma: ['HT-16', 'HT-17'], vai: BM, man: 'Form buổi học thêm',
+  { file: 'HT-17', ma: ['HT-16', 'HT-17', 'VD-39'], vai: BM, man: 'Form buổi học thêm',
     async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-kid', { kid: 'k-su' })); await c.click(act('learn-tab', { v: 'hoc-them' })); await c.click(act('lesson-form') + '[data-id]', { nth: 0 }); } },
   { file: 'HT-18', ma: ['HT-18', 'HT-22'], vai: BM, man: 'Form sổ học',
     async buoc(c) { await c.go('/#lich-hoc/so/lop-k-su-0'); await c.click(act('so-menu')); await c.click(M + act('cls-form')); } },
@@ -248,7 +260,7 @@ export const ANH = [
   { file: 'GD-08', ma: ['GD-08'], vai: BM, man: 'Đặt mã PIN bố mẹ', tam: 'day',
     async buoc(c) { await c.go('/#gia-dinh'); await c.click(act('pin-set')); } },
   { file: 'GD-10', ma: ['GD-10', 'GD-08'], vai: BM, man: 'Gia đình khi nhà đã có mã PIN', trangThai: 'nhà có mã PIN', tam: 'Chia sẻ và máy của con',
-    async buoc(c) { await c.go('/#gia-dinh'); await c.click(act('pin-set')); await c.fill({ '#pin': '1234' }); await c.click(M + act('pin-ok')); } },
+    async buoc(c) { await c.go('/#gia-dinh'); await c.click(act('pin-set')); await c.fill({ '#pin': '1234' }); await c.click(M + act('pin-ok')); await coChu(c, 'Mã khôi phục'); await c.click(M + act('close')); await c.doi(3000); await coChu(c, 'Dùng máy này cho Su'); await khongChu(c, 'Đã đặt mã PIN'); } },
   { file: 'GD-14', ma: ['GD-14'], vai: BM, man: 'Nạp lịch gia đình',
     async buoc(c) { await c.go('/#gia-dinh'); await c.click(act('seed-form')); } },
   { file: 'GD-07', ma: ['GD-07', 'GD-09', 'GD-11'], vai: BM, man: 'Gia đình khi nhà dùng Firebase: link mời, link cho máy của con', trangThai: 'nhà dùng Firebase (Firestore giả)', tam: 'Chia sẻ và máy của con',
@@ -294,7 +306,7 @@ export const ANH = [
   { file: 'CN-28', ma: ['YT-22', 'CN-28', 'CN-29', 'CN-30', 'CN-20'], vai: MC, man: 'Tab Tài khoản của con', sua: mayCon,
     async buoc(c) { await c.go('/'); await tabCon(c, 'acct'); } },
   { file: 'CN-29', ma: ['CN-29'], vai: MC, man: 'Con mua thời gian: chọn số phút muốn mua', sua: mayCon,
-    async buoc(c) { await c.go('/'); await tabCon(c, 'acct'); await c.click('#km ' + act('buy-form', { id: 'gia-choi-game' })); await c.check('#modal input[name="bmins"][value="60"]'); } },
+    async buoc(c) { await c.go('/'); await tabCon(c, 'acct'); await c.click('#km ' + act('buy-form', { id: 'gia-choi-game' })); await c.fill({ '#bmins': '60' }); } },
   { file: 'CN-31', ma: ['CN-31'], vai: MC, man: 'Bản tin của con', gio: '2026-11-24T07:15:00+07:00',
     sua: sua((d, ls, x) => { mayCuaSu(d, ls, x); ((d.done['2026-11-23'] ||= {})['k-su'] ||= {})['mau-hut-bui'] = 10000;
       d.ledger['l-ok'] = { kid: 'k-su', kind: 'bonus', note: 'Được cô khen', icon: '👏', amount: 5000, at: '2026-11-23T12:00:00.000Z', okAt: '2026-11-23T13:00:00.000Z' }; }),
@@ -384,18 +396,11 @@ export const ANH = [
     sua: sua(d => { for (const [id, l] of Object.entries(d.ledger)) if (l.pending) delete d.ledger[id]; for (const id of Object.keys(d.paid)) if (id.startsWith('xin-')) delete d.paid[id];
       for (const [id, e] of Object.entries(d.events)) if (e.kind === 'exam') delete d.events[id]; }),
     async buoc(c) { await c.go('/'); await coChu(c, 'Không có gì cần bố làm'); } },
-  { file: 'VD-35', ma: ['VD-35'], vai: BM, man: 'Xem cả tuần, lùi về tuần trước: vẫn ghi "tuần này kiếm", "Tuần này 3 ngày đủ việc"', trangThai: 'tuần trước', kho: [390],
-    async buoc(c) { await c.go('/#hom-nay'); await c.click(act('today-menu')); await c.click(M + act('today-mode', { v: 'week' })); await c.click(act('grid-week', { n: '-7' })); await coChu(c, 'tuần này kiếm'); await coChu(c, '16/11 – 22/11'); } },
-  { file: 'VD-36', ma: ['VD-36'], vai: BM, man: 'Thẻ Sổ học của cô: sổ chưa ghi mức học phí vẫn có nhãn "Chưa đóng HP tháng 10"', trangThai: 'sổ chưa ghi mức học phí', kho: [390], tam: 'Sổ học của cô',
-    sua: sua((d, ls) => { const k = 'misa-misu-so:lop-' + d.paid['lop-k-su-0'].code, so = JSON.parse(ls[k]); delete so.info.paid; ls[k] = JSON.stringify(so); d.paid['lop-k-su-0'].fee = 0; }),
-    async buoc(c) { await c.go('/#hom-nay'); await coChu(c, 'Chưa đóng HP tháng 10'); } },
-  { file: 'VD-39', ma: ['VD-39'], vai: BM, man: 'Tối thứ Sáu: "Nộp BTVN cho buổi học thêm hôm sau · mai học Bóng rổ"', trangThai: 'tối trước buổi Bóng rổ', kho: [390], gio: '2026-11-27T19:00:00+07:00', tam: 'Buổi tối',
-    async buoc(c) { await c.go('/#hom-nay'); await coChu(c, 'mai học Bóng rổ'); } },
   // ---------- Bản 2, nhóm hoc-tap: trạng thái khác của màn và ảnh bằng chứng ----------
   { file: 'HT-04', tt: 'trong', ma: ['HT-04', 'HT-02', 'HT-01'], vai: BM, man: 'Bài tập khi chưa có bài nào (Cả nhà)', trangThai: 'trống', sua: sua(htTrong),
     async buoc(c) { await c.go('/#lich-hoc'); await coChu(c, 'Ghi bài cô giao ở lớp'); } },
   { file: 'HT-02', tt: 'form', ma: ['HT-02', 'HT-03'], vai: BM, man: 'Form thêm bài tập: chọn môn, hạn nộp tự đặt', trangThai: 'form thêm', cao: 'man',
-    async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-kid', { kid: 'k-su' })); await c.click(act('page-add')); await c.fill({ '#ttitle': 'Làm bài tập Tiếng Việt trang 50' }); await c.click(M + act('task-subj', { v: 'Tiếng Việt' })); await coChu(c, 'Buổi Tiếng Việt tới'); } },
+    async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-kid', { kid: 'k-su' })); await c.click(act('page-add')); await c.fill({ '#ttitle': 'Làm bài tập Tiếng Việt trang 50' }); await c.click(M + act('task-subj', { v: 'Tiếng Việt' })); await coChu(c, 'Tiết Tiếng Việt tới'); } },
   { file: 'HT-02', tt: 'xoa', ma: ['HT-02'], vai: BM, man: 'Form sửa bài tập: bấm Xoá lần đầu (các form khác của Học tập xoá cùng kiểu)', trangThai: 'xác nhận xoá', cao: 'man', tam: 'day',
     async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('task-form', { id: 't1' })); await c.click(M + act('task-del')); await coChu(c, 'Bấm lần nữa để xoá'); } },
   { file: 'HT-04', tt: 'xong', ma: ['HT-04', 'HT-02'], vai: BM, man: 'Vừa tick xong một bài, mở mục Đã xong', trangThai: 'sau khi tick xong',
@@ -414,13 +419,6 @@ export const ANH = [
     async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-kid', { kid: 'k-su' })); await c.click(act('learn-tab', { v: 'thi' })); await c.click(act('sec-toggle', { key: 'thi-khac-k-su' })); await coChu(c, 'Kiểm tra 15 phút'); } },
   { file: 'HT-16', tt: 'trong', ma: ['HT-16', 'HT-17'], vai: BM, man: 'Lịch học thêm khi chưa có buổi nào (Cả nhà)', trangThai: 'trống', sua: sua(htTrong), tam: 'Lịch học thêm',
     async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-tab', { v: 'hoc-them' })); await coChu(c, 'Thêm buổi học thêm của từng con'); } },
-  { file: 'VD-45', ma: ['VD-45'], vai: BM, man: 'Hôm nay của Sa tối 24/11: bài Toán ở trường bị ghi nghỉ học thêm, chưa phải nộp', trangThai: 'bằng chứng vấn đề', kho: [390], gio: '2026-11-24T18:30:00+07:00', tam: 'Bài cần nộp',
-    sua: sua(d => { d.events.nghit = { name: 'Cô gia sư bận', icon: '🏖️', kind: 'holiday', off: 'lessons', from: '2026-11-25', kids: ['k-sa'] };
-      d.tasks.toan = { kid: 'k-sa', title: 'Bài tập Toán SGK trang 30', kind: 'bt', subj: 'Toán', due: '2026-11-25', notes: '', steps: [], done: false, doneAt: '' }; }),
-    async buoc(c) { await c.go('/#hom-nay'); await c.click(act('today-kid', { kid: 'k-sa' })); await coChu(c, 'nghỉ học thêm, chưa phải nộp'); } },
-  { file: 'VD-49', ma: ['VD-49'], vai: BM, man: 'Bài tập có một bước là link dài: cả trang tràn ngang', trangThai: 'bằng chứng vấn đề', kho: [390], cao: 'man',
-    sua: sua(d => { d.tasks.t1.steps[2].t = 'https://docs.google.com/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789/edit'; }),
-    async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-kid', { kid: 'k-su' })); await coChu(c, 'docs.google.com'); await c.eval(() => window.scrollTo(200, 0)); } },
   // ---------- Bản 2, nhóm so-hoc-co: trạng thái khác của màn và ảnh bằng chứng ----------
   { file: 'HT-18', tt: 'trong', ma: ['HT-18', 'HT-20', 'HT-24'], vai: BM, man: 'Học tập › Học thêm khi nhà chưa có sổ nào', trangThai: 'trống', sua: sua(khongSo),
     async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-tab', { v: 'hoc-them' })); await coChu(c, 'Mời cô ghi sổ học'); } },
@@ -447,16 +445,13 @@ export const ANH = [
   { file: 'CO-04', tt: 'nghi', ma: ['VD-59', 'CO-04'], vai: CO, man: 'Cần điền: ngày có lịch chưa ghi buổi, có nút Nghỉ (sổ Tiếng Việt của Sa)', trangThai: 'ngày có lịch chưa ghi', cao: 'man',
     sua: sua(suaSo('lop-k-sa-2', so => { delete so.sessions['kh-2026-11-22']; })),
     async buoc(c, { lop }) { await c.go('/?lop=' + lop('lop-k-sa-2')); await coChu(c, 'chưa ghi buổi học'); } },
-  { file: 'VD-54', ma: ['VD-54'], vai: BM, man: 'Tháng 10 đã xác nhận 1.200.000đ, cô ghi thêm buổi: vẫn ghi Đã đóng với 1.400.000đ', trangThai: 'bằng chứng vấn đề', kho: [390], cao: 'man',
-    sua: sua(suaSo('lop-k-su-0', so => { so.sessions['them-2910'] = { date: '2026-10-29', state: 'done', mode: 'off', mins: 120, topic: '', content: 'Học bù', src: '', note: 'Con học tốt', next: '', links: [], files: [], at: '2026-11-23T10:00:00.000Z' }; })),
-    async buoc(c) { await c.go('/#lich-hoc/so/lop-k-su-0'); await coChu(c, '1.400.000đ'); await coChu(c, 'Đã đóng 1/11'); } },
   // ---------- Bản 2, nhóm tai-khoan: trạng thái khác của màn và ảnh bằng chứng ----------
   { file: 'TK-01', tt: 'trong', ma: ['VD-71', 'TK-01', 'TK-09', 'TK-11', 'TK-12'], vai: BM, man: 'Tài khoản của con mới: chưa có khoản nào, chưa có mục tiêu', trangThai: 'trống',
     sua: sua(d => { d.kids['k-moi'] = { name: 'Na', avatar: '🐱', order: 2, tint: 2, since: '2026-11-23', dayBonus: 15000, dayFrom: '2026-11-23' }; }),
     async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('acct-kid', { kid: 'k-moi' })); await coChu(c, 'Chưa có mục tiêu tiết kiệm'); await coChu(c, 'sẽ được ghi ở đây'); } },
   { file: 'TK-01', tt: 'form', ma: ['TK-01'], vai: BM, man: 'Nút + của Tài khoản: Thêm cho Su', trangThai: 'menu thêm', cao: 'man', tam: 'day',
     async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('page-add')); await coChu(c, 'Thêm cho Su'); } },
-  { file: 'TK-03', tt: 'xoa', ma: ['TK-03'], vai: BM, man: 'Phạt mất tiền thưởng tuần: bấm lần đầu nút ghi rõ con mất bao nhiêu', trangThai: 'xác nhận (bấm lần nữa)', cao: 'man',
+  { file: 'TK-03', tt: 'xoa', ma: ['TK-03'], vai: BM, man: 'Mức phạt Mất tiền cả tuần: bấm lần đầu nút ghi rõ con mất bao nhiêu', trangThai: 'xác nhận (bấm lần nữa)', cao: 'man',
     sua: sua(d => { d.ledger.b2 = { kid: 'k-su', amount: 30000, kind: 'bonus', note: 'Giúp bà nấu cơm', icon: '⭐', at: '2026-11-23T03:00:00.000Z' }; }),
     async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('acct-preset', { id: 'gia-danh-nhau' })); await coChu(c, 'Bấm lần nữa: Su mất 30.000đ'); await c.eval(() => document.querySelector('[data-act="acct-preset"][data-id="gia-danh-nhau"]').scrollIntoView({ block: 'center' })); } },
   { file: 'TK-09', tt: 'xoa', ma: ['VD-71', 'TK-09'], vai: BM, man: 'Lịch sử: bấm Huỷ lần đầu, nút hỏi Chắc chưa?', trangThai: 'xác nhận xoá', cao: 'man',
@@ -466,24 +461,14 @@ export const ANH = [
   { file: 'TK-11', tt: 'xong', ma: ['TK-11'], vai: BM, man: 'Mục tiêu đủ tiền (nút Mua) và nhóm Đã đạt sau khi mua', trangThai: 'đủ tiền, đã đạt',
     sua: sua(d => { d.goals.g1.price = 100000; d.goals.g9 = { kid: 'k-su', name: 'Truyện tranh', icon: '📚', price: 30000, order: 1, done: false }; }),
     async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('goal-buy', { id: 'g1' })); await c.click(act('goal-buy', { id: 'g1' })); await c.click(act('sec-toggle', { key: 'goal-done' })); await coChu(c, 'mua ngày 23/11'); await coChu(c, 'Mua Truyện tranh'); } },
-  { file: 'TK-12', tt: 'cho-duyet', ma: ['VD-68', 'TK-12'], vai: BM, man: 'Tài khoản của Su khi con vừa mua thời gian và có mục chờ duyệt', trangThai: 'chờ bố duyệt', sua: mayCon, cao: 'man',
-    async buoc(c) { await conXinRoiBoMo(c); await c.hash('#tai-khoan'); await coChu(c, 'Hãy thêm thời gian'); await coChu(c, 'Rửa xe giúp bố'); } },
-  { file: 'TK-12', tt: 'da-duyet', ma: ['TK-12', 'TK-04'], vai: BM, man: 'Tài khoản: bố vừa duyệt thành tích, thông báo có Hoàn tác', trangThai: 'đã duyệt', cao: 'man',
-    async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('merit-ok', { id: 'l9' })); await coChu(c, 'Đã duyệt: cộng 5.000đ cho Su'); } },
+  { file: 'TK-12', tt: 'cho-duyet', ma: ['VD-68', 'TK-12'], vai: BM, man: 'Tài khoản của Su khi có việc chờ bố: một dòng tóm tắt đủ mọi loại, bấm để sang đầu màn Hôm nay', trangThai: 'chờ bố duyệt', sua: mayCon, cao: 'man',
+    async buoc(c) { await conXinRoiBoMo(c); await c.hash('#tai-khoan'); await coChu(c, 'mục chờ bố duyệt, 1 lần mua chờ bố thêm thời gian'); await khongChu(c, 'Hãy thêm thời gian'); } },
+  { file: 'TK-12', tt: 'da-duyet', ma: ['TK-12', 'TK-04'], vai: BM, man: 'Tài khoản sau khi bố duyệt ở Hôm nay: Lịch sử có dòng Thành tích', trangThai: 'đã duyệt', cao: 'man',
+    async buoc(c) { await c.go('/#hom-nay'); await c.click(act('merit-ok', { id: 'l9' })); await c.hash('#tai-khoan'); await coChu(c, 'Thành tích'); await c.eval(() => { [...document.querySelectorAll('#app .hist .item, #app [data-act="hist-row"]')].find(x => x.textContent.includes('Thành tích'))?.scrollIntoView({ block: 'center' }); }); } },
   { file: 'TK-15', tt: 'xong', ma: ['TK-15'], vai: BM, man: 'Tài khoản của con còn tính thưởng đủ tuần: dòng Thưởng đủ tuần trong lịch sử', trangThai: 'đã đủ tuần',
     sua: sua(d => { delete d.kids['k-sa'].dayFrom; d.kids['k-sa'].weekBonus = 35000;
       for (let i = 16; i <= 22; i++) { const x = (d.done['2026-11-' + i] = d.done['2026-11-' + i] || {}); x['k-sa'] = x['k-sa'] || {}; for (const [id, ch] of Object.entries(d.chores)) if (ch.kind === 'must' && !ch.money) x['k-sa'][id] = 0.5; } }),
     async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('acct-kid', { kid: 'k-sa' })); await coChu(c, 'Thưởng đủ tuần'); await coChu(c, 'đủ tuần +35.000đ'); } },
-  { file: 'VD-66', ma: ['VD-66'], vai: BM, man: 'Lịch sử 411 dòng: đã bấm Xem thêm, nút "Xem thêm 111 dòng" vẫn còn và bấm không hiện thêm', trangThai: 'rất nhiều dữ liệu', kho: [390], cao: 'man',
-    sua: sua(d => { for (let i = 0; i < 400; i++) d.ledger['x' + i] = { kid: 'k-su', amount: 1000, kind: 'bonus', note: 'Thưởng thử ' + (i + 1), at: new Date(Date.UTC(2026, 6, 1) + i * 216e5).toISOString() }; }),
-    async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('hist-all')); await c.click(act('hist-all')); await coChu(c, 'Xem thêm 111 dòng'); await c.eval(() => document.querySelector('[data-act="hist-all"]').scrollIntoView({ block: 'end' })); } },
-  { file: 'VD-63', ma: ['VD-63'], vai: BM, man: 'Sa đang âm tiền bấm phiếu Miễn phí: app báo còn thiếu 40.000đ', kho: [390], cao: 'man',
-    async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('acct-kid', { kid: 'k-sa' })); await c.check('input[name="akind"][value="spend"]'); await c.click(act('acct-preset', { id: 'gia-moi-ban-den-choi' })); await coChu(c, 'Sa còn thiếu 40.000đ để đổi'); await c.eval(() => document.querySelector('[data-act="acct-preset"][data-id="gia-moi-ban-den-choi"]').scrollIntoView({ block: 'center' })); } },
-  { file: 'VD-67', ma: ['VD-67'], vai: BM, man: 'Đã Huỷ khoản Mua Bộ Lego: tiền về 140.000đ nhưng Bộ Lego vẫn ở Đã đạt, không có nút nào', kho: [390],
-    sua: sua(d => { d.goals.g1.price = 100000; }),
-    async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('goal-buy', { id: 'g1' })); await c.click(act('goal-buy', { id: 'g1' }));
-      const id = await c.eval(() => [...document.querySelectorAll('#app .hist .item')].find(x => x.innerText.includes('Mua Bộ Lego')).querySelector('[data-act="ledger-undo"]').dataset.id);
-      await c.click(act('ledger-undo', { id })); await c.click(act('ledger-undo', { id })); await c.click(act('sec-toggle', { key: 'goal-done' })); await coChu(c, 'mua ngày 23/11'); await coChu(c, 'Con muốn để dành mua gì?'); } },
   // ---------- Bản 2, nhóm quy-dinh: trạng thái khác của màn và ảnh bằng chứng ----------
   { file: 'QD-01', tt: 'trong', ma: ['QD-01', 'QD-02', 'QD-04', 'QD-05', 'QD-06', 'QD-16', 'QD-17', 'QD-18', 'QD-19', 'QD-20'], vai: BM, man: 'Quy định khi nhà chưa có việc và mục giá nào', trangThai: 'trống',
     sua: sua(d => { d.chores = {}; d.rewards = {}; }),
@@ -498,7 +483,7 @@ export const ANH = [
   { file: 'QD-07', tt: 'xoa', ma: ['QD-07'], vai: BM, man: 'Form việc nhà: bấm Xoá việc này lần đầu', trangThai: 'xác nhận xoá', cao: 'man', tam: 'day',
     async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('chore-form', { id: 'mau-do-rac' })); await c.click(M + act('chore-del')); await c.eval(() => document.querySelector('#modal [data-act="chore-del"]').scrollIntoView({ block: 'end' })); await coChu(c, 'Bấm lần nữa để xoá'); } },
   { file: 'QD-15', tt: 'form', ma: ['QD-15', 'QD-18'], vai: BM, man: 'Form thêm mục giá (Phí sử dụng)', trangThai: 'form thêm', cao: 'man', tam: 'day',
-    async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('price-form', { kind: 'fee' })); await coChu(c, 'Thêm mục'); await coChu(c, 'Tính cho mỗi 30 phút'); } },
+    async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('price-form', { kind: 'fee' })); await coChu(c, 'Thêm mục'); await coChu(c, 'Giá của mỗi 30 phút mua'); } },
   { file: 'QD-15', tt: 'sua', ma: ['QD-15', 'QD-19'], vai: BM, man: 'Form sửa mục giá (Phiếu thưởng, có công tắc Phiếu nghỉ việc nhà)', trangThai: 'form sửa', cao: 'man', tam: 'day',
     async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('price-form', { id: 'gia-mot-ngay-khong-lam-viec-nha' })); await coChu(c, 'Phiếu nghỉ việc nhà'); await coChu(c, 'Mô tả trên phiếu'); } },
   { file: 'QD-15', tt: 'xoa', ma: ['QD-15'], vai: BM, man: 'Form mục giá: bấm Xoá lần đầu', trangThai: 'xác nhận xoá', cao: 'man', tam: 'day',
@@ -509,9 +494,6 @@ export const ANH = [
   { file: 'QD-21', tt: 'xong', ma: ['QD-21'], vai: BM, man: 'Cập nhật theo bảng mẫu: vừa bấm Áp dụng, thông báo có Hoàn tác', trangThai: 'sau khi áp dụng', cao: 'man', tam: 'day',
     sua: sua(d => { d.kids['k-sa'].tableVer = 1; d.kids['k-sa'].name = 'Sa'; delete d.kids['k-sa'].dayFrom; d.chores['mau-lau-ban'].money = 1000; d.rewards['gia-noi-nong'].price = 5000; }),
     async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('table-update')); await c.click(M + act('table-apply')); await coChu(c, 'Đã cập nhật quy định'); await coChu(c, 'Hoàn tác'); } },
-  { file: 'VD-73', ma: ['VD-73'], vai: BM, man: 'Quy định sau khi bố xoá việc Đổ rác và đổi tên Lau bàn: gợi ý Bảng mẫu còn 2 mục, chỉ có nút Thêm vào', trangThai: 'bằng chứng vấn đề', cao: 'man', kho: [390],
-    sua: sua(d => { delete d.chores['mau-do-rac']; d.chores['mau-lau-ban'].name = 'Lau bàn ăn'; }),
-    async buoc(c) { await c.go('/#quy-dinh'); await coChu(c, 'Bảng mẫu còn 2 mục chưa có ở đây'); } },
   { file: 'VD-75', ma: ['VD-75'], vai: BM, man: 'Hôm nay của nhà mới vừa thêm con đầu tiên: không có gợi ý Dùng bảng mẫu', trangThai: 'bằng chứng vấn đề', kho: [390], fb: () => ({}),
     async buoc(c) { await c.go('/'); await c.click('[data-setup="new"]'); await c.click(act('kid-form'), { nth: 0 }); await c.fill({ '#kname': 'Bin' }); await c.click(M + act('kid-save')); await c.cho(800); await coChu(c, 'Hoàn thành BTVN trên lớp');
       if (await c.eval(() => !!document.querySelector('[data-act="seed"]'))) c.st.errs.push('màn đã có nút Dùng bảng mẫu: vấn đề qd-4 không còn'); } },
@@ -549,44 +531,40 @@ export const ANH = [
     async buoc(c) { await c.go('/'); await tabCon(c, 'acct'); await c.click('#km ' + act('buy-form', { id: 'gia-xem-tv' })); await coChu(c, 'Con chưa đủ tiền'); } },
   { file: 'CN-26', ma: ['CN-26', 'CN-24'], vai: MC, man: 'Bài cô giao có file: nút Nhờ bố mẹ in', sua: sua((d, ls, x) => { mayCuaSu(d, ls, x); coBaiCoFile(d, ls); }),
     async buoc(c) { await c.go('/'); await c.click('#km [data-act="hw-view"][data-id$="~hw-in"]'); await coChu(c, 'Nhờ bố mẹ in'); } },
-  { file: 'VD-66', tt: 'con', ma: ['VD-66'], vai: MC, man: 'Lịch sử 411 dòng: đã hiện 300 dòng, nút Xem thêm 111 dòng bấm không ra gì', trangThai: 'rất nhiều dữ liệu', kho: [390], cao: 'man',
-    sua: sua((d, ls, x) => { mayCuaSu(d, ls, x); for (let i = 0; i < 400; i++) d.ledger['lm' + i] = { kid: 'k-su', amount: 1000, kind: 'bonus', note: 'Thưởng thêm thử ' + i, at: new Date(Date.parse('2026-11-01T00:00:00Z') + i * 3600e3).toISOString() }; }),
-    async buoc(c) { await c.go('/'); await tabCon(c, 'acct'); await c.click('#km ' + act('hist-all')); await c.click('#km ' + act('hist-all')); await coChu(c, 'Xem thêm 111 dòng'); await c.eval(() => { const km = document.getElementById('km'); km.scrollTop = km.scrollHeight; }); } },
   // ---------- Bản 2, nhóm gia-dinh-du-lieu: trạng thái khác của màn và ảnh bằng chứng ----------
   { file: 'DL-07', ma: ['DL-07'], vai: BM, man: 'Hôm nay khi mất mạng: dòng Đang offline, sẽ đồng bộ sau', trangThai: 'mất mạng (Firestore giả)', cao: 'man', fb: fbNha,
     async buoc(c) { await c.go(`/?gd=${FAM}#hom-nay`); await c.page.context().setOffline(true); await c.doi(300); await coChu(c, 'Đang offline, sẽ đồng bộ sau'); } },
-  { file: 'DL-07', tt: 'dang-tai', ma: ['DL-07', 'GD-15'], vai: BM, man: 'Màn chờ lúc dữ liệu của nhà chưa về', trangThai: 'đang tải (Firestore giả bản chậm)', cao: 'man', fb: fbNha,
-    async buoc(c) { await fsCham(c); await c.go(`/?gd=${FAM}#hom-nay`); await coChu(c, 'Đang mở Misa Misu'); await coChu(c, 'Đang tải'); } },
-  { file: 'DL-04', tt: 'loi', ma: ['VD-90', 'DL-04', 'DL-07'], vai: 'máy đã có gia đình', man: 'Màn mở đầu khi không kết nối được Firebase', trangThai: 'lỗi kết nối (chặn file SDK giả)', cao: 'man', fb: fbNha, ls: { 'be-cham-ngoan-family': FAM },
-    async buoc(c) { await c.page.context().route('https://www.gstatic.com/firebasejs/**/firebase-app.js', r => r.abort()); await c.go('/'); await c.doi(300); await coChu(c, 'Không kết nối được Firebase'); boLoi(c, /console\.error|firebase-app\.js|Failed to fetch/); } },
+  { file: 'DL-07', tt: 'dang-tai', ma: ['DL-07', 'GD-15'], vai: BM, man: 'Màn chờ lúc dữ liệu của nhà chưa về', trangThai: 'đang tải (Firestore giả bản chậm)', cao: 'man', fb: fbNha, loi: 'cham',
+    async buoc(c) { await c.go(`/?gd=${FAM}#hom-nay`); await coChu(c, 'Đang mở Misa Misu'); await coChu(c, 'Đang tải'); } },
+  { file: 'DL-04', tt: 'loi', ma: ['VD-90', 'DL-04', 'DL-07'], vai: 'máy đã có gia đình', man: 'Không kết nối được Firebase: nói rõ lý do, có Thử lại, vẫn ở nhà mình', trangThai: 'lỗi kết nối (Firestore giả)', cao: 'man', fb: fbNha, ls: { 'be-cham-ngoan-family': FAM }, loi: 'tai',
+    async buoc(c) { await c.go('/'); await c.doi(300); await coChu(c, 'Chưa kết nối được'); await coChu(c, 'Thử lại'); await khongChu(c, 'Tạo gia đình mới'); boLoi(c, /console\.error|firebase-app\.js|Failed to fetch|dynamically imported/); } },
   { file: 'DL-04', tt: 'ma-sai', ma: ['DL-04'], vai: 'máy mới', man: 'Màn mở đầu khi mã gia đình quá ngắn', trangThai: 'mã sai', cao: 'man', fb: () => ({}),
     async buoc(c) { await c.go('/'); await c.fill({ '#famcode': 'abc-123' }); await c.click('[data-setup="join"]'); await coChu(c, 'Mã gia đình chưa đúng'); } },
   { file: 'GD-09', ma: ['GD-09', 'GD-07', 'GD-10', 'GD-11'], vai: BM, man: 'Gia đình khi nhà dùng Firebase và đã có mã PIN: link riêng cho máy của từng con', trangThai: 'nhà dùng Firebase, có mã PIN (Firestore giả)', tam: 'Chia sẻ và máy của con',
     fb: fbNhaPin, ls: { 'be-cham-ngoan-role': JSON.stringify({ [FAM]: 'parent' }) },
-    async buoc(c) { await c.go(`/?gd=${FAM}#gia-dinh`); await coChu(c, 'Sao chép link cho máy của Su'); } },
+    async buoc(c) { await c.go(`/?gd=${FAM}#gia-dinh`); await coChu(c, 'Máy của Su'); await coChu(c, 'Gửi link hoặc khoá máy này'); } },
   { file: 'GD-02', tt: 'form', ma: ['GD-02', 'GD-05'], vai: BM, man: 'Form Thêm con', trangThai: 'form thêm',
     async buoc(c) { await c.go('/#gia-dinh'); await c.click(act('page-add')); await coChu(c, 'Thêm con'); } },
-  { file: 'GD-02', tt: 'xoa', ma: ['VD-87', 'GD-02'], vai: BM, man: 'Xoá con: bấm lần đầu, nút đổi thành Bấm lần nữa để xoá', trangThai: 'xác nhận xoá', cao: 'man', tam: 'day',
-    async buoc(c) { await c.go('/#gia-dinh'); await c.click(act('kid-form', { id: 'k-su' })); await c.click(M + act('kid-del')); await c.toi(M + act('kid-del')); await coChu(c, 'Bấm lần nữa để xoá'); } },
+  { file: 'GD-02', tt: 'xoa', ma: ['VD-87', 'GD-02'], vai: BM, man: 'Xoá con: ghi rõ những gì của con sẽ mất, nhắc tải bản sao lưu trước', trangThai: 'xác nhận xoá', cao: 'man',
+    async buoc(c) { await c.go('/#gia-dinh'); await c.click(act('kid-form', { id: 'k-su' })); await c.click(M + act('kid-del')); await coChu(c, 'Xoá Su?'); await coChu(c, 'Tiền đang có'); await coChu(c, 'Tải bản sao lưu'); } },
   { file: 'GD-01', tt: 'trong', ma: ['GD-01', 'GD-15', 'DL-01'], vai: BM, man: 'Gia đình khi nhà chưa có con (lưu trên trình duyệt)', trangThai: 'trống',
     sua: sua((d, ls) => { for (const k of Object.keys(d)) d[k] = {}; for (const k of Object.keys(ls)) if (k.startsWith('misa-misu-so:')) delete ls[k]; }),
     async buoc(c) { await c.go('/#gia-dinh'); await coChu(c, 'Thêm tên và hình đại diện cho từng con'); } },
   { file: 'GD-06', tt: 'trong', ma: ['GD-06'], vai: BM, man: 'Các con ở đâu khi chưa ghi gì', trangThai: 'trống', cao: 'man', sua: sua(d => { d.stays = {}; }),
     async buoc(c) { await c.go('/#gia-dinh'); await coChu(c, 'Ghi ngày nào các con ở nhà B4'); } },
-  { file: 'GD-13', tt: 'xong', ma: ['VD-86', 'GD-13'], vai: BM, man: 'Nhập từ file sao lưu xong: thông báo Đã nhập', trangThai: 'sau khi nhập', cao: 'man',
-    async buoc(c) { await c.go('/#gia-dinh'); const d = await c.eval(k => localStorage.getItem(k), MAIN);
-      await c.files('#import-file', [{ name: 'misa-misu-sao-luu-2026-11-23.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'be-cham-ngoan', version: 1, data: JSON.parse(d) })) }]); await coChu(c, 'Đã nhập: 2 con mới'); } },
+  { file: 'GD-13', tt: 'xong', ma: ['VD-86', 'GD-13'], vai: BM, man: 'Nhập từ file sao lưu xong: thông báo Đã nhập, có Hoàn tác', trangThai: 'sau khi nhập', cao: 'man',
+    async buoc(c) { await nhapFile(c); await c.click(M + act('import-go')); await coChu(c, 'Đã nhập:'); await coChu(c, 'Hoàn tác'); } },
+  { file: 'GD-13', tt: 'xem', ma: ['GD-13', 'VD-86', 'VD-14'], vai: BM, man: 'Nhập từ file sao lưu: xem trước số dư từng con và những gì sẽ thêm, tắt được từng nhóm', trangThai: 'xem trước khi nhập', cao: 'man',
+    async buoc(c) { await nhapFile(c); await coChu(c, '140.000đ → 180.000đ'); await coChu(c, 'Thay mục đang khác theo file'); } },
+  { file: 'GD-08', tt: 'ma', ma: ['GD-08', 'VD-01'], vai: BM, man: 'Vừa đặt mã PIN: app đưa mã khôi phục, chỉ hiện một lần', trangThai: 'vừa đặt mã PIN', cao: 'man',
+    async buoc(c) { await c.go('/#gia-dinh'); await c.click(act('pin-set')); await c.fill({ '#pin': '2468' }); await c.click(M + act('pin-ok')); await c.cho(400); await coChu(c, 'Mã khôi phục'); } },
+  { file: 'GD-08', tt: 'quen', ma: ['GD-08', 'CN-04', 'VD-01'], vai: MC, man: 'Quên mã PIN: gõ mã khôi phục thì máy này thành máy của bố mẹ', trangThai: 'quên mã PIN', cao: 'man', sua: sua((d, ls, x) => { mayCuaSu(d, ls, x); d.paid.caidat.pinMa = 'da-bam'; }),
+    async buoc(c) { await c.go('/'); await c.click('#km ' + act('role-parent')); await c.click(M + act('pin-lost')); await coChu(c, 'Quên mã PIN'); await coChu(c, 'mã khôi phục'); } },
   { file: 'GD-14', tt: 'da-nho', ma: ['GD-14'], vai: BM, man: 'Mục Sao lưu khi máy đã nhớ mật khẩu lịch gia đình', trangThai: 'máy đã nhớ mật khẩu', tam: 'Sao lưu',
     sua: sua((d, ls) => { ls['be-cham-ngoan-seed'] = JSON.stringify({ pass: 'mat-khau-thu', ver: banLich() }); }),
     async buoc(c) { await c.go('/#gia-dinh'); await coChu(c, 'Máy này đã nhớ mật khẩu lịch gia đình'); } },
-  { file: 'VD-88', ma: ['VD-88'], kho: [390], vai: BM, man: 'Mạng chậm quá 10 giây: nhà đã có Su, Sa nhưng máy bố mẹ hiện Bắt đầu với các con', trangThai: 'Firestore giả bản chậm, sau 10 giây', cao: 'man', fb: fbNha,
-    async buoc(c) { await fsCham(c); await c.go(`/?gd=${FAM}#hom-nay`); await c.doi(10500); await coChu(c, 'Bắt đầu với các con'); await coChu(c, 'Đang offline, sẽ đồng bộ sau'); boLoi(c, /chưa ổn định/); } },
-  { file: 'VD-89', ma: ['VD-89'], kho: [390], vai: 'máy mới', man: 'Mở link mời lệch một ký tự: vào thẳng một gia đình trống, không báo gì', trangThai: 'link mời sai (Firestore giả)', cao: 'man', fb: fbNha,
-    async buoc(c) { await c.go('/?gd=gia01-gia01-gia01-gia02'); await coChu(c, 'Bắt đầu với các con'); } },
   // ---------- Bản 2, nhóm chung-in: trạng thái khác của màn và ảnh bằng chứng ----------
   // Ảnh bằng chứng lỗi hiển thị (giao diện chung)
-  { file: 'VD-102', ma: ['VD-102'], vai: BM, man: 'Form sửa việc: tên dài bị cắt trong ô tên (việc "Chuẩn bị sách vở cho buổi học thêm hôm sau")', kho: [390], cao: 'man',
-    async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('chore-form', { id: 'mau-chuan-bi-sach-vo-cho-buoi-hoc-them-hom-sau' })); await coChu(c, 'Sửa việc'); } },
   { file: 'VD-103', ma: ['VD-103'], vai: BM, man: 'Hàng chọn con khi nhà có ba con (Bảo Anh, Minh Khôi, Gia Hân): con thứ ba không thấy, không có dấu hiệu vuốt', kho: [390], cao: 'man',
     sua: sua(d => { d.kids['k-su'].name = 'Bảo Anh'; d.kids['k-sa'].name = 'Minh Khôi'; d.kids['k-c3'] = { name: 'Gia Hân', avatar: '🐱', order: 2, tint: 2, since: '2026-11-16', dayBonus: 15000, dayFrom: '2026-11-16' }; }),
     async buoc(c) { await c.go('/#hom-nay'); await coChu(c, 'Bảo Anh'); } },
@@ -615,19 +593,84 @@ export const ANH = [
       for (let i = 0; i < 3; i++) t.rows.push({ s: `1${6 + i}:20`, e: `1${6 + i}:55`, d: { 1: 'Toán', 2: 'Tiếng Việt', 3: 'Tiếng Anh', 4: 'Toán', 5: 'Giáo dục công dân và pháp luật', 6: 'Toán' } });
       for (let i = 0; i < 8; i++) d.lessons['x' + i] = { kid: 'k-su', day: i % 7, s: '19:00', e: '20:30', name: 'Lớp năng khiếu số ' + i + ' tên khá dài' }; }),
     async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-kid', { kid: 'k-su' })); await c.check('input[name="truong"][value="tkb"]'); await c.click(act('tkb-print')); } },
-  { file: 'IN-03', tt: 'trong', ma: ['VD-101', 'IN-03'], vai: BM, man: 'Tờ in bảng giá khi nhà chưa có việc và mục giá nào: chỉ có tiêu đề', trangThai: 'trống', in: true,
+  { file: 'IN-03', tt: 'trong', ma: ['VD-101'], vai: BM, man: 'Tờ in bảng giá khi nhà chưa có việc và mục giá nào: chỉ có tiêu đề', trangThai: 'trước khi sửa', in: true, cu: true },
+  { file: 'IN-04', tt: 'trong', ma: ['VD-101', 'IN-04', 'IN-03'], vai: BM, man: 'Menu ⋯ của Quy định khi chưa có việc và mục giá nào: In bảng giá, In phiếu thưởng bị khoá', trangThai: 'trống (mục in bị khoá)', cao: 'man', tam: 'day',
     sua: sua(d => { d.chores = {}; d.rewards = {}; }),
-    async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('price-menu')); await c.click(M + act('prices-print')); } },
-  { file: 'IN-04', tt: 'trong', ma: ['VD-101', 'IN-04', 'IN-03'], vai: BM, man: 'Menu ⋯ của Quy định khi chưa có phiếu thưởng: In phiếu thưởng bị khoá, In bảng giá thì không', trangThai: 'trống (mục in bị khoá)', cao: 'man', tam: 'day',
-    sua: sua(d => { d.chores = {}; d.rewards = {}; }),
-    async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('price-menu')); await coChu(c, 'In phiếu thưởng'); } },
+    async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('price-menu')); await coChu(c, 'In phiếu thưởng');
+      if (await c.eval(() => [...document.querySelectorAll('#modal [data-act="prices-print"], #modal [data-act="coupons-print"]')].filter(b => b.disabled).length) !== 2) c.st.errs.push('In bảng giá, In phiếu thưởng chưa bị khoá'); } },
   { file: 'IN-05', tt: 'trong', ma: ['IN-05'], vai: BM, man: 'Menu ⋯ của sổ chưa có buổi đã học: In sổ học bị khoá', trangThai: 'trống (mục in bị khoá)', cao: 'man', tam: 'day',
     async buoc(c) { await c.go('/#lich-hoc/so/lop-k-sa-3'); await c.click(act('so-menu')); await coChu(c, 'In sổ học'); } },
-  { file: 'IN-03', tt: 'nhieu', ma: ['IN-03'], vai: BM, man: 'Tờ in bảng giá khi có rất nhiều việc và 28 phiếu thưởng (in ra 2 trang)', trangThai: 'rất nhiều dữ liệu', in: true,
+  { file: 'IN-03', tt: 'nhieu', ma: ['IN-03'], vai: BM, man: 'Tờ in bảng giá khi có rất nhiều việc và 28 phiếu thưởng: tự thu vừa một trang', trangThai: 'rất nhiều dữ liệu', in: true,
     sua: sua(d => { for (let i = 1; i <= 15; i++) d.chores['them-' + i] = { days: [0, 1, 2, 3, 4, 5, 6], kind: 'must', slot: 'toi', name: `Việc buổi tối số ${i} có tên khá là dài đó nha`, icon: '🧹', money: i % 3 ? 0 : 5000, kids: ['k-su', 'k-sa'], order: 50 + i, since: '2026-11-16' };
       for (let i = 1; i <= 22; i++) d.rewards['ph-' + i] = { name: `Phiếu thưởng số ${i}`, icon: '🎁', kind: 'gift', price: i * 5000, note: 'Ghi chú ngắn cho phiếu này' }; }),
     async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('price-menu')); await c.click(M + act('prices-print')); } },
   { file: 'IN-04', tt: 'nhieu', ma: ['IN-04'], vai: BM, man: 'Tờ in phiếu thưởng khi có 28 phiếu (in ra 2 trang, phiếu không bị cắt đôi)', trangThai: 'rất nhiều dữ liệu', in: true,
     sua: sua(d => { for (let i = 1; i <= 22; i++) d.rewards['ph-' + i] = { name: `Phiếu thưởng số ${i}`, icon: '🎁', kind: 'gift', price: i * 5000, note: 'Ghi chú ngắn cho phiếu này' }; }),
     async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('price-menu')); await c.click(M + act('coupons-print')); } },
+  // ---------- Vấn đề đã sửa: ảnh trước khi sửa (cu, giữ ảnh cũ) và ảnh sau khi sửa ----------
+  ...[['VD-35', 'Xem cả tuần, lùi về tuần trước: vẫn ghi "tuần này kiếm", "Tuần này 3 ngày đủ việc"'],
+    ['VD-36', 'Thẻ Sổ học của cô: sổ chưa ghi mức học phí vẫn có nhãn "Chưa đóng HP tháng 10"'],
+    ['VD-39', 'Tối thứ Sáu: "Nộp BTVN cho buổi học thêm hôm sau · mai học Bóng rổ"'],
+    ['VD-45', 'Hôm nay của Sa tối 24/11: bài Toán ở trường bị ghi nghỉ học thêm, chưa phải nộp'],
+    ['VD-49', 'Bài tập có một bước là link dài: cả trang tràn ngang'],
+    ['VD-54', 'Tháng 10 đã xác nhận 1.200.000đ, cô ghi thêm buổi: vẫn ghi Đã đóng với 1.400.000đ'],
+    ['VD-63', 'Sa đang âm tiền bấm phiếu Miễn phí: app báo còn thiếu 40.000đ'],
+    ['VD-66', 'Lịch sử 411 dòng: đã bấm Xem thêm, nút "Xem thêm 111 dòng" vẫn còn và bấm không hiện thêm'],
+    ['VD-66', 'Lịch sử 411 dòng trên máy của con: đã hiện 300 dòng, nút Xem thêm 111 dòng bấm không ra gì', 'con'],
+    ['VD-67', 'Đã Huỷ khoản Mua Bộ Lego: tiền về 140.000đ nhưng Bộ Lego vẫn ở Đã đạt, không có nút nào'],
+    ['VD-73', 'Quy định sau khi bố xoá việc Đổ rác và đổi tên Lau bàn: gợi ý Bảng mẫu còn 2 mục, chỉ có nút Thêm vào'],
+    ['VD-88', 'Mạng chậm quá 10 giây: nhà đã có Su, Sa nhưng máy bố mẹ hiện Bắt đầu với các con'],
+    ['VD-89', 'Mở link mời lệch một ký tự: vào thẳng một gia đình trống, không báo gì'],
+    ['VD-102', 'Form sửa việc: tên dài bị cắt trong ô tên (việc "Chuẩn bị sách vở cho buổi học thêm hôm sau")']]
+    .map(([ma, man, tt]) => ({ file: ma, ...(tt ? { tt } : {}), ma: [ma], vai: tt === 'con' ? MC : ma === 'VD-89' ? 'máy mới' : BM, man, trangThai: 'trước khi sửa', kho: [390], cu: true })),
+  { file: 'VD-35', tt: 'sau', ma: ['VD-35', 'HN-29'], vai: BM, man: 'Xem cả tuần, lùi về tuần trước: ghi "tuần đó kiếm"', trangThai: 'tuần trước, sau khi sửa', kho: [390],
+    async buoc(c) { await c.go('/#hom-nay'); await c.click(act('today-menu')); await c.click(M + act('today-mode', { v: 'week' })); await c.click(act('grid-week', { n: '-7' })); await coChu(c, 'tuần đó kiếm'); await coChu(c, '16/11 – 22/11'); await khongChu(c, 'tuần này kiếm'); } },
+  { file: 'VD-36', tt: 'sau', ma: ['VD-36', 'HN-14'], vai: BM, man: 'Thẻ Sổ học của cô: sổ chưa ghi mức học phí thì không báo chưa đóng', trangThai: 'sổ chưa ghi mức học phí, sau khi sửa', kho: [390], tam: 'Sổ học của cô',
+    sua: sua((d, ls) => { const k = 'misa-misu-so:lop-' + d.paid['lop-k-su-0'].code, so = JSON.parse(ls[k]); delete so.info.paid; ls[k] = JSON.stringify(so); d.paid['lop-k-su-0'].fee = 0; }),
+    async buoc(c) { await c.go('/#hom-nay'); await coChu(c, 'Nhật ký học Tiếng Việt'); await khongChu(c, 'Chưa đóng HP'); } },
+  { file: 'VD-39', tt: 'sau', ma: ['VD-39', 'HN-15', 'HN-17'], vai: BM, man: 'Tối thứ Sáu, mai chỉ có Bóng rổ: không còn việc nộp BTVN, soạn sách vở cho buổi học thêm', trangThai: 'tối trước buổi Bóng rổ, sau khi sửa', kho: [390], gio: '2026-11-27T19:00:00+07:00', tam: 'Buổi tối',
+    async buoc(c) { await c.go('/#hom-nay'); await coChu(c, 'Buổi tối'); await khongChu(c, 'Nộp BTVN cho buổi học thêm'); await khongChu(c, 'mai học Bóng rổ'); } },
+  { file: 'VD-45', tt: 'sau', ma: ['VD-45', 'HN-12'], vai: BM, man: 'Hôm nay của Sa tối 24/11, mai chỉ nghỉ học thêm: bài Toán ở trường vẫn ghi hạn ngày mai', trangThai: 'mai nghỉ học thêm, sau khi sửa', kho: [390], gio: '2026-11-24T18:30:00+07:00', tam: 'Bài cần nộp',
+    sua: sua(d => { d.events.nghit = { name: 'Cô gia sư bận', icon: '🏖️', kind: 'holiday', off: 'lessons', from: '2026-11-25', kids: ['k-sa'] };
+      d.tasks.toan = { kid: 'k-sa', title: 'Bài tập Toán SGK trang 30', kind: 'bt', subj: 'Toán', due: '2026-11-25', notes: '', steps: [], done: false, doneAt: '' }; }),
+    async buoc(c) { await c.go('/#hom-nay'); await c.click(act('today-kid', { kid: 'k-sa' })); await coChu(c, 'Bài tập Toán SGK trang 30'); await khongChu(c, 'chưa phải nộp'); } },
+  { file: 'VD-49', tt: 'sau', ma: ['VD-49', 'HT-04'], vai: BM, man: 'Bài tập có một bước là link dài: link tự xuống dòng trong thẻ', trangThai: 'bước là một link dài, sau khi sửa', kho: [390], cao: 'man',
+    sua: sua(d => { d.tasks.t1.steps[2].t = 'https://docs.google.com/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789/edit'; }),
+    async buoc(c) { await c.go('/#lich-hoc'); await c.click(act('learn-kid', { kid: 'k-su' })); await coChu(c, 'docs.google.com'); if (await c.eval(() => document.documentElement.scrollWidth > innerWidth)) c.st.errs.push('trang vẫn tràn ngang'); } },
+  { file: 'VD-102', tt: 'sau', ma: ['VD-102', 'QD-07'], vai: BM, man: 'Form sửa việc: tên dài tự xuống dòng, đọc được hết', trangThai: 'tên dài, sau khi sửa', kho: [390], cao: 'man',
+    async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('chore-form', { id: 'mau-chuan-bi-sach-vo-cho-buoi-hoc-them-hom-sau' })); await coChu(c, 'Sửa việc'); } },
+  { file: 'HT-23', tt: 'thieu', ma: ['HT-23', 'HT-22', 'VD-54'], vai: BM, man: 'Trang sổ: tháng 10 đã đóng, cô ghi thêm buổi thì báo còn thiếu 200.000đ, có nút Đã chuyển nốt', trangThai: 'đóng rồi, cô ghi thêm buổi', cao: 'man',
+    sua: sua(suaSo('lop-k-su-0', so => { so.sessions['them-2910'] = { date: '2026-10-29', state: 'done', mode: 'off', mins: 120, topic: '', content: 'Học bù', src: '', note: 'Con học tốt', next: '', links: [], files: [], at: '2026-11-23T10:00:00.000Z' }; })),
+    async buoc(c) { await c.go('/#lich-hoc/so/lop-k-su-0'); await coChu(c, 'còn thiếu'); await coChu(c, '200.000đ'); await coChu(c, 'Đã chuyển nốt'); } },
+  { file: 'HT-18', tt: 'doi-muc', ma: ['HT-18', 'HT-22', 'VD-54', 'VD-60'], vai: BM, man: 'Form Sửa sổ: đổi mức học phí thì hỏi mức mới tính từ tháng nào; Nhắc bài từ ngày', trangThai: 'đổi mức học phí',
+    async buoc(c) { await c.go('/#lich-hoc/so/lop-k-su-0'); await c.click(act('so-menu')); await c.click(M + act('cls-form')); await c.fill({ '#clfee': '250000' }); await coChu(c, 'Mức mới tính từ'); await coChu(c, 'Nhắc bài từ ngày'); } },
+  { file: 'TK-06', tt: 'mien-phi', ma: ['TK-06', 'VD-63'], vai: BM, man: 'Sa đang âm tiền vẫn đổi được phiếu miễn phí', trangThai: 'số dư âm, phiếu miễn phí', kho: [390], cao: 'man',
+    async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('acct-kid', { kid: 'k-sa' })); await c.check('input[name="akind"][value="spend"]'); await c.click(act('acct-preset', { id: 'gia-moi-ban-den-choi' })); await coChu(c, 'cho Sa, miễn phí'); await c.eval(() => document.querySelector('[data-act="acct-preset"][data-id="gia-moi-ban-den-choi"]').scrollIntoView({ block: 'center' })); } },
+  { file: 'TK-09', tt: 'nhieu', ma: ['TK-09', 'VD-66'], vai: BM, man: 'Lịch sử 411 dòng: bấm Xem thêm hai lần thì xem được tới dòng cũ nhất', trangThai: 'rất nhiều dữ liệu, cuối danh sách', cao: 'man', sua: sua(d => nhieuDong(d)),
+    async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('hist-all')); await c.click(act('hist-all')); await cuoiLichSu(c, '#app'); } },
+  { file: 'CN-28', tt: 'nhieu', ma: ['CN-28', 'VD-66'], vai: MC, man: 'Lịch sử 411 dòng trên máy của con: xem được tới dòng cũ nhất', trangThai: 'rất nhiều dữ liệu, cuối danh sách', kho: [390], cao: 'man', sua: sua((d, ls, x) => { mayCuaSu(d, ls, x); nhieuDong(d); }),
+    async buoc(c) { await c.go('/'); await tabCon(c, 'acct'); await c.click('#km ' + act('hist-all')); await c.click('#km ' + act('hist-all')); await cuoiLichSu(c, '#km'); } },
+  { file: 'TK-09', tt: 'mo-dong', ma: ['TK-09', 'VD-71'], vai: BM, man: 'Lịch sử: bấm một dòng dài thì đọc được đủ chữ', trangThai: 'một dòng đang mở', kho: [390], cao: 'man',
+    async buoc(c) { await c.go('/#tai-khoan'); await c.eval(() => { const l = [...document.querySelectorAll('#app [data-act="hist-row"]')], x = l.find(e => e.querySelector('.s')?.scrollWidth > e.querySelector('.s')?.clientWidth) || l.sort((a, b) => b.textContent.length - a.textContent.length)[0]; x.click(); x.scrollIntoView({ block: 'center' }); }); await c.cho(200); } },
+  { file: 'TK-11', tt: 'da-dat', ma: ['TK-11', 'VD-67'], vai: BM, man: 'Bấm mục tiêu ở nhóm Đã đạt: đưa về đang để dành (trả lại tiền) hoặc xoá khỏi danh sách', trangThai: 'mục tiêu đã mua', cao: 'man', sua: sua(d => { d.goals.g1.price = 100000; }),
+    async buoc(c) { await c.go('/#tai-khoan'); await c.click(act('goal-buy', { id: 'g1' })); await c.click(act('goal-buy', { id: 'g1' })); await c.doi(7500); await c.click(act('sec-toggle', { key: 'goal-done' })); await c.click(act('goal-done', { id: 'g1' })); await coChu(c, 'Đưa về đang để dành'); await coChu(c, 'Xoá khỏi danh sách'); } },
+  { file: 'QD-20', tt: 'mau', ma: ['QD-20', 'QD-01', 'VD-73'], vai: BM, man: 'Thêm từ bảng mẫu: bật từng mục muốn thêm, Để sau hoặc Không cần mục nào', trangThai: 'bảng mẫu còn mục chưa có', cao: 'man',
+    sua: sua(d => { delete d.chores['mau-do-rac']; delete d.rewards['gia-noi-tuc']; d.chores['mau-lau-ban'].name = 'Lau bàn ăn'; }),
+    async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('mau-form')); await coChu(c, 'Thêm từ bảng mẫu'); await coChu(c, 'Không cần mục nào'); await coChu(c, 'Đổ rác'); } },
+  { file: 'QD-06', tt: 'form', ma: ['QD-06', 'QD-07', 'VD-72', 'VD-74'], vai: BM, man: 'Form thêm Việc thích làm: chỉ hiện các dòng dùng cho loại việc này', trangThai: 'form thêm', cao: 'man',
+    async buoc(c) { await c.go('/#quy-dinh'); await c.click(act('chore-form', { kind: 'fun' })); await coChu(c, 'Thêm việc'); await coChu(c, 'Việc thích làm'); await khongChu(c, 'Tiền mỗi lần'); } },
+  { file: 'HN-29', tt: 'doc', ma: ['HN-29', 'HN-20', 'VD-34'], vai: BM, man: 'Xem cả tuần: bấm ô việc đọc sách cũng hỏi đã đọc gì, bao nhiêu trang', trangThai: 'bấm ô việc đọc sách', kho: [390], cao: 'man',
+    async buoc(c) { await c.go('/#hom-nay'); await c.click(act('today-menu')); await c.click(M + act('today-mode', { v: 'week' })); await c.click(act('grid-tick', { kid: 'k-su', chore: 'mau-doc-sach-30-phut', d: '2026-11-23' })); await coChu(c, 'trang'); if (await c.eval(() => document.getElementById('modal').hidden)) c.st.errs.push('không mở form đọc sách'); } },
+  { file: 'CN-03', tt: 'mat-mang', ma: ['CN-03', 'DL-07', 'VD-81'], vai: MC, man: 'Máy của con khi mất mạng: con vẫn làm được, có mạng bố sẽ nhận', trangThai: 'mất mạng (Firestore giả)', cao: 'man', fb: fbNhaPin,
+    async buoc(c) { await c.go(`/?gd=${FAM}&con=k-su`); await c.page.context().setOffline(true); await c.cho(600); await coChu(c, 'Chưa có mạng. Con cứ làm'); boLoi(c, /ERR_INTERNET_DISCONNECTED|không tải được/); } },
+  { file: 'CN-25', tt: 'qua-10', ma: ['CN-25', 'HT-27', 'VD-51'], vai: MC, man: 'Con nộp quá 10 file: app nhận đủ 10 và nói rõ còn mấy file chưa thêm', trangThai: 'chọn 12 file', kho: [390], cao: 'man', sua: mayCon,
+    async buoc(c) { await c.go('/'); await tabCon(c, 'learn'); await c.click('#km ' + act('learn-tab', { v: 'hoc-them' })); await c.click('#km [data-act="hw-view"][data-id$="~hw-thu"]'); await c.files('#sub-file', Array.from({ length: 12 }, (_, i) => trang(i + 1))); await c.doi(600); await coChu(c, 'Mỗi bài nộp tối đa 10 file'); } },
+  { file: 'CO-06', tt: 'ngay-toi', ma: ['CO-06', 'VD-55'], vai: CO, man: 'Cô chọn Đã học cho một ngày chưa tới: app nhắc, chưa lưu', trangThai: 'ngày chưa tới', kho: [390], cao: 'man',
+    async buoc(c, x) { await c.go('/?lop=' + x.lop('lop-k-su-0')); await c.click(act('sess-form'), { nth: 0 }); await c.check('#modal input[name="sstate"][value="done"]'); await c.fill({ '#sdate': '2026-12-20', '#snote': 'Con học tốt' }); await c.click(M + act('sess-save')); await coChu(c, 'chưa tới ngày'); } },
+  { file: 'CO-09', tt: 'bai-cu', ma: ['CO-09', 'HT-26', 'VD-53', 'VD-60'], vai: CO, man: 'Màn của cô, tab Bài tập: nhóm Bài cũ, không nhắc con', trangThai: 'có bài cũ', tam: 'Bài cũ, không nhắc con',
+    async buoc(c, x) { await c.go('/?lop=' + x.lop('lop-k-su-0')); await c.click(act('t-tab', { v: 'bai' })); await coChu(c, 'Bài cũ, không nhắc con'); } },
+  { file: 'DL-07', tt: 'cham', ma: ['DL-07', 'GD-15', 'VD-88'], vai: BM, man: 'Mạng chậm quá 10 giây: nói rõ là chưa tải được, có Thử lại, không mời thêm con', trangThai: 'Firestore giả bản chậm, sau 10 giây', cao: 'man', fb: fbNha, loi: 'cham',
+    async buoc(c) { await c.go(`/?gd=${FAM}#hom-nay`); await c.doi(10500); await coChu(c, 'Mạng chậm, chưa tải được dữ liệu của nhà'); await coChu(c, 'Thử lại'); await khongChu(c, 'Thêm con'); boLoi(c, /chưa ổn định/); } },
+  { file: 'DL-04', tt: 'link-sai', ma: ['DL-04', 'GD-07', 'VD-89'], vai: 'máy mới', man: 'Mở link mời lệch một ký tự: app hỏi lại link, chưa nhớ nhà nào', trangThai: 'link mời sai (Firestore giả)', cao: 'man', fb: fbNha,
+    async buoc(c) { await c.go('/?gd=gia01-gia01-gia01-gia02'); await coChu(c, 'Chưa thấy dữ liệu của gia đình này'); await coChu(c, 'Dán link khác'); } },
 ];
