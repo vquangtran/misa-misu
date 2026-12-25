@@ -3,8 +3,8 @@ import { icon } from './icons.js';
 import { DAILY, daysLabel, DOWN, esc, key, money, norm, printHtml, slug, toast, today, toMin, uid, WDS, WEEK_ORDER, weekStart } from './chung.js';
 import { TABLE_BAL_DATE, TABLE_BALANCES } from './nha-minh.js';
 import { againVnd, balance, bonusRules, choresList, choreSlot, choreVnd, clearMemo, DAY_BONUS, dayBonusOf, del, FEE_UNIT, isDaily, isExtra, isFun,
-  isMust, isWeekly, kidName, kidsList, perWeekOf, placeLow, placeName, placeNames, priceKind, pricesList, priceVnd, put, S, SLOTS, stepText,
-  WEEK_BONUS, weekBonusOf } from './du-lieu.js';
+  isMust, isWeekly, kidName, kidsList, perWeekOf, placeLow, placeName, placeNames, priceKind, pricesList, priceVnd, put, RO, S, SLOTS, stepText,
+  UI, WEEK_BONUS, weekBonusOf } from './du-lieu.js';
 import { addBtn, blankAdd, editBtn, moreBtn, pillBar, plusBtn, secHead, secIsOpen, suggest } from './giao-dien.js';
 import { timeRow } from './chon-gio.js';
 import { areaCard, DAY_SETS, daySet, efF, efH, formFoot, frow, kidRow, openModal, pickGrid, pillNum, pillSel, titleCard, toggle } from './form.js';
@@ -248,12 +248,26 @@ export function weeklyCandidates() {
   return choresList().filter(c => isMust(c) && !isWeekly(c) && names.has(norm(c.name)));
 }
 
+// ---------- lưới ô ----------
+// Ba ô một cột, nhiều hơn thì kéo ngang (màn máy tính thì xếp hết ra). Mỗi ô: hình, tên, số tiền bên phải; bấm để sửa.
+// k: tên của lưới, để khi vẽ lại màn thì giữ chỗ đang kéo tới (keepRuleScroll).
+const ruleTile = (act, id, ic, name, tag) => { const el = RO ? 'div' : 'button';
+  return `<${el} class="rt" title="${esc(name)}" ${RO ? '' : `data-act="${act}" data-id="${id}"`}><span class="ico">${esc(ic)}</span><span class="t">${esc(name)}</span>${tag ? `<span class="v num">${tag}</span>` : ''}</${el}>`; };
+const ruleGrid = (k, tiles) => `<div class="rt-card"><div class="rt-grid" data-k="${k}" style="--rows:${Math.min(3, tiles.length)}">${tiles.join('')}</div></div>`;
+// Gọi trước khi vẽ lại; hàm trả về đặt lại chỗ đang kéo tới của từng lưới.
+export function keepRuleScroll() {
+  const at = [...document.querySelectorAll('.rt-grid')].filter(e => e.scrollLeft).map(e => [e.dataset.k, e.scrollLeft]);
+  return () => at.forEach(([k, x]) => { const e = document.querySelector(`.rt-grid[data-k="${k}"]`); if (e) e.scrollLeft = x; });
+}
+
 // ---------- màn Quy định ----------
 // Trang Quy định: nơi duy nhất thêm, sửa, xoá việc nhà (bốn loại) và các mục giá (thành tích, phạt, phí sử dụng, phiếu thưởng).
 // Màn khác chỉ hiện và dẫn sang đây. Tiêu đề mỗi nhóm có nút thêm ngay tại chỗ: thêm đúng loại đang xem, không phải chọn lại loại trong form.
 export function viewPrices() {
   const kids = kidsList(), chores = choresList(), off = !kids.length;
-  let h = `<div class="day-head tools"><h1>Quy định</h1>${pillBar(moreBtn('price-menu', 'In bảng giá, phiếu thưởng, kế hoạch tuần'), plusBtn('Thêm việc nhà, thành tích, phạt, phí, phiếu thưởng', off))}</div>`;
+  // Mặc định mỗi nhóm là một lưới ô gọn (tên và số tiền, bấm để sửa); chữ Chi tiết đổi sang danh sách có đủ ngày, buổi, ai làm.
+  const full = !!UI.ruleFull;
+  let h = `<div class="day-head tools rule-h"><h1>Quy định</h1>${chores.length || pricesList().length ? `<button class="linkbtn" data-act="rule-full" aria-label="${full ? 'Xem gọn' : 'Xem chi tiết từng mục'}">${full ? 'Gọn' : 'Chi tiết'}</button>` : ''}${pillBar(moreBtn('price-menu', 'In bảng giá, phiếu thưởng, kế hoạch tuần'), plusBtn('Thêm việc nhà, thành tích, phạt, phí, phiếu thưởng', off))}</div>`;
   const miss = missingSamples(), n = miss.chores.length + miss.prices.length;
   const upd = tableUpdate(), allDaily = kids.length > 0 && kids.every(isDaily);
   if (upd) h += suggest('Bảng mẫu có bản mới', `${upd.ops.length} thay đổi${upd.ops.some(o => o.col === 'kids') ? ', trong đó có thưởng theo ngày thay cho thưởng đủ tuần' : ''}. Xem trước rồi mới áp dụng.`, 'Xem thay đổi', 'table-update');
@@ -268,12 +282,14 @@ export function viewPrices() {
   // Mỗi nhóm một nhãn màu, bấm nhãn để gập lại khi chỉ muốn xem nhóm khác. Nút + của nhóm thêm đúng loại đó.
   const sec = (key, tint, kind, cnt, body, note = '') => { const [, label, ic] = CHORE_KINDS.find(x => x[0] === kind);
     return `<section class="slot ${tint}">${secHead(ic, label, { cnt, key, add: off ? '' : addBtn('chore-form', `Thêm: ${label}`, `data-kind="${kind}"`) })}${secIsOpen(key) ? body + (note ? `<p class="foot-note" style="margin:0 6px">${note}</p>` : '') : ''}</section>`; };
-  const list = (l, empty) => l.length ? `<div class="slot-list list">${l.map(choreRow).join('')}</div>` : off ? '' : blankAdd(empty[0], 'chore-form', `data-kind="${empty[1]}"`);
+  const choreTile = c => ruleTile('chore-form', c.id, c.icon || '✅', c.name, isWeekly(c) || isFun(c) ? '' : '+' + money(choreVnd(c)));
+  const list = (l, empty) => l.length ? full ? `<div class="slot-list list">${l.map(choreRow).join('')}</div>` : ruleGrid('chore-' + empty[1], l.map(choreTile)) : off ? '' : blankAdd(empty[0], 'chore-form', `data-kind="${empty[1]}"`);
   const bonusRows = kids.map(k => isDaily(k) ? `<div class="item"><span class="ico">⭐</span><div class="txt"><div class="t">Mỗi ngày làm đủ việc${kids.length > 1 ? ` · ${esc(k.name)}` : ''}</div><div class="s"><b class="num ${dayBonusOf(k) ? 'plus' : ''}">${dayBonusOf(k) ? '+' + money(dayBonusOf(k)) : 'Không thưởng'}</b> · tự cộng khi xong việc phải làm cuối cùng trong ngày</div></div>
       <div class="acts">${editBtn('kid-form', k.id, 'thưởng ngày đủ việc của ' + k.name)}</div></div>` : `<div class="item"><span class="ico">🏆</span><div class="txt"><div class="t">Làm đủ tất cả các ngày trong tuần${kids.length > 1 ? ` · ${esc(k.name)}` : ''}</div><div class="s"><b class="num ${weekBonusOf(k) ? 'plus' : ''}">${weekBonusOf(k) ? '+' + money(weekBonusOf(k)) : 'Không thưởng'}</b> · tự cộng vào cuối tuần</div></div>
       <div class="acts">${editBtn('kid-form', k.id, 'thưởng đủ tuần của ' + k.name)}</div></div>`).join('');
+  const bonusTiles = kids.map(k => { const d = isDaily(k), v = d ? dayBonusOf(k) : weekBonusOf(k); return ruleTile('kid-form', k.id, d ? '⭐' : '🏆', (d ? 'Làm đủ việc' : 'Làm đủ cả tuần') + (kids.length > 1 ? ` · ${k.name}` : ''), v ? '+' + money(v) : 'Không thưởng'); });
   h += `<div class="slots">`;
-  h += sec('bg-week', 'tn3', 'week', weekly.length || '', kids.length || weekly.length ? `<div class="slot-list list">${bonusRows}${weekly.map(choreRow).join('')}</div>` : blankAdd('Thêm con trước rồi giao việc', 'kid-form'),
+  h += sec('bg-week', 'tn3', 'week', weekly.length || '', kids.length || weekly.length ? !full ? ruleGrid('chore-week', [...bonusTiles, ...weekly.map(choreTile)]) : `<div class="slot-list list">${bonusRows}${weekly.map(choreRow).join('')}</div>` : blankAdd('Thêm con trước rồi giao việc', 'kid-form'),
     weekly.length ? (allDaily ? 'Không cộng tiền từng lần. Ngày nào làm đủ hết thì ngày đó được thưởng. Việc ghi “quan trọng” nằm đầu mỗi buổi ở màn Hôm nay.' : 'Không cộng tiền từng lần. Làm đủ tất cả các ngày thì cuối tuần được thưởng.') : kids.length ? `Chưa có việc phải làm nào, nên ${allDaily ? 'thưởng ngày đủ việc' : 'thưởng đủ tuần'} đang tính theo tất cả việc mỗi ngày bên dưới. Mở một việc, chọn Loại việc là Việc phải làm để đưa việc đó lên đây.` : '');
   h += sec('bg-each', 'tn1', 'each', each.length || '', list(each, ['Việc nằm trong lịch mỗi ngày, làm lần nào cộng tiền lần đó', 'each']), each.length && weekly.length ? 'Làm lần nào cộng tiền lần đó. Không tính vào thưởng làm đủ việc.' : '');
   h += sec('bg-extra', 'tn4', 'extra', extra.length || '', list(extra, ['Việc không bắt buộc, làm lúc nào được tiền lúc đó', 'extra']));
@@ -282,8 +298,8 @@ export function viewPrices() {
   for (const [kind, label, ic] of PRICE_KINDS) {
     const list = pricesList(kind);
     h += `<section class="slot ${TINT[kind]}">${secHead(ic, label, { cnt: list.length || '', key: 'bg-' + kind, add: addBtn('price-form', `Thêm: ${label}`, `data-kind="${kind}"`) })}${!secIsOpen('bg-' + kind) ? '' : list.length
-      ? `<div class="slot-list list">${list.map(r => `<div class="item"><span class="ico">${esc(r.icon || ic)}</span><div class="txt"><div class="t">${esc(r.name)}</div><div class="s"><b class="num ${kind === 'gift' ? '' : kind === 'merit' ? 'plus' : 'minus'}">${priceTag(r)}</b>${againVnd(r) ? ` · từ lần 2 trong tuần −${money(againVnd(r))}` : r.all ? ' · trừ hết số tiền đang có' : r.week ? ' · tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt' : r.skip ? ' · miễn việc phải làm một ngày' : ''}</div></div>
-      <div class="acts">${editBtn('price-form', r.id, r.name)}</div></div>`).join('')}</div>${kind === 'merit' ? '<p class="foot-note" style="margin:0 6px">Ở trường hay ở lớp học thêm đều tính như nhau. Con tự báo ở màn của con khi đạt được, bố duyệt thì mới cộng tiền.</p>' : ''}` : blankAdd(EMPTY[kind], 'price-form', `data-kind="${kind}"`)}</section>`;
+      ? `${!full ? ruleGrid('price-' + kind, list.map(r => ruleTile('price-form', r.id, r.icon || ic, r.name, r.week && !r.all ? 'Mất thưởng tuần' : priceTag(r)))) : `<div class="slot-list list">${list.map(r => `<div class="item"><span class="ico">${esc(r.icon || ic)}</span><div class="txt"><div class="t">${esc(r.name)}</div><div class="s"><b class="num ${kind === 'gift' ? '' : kind === 'merit' ? 'plus' : 'minus'}">${priceTag(r)}</b>${againVnd(r) ? ` · từ lần 2 trong tuần −${money(againVnd(r))}` : r.all ? ' · trừ hết số tiền đang có' : r.week ? ' · tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt' : r.skip ? ' · miễn việc phải làm một ngày' : ''}</div></div>
+      <div class="acts">${editBtn('price-form', r.id, r.name)}</div></div>`).join('')}</div>`}${kind === 'merit' ? '<p class="foot-note" style="margin:0 6px">Ở trường hay ở lớp học thêm đều tính như nhau. Con tự báo ở màn của con khi đạt được, bố duyệt thì mới cộng tiền.</p>' : ''}` : blankAdd(EMPTY[kind], 'price-form', `data-kind="${kind}"`)}</section>`;
   }
   return h + `</div>`;
 }

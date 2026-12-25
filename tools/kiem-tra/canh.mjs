@@ -782,6 +782,8 @@ export const CANH = [
       await c.click(act('sec-toggle', { key: 'bg-week' }));
       await c.click(act('sec-toggle', { key: 'bg-week' }));
       await c.click(act('sec-toggle', { key: 'bg-extra' }));
+      await c.click(act('rule-full'), { label: 'Chi tiết: danh sách đủ ngày, buổi, ai làm' });
+      await c.click(act('rule-full'), { label: 'Gọn: về lưới ô' });
       await c.click(act('price-menu'));
       await c.click('#modal ' + act('prices-print'));
       await c.click(act('price-menu'));

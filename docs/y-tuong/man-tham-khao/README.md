@@ -18,6 +18,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-10` | Giới thiệu tính năng trước khi bật (iOS, Thời gian sử dụng) | Hình lớn, tên và một câu mô tả, ba lợi ích có hình bên trái, hai nút sát đáy | Màn hỏi lại trước khi máy thành máy của con | Đã làm | [PR #54](https://github.com/vquangtran/misa-misu/pull/54) |
 | `TK-APP-11` | Form thêm sự kiện (Lịch iOS) | Tên nhóm trên thẻ, icon nét đầu dòng, giá trị là chữ xám kèm mũi tên lên xuống, ô nhập nằm thẳng trên dòng | Form buổi học thêm | Đã làm | [PR #55](https://github.com/vquangtran/misa-misu/pull/55) |
 | `TK-APP-12` | Form thêm lời nhắc (Lịch iOS) | Tên và ghi chú chung một thẻ; giá trị nằm ngay dưới tên dòng, bấm cả dòng để đổi | Form bài tập | Đã làm | [PR #56](https://github.com/vquangtran/misa-misu/pull/56) |
+| `TK-APP-13` | Cuối trang của app Ảnh (iOS) | Lưới ô ba hàng kéo ngang, mỗi ô một hình và một tên; nút gập tròn ở mép phải tên mục | Quy định | Lưới ô đã làm; nút gập tròn chờ bố trả lời | [PR #58](https://github.com/vquangtran/misa-misu/pull/58) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -271,6 +272,30 @@ Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính
 | Tâm icon, cột chữ | 34,5 · 64,5 | không có | 34,5 · 64,5 |
 | Icon lịch (rộng × cao), nét, màu | 16,7 × 15,3 · 1,25 · #8A8A8D | không có | 17 × 15 · 1,3 · #8A8A8D |
 
+### TK-APP-13: Cuối trang của app Ảnh (iOS)
+
+- **Màn gì:** các mục Media Types, Utilities, Wallpaper Suggestions của app Ảnh; mỗi mục là một lưới ô, gập mở được. Bố gửi thêm hai ảnh phóng to phần lưới ô.
+- **Điểm đặc biệt:** mỗi ô chỉ có một hình và một tên, ba ô một cột, cột sau ló ra ở mép phải nên biết là kéo ngang được. Bấm ô là mở thẳng mục đó.
+- **Điểm yếu:** phải kéo ngang mới thấy hết; hai mũi tên (mở trang, gập) gần giống nhau trên cùng một dòng.
+- **Đã làm:** trang Quy định (`ruleGrid`, `ruleTile` ở `js/quy-dinh.js`, lớp `.rt`): tám nhóm việc nhà và mục giá thành lưới ô, chỗ ổ khoá của ảnh là số tiền, bấm ô để sửa. Trang ngắn đi khoảng một nửa. Ngày, buổi, ai làm, phạt nặng hơn từ lần 2 xem ở chữ Chi tiết cạnh tên màn (danh sách như trước). Màn từ 900 trở lên xếp hết ô ra, không phải kéo.
+- **Bỏ:** tên mục 22 đậm đen (bố đã chọn tên xám ở PR #50), Reorder (app không có chức năng xếp lại mục).
+- **Khác ảnh, cố ý:** hình 3D và biểu tượng của từng việc thay cho icon nét xám; lưới nằm trong thẻ trắng vì nền app màu xám; cột có tên dài thì rộng hơn 256 để khỏi cắt tên (rộng nhất bằng thẻ trừ 42, dài nữa thì ghi …); chữ số tiền đậm hơn màu ổ khoá cho đủ tương phản.
+- **Chờ bố trả lời:** đổi nút gập của mọi màn sang nút tròn 28 ở mép phải (nền xám nhạt, mũi tên xanh 11,7 × 7, nét 2), thay mũi tên 11 rất nhạt cạnh số đếm.
+
+Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính từ mép trái ô):
+
+| Chỗ | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Ô: rộng, cao | 256 · 38 | dòng cao 61 đến 102 | 256 · 38 |
+| Khoảng cách ngang, dọc | 10,7 · 6 | không có | 10 · 6 |
+| Bo góc | 8 | không có | 8 |
+| Nền ô, nền sau ô | #F2F1F6 · #FFFFFF | #FFFFFF | #F2F2F7 · #FFFFFF |
+| Tâm hình, bề rộng hình | 19 · 13,7 đến 20 | hình 22 | 19 · 14 đến 17 |
+| Cột chữ | 38,7 | 54 | 39,3 |
+| Tên: cỡ, độ đậm, màu | 17 thường #000000 | 17 thường #1C1C1E | 17 thường #000000 |
+| Tâm chữ so với tâm ô | cao hơn 0,3 | không có | cao hơn 1 (font khác) |
+| Bên phải ô, cách mép | ổ khoá 8 × 11,3 #86858C · 13 | mũi tên | số tiền cỡ 15 #6A6A6F · 13 |
+
 ### Kiểu form của TK-APP-11 và 12 cho mọi form
 
 Anh đồng ý dùng kiểu này cho mọi form ([PR #57](https://github.com/vquangtran/misa-misu/pull/57)): việc nhà, mục giá, mốc năm học và ngày nghỉ, lịch thi, thời khoá biểu, thông tin con, mục tiêu, việc thích làm, việc làm thêm, việc con đã làm, thành tích, đọc sách, phiếu nghỉ, khớp số dư, mã PIN, nạp lịch, sổ học, link cho cô, và các form của cô (buổi học, bài tập, tài khoản nhận học phí, nhập Excel), bài cô giao.
@@ -290,6 +315,6 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 
 ## Làm tiếp
 
-- Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #57: bộ kiểm tra 1045 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Chờ bố trả lời: nút gập tròn cho mọi màn (`TK-APP-13`); form bài tập trên máy bố mẹ chỉ hiện môn của con đang chọn. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
+- Mốc để so là main sau PR #58: bộ kiểm tra 1047 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
