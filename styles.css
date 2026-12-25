@@ -335,6 +335,8 @@ img.mini{width:1.35em;height:1.35em;border-radius:50%;object-fit:cover;vertical-
 /* Chromium vẽ mất góc bo của form khi trong form có ô cuộn ngang; tách lớp thì hết. */
 .dialog:has(.tr){will-change:transform}
 button.pillin{cursor:pointer}
+.tr-b{display:flex;align-items:center}
+.tr-x{min-height:44px;padding:0 12px;border:0;background:none;color:var(--muted);font-size:0.9375rem;cursor:pointer}
 button.pillin:focus:not(:focus-visible){outline:none}
 button.pillin[aria-expanded=true]{min-width:56px;padding-right:0;text-align:right;background:none;color:var(--accent-ink)}
 .tr-t{position:relative;display:flex;justify-content:center;align-items:baseline;gap:6.5px;width:max-content;height:44px;margin:0 auto;padding:0 14px;border-radius:12px}

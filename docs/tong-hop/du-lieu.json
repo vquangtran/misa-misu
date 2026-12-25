@@ -8293,6 +8293,7 @@
       "cho-trong-app": "#quy-dinh › form việc nhà › Thêm tuỳ chọn › Giờ, Phải xong trước giờ này",
       "ma-nguon": [
         "js/quy-dinh.js: choreForm, choreSummary",
+        "js/chon-gio.js: timeRow, timeOpen, timeClear",
         "js/du-lieu.js: choreSlot, slotAt",
         "js/hom-nay.js: choreMeta, busyAt",
         "js/thao-tac.js: chore-save",
@@ -8305,7 +8306,7 @@
       "chi-tiet": [
         {
           "ten": "Tuỳ chọn Giờ và hạn giờ, báo quá giờ",
-          "mo-ta": "Bố mẹ đặt giờ cho việc. Việc tự xếp vào buổi theo giờ đó (trước 12:00 là sáng, trước 18:00 là chiều, còn lại là tối). Bật Phải xong trước giờ này thì việc ghi “trước 19:00”, hôm nay quá giờ mà chưa làm thì hiện “quá giờ”. Giờ đó con đang ở trường hay đang học thêm thì app cảnh báo."
+          "mo-ta": "Bố mẹ đặt giờ cho việc bằng thước kéo ngang, mỗi vạch 5 phút (giờ lẻ thì bấm vào số giờ to để nhập); bấm Bỏ giờ để xoá giờ. Việc tự xếp vào buổi theo giờ đó (trước 12:00 là sáng, trước 18:00 là chiều, còn lại là tối). Bật Phải xong trước giờ này thì việc ghi “trước 19:00”, hôm nay quá giờ mà chưa làm thì hiện “quá giờ”. Giờ đó con đang ở trường hay đang học thêm thì app cảnh báo."
         },
         {
           "ten": "Tuỳ chọn Làm trong bao lâu",

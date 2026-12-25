@@ -694,7 +694,7 @@ export function lessonForm(id, kidPre) {
     ${kidRow('Con', 'lkid', 'radio', [kid])}
     <div class="fr col"><div class="fl"><span class="lbl">${l ? 'Ngày' : 'Những ngày'}</span>${l ? '' : '<span class="fs">Các ngày học cùng giờ. Mỗi ngày một giờ hoặc một người đưa đón khác nhau thì thêm từng ngày một.</span>'}</div>
       <div class="seg days7">${WEEK_ORDER.map(d => `<label><input type="${l ? 'radio' : 'checkbox'}" name="lday" value="${d}" ${d === day ? 'checked' : ''}><span>${WDS[d]}</span></label>`).join('')}</div></div>
-    ${timeRow('Từ', 'ls', l?.s || '17:30', 'le')}
+    ${timeRow('Từ', 'ls', l?.s || '17:30', { to: 'le' })}
     ${timeRow('Đến', 'le', l?.e || '19:30')}
   </div>
   <div class="fg">
