@@ -10311,7 +10311,7 @@
       "chi-tiet": [
         {
           "ten": "Link riêng cho máy của từng con",
-          "mo-ta": "Nhà dùng Firebase và đã có mã PIN thì mỗi con có một dòng Sao chép link cho máy của con. Mở link đó trên máy chưa chọn là máy vào thẳng phần của con, không phải hỏi Máy này của ai?. Máy không cho sao chép thì app mở một ô có sẵn link để chép tay."
+          "mo-ta": "Nhà dùng Firebase và đã có mã PIN thì mỗi con có một dòng Sao chép link cho máy của con. Mở link đó trên máy chưa chọn là máy vào thẳng phần của con, không phải hỏi Máy này của ai?. Máy không cho sao chép thì app mở một ô có sẵn link để chép tay. Bảng Máy của con có hướng dẫn từng bước cho iPhone, iPad và máy Android: mở link, thêm app vào màn hình chính."
         },
         {
           "ten": "Link riêng mở thẳng màn của con",

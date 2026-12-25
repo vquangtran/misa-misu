@@ -328,6 +328,16 @@ img.mini{width:1.35em;height:1.35em;border-radius:50%;object-fit:cover;vertical-
 .toggle input:checked{background:var(--good-fill)}
 .toggle input:checked::after{transform:translateX(22px)}
 /* Thanh trượt có mốc (form Mua thời gian): kéo núm hoặc bấm vào chữ của mốc. --i: vị trí của mốc, 0 tới 1; tâm núm cách hai đầu 18,5px. */
+/* Hướng dẫn từng bước nằm trên nền, dưới thẻ (bảng Máy của con), theo màn tham khảo TK-APP-09: chữ 13, dòng 20, hình ở giữa cột 35, chữ bắt đầu ở 71. */
+.guide{display:grid;grid-template-columns:71px minmax(0,1fr);margin-right:16px;font-size:0.8125rem;line-height:20px;color:var(--muted)}
+.fg+.guide{margin-top:28px}
+.guide+.guide{margin-top:10px}
+.guide-i{display:flex;justify-content:center;align-items:flex-start;width:70px;padding-top:2px;color:var(--label)}
+.guide p{margin:0;text-transform:uppercase}
+.guide ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:buoc}
+.guide li{display:flex;gap:4.5px;counter-increment:buoc;text-wrap:pretty}
+.guide li+li{margin-top:4.5px}
+.guide li::before{content:counter(buoc)}
 /* Thước chọn giờ trong form (chon-gio.js), theo màn tham khảo TK-APP-08: số giờ 30, vạch cách nhau 10 rộng 2, vạch giữa 3x32.
    Vạch giữa màu xanh dương thay đỏ (đỏ trong app chỉ cho quá hạn, bị phạt, tiền trừ). */
 .tr{padding-bottom:14px}

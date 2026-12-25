@@ -14,6 +14,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-06` | Pin (iOS), trang đầu | Thẻ một con số phần trăm thật to, một dòng chữ, một thanh; cặp số Trung bình và Hôm nay cùng vạch trung bình chạy ngang biểu đồ | Tài khoản › Mục tiêu tiết kiệm (bố mẹ và con); Bản tin sáng › Tiền kiếm được 7 ngày qua | Làm ngay (xong) | [PR #48](https://github.com/vquangtran/misa-misu/pull/48), [PR #49](https://github.com/vquangtran/misa-misu/pull/49) |
 | `TK-APP-07` | Pin của một app (iOS) | Cùng kiểu biểu đồ `TK-APP-03`, mỗi app một màu, câu so với 7 ngày trước | Đã có ở Tài khoản › Tiền kiếm được 7 ngày qua | Không có gì thêm để lấy | |
 | `TK-APP-08` | Thước chọn giờ (hai ảnh: 9:15 và 8:30) | Số giờ to, thước vạch 5 phút kéo ngang, hai đầu mờ dần như mặt bánh xe, vạch giữa đứng yên | Học tập › Học thêm, form buổi học thêm (Từ, Đến); Quy định, form việc nhà (Giờ) | Đã làm | [PR #51](https://github.com/vquangtran/misa-misu/pull/51), [PR #52](https://github.com/vquangtran/misa-misu/pull/52) |
+| `TK-APP-09` | Hướng dẫn kết nối ở màn Điểm truy cập cá nhân (iOS) | Các bước đánh số nằm ngay trên nền, dưới thẻ; mỗi cách một hình bên trái | Gia đình › Chia sẻ và máy của con, bảng Máy của con | Đã làm | [PR #53](https://github.com/vquangtran/misa-misu/pull/53) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -177,6 +178,26 @@ Số đo (ảnh gốc 2 px = 1 pt; đo app ở khổ 430; vị trí dọc tính 
 | Số vạch mỗi bên, vạch ngoài cùng | 12, #F0F0F0 | không có | 12, #F0F0F0 |
 | Nhãn giờ | cao 8, đỉnh ở 41,5, #88888A | không có | cỡ 11, đỉnh ở 41,5, #6A6A6F |
 
+### TK-APP-09: Hướng dẫn kết nối (iOS)
+
+- **Màn gì:** cuối màn Điểm truy cập cá nhân: thẻ dung lượng đã dùng, bên dưới là hai cách kết nối (Wi-Fi, USB), mỗi cách hai bước.
+- **Lấy:** hướng dẫn nằm trên nền chứ không thành thẻ, nên không tranh với nút; hình bên trái, tên cách làm viết hoa màu xám, bước đánh số, dòng sau thẳng cột với dòng trước.
+- **Bỏ:** thẻ dung lượng (đã có kiểu dòng tên bên trái, số bên phải từ `TK-APP-02`).
+- **Khác ảnh, cố ý:** hình là nút cần tìm trên máy đó (nút Chia sẻ của iPhone, nút ba chấm của Android); chữ xám đậm hơn cho đủ tương phản.
+
+Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính từ mép thẻ):
+
+| Chỗ | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Từ thẻ xuống tên cách làm | 46,7 | không có | 46,5 |
+| Tên cách làm xuống bước 1 | 23,7 | không có | 24 |
+| Bước 1 xuống bước 2 | 24,6 | không có | 25 |
+| Khối trên xuống khối dưới (dòng cuối đến tên) | 43,7 | không có | 44 |
+| Chiều cao dòng | 20 | không có | 20 |
+| Chữ | cao chữ hoa 9, cỡ 13, thường | không có | cao 9,5, cỡ 13, thường |
+| Cột chữ, tâm hình (từ mép thẻ) | 71 · 35 | không có | 71,5 · 35 |
+| Màu chữ | #7F7E83, tên #88878C | không có | #6A6A6F |
+| Hình | cao 24 đến 38, #000000 | không có | cao 27 đến 30, #000000 |
 ## Sửa kèm, không đến từ ảnh
 
 | Ngày | Màn | Đã sửa | PR |
@@ -189,5 +210,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #52: bộ kiểm tra 1043 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #53: bộ kiểm tra 1043 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
