@@ -20,6 +20,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-12` | Form thêm lời nhắc (Lịch iOS) | Tên và ghi chú chung một thẻ; giá trị nằm ngay dưới tên dòng, bấm cả dòng để đổi | Form bài tập | Đã làm | [PR #56](https://github.com/vquangtran/misa-misu/pull/56) |
 | `TK-APP-13` | Cuối trang của app Ảnh (iOS) | Lưới ô ba hàng kéo ngang, mỗi ô một hình và một tên; nút gập tròn ở mép phải tên mục | Quy định; mọi mục gập được | Đã làm | [PR #58](https://github.com/vquangtran/misa-misu/pull/58), [PR #60](https://github.com/vquangtran/misa-misu/pull/60) |
 | `TK-APP-14` | Trang đầu app Mật khẩu (iOS) | Thẻ hai cột: hình trắng trong vòng tròn màu, con số ở góc phải, tên ở dưới | Quy định › Phí sử dụng; Tài khoản › Chi tiêu; Mua thời gian trên máy của con | Đã làm | [PR #59](https://github.com/vquangtran/misa-misu/pull/59), [PR #62](https://github.com/vquangtran/misa-misu/pull/62) |
+| `TK-APP-15` | Màn mở đầu app Xem trước (iOS) | Tên lớn và hình khối, hai nút rộng, tấm dưới có trạng thái trống | Màn mở đầu; màn chưa có con nào | Đã làm | [PR #63](https://github.com/vquangtran/misa-misu/pull/63) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -327,6 +328,30 @@ Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí tính từ 
 | Tâm con số so với tâm vòng tròn | bằng | không có | bằng |
 | Tên: cỡ, màu, chân chữ | 17 thường #000000 · 67 | 17 thường #000000 | 17 thường #000000 · 67 |
 
+### TK-APP-15: Màn mở đầu app Xem trước (iOS)
+
+- **Màn gì:** mở app lên là thấy tên app, một câu nói app làm gì, hai việc làm được ngay; danh sách file nằm ở tấm bên dưới, đang trống.
+- **Điểm đặc biệt:** hình khối lớn khuất nửa dưới sau nút, nhìn một lần là nhớ. Chỗ trống có đủ ba thứ: hình xám, tên đậm, một câu.
+- **Điểm yếu:** hai nút giống hệt nhau, không biết nên bấm nút nào trước; chữ mô tả nhạt.
+- **Đã làm:** màn mở đầu khi máy chưa vào gia đình nào (`showSetup` ở `js/app.js`, lớp `.op`): tên Misa Misu, ngôi sao của app, nút Dán link mời và Tạo gia đình mới, tấm dưới để gõ link mời hoặc mã. Trạng thái trống dùng thêm cho màn chưa có con nào (`noKids`, lớp `.empty.nk`).
+- **Bỏ:** thanh tab trong tấm và nhóm ba nút (màn này chưa có gì để chuyển hay tìm), viền kính bóng.
+- **Khác ảnh, cố ý:** tên app hai dòng; hình là ngôi sao của app; nền và tấm theo màu của app; chữ mô tả đậm hơn cho đủ tương phản; hình trạng thái trống thấp hơn vì trên nó có ô gõ mã; màn chưa có con giữ hình các con và hai nút.
+
+Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430 × 932):
+
+| Chỗ | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Tên app: cao chữ hoa, độ đậm, lề trái | 38 · 600 · 23,3 | 30px · 700 (tên màn) | 38 · 600 · 23,7 |
+| Mô tả: cao chữ hoa, cách dòng, độ đậm | 14,7 · 24 · 500 | 17px · 400 | 14,7 · 24 · 500 |
+| Màu mô tả | #838387 | #6A6A6F | #6A6A6F |
+| Hình khối: khung, vị trí | 168 × 161 · x 238, y 94 | logo 36 | 168 × 160 · x 238, y 94 |
+| Nút: rộng × cao, y | 391 × 53,3 · 255 và 319 | 362 × 44 | 390 × 53 · 255 và 319 |
+| Chữ nút: y, độ đậm | 275 đến 287,3 · 600 | 500 | 274,7 đến 287 · 600 |
+| Tấm dưới: x, y, bo góc | 8 đến 422 · 444 · 34 | thẻ giữa màn, bo 26 | 8 đến 422 · 444 · 34 |
+| Tên trong tấm: lề trái; nhóm bên phải | 28 · cao 43, mép phải 403 | không có | 28,3 · cao 43, mép phải 403 |
+| Hình trạng thái trống | 62 × 41 | không có | 62 × 41 |
+| Tên, câu trạng thái trống | 22 đậm 700 · 15 | 20 đậm 600 · 17 (màn chưa có con) | 22 đậm 700 · 15 |
+
 ### Kiểu form của TK-APP-11 và 12 cho mọi form
 
 Anh đồng ý dùng kiểu này cho mọi form ([PR #57](https://github.com/vquangtran/misa-misu/pull/57)): việc nhà, mục giá, mốc năm học và ngày nghỉ, lịch thi, thời khoá biểu, thông tin con, mục tiêu, việc thích làm, việc làm thêm, việc con đã làm, thành tích, đọc sách, phiếu nghỉ, khớp số dư, mã PIN, nạp lịch, sổ học, link cho cô, và các form của cô (buổi học, bài tập, tài khoản nhận học phí, nhập Excel), bài cô giao.
@@ -348,5 +373,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #62: bộ kiểm tra 1056 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #63: bộ kiểm tra 1056 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
