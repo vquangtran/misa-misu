@@ -3207,7 +3207,7 @@
         "VD-45"
       ],
       "ghi-chu": "",
-      "cho-trong-app": "#lich-hoc › tab Trên lớp › Bài tập › form bài tập › ô Hạn nộp",
+      "cho-trong-app": "#lich-hoc › tab Trên lớp › Bài tập › form bài tập › nhóm Hạn nộp, dòng Ngày nộp",
       "ma-nguon": [
         "js/hoc-tap.js: nextSubjectDay, taskForm",
         "js/du-lieu.js: schoolOn, lessonsAt",

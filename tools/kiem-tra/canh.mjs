@@ -235,6 +235,8 @@ export const CANH = [
       await c.click(act('task-form', { id: 't2' }));
       await c.fill({ '#ttitle': 'Ôn tập Văn bài 5', '#tsteps': 'Đọc bài\nTrả lời câu hỏi' });
       await c.click('#modal ' + act('task-due', { v: '1' }));
+      await c.fill({ '#tdue': '2026-11-27' }, 'chọn ngày nộp: chữ dưới dòng Ngày nộp đổi theo');
+      await c.click('#modal ' + act('task-due', { v: '1' }));
       await c.click('#modal ' + act('task-save'));
       await c.click(act('task-step', { id: 't3', i: '1' }));
       await c.click(act('task-done', { id: 't2' }));

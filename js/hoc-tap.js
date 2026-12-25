@@ -345,6 +345,10 @@ function tasksView(ks) {
 const RARE_HW = ['thể dục', 'giáo dục thể chất', 'gdtc', 'âm nhạc', 'chào cờ', 'sinh hoạt dưới cờ', 'đạo đức', 'hđtn', 'hoạt động trải nghiệm', 'sinh hoạt lớp', 'tin học'];
 const rareHw = x => RARE_HW.includes(norm(x));
 // lock: mở từ màn của con. Bài luôn là của con đó (không chọn con khác), bài mới được ghi là con tự thêm (by).
+// Chữ dưới dòng Ngày nộp của form bài tập: đọc được ngay thứ mấy, còn mấy ngày.
+export const dueText = dk => { const d = dk && parse(dk); if (!d || isNaN(d)) return 'Không có hạn';
+  const n = Math.round((d - parse(key(today()))) / 864e5);
+  return `${WDN(d.getDay())} ${dm(d)}, ${n === 0 ? 'hôm nay' : n === 1 ? 'ngày mai' : n > 0 ? `còn ${n} ngày` : `đã qua ${-n} ngày`}`; };
 export function taskForm(id, kidPre, lock) {
   const t = id ? S.tasks[id] : null, kids = kidsList();
   const kid = t?.kid || (S.kids[kidPre] ? kidPre : S.kids[UI.tkbKid] ? UI.tkbKid : kids[0]?.id); if (!kid) return;
@@ -356,21 +360,26 @@ export function taskForm(id, kidPre, lock) {
   const chip = x => `<button class="btn quiet sm" data-act="task-subj" data-v="${esc(x)}">${subjDot(x)}${esc(x)}</button>`;
   const kind = t?.kind || 'bt';
   openModal(`<h2>${t ? 'Sửa bài tập' : lock ? 'Thêm bài cần làm' : 'Thêm bài tập'}</h2>
-  ${titleCard('ttitle', t?.title, 'Bài gì?', { max: 80 })}
-  <div class="fg">
-    ${kids.length > 1 && !lock ? kidRow('Con', 'tkid', 'radio', [kid]) : `<input type="hidden" name="tkid" value="${kid}">`}${lock && !t ? `<input type="hidden" id="tby" value="${kid}">` : ''}
-    ${frow('Loại', pillSel('tkind', TASK_KINDS.map(([v, l]) => [v, l]), kind), { id: 'tkind' })}
-    <div class="fr col">${frow('Môn', `<input id="tsubj" class="pillin txt" list="tsubj-list" maxlength="40" value="${esc(t?.subj || '')}" placeholder="Toán">`, { id: 'tsubj', cls: 'in' })}
+  ${titleCard('ttitle', t?.title, 'Bài gì?', { max: 80, more: `<textarea id="tnotes" class="input" rows="1" maxlength="1000" placeholder="Ghi chú: cô dặn gì, cần mang gì" aria-label="Ghi chú">${esc(t?.notes || '')}</textarea>` })}
+  <div class="fg ef ef-w">
+    ${kids.length > 1 && !lock ? kidRow('Con', 'tkid', 'radio', [kid], '', 'kids') : `<input type="hidden" name="tkid" value="${kid}">`}${lock && !t ? `<input type="hidden" id="tby" value="${kid}">` : ''}
+    ${frow('Loại', pillSel('tkind', TASK_KINDS.map(([v, l]) => [v, l]), kind), { id: 'tkind', ic: 'kind' })}
+    <div class="fr col subj-f">${frow('Môn', `<input id="tsubj" class="pillin txt" list="tsubj-list" maxlength="40" value="${esc(t?.subj || '')}" placeholder="Toán">`, { id: 'tsubj', cls: 'in', ic: 'book' })}
       <datalist id="tsubj-list">${[...new Set([...subs, ...extra, ...SUBJECTS])].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
       ${main.length ? `<div class="row">${main.map(chip).join('')}</div>` : ''}
       ${extra.length ? `<span class="fs">Học thêm</span><div class="row">${extra.map(chip).join('')}</div>` : ''}
       ${rare.length ? `<details class="adv subj-more" ${rare.some(x => norm(x) === norm(t?.subj)) ? 'open' : ''}><summary>Môn khác, ít có bài tập (${rare.length})</summary><div class="row">${rare.map(chip).join('')}</div></details>` : ''}
-      ${subs.length || extra.length ? `<span class="fs">Chọn môn thì hạn nộp tự đặt vào buổi học tới của môn đó.</span>` : ''}</div>
-    <div class="fr col">${frow('Hạn nộp', `<input id="tdue" class="pillin num" type="date" value="${esc(t?.due || '')}">`, { id: 'tdue', cls: 'in' })}
+</div>
+  </div>
+  <h3 class="ef-h">Hạn nộp</h3>
+  <div class="fg ef ef-w">
+    <div class="fr col"><div class="fr in ei-r due-r"><span class="ei">${FORM_ICO.day}</span><div class="fl"><label for="tdue">Ngày nộp</label><span class="due-v num" id="tdue-v">${dueText(t?.due)}</span></div><input id="tdue" type="date" value="${esc(t?.due || '')}"></div>
       <div class="row"><button class="btn quiet sm" data-act="task-due" data-v="next">Buổi học tới của môn</button><button class="btn quiet sm" data-act="task-due" data-v="1">Ngày mai</button><button class="btn quiet sm" data-act="task-due" data-v="mon">Thứ Hai tới</button><button class="btn quiet sm" data-act="task-due" data-v="">Không có hạn</button></div></div>
   </div>
-  <div class="fg">${frow('Các bước', `<textarea id="tsteps" class="input" rows="3" placeholder="Đọc đề&#10;Làm nháp&#10;Chép vào vở">${esc((t?.steps || []).map(x => x.t).join('\n'))}</textarea>`, { id: 'tsteps', cls: 'col', sub: 'Mỗi dòng một bước. Con tick từng bước.' })}</div>
-  <div class="fg">${frow('Ghi chú', `<textarea id="tnotes" class="input" rows="3" maxlength="1000" placeholder="Cô dặn gì, cần mang gì...">${esc(t?.notes || '')}</textarea>`, { id: 'tnotes', cls: 'col' })}</div>
+  ${subs.length || extra.length ? '<p class="ef-f">Chọn môn thì hạn nộp tự đặt vào buổi học tới của môn đó.</p>' : ''}
+  <h3 class="ef-h">Các bước</h3>
+  <div class="fg ef ef-w"><div class="fr ei-r step-r"><span class="ei">${FORM_ICO.steps}</span><textarea id="tsteps" class="input" rows="3" placeholder="Đọc đề&#10;Làm nháp&#10;Chép vào vở" aria-label="Các bước">${esc((t?.steps || []).map(x => x.t).join('\n'))}</textarea></div></div>
+  <p class="ef-f">Mỗi dòng một bước. Con tick từng bước.</p>
   ${formFoot(t ? 'task-del' : '', id, 'task-save')}`);
 }
 
