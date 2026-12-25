@@ -192,6 +192,13 @@ class Canh {
     await settle(this.page, this.st);
     return this.snap(label || 'gõ ' + Object.keys(map).join(', '));
   }
+  // Bấm một phím khi đang đứng ở một chỗ (ví dụ thước chọn giờ).
+  async phim(sel, k, label) {
+    const ok = await this.page.evaluate(([sel, k]) => { const el = document.querySelector(sel); if (!el) return false; el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); return true; }, [sel, k]);
+    if (!ok) this.st.errs.push('không thấy ' + sel);
+    await settle(this.page, this.st);
+    return this.snap(label || `phím ${k} ở ${sel}`);
+  }
   // Chọn file cho ô <input type="file"> (ví dụ nộp bài). list: [{ name, mimeType, buffer }].
   async files(sel, list, label) {
     const el = await this.page.$(sel);

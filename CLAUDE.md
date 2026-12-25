@@ -66,6 +66,7 @@ Mỗi màn một module ES trong `js/`, không có bước build (GitHub Pages p
 | `js/du-lieu.js` | Lõi: trạng thái (`S`, `UI`, `store`…), ghi dữ liệu (`put`, `del`, `setDone`), máy của ai (`deviceRole`), tính tiền, thưởng, chuỗi ngày, phần dữ liệu của lịch (thời khoá biểu, mốc, học thêm, các con ở đâu, buổi), `render` |
 | `js/giao-dien.js` | Mảnh giao diện dùng chung: hình của con, `secHead`, thanh tiến độ, `kidTabs`, nút ⋯ và +, ô trống để thêm |
 | `js/form.js` | `openModal`, `closeModal`, các dòng của form (`frow`, `pillSel`, `titleCard`, `kidRow`…), `menuSheet` |
+| `js/chon-gio.js` | Thước chọn giờ trong form (`timeRow`, `timeOpen`): đang dùng ở form buổi học thêm. Giờ vẫn nằm trong ô `input type="time"` như cũ |
 | `js/hom-nay.js` | Màn Hôm nay (các buổi, `dayPlan`), thêm việc nhanh, xem cả tuần, in kế hoạch tuần, đóng dấu việc (`markChore`) |
 | `js/ban-tin.js` | Bản tin sáng của bố mẹ (`viewBanTin`): cần bố làm, các con 7 ngày qua, lịch hôm nay của cả nhà, bài cần nộp và lịch thi, sổ học, tiền 7 ngày, mục tiêu, lời khen; tự mở mỗi sáng (`tinDue`, `tinSeen`). Bản tin của con (`viewKidTin`, `kidTinDue`, `kidTinSeen`) cho màn của con |
 | `js/hoc-tap.js` | Màn Học tập: Trên lớp (bài tập, thời khoá biểu, mốc năm học), Học thêm, Thi (lịch thi, nội dung và kế hoạch ôn tập, việc ôn tới ngày `studySoon`); form thời khoá biểu, buổi học thêm, bài tập, mốc, lịch thi |
@@ -79,7 +80,7 @@ Mỗi màn một module ES trong `js/`, không có bước build (GitHub Pages p
 | `js/thao-tac.js` | Bộ xử lý nút bấm theo `data-act`, `KID_ACTS`, `TEACH_ACTS`, nút + (`pageAdd`), các sự kiện change, input, phím, vuốt, giữ nút |
 | `js/store.js` | Mô tả dữ liệu (đầu file) và nơi lưu (trình duyệt hoặc Firestore) |
 
-Lớp dưới không import lớp trên: `chung`, `nha-minh` ← `du-lieu` ← `giao-dien` ← `form` ← `luyen-thi` ← các màn ← `thao-tac` ← `app`. Hiện không có vòng import. Lớp dưới cần gọi lên trên thì lớp trên đăng ký: `setDraw` (app.js đặt hàm vẽ cho `render`), `onCloseModal` (việc làm khi đóng form), `onSoData` (việc làm mỗi khi một sổ có dữ liệu). Nếu buộc phải có vòng import thì mã ở cấp file (ngoài hàm) không được dùng tên của module cùng vòng.
+Lớp dưới không import lớp trên: `chung`, `nha-minh` ← `du-lieu` ← `giao-dien` ← `form`, `chon-gio` ← `luyen-thi` ← các màn ← `thao-tac` ← `app`. Hiện không có vòng import. Lớp dưới cần gọi lên trên thì lớp trên đăng ký: `setDraw` (app.js đặt hàm vẽ cho `render`), `onCloseModal` (việc làm khi đóng form), `onSoData` (việc làm mỗi khi một sổ có dữ liệu). Nếu buộc phải có vòng import thì mã ở cấp file (ngoài hàm) không được dùng tên của module cùng vòng.
 
 - Biến trạng thái là `export let`: module khác đọc được giá trị mới nhất nhưng không gán lại được. Đổi bằng hàm của module chủ: `setData` (S), `setStore`, `setLoaded`, `setStale`, `setFamilyCode`, `setRO`, `setTeach`, `clearMemo` (du-lieu.js); `setModalDirty` (form.js); `setPhotoEdit`, `setSeedChecked` (gia-dinh.js); `attClear` (so-hoc.js). `UI` và `CLS` là đối tượng dùng chung, sửa thuộc tính trực tiếp.
 - Dùng tên của module khác thì thêm vào dòng `import` đầu file; `tools/kiem-tra/module.mjs` báo tên chưa import, import thừa, import sai tên.

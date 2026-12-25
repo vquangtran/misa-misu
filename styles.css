@@ -328,6 +328,31 @@ img.mini{width:1.35em;height:1.35em;border-radius:50%;object-fit:cover;vertical-
 .toggle input:checked{background:var(--good-fill)}
 .toggle input:checked::after{transform:translateX(22px)}
 /* Thanh trượt có mốc (form Mua thời gian): kéo núm hoặc bấm vào chữ của mốc. --i: vị trí của mốc, 0 tới 1; tâm núm cách hai đầu 18,5px. */
+/* Thước chọn giờ trong form (chon-gio.js), theo màn tham khảo TK-APP-08: số giờ 30, vạch cách nhau 10 rộng 2, vạch giữa 3x32.
+   Vạch giữa màu xanh dương thay đỏ (đỏ trong app chỉ cho quá hạn, bị phạt, tiền trừ). */
+.tr{padding-bottom:14px}
+.tr+.fr{border-top:var(--hair) solid var(--line)}
+/* Chromium vẽ mất góc bo của form khi trong form có ô cuộn ngang; tách lớp thì hết. */
+.dialog:has(.tr){will-change:transform}
+button.pillin{cursor:pointer}
+button.pillin:focus:not(:focus-visible){outline:none}
+button.pillin[aria-expanded=true]{min-width:56px;padding-right:0;text-align:right;background:none;color:var(--accent-ink)}
+.tr-t{position:relative;display:flex;justify-content:center;align-items:baseline;gap:6.5px;width:max-content;height:44px;margin:0 auto;padding:0 14px;border-radius:12px}
+.tr-t b{font-family:var(--display);font-size:1.875rem;font-weight:500;line-height:44px;color:var(--ink)}
+.tr-t span{font-size:0.875rem;font-weight:500;color:var(--muted)}
+.tr-t input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:1rem;cursor:pointer}
+.tr-t input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.tr-t:focus-within{outline:3px solid var(--accent);outline-offset:-3px}
+.tr-r{position:relative;height:64px;margin-top:4.5px}
+.tr-r::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:32px;margin-left:-1.5px;border-radius:1.5px;background:var(--blue);pointer-events:none}
+.tr-v{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tr-v i{position:absolute;top:12px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.tr-v span{position:absolute;top:45px;transform:translateX(-50%);font-size:0.6875rem;line-height:15px;color:var(--muted);white-space:nowrap}
+.tr-s{position:absolute;inset:0;display:flex;overflow-x:scroll;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;border-radius:12px}
+.tr-s::-webkit-scrollbar{display:none}
+.tr-s i{flex:none;width:10px;scroll-snap-align:center}
+.tr-s::before,.tr-s::after{content:"";flex:none;width:calc(50% - 5px)}
+.tr-s:active{cursor:grabbing}
 .sl{position:relative;height:77px;margin:0 11px}
 .sl::after{content:"";position:absolute;left:-25px;right:-25px;bottom:0;border-bottom:var(--hair) solid var(--line)}
 .sl input{appearance:none;-webkit-appearance:none;position:absolute;inset:0 0 auto;width:100%;height:48px;margin:0;padding:0;background:none;cursor:pointer;touch-action:pan-y}

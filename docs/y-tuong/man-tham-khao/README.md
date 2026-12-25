@@ -13,6 +13,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-05` | Dung lượng iPhone (iOS) | Một tổng chia thành thanh nhiều màu có chú thích, rồi danh sách từng phần xếp theo độ lớn; thẻ gợi ý có tên, đường kẻ, câu giải thích | Học tập › Học thêm › Học phí; Tài khoản (bố mẹ và con) | Làm ngay (xong) | [PR #46](https://github.com/vquangtran/misa-misu/pull/46), [PR #47](https://github.com/vquangtran/misa-misu/pull/47) |
 | `TK-APP-06` | Pin (iOS), trang đầu | Thẻ một con số phần trăm thật to, một dòng chữ, một thanh; cặp số Trung bình và Hôm nay cùng vạch trung bình chạy ngang biểu đồ | Tài khoản › Mục tiêu tiết kiệm (bố mẹ và con); Bản tin sáng › Tiền kiếm được 7 ngày qua | Làm ngay (xong) | [PR #48](https://github.com/vquangtran/misa-misu/pull/48), [PR #49](https://github.com/vquangtran/misa-misu/pull/49) |
 | `TK-APP-07` | Pin của một app (iOS) | Cùng kiểu biểu đồ `TK-APP-03`, mỗi app một màu, câu so với 7 ngày trước | Đã có ở Tài khoản › Tiền kiếm được 7 ngày qua | Không có gì thêm để lấy | |
+| `TK-APP-08` | Thước chọn giờ (hai ảnh: 9:15 và 8:30) | Số giờ to, thước vạch 5 phút kéo ngang, hai đầu mờ dần như mặt bánh xe, vạch giữa đứng yên | Học tập › Học thêm, form buổi học thêm (Từ, Đến) | Đã làm | [PR #51](https://github.com/vquangtran/misa-misu/pull/51) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -154,6 +155,27 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 - **Màn gì:** bấm một app ở Cài đặt › Pin: câu so với 7 ngày trước, biểu đồ cột màu xanh dương với số và ngày treo trên vạch đứng.
 - **Kết luận:** đúng kiểu biểu đồ đã làm cho từng con ở màn Tài khoản (`TK-APP-03`). Không lấy màu riêng cho từng mục, vì trong app xanh lá là tiền được cộng.
 
+### TK-APP-08: Thước chọn giờ
+
+- **Màn gì:** thẻ chọn giờ: số giờ to ở giữa, dưới là thước ngang, kéo để đổi giờ.
+- **Lấy:** cỡ và độ đậm số giờ, chữ buổi nhỏ màu xám, ba cỡ vạch (giờ, 15 phút, 5 phút), khoảng cách và độ mờ từng vạch, vạch giữa dài hơn, nhãn giờ dưới vạch.
+- **Khác ảnh, cố ý:** vạch giữa màu xanh dương (đỏ trong app chỉ cho quá hạn, bị phạt, tiền trừ); giờ 24 và sáng, chiều, tối thay AM, PM; chữ xám đậm hơn cho đủ tương phản; thước nằm trong dòng của form, không thành một thẻ riêng.
+- **Thêm so với ảnh:** đổi Từ thì Đến dời theo; bấm vào số giờ to để nhập giờ lẻ; bấm vào một vạch thì vạch đó chạy về giữa; phím mũi tên 5 phút, Page Up và Page Down 1 tiếng.
+- **Không làm:** bảng thời khoá biểu (nhiều ô giờ nhỏ, giờ lẻ) và Giờ của việc nhà (được để trống) giữ ô nhập giờ của máy.
+
+Số đo (ảnh gốc 2 px = 1 pt; đo app ở khổ 430; vị trí dọc tính từ đỉnh vạch giữa):
+
+| Chỗ | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Số giờ | cao 22, nét vừa, #0E0F11 | chữ 15 trong viên xám | cao 22, nét vừa, #1C1C1E |
+| Số giờ, vị trí dọc | −44,5 đến −22,5 | không có | −44 đến −22 |
+| Chữ buổi | cao chữ hoa 10, #808080, cách số 10 | không có | cỡ 14, #6A6A6F, cách số 10 |
+| Vạch giữa | 3 × 32, #E5484F | không có | 3 × 32, xanh dương |
+| Vạch giờ, 15 phút, 5 phút (gần giữa) | 24,5 · 16,5 · 10 | không có | 25 · 17 · 11 |
+| Khoảng cách, bề rộng vạch | 10 · 2 | không có | 10 · 2 |
+| Số vạch mỗi bên, vạch ngoài cùng | 12, #F0F0F0 | không có | 12, #F0F0F0 |
+| Nhãn giờ | cao 8, đỉnh ở 41,5, #88888A | không có | cỡ 11, đỉnh ở 41,5, #6A6A6F |
+
 ## Sửa kèm, không đến từ ảnh
 
 | Ngày | Màn | Đã sửa | PR |
@@ -165,6 +187,6 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 
 ## Làm tiếp
 
-- Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #50: bộ kiểm tra 1032 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Chờ bố xem: có dùng thước chọn giờ cho Giờ của việc nhà không. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
+- Mốc để so là main sau PR #51: bộ kiểm tra 1038 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
