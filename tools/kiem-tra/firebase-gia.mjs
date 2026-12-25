@@ -44,7 +44,7 @@ export function onSnapshot(ref, opt, next) { const s = { path: ref.path, next };
 export async function setDoc(ref, data, o) { docs.set(ref.path, o && o.merge ? merge(docs.get(ref.path), clone(data)) : clone(data)); changed(ref.path); }
 export async function deleteDoc(ref) { docs.delete(ref.path); changed(ref.path); }
 export async function getDoc(ref) { const v = docs.get(ref.path); return { exists: () => v !== undefined, data: () => clone(v) }; }
-export function writeBatch() { const ops = []; return { set: (ref, v) => ops.push([ref, v]), commit: async () => { for (const [ref, v] of ops) await setDoc(ref, v); } }; }
+export function writeBatch() { const ops = []; return { set: (ref, v, o) => ops.push(() => setDoc(ref, v, o)), delete: ref => ops.push(() => deleteDoc(ref)), commit: async () => { for (const f of ops) f(); } }; }
 export const Bytes = { fromArray: a => ({ __bytes: a, toUint8Array() { return Uint8Array.from(this.__bytes); } }), fromUint8Array: u => Bytes.fromArray(Array.from(u)) };
 `;
 

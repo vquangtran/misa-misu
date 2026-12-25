@@ -44,13 +44,22 @@ export function writeErr(e) {
   console.error(e);
 }
 // Ghi không chờ: Firestore tự lưu tạm khi mất mạng và gửi lại sau.
-export const put = (col, id, data) => { Promise.resolve(store.put(col, id, data)).catch(writeErr); };
-export const del = (col, id) => { Promise.resolve(store.del(col, id)).catch(writeErr); };
+// Những nhóm quyết định ngày nào con phải làm việc gì: sửa hay xoá một mục trong đó thì chốt các ngày đã qua trước (lockPast), để tiền thưởng cũ không đổi.
+const SHAPES = ['chores', 'timetables', 'lessons', 'stays', 'events'];
+export const put = (col, id, data) => { if (SHAPES.includes(col)) lockPast(true); Promise.resolve(store.put(col, id, data)).catch(writeErr); };
+export const del = (col, id) => {
+  if (SHAPES.includes(col)) lockPast(true);
+  if (col === 'chores') keepGone(id);
+  Promise.resolve(store.del(col, id)).catch(writeErr);
+};
 export const setDone = (d, kid, chore, val) => { Promise.resolve(store.setDone(d, kid, chore, val)).catch(writeErr); };
+// Ghi nhiều mục một lần (xem many ở store.js).
+export const many = ops => ops.length ? Promise.resolve(store.many(ops)).catch(writeErr) : Promise.resolve();
 
 // ---------- việc nhà, tiền, thưởng, chuỗi ngày ----------
-export const kidsList = () => Object.entries(S.kids).map(([id, k]) => ({ id, ...k })).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name).localeCompare(String(b.name), 'vi'));
-export const choresList = () => Object.entries(S.chores).map(([id, c]) => ({ id, ...c })).sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name).localeCompare(String(b.name), 'vi'));
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name).localeCompare(String(b.name), 'vi');
+export const kidsList = () => Object.entries(S.kids).map(([id, k]) => ({ id, ...k })).sort(byOrder);
+export const choresList = () => Object.entries(S.chores).map(([id, c]) => ({ id, ...c })).sort(byOrder);
 // Mục giá (trang Quy định): { name, icon, kind: 'merit' | 'gift' | 'penalty' | 'fee', price (đồng; phí sử dụng là đồng mỗi 30 phút (FEE_MIN); phiếu thưởng giá 0 là miễn phí),
 //   all: true = phạt mất hết tiền đang có, week: true = phạt mất hết tiền được thưởng trong tuần }.
 // Mục cũ chỉ có cost (sao) và không có kind là phiếu thưởng.
@@ -162,8 +171,19 @@ export const stepsAll = list => list.reduce((m, x) => m | (1 << x.i), 0);
 export const penaltyTimes = (rid, kidId, d = today()) => { const a = key(weekStart(d)), b = key(addDays(weekStart(d), 6)); return Object.values(S.ledger).filter(l => l.kid === kidId && l.rid === rid && l.at && key(new Date(l.at)) >= a && key(new Date(l.at)) <= b).length; };
 export const againVnd = r => r.kind === 'penalty' && !r.all && !r.week ? Math.max(0, Math.round(Number(r.again) || 0)) : 0;
 export const penaltyVnd = (r, kidId) => againVnd(r) && penaltyTimes(r.id, kidId) > 0 ? againVnd(r) : priceVnd(r);
-export const choresFor = (kidId, d) => choresList().filter(c => (c.kids || []).includes(kidId) && onDay(c, d) && prepFor(c, kidId, d) && placeOk(c, d)
-  && (!perWeekOf(c) || isDone(d, kidId, c.id) || weekCount(kidId, c, d, true) < perWeekOf(c)));
+// Ngày d làm được việc c không: đúng thứ, việc chuẩn bị cho hôm sau thì hôm sau có đi học (học thêm), việc ở một nơi thì các con ở đó.
+const canDo = (c, kidId, d) => onDay(c, d) && prepFor(c, kidId, d) && placeOk(c, d);
+// Các việc của con trong ngày d. Ngày đã chốt (needOf): việc phải làm lấy theo danh sách đã chốt, việc khác theo bảng việc hiện tại,
+// thêm mọi việc con đã đóng dấu hôm đó, kể cả việc sau này đã đổi ngày, đổi người hay đã xoá.
+export function choresFor(kidId, d) {
+  const f = needOf(kidId, d), more = (c, n) => !n || isDone(d, kidId, c.id) || weekCount(kidId, c, d, true) < n;
+  const live = choresList().filter(c => (c.kids || []).includes(kidId) && canDo(c, kidId, d) && more(c, perWeekOf(c)));
+  if (!f) return live;
+  const wk = key(weekStart(d)), must = f.filter(x => (!x.pw || x.left) && more(x, x.pw)), have = new Set(must.map(x => x.id));
+  const did = Object.keys(S.done[key(d)]?.[kidId] || {}).filter(id => !id.includes('~') && isDone(d, kidId, id));
+  const rest = new Set([...live.filter(c => !reqIn(c, kidId, wk)).map(c => c.id), ...did].filter(id => !have.has(id)));
+  return [...must.map(x => needChore(x, kidId, d)), ...[...rest].map(choreOf)].sort(byOrder);
+}
 // Việc chuẩn bị cho hôm sau mà hôm sau nghỉ (prepBreak): không nằm trong choresFor, không tính tiến độ, chỉ hiện mờ ở màn Hôm nay.
 export const choresOff = (kidId, d) => choresList().filter(c => (c.kids || []).includes(kidId) && onDay(c, d) && placeOk(c, d) && !isExtra(c) && prepBreak(c, kidId, d));
 // Ngày con dùng phiếu "Một ngày không làm việc nhà": việc phải làm được miễn (làm thì vẫn có tiền).
@@ -176,7 +196,73 @@ export const takenBy = (c, kidId, d) => c.claim && !isDone(d, kidId, c.id) ? cla
 export const claimVal = (c, n) => n > 1 && choreVnd(c) ? Math.max(100, Math.round(choreVnd(c) / n)) : doneVal(c);
 // Việc phải làm (bắt buộc) của con trong ngày d: tính vào tiến độ ngày, chuỗi ngày và thưởng làm đủ việc.
 // Việc "ai làm trước thì tính" đã có con khác làm thì con này không phải làm nữa.
-export const mustFor = (kidId, d) => { if (skipOn(kidId, d)) return []; const wk = key(weekStart(d)); return choresFor(kidId, d).filter(c => reqIn(c, kidId, wk) && !takenBy(c, kidId, d).length); };
+// Việc X lần mỗi tuần chỉ phải làm khi không thể để sang ngày khác nữa (dueOn), hoặc đã làm hôm đó.
+export function mustFor(kidId, d) {
+  if (skipOn(kidId, d)) return [];
+  const f = needOf(kidId, d), wk = key(weekStart(d));
+  const l = f ? f.filter(x => !x.pw || (x.left && dueNow(kidId, x.id, d, x.pw, x.left))).map(x => needChore(x, kidId, d)).sort(byOrder)
+    : choresFor(kidId, d).filter(c => reqIn(c, kidId, wk) && dueOn(c, kidId, d));
+  return l.filter(c => !takenBy(c, kidId, d).length);
+}
+// ---------- việc X lần mỗi tuần: hôm nào phải làm ----------
+// Phải làm trong ngày d khi số lần còn thiếu không ít hơn số ngày còn làm được trong tuần, tính cả ngày d (left): bỏ hôm đó là không đủ số lần được nữa.
+const dueNow = (kidId, id, d, pw, left) => { if (isDone(d, kidId, id)) return true; const n = weekCount(kidId, { id }, d, true); return n < pw && pw - n >= left; };
+// Trước đây ngày nào chưa đủ số lần cũng tính là phải làm (left luôn là 1). Các ngày trước ngày nhà mình dùng cách tính mới (caidat.chot, ghi ở lockPast)
+// giữ cách cũ, để tiền thưởng đã có không đổi.
+const leftOn = (c, kidId, d) => {
+  if (key(d) < (S.paid?.[SETTINGS_ID]?.chot || '9999')) return 1;
+  let n = 0; for (let x = d; ; x = addDays(x, 1)) { if (canDo(c, kidId, x)) n++; if (x.getDay() === 0) return n; }
+};
+// Việc c trong ngày d có thuộc loại phải làm không (reqOn), và hôm đó đã phải làm chưa (dueOn; việc X lần mỗi tuần có thể để sang ngày khác).
+export const reqOn = (c, kidId, d) => { const f = needOf(kidId, d); return f ? f.some(x => x.id === c.id && (!x.pw || x.left)) : reqIn(c, kidId, key(weekStart(d))); };
+export const dueOn = (c, kidId, d) => { const x = needOf(kidId, d)?.find(x => x.id === c.id), pw = x ? x.pw : perWeekOf(c); return !pw || dueNow(kidId, c.id, d, pw, x ? x.left : leftOn(c, kidId, d)); };
+// Ngày d có giao việc c cho con không (ô của bảng Cả tuần và bản in kế hoạch tuần): đúng ngày của việc, hoặc có trong danh sách đã chốt của ngày đó.
+export const schedOn = (c, kidId, d) => { const f = needOf(kidId, d), x = f?.find(x => x.id === c.id); return f && (x || reqIn(c, kidId, key(weekStart(d)))) ? !!x && (!x.pw || x.left > 0) : canDo(c, kidId, d); };
+
+// ---------- chốt việc phải làm của các ngày đã qua ----------
+// Thưởng ngày đủ việc, thưởng đủ tuần và chuỗi ngày tính từ việc phải làm của từng ngày, mà việc phải làm suy ra từ bảng việc, thời khoá biểu, lịch học thêm,
+// mốc năm học, lịch các con ở đâu. Để sửa hay xoá một thứ hôm nay không làm đổi tiền của các ngày cũ, mỗi ngày đã qua được chốt lại:
+// done[ngày][con]['~need'] là danh sách việc phải làm của con hôm đó, mỗi việc một chuỗi "<mã việc>", kèm "|" và ghi chú nếu có:
+//   c = ai làm trước thì tính; 3/2 = việc 3 lần mỗi tuần, tính cả hôm đó còn 2 ngày làm được (Chủ nhật ghi mọi việc X lần mỗi tuần, hôm đó không làm được thì ghi 3/0).
+// Chỉ chốt phải làm những gì, không chốt kết quả: đóng dấu muộn, bỏ dấu, dùng phiếu nghỉ cho ngày cũ vẫn tính lại như thường.
+// Ngày chưa chốt (từ hôm đó chưa máy bố mẹ nào mở app) thì tính theo bảng việc hiện tại.
+const NEED = '~need';
+const needOf = (kidId, d) => { const dk = key(d); return memoize('nd' + kidId + dk, () => {
+  const l = dk < key(today()) ? S.done[dk]?.[kidId]?.[NEED] : null; if (!Array.isArray(l)) return null;
+  return l.map(x => { const [id, f = ''] = String(x).split('|'), m = /^(c?)(?:(\d+)\/(\d+))?$/.exec(f) || []; return { id, claim: !!m[1], pw: Number(m[2]) || 0, left: Number(m[3]) || 0 }; });
+}); };
+// Một việc theo mã, kể cả việc đã xoá (gone): tên, hình, tiền ghi lại lúc xoá ở paid/viec-cu (keepGone), để ngày cũ và lịch sử vẫn gọi đúng tên.
+export const GONE_ID = 'viec-cu';
+export const choreOf = id => S.chores[id] ? { id, ...S.chores[id] } : { name: 'Việc đã xoá', icon: '✅', money: 0, kind: 'must', kids: [], days: [], order: 9999, ...(S.paid?.[GONE_ID]?.[id] || {}), id, gone: true };
+// Việc phải làm đã chốt, dạng như một việc của choresFor. Các con đã làm hôm đó được tính là người của việc, dù sau này đổi người.
+const needChore = (x, kidId, d) => { const c = choreOf(x.id);
+  return { ...c, kind: isMust(c) ? c.kind : 'must', perWeek: x.pw, claim: x.claim, kids: [...new Set([...(c.kids || []), kidId, ...Object.keys(S.kids).filter(y => isDone(d, y, x.id))])] }; };
+function needList(kidId, d) {
+  const wk = key(weekStart(d)), sun = d.getDay() === 0, away = c => Object.keys(S.kids).some(y => y !== kidId && !(c.kids || []).includes(y) && isDone(d, y, c.id));
+  return choresList().filter(c => (c.kids || []).includes(kidId) && reqIn(c, kidId, wk)).map(c => {
+    const pw = perWeekOf(c), ok = canDo(c, kidId, d); if (!ok && !(pw && sun && (!c.since || c.since <= key(d)))) return '';
+    // Việc ai làm trước thì tính mà chỉ có con nay không còn được giao đã làm: đang tính là con này chưa làm, chốt đúng như vậy.
+    const f = (c.claim && (takenBy(c, kidId, d).length || !away(c)) ? 'c' : '') + (pw ? `${pw}/${ok ? leftOn(c, kidId, d) : 0}` : '');
+    return c.id + (f ? '|' + f : '');
+  }).filter(Boolean);
+}
+// Chốt mọi ngày đã qua chưa chốt của từng con, từ đầu tuần con bắt đầu. Chỉ máy của bố mẹ làm, khi mở app và khi sang ngày mới, lúc dữ liệu đã tải mới từ máy chủ;
+// force: ngay trước khi chính máy này sửa bảng việc hay lịch (put, del), kể cả lúc đang offline.
+export function lockPast(force) {
+  if (TEACH || !loaded || !store || store.broken || (stale && !force) || deviceRole() !== 'parent') return;
+  const end = today(), days = {}, ops = [];
+  for (const kidId of Object.keys(S.kids)) for (let d = weekStart(kidSince(kidId)), i = 0; d < end && i < 3660; d = addDays(d, 1), i++)
+    if (!needOf(kidId, d)) (days[key(d)] = days[key(d)] || {})[kidId] = { [NEED]: needList(kidId, d) };
+  for (const [dk, day] of Object.entries(days)) ops.push({ col: 'done', id: dk, data: day, merge: true });
+  if (!S.paid?.[SETTINGS_ID]?.chot) ops.push({ col: 'paid', id: SETTINGS_ID, data: { chot: key(end) }, merge: true });
+  if (ops.length) { many(ops); memo = {}; }
+}
+// Trước khi xoá một việc đã từng có dấu hoặc đã nằm trong ngày được chốt: ghi lại tên, hình, tiền và loại.
+function keepGone(id) {
+  const c = S.chores[id]; if (!c) return;
+  if (Object.values(S.done).some(day => Object.values(day || {}).some(m => m && (id in m || (m[NEED] || []).some(x => String(x).split('|')[0] === id)))))
+    many([{ col: 'paid', id: GONE_ID, data: { [id]: { name: c.name || '', icon: c.icon || '', money: choreVnd(c), kind: isMust(c) ? 'must' : c.kind } }, merge: true }]);
+}
 // Nội dung xen kẽ: lần làm thứ n dùng variants[n % số nội dung].
 export function variantOf(c, kid, d) {
   const v = (c.variants || []).map(x => String(x).trim()).filter(Boolean); if (!v.length) return '';
@@ -201,7 +287,7 @@ export function earned(kidId, a = '', b = '9999') {
 export function weekBonuses(kidId) {
   return memoize('wb' + kidId, () => {
     const k = S.kids[kidId]; if (!k) return [];
-    const first = Object.keys(S.done).filter(dk => S.done[dk]?.[kidId]).sort()[0];
+    const first = firstDone(kidId);
     const start = weekStart(k.since ? parse(k.since) : first ? parse(first) : today()), end = weekStart(today()), out = [];
     for (let ws = start, i = 0; ws <= end && i < 520; ws = addDays(ws, 7), i++) {
       const st = weekStats({ id: kidId, ...k }, ws);
@@ -249,15 +335,19 @@ export function balance(kidId) {
   });
 }
 export function weekStats(kid, ws) {
+  const sun = addDays(ws, 6), f = needOf(kid.id, sun);
   let possible = 0, done = 0;
   for (let i = 0; i < 7; i++) { const d = addDays(ws, i); for (const c of mustFor(kid.id, d)) if (!perWeekOf(c)) { possible++; if (isDone(d, kid.id, c.id)) done++; } }
-  // Việc X lần mỗi tuần tính X lần, không tính theo từng ngày.
-  for (const c of choresList()) if (perWeekOf(c) && (c.kids || []).includes(kid.id) && reqIn(c, kid.id, key(ws)) && (!c.since || c.since <= key(addDays(ws, 6)))) { const n = perWeekOf(c); possible += n; done += Math.min(n, weekCount(kid.id, c, addDays(ws, 6))); }
+  // Việc X lần mỗi tuần tính X lần, không tính theo từng ngày. Tuần đã chốt thì lấy theo danh sách của ngày Chủ nhật.
+  const pw = f ? f.filter(x => x.pw) : choresList().filter(c => perWeekOf(c) && (c.kids || []).includes(kid.id) && reqIn(c, kid.id, key(ws)) && (!c.since || c.since <= key(sun))).map(c => ({ id: c.id, pw: perWeekOf(c) }));
+  for (const x of pw) { possible += x.pw; done += Math.min(x.pw, weekCount(kid.id, x, sun)); }
   return { possible, done };
 }
 // Ngày đủ việc: true / false, 'skip' (dùng phiếu nghỉ) hoặc 'none' (không có việc phải làm).
 export const dayFull = (kidId, d) => { if (skipOn(kidId, d)) return 'skip'; const l = mustFor(kidId, d); return l.length ? l.every(c => isDone(d, kidId, c.id)) : 'none'; };
-export const kidSince = kidId => { const k = S.kids[kidId]; const first = Object.keys(S.done).filter(dk => S.done[dk]?.[kidId]).sort()[0]; const a = k?.since && (!first || k.since < first) ? k.since : first; return a ? parse(a) : today(); };
+// Ngày đầu tiên con có dấu (danh sách đã chốt không tính là dấu), và ngày con bắt đầu dùng app.
+export const firstDone = kidId => memoize('fd' + kidId, () => Object.keys(S.done).filter(dk => Object.keys(S.done[dk]?.[kidId] || {}).some(x => x !== NEED)).sort()[0]);
+export const kidSince = kidId => { const k = S.kids[kidId]; const first = firstDone(kidId); const a = k?.since && (!first || k.since < first) ? k.since : first; return a ? parse(a) : today(); };
 // Chuỗi ngày liên tiếp làm đủ việc phải làm (ngày nghỉ, ngày không có việc thì bỏ qua). Hôm nay chưa xong thì chưa làm đứt chuỗi.
 export function streakOf(kidId) {
   return memoize('st' + kidId, () => {

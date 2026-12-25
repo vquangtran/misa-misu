@@ -39,6 +39,11 @@ const FIREBASE_VERSION = '10.12.2';
 const FB = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
 
 const empty = () => Object.fromEntries(COLS.map(c => [c, {}]));
+// Gộp b vào a như setDoc(…, { merge: true }) của Firestore: đối tượng lồng nhau thì gộp từng trường, mảng và giá trị đơn thì thay hẳn.
+const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const deep = (a, b) => { const o = { ...(isMap(a) ? a : {}) }; for (const [k, v] of Object.entries(b)) o[k] = isMap(v) ? deep(o[k], v) : v; return o; };
+// Ghi nhiều mục một lần (many ở hai kiểu lưu): [{ col, id, data, merge }]. data null là xoá, merge là gộp vào mục đang có (giữ những trường không nhắc tới).
+const applyOps = (S, ops) => { for (const { col, id, data, merge } of ops) if (data === null) delete S[col][id]; else S[col][id] = merge ? deep(S[col][id], data) : data; };
 
 export function localStore(onData) {
   const KEY = 'be-cham-ngoan-v1';
@@ -59,10 +64,7 @@ export function localStore(onData) {
       (day[kid] = day[kid] || {})[chore] = val;
       changed();
     },
-    async importAll(data) {
-      for (const c of COLS) Object.assign(S[c], data[c] || {});
-      changed();
-    },
+    async many(ops) { applyOps(S, ops); changed(); },
   };
 }
 
@@ -98,9 +100,12 @@ export async function firebaseStore(config, family, onData, onStatus) {
   const S = empty();
   const got = new Set();
   const cached = new Set();
+  let broken = false;
 
   return {
     kind: 'firebase',
+    // Có nhóm không đọc được (ví dụ Rules cũ): dữ liệu trong máy đang thiếu, những việc cần đủ dữ liệu mới đúng (lockPast) thì không làm.
+    get broken() { return broken; },
     start() {
       for (const col of COLS) {
         fs.onSnapshot(
@@ -114,25 +119,35 @@ export async function firebaseStore(config, family, onData, onStatus) {
           },
           err => {
             // Một nhóm lỗi (ví dụ Rules cũ chưa có nhóm mới) thì vẫn mở các nhóm còn lại.
-            got.add(col);
+            broken = true; got.add(col);
             if (got.size === COLS.length) onData(S, { fromCache: cached.size > 0 });
             onStatus && onStatus('error', err);
           },
         );
       }
     },
-    put: (col, id, data) => fs.setDoc(fs.doc(db, ...base, col, id), data),
-    del: (col, id) => fs.deleteDoc(fs.doc(db, ...base, col, id)),
-    setDone: (date, kid, chore, val) =>
-      fs.setDoc(fs.doc(db, ...base, 'done', date), { [kid]: { [chore]: val } }, { merge: true }),
-    async importAll(data) {
-      const writes = [];
-      for (const c of COLS) for (const [id, v] of Object.entries(data[c] || {})) writes.push([c, id, v]);
-      for (let i = 0; i < writes.length; i += 400) {
+    // Ghi gì cũng áp luôn vào S để đọc lại được ngay (số dư sau khi ghi, lần ghi thứ hai dựa trên lần ghi trước), không phải chờ Firestore báo về.
+    // Firestore báo về thì S lại lấy theo đó; ghi không được thì Firestore cũng tự báo lại dữ liệu cũ.
+    put(col, id, data) { applyOps(S, [{ col, id, data }]); return fs.setDoc(fs.doc(db, ...base, col, id), data); },
+    del(col, id) { applyOps(S, [{ col, id, data: null }]); return fs.deleteDoc(fs.doc(db, ...base, col, id)); },
+    setDone(date, kid, chore, val) {
+      const data = { [kid]: { [chore]: val } }; applyOps(S, [{ col: 'done', id: date, data, merge: true }]);
+      return fs.setDoc(fs.doc(db, ...base, 'done', date), data, { merge: true });
+    },
+    // Mỗi lô tối đa 400 mục (Firestore cho 500). Không chờ lô trước xong mới gửi lô sau: lúc mất mạng thì mọi lô đều đã nằm trong bộ nhớ
+    // của máy, có mạng lại là gửi hết.
+    many(ops) {
+      applyOps(S, ops);
+      const jobs = [];
+      for (let i = 0; i < ops.length; i += 400) {
         const b = fs.writeBatch(db);
-        for (const [c, id, v] of writes.slice(i, i + 400)) b.set(fs.doc(db, ...base, c, id), v);
-        await b.commit();
+        for (const { col, id, data, merge } of ops.slice(i, i + 400)) {
+          const ref = fs.doc(db, ...base, col, id);
+          if (data === null) b.delete(ref); else if (merge) b.set(ref, data, { merge: true }); else b.set(ref, data);
+        }
+        jobs.push(b.commit());
       }
+      return Promise.all(jobs);
     },
   };
 }

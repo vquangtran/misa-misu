@@ -1,6 +1,6 @@
 // Màn Tài khoản: số dư, ghi cho con (phạt, thưởng thêm, chi tiêu), chờ duyệt thành tích, việc thích làm và việc làm thêm con xin, lịch sử, mục tiêu tiết kiệm.
 import { $, addDays, CHEV, DAILY, daysLabel, dm, DOWN, durTxt, esc, key, money, norm, nowMin, pad, parse, PLUS, signed, toast, today, WDN, WDS, weekStart } from './chung.js';
-import { againVnd, balance, choresList, choreSlot, choreVnd, dayBonuses, dayBonusIn, dayBonusOf, doneVnd, earned, FEE_DAY_MAX, FEE_MIN, feeMinsOn, FEE_STEP,
+import { againVnd, balance, choreOf, choresList, choreSlot, choreVnd, dayBonuses, dayBonusIn, dayBonusOf, doneVnd, earned, FEE_DAY_MAX, FEE_MIN, feeMinsOn, FEE_STEP, firstDone,
   isDaily, isDone, isExtra, isFun, isWeekly, kidName, kidsList, ledgerVnd, memoize, penaltyTimes, penaltyVnd, priceKind, pricesList, priceVnd, readLogOf, RO, S, slotAt,
   slotName, SLOTS, streakOf, todayKid, UI, weekBonuses, weekBonusOf, weekStats } from './du-lieu.js';
 import { addBtn, bar, barCount, blankAdd, feeCard, kidTabs, mini, moreBtn, noKids, partBar, pillBar, plusBtn, secHead, secIsOpen } from './giao-dien.js';
@@ -59,7 +59,7 @@ const LEDGER_KIND = {
 // Ghi cho con: ba mục. Phí sử dụng (xem TV, chơi game, điện thoại, tính theo mỗi 30 phút) nằm trong Chi tiêu, vẫn ghi là khoản phí (kind 'fee').
 const ACCT_KINDS = [['penalty', 'Phạt'], ['bonus', 'Thưởng thêm'], ['spend', 'Chi tiêu']];
 // Lịch sử tài khoản của một con: sổ tài khoản, thưởng làm đủ việc (theo ngày hoặc cả tuần) và tiền việc nhà gộp theo ngày.
-function statement(kidId) {
+export function statement(kidId) {
   const rows = Object.entries(S.ledger).filter(([, l]) => l.kid === kidId && !l.pending).map(([id, l]) => ({ id, ...l, vnd: ledgerVnd(l), legacy: l.amount == null }));
   for (const w of weekBonuses(kidId)) {
     const end = addDays(w.ws, 6); end.setHours(23, 59);
@@ -72,8 +72,8 @@ function statement(kidId) {
   for (const dk of Object.keys(S.done)) {
     const v = earned(kidId, dk, dk); if (!v) continue;
     // Việc đọc sách ghi kèm đã đọc gì, bao nhiêu trang.
-    const names = Object.entries(S.done[dk][kidId] || {}).filter(([cid, x]) => !cid.includes('~') && doneVnd(x) > 0 && S.chores[cid]?.name)
-      .map(([cid]) => { const r = readLogOf(dk, kidId, cid); return S.chores[cid].name + (r ? ` (${r.what}${Number(r.pages) ? `, ${Number(r.pages)} trang` : ''})` : ''); });
+    const names = Object.entries(S.done[dk][kidId] || {}).filter(([cid, x]) => !cid.includes('~') && doneVnd(x) > 0)
+      .map(([cid]) => { const r = readLogOf(dk, kidId, cid); return choreOf(cid).name + (r ? ` (${r.what}${Number(r.pages) ? `, ${Number(r.pages)} trang` : ''})` : ''); });
     const end = parse(dk); end.setHours(23, 58);
     rows.push({ kind: 'chores', vnd: v, note: `Ngày ${dm(parse(dk))} · ${names.length ? `${names.length} việc: ${names.join(', ')}` : 'việc nhà'}`, at: end.toISOString() });
   }
@@ -446,7 +446,7 @@ export function goalProgress(kidId) {
 function weeklyRate(kidId) {
   return memoize('rate' + kidId, () => {
     const ws = weekStart(today()), k = S.kids[kidId] || {};
-    const first = Object.keys(S.done).filter(dk => S.done[dk]?.[kidId]).sort()[0] || k.since;
+    const first = firstDone(kidId) || k.since;
     const start = first ? weekStart(parse(first)) : ws, bonus = Object.fromEntries(weekBonuses(kidId).map(w => [key(w.ws), w.amount]));
     let s = 0, n = 0;
     for (let i = 1; i <= 4; i++) {

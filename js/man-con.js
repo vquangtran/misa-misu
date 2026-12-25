@@ -86,11 +86,12 @@ function kmStrip(k, sel) {
 function kmPast(k, d) {
   const t = today(), list = mustFor(k.id, d), n = list.filter(c => isDone(d, k.id, c.id)).length, asks = lateAsks(k.id).filter(x => x.d === key(d));
   const groups = dayPlan(k.id, d).map(g => ({ ...g, items: g.items.filter(x => x.type === 'chore' && !isFun(x.c)) })).filter(g => g.items.length);
-  const miss = groups.some(g => g.items.some(x => !isDone(d, k.id, x.c.id)));
+  const miss = groups.some(g => g.items.some(x => !x.c.gone && !isDone(d, k.id, x.c.id)));
   const row = c => {
     const ico = `<span class="ico">${esc(c.icon || '✅')}</span>`, meta = choreMeta(c, k.id, d, false), ask = asks.find(x => x.chore === c.id);
     if (isDone(d, k.id, c.id)) return `<div class="big-item done">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">Đã đóng dấu${meta ? ` · ${meta}` : ''}</span></span><span class="stamp on">${STAR}</span></div>`;
     if (ask) return `<button class="big-item pend" data-act="late-cancel" data-id="${ask.id}">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">⏳ Chờ bố duyệt · ${lateGain(c)} · bấm để huỷ</span></span><span class="stamp">${STAR}</span></button>`;
+    if (c.gone) return `<div class="big-item off-row">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">${meta}</span></span></div>`;
     return `<button class="big-item" data-act="late-ask" data-kid="${k.id}" data-chore="${c.id}" data-d="${key(d)}">${ico}<span><span class="t">${esc(c.name)}</span><br><span class="s">${meta}</span></span><span class="stamp">${STAR}</span></button>`;
   };
   return `${kmStrip(k, d)}<div class="day-head"><h1>${WD[d.getDay()]}, ${d.getDate()} tháng ${d.getMonth() + 1}</h1><div class="day-side"><button class="linkbtn" data-act="km-day" data-d="${key(t)}">Về hôm nay</button></div></div>

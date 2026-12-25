@@ -4,7 +4,7 @@ import { firebaseConfig } from './config.js';
 import { autoIcons, iconSvg } from './icons.js';
 import { firebaseStore, localStore } from './store.js';
 import { $, esc, key, newFamilyCode, nowMin, toast, today } from './chung.js';
-import { deviceRole, family, FAMILY_KEY, getFamily, getRole, keepFamilyInUrl, loaded, render, setData, setDraw, setFamily, setFamilyCode, setLoaded,
+import { deviceRole, family, FAMILY_KEY, getFamily, getRole, keepFamilyInUrl, loaded, lockPast, render, setData, setDraw, setFamily, setFamilyCode, setLoaded,
   setRole, setStale, setStore, setTeach, slotAt, stale, store, TEACH, UI } from './du-lieu.js';
 import { brand, loading } from './giao-dien.js';
 import { viewSchedule } from './hoc-tap.js';
@@ -74,7 +74,7 @@ window.addEventListener('offline', render);
 let lastDay = key(today()), lastSlot = slotAt(nowMin());
 setInterval(() => {
   const k = key(today()), sl = slotAt(nowMin());
-  if (k !== lastDay) { if (key(UI.date) === lastDay) UI.date = today(); lastDay = k; lastSlot = sl; return render(); }
+  if (k !== lastDay) { if (key(UI.date) === lastDay) UI.date = today(); lastDay = k; lastSlot = sl; render(); return lockPast(); }
   if (sl !== lastSlot) { lastSlot = sl; if ($('#modal').hidden) render(); }
 }, 60000);
 
@@ -124,7 +124,7 @@ async function startFirebase() {
   render();
   try {
     setStore(await firebaseStore(firebaseConfig, family, (data, meta) => {
-      setData(data); setLoaded(true); setStale(!!meta.fromCache); render(); autoSeed(); autoFill(); autoAdds(); syncClasses();
+      setData(data); setLoaded(true); setStale(!!meta.fromCache); render(); lockPast(); autoSeed(); autoFill(); autoAdds(); syncClasses();
     }, (type, err) => {
       console.error(err);
       if (err?.code === 'permission-denied') toast('Firestore từ chối truy cập. Kiểm tra Rules trong README.');
@@ -173,7 +173,7 @@ if (TEACH) {
   if (family && con && /^[\w-]{1,40}$/.test(con) && !getRole()) setRole(con);
   if (family) startFirebase(); else showSetup();
 } else {
-  setStore(localStore((data) => { setData(data); setLoaded(true); render(); autoFill(); autoAdds(); syncClasses(); }));
+  setStore(localStore((data) => { setData(data); setLoaded(true); render(); lockPast(); autoFill(); autoAdds(); syncClasses(); }));
   store.start();
   autoSeed();
 }

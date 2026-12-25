@@ -95,6 +95,8 @@ function kidMay(a, b) {
 // ---------- bộ xử lý data-act ----------
 // Nút xoá và các việc khó hoàn tác: bấm lần đầu thì đổi chữ trên nút, bấm lần nữa trong 4 giây mới làm.
 const confirmArm = {};
+// Việc đọc sách: hỏi đã đọc gì, bao nhiêu trang trước khi đánh dấu (readForm).
+const asksRead = cid => !!S.chores[cid]?.readLog && !isFun(S.chores[cid]);
 // Sao chép link; máy không cho sao chép thì hiện link để bấm giữ rồi chép.
 function copyLink(link, title, done) {
   const fallback = () => openModal(`<h2>${title}</h2><div class="fg ef"><input class="input" readonly value="${esc(link)}" onfocus="this.select()"></div><div class="foot"><button class="btn primary" data-act="close">Xong</button></div>`);
@@ -147,14 +149,12 @@ document.addEventListener('click', e => {
   if (a === 'wk-toggle') { const f = b.dataset.km ? 'kmWkOpen' : 'wkOpen'; UI[f] = !UI[f]; return render(); }
   if (a === 'day') { const n = Number(b.dataset.n); UI.date = n === 0 ? today() : addDays(UI.date, n); return render(); }
   if (a === 'tick') {
-    const d = b.dataset.km ? today() : UI.date, kid = b.dataset.kid; if (!S.chores[b.dataset.chore]) return;
-    const on = isDone(d, kid, b.dataset.chore);
+    const d = b.dataset.km ? today() : UI.date, kid = b.dataset.kid, cid = b.dataset.chore, on = isDone(d, kid, cid);
     const sl = b.closest('.slot[data-slot]'); if (sl) UI.slotOpen[sl.dataset.slot] = true;
-    // Việc đọc sách: hỏi đã đọc gì, bao nhiêu trang trước khi đánh dấu.
-    if (!on && S.chores[b.dataset.chore].readLog && !isFun(S.chores[b.dataset.chore])) return readForm(d, kid, b.dataset.chore);
+    if (!on && asksRead(cid)) return readForm(d, kid, cid);
     const st = b.classList.contains('stamp') ? b : b.querySelector('.stamp');
     if (!on && st) st.classList.add('on', 'pop');
-    return markChore(d, kid, b.dataset.chore, !on);
+    return markChore(d, kid, cid, !on);
   }
   if (a === 'read-save') {
     const kid = b.dataset.kid, cid = b.dataset.chore, d = parse(b.dataset.d); if (!S.chores[cid] || !S.kids[kid]) return;
@@ -180,7 +180,7 @@ document.addEventListener('click', e => {
   if (a === 'tkb-go' && !$('#km').hidden) { e.preventDefault(); UI.kmTab = 'learn'; if (b.dataset.tab) setLearn(b.dataset.tab, true); UI.tkbDay = b.dataset.wd ? Number(b.dataset.wd) : null; $('#km').scrollTop = 0; return render(); }
   if (a === 'tkb-go') { UI.tkbKid = b.dataset.kid; if (b.dataset.tab) setLearn(b.dataset.tab); UI.tkbDay = b.dataset.wd ? Number(b.dataset.wd) : null; return; } // link tự chuyển sang #lich-hoc
   if (a === 'grid-week') { const n = Number(b.dataset.n); UI.gridWs = n ? addDays(UI.gridWs || weekStart(today()), n) : null; return render(); }
-  if (a === 'grid-tick') { const d = parse(b.dataset.d), cid = b.dataset.chore; if (!S.chores[cid] || d > today()) return; return markChore(d, b.dataset.kid, cid, !isDone(d, b.dataset.kid, cid)); }
+  if (a === 'grid-tick') { const d = parse(b.dataset.d), kid = b.dataset.kid, cid = b.dataset.chore, on = isDone(d, kid, cid); if (d > today()) return; return !on && asksRead(cid) ? readForm(d, kid, cid) : markChore(d, kid, cid, !on); }
   if (a === 'learn-tab') { setLearn(b.dataset.v, !$('#km').hidden); UI.histAll = false; UI.tkbDay = null; return render(); }
   if (a === 'tkb-day') {
     UI.tkbDay = Number(b.dataset.d); render();

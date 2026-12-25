@@ -14,7 +14,8 @@
 //   node tools/kiem-tra/chay.mjs tao-diem-xuat-phat                   chụp lại diem-xuat-phat.json (chỉ khi đổi dữ liệu thử)
 //   node tools/kiem-tra/chay.mjs liet-ke '#lich-hoc'                  liệt kê các nút data-act trên một màn (để viết thêm bước)
 // Tuỳ chọn: --goc <thư mục app> (mặc định: thư mục gốc của repo), --kho 390 hoặc --kho 1280 (chỉ chạy một khổ),
-//           --canh <tên> (chỉ chạy một cảnh), --tu-dau (cảnh mở đầu chạy cả ở khổ thứ hai).
+//           --canh <tên> (chỉ chạy một cảnh, hoặc vài cảnh cách nhau bằng dấu phẩy), --tu-dau (cảnh mở đầu chạy cả ở khổ thứ hai),
+//           --song <số> (số cảnh chạy cùng lúc, mặc định gấp đôi số nhân của máy, nhiều nhất 8; kết quả luôn xếp theo thứ tự cảnh).
 //
 // Mỗi lần chạy bắt đầu từ diem-xuat-phat.json: localStorage chụp sau lần mở đầu tiên với dữ liệu thử (du-lieu-thu.mjs).
 // Riêng cảnh "mo-dau" chạy lại lần mở đầu từ dữ liệu thử, để kiểm tra phần app tự thêm và tự sửa dữ liệu (js/mot-lan.js).
@@ -27,6 +28,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { availableParallelism } from 'node:os';
 import { duLieuThu } from './du-lieu-thu.mjs';
 import { CANH } from './canh.mjs';
 import { kiemTraModule } from './module.mjs';
@@ -243,32 +245,31 @@ export async function moDau(c) {
 
 async function runAll() {
   const goc = resolve(opt('--goc') || ROOT), out = opt('--ra');
-  const khos = opt('--kho') ? [Number(opt('--kho'))] : [390, 1280], only = opt('--canh');
+  const khos = opt('--kho') ? [Number(opt('--kho'))] : [390, 1280], only = opt('--canh')?.split(',');
   const diem = diemXuatPhat();
   // Kiểm tra tĩnh các module trước (import, biến chưa khai báo, vòng import), xem module.mjs.
   const mk = kiemTraModule(join(goc, 'js'));
   if (mk.skip) console.log(mk.skip);
   else console.log(`Kiểm tra module: ${mk.files} file, ${mk.errors.length} lỗi, ${mk.warns.length} cảnh báo.` + [...mk.errors.map(e => '\n  LỖI: ' + e), ...mk.warns.map(w => '\n  Cảnh báo: ' + w)].join(''));
   const srv = await startServer(goc), browser = await chromium.launch();
-  const run = { blobs: {}, steps: [], blob(v) { const h = sha(v); this.blobs[h] = v; return h; } };
+  const run = { blobs: {}, steps: [] };
   const t0 = Date.now();
-  try {
-    for (const kho of khos) {
-      for (const canh of CANH) {
-        if (only && canh.ten !== only) continue;
-        if (canh.ten === 'mo-dau' && kho !== khos[0] && !args.includes('--tu-dau')) continue;
-        const ls = canh.fb ? canh.ls || {} : canh.ten === 'mo-dau' ? seedLs() : canh.sua ? canh.sua(JSON.parse(JSON.stringify(diem.ls)), { pinHash, PIN }) : diem.ls;
-        const fb = canh.fb ? canh.fb({ diem, seed: duLieuThu(), firestoreFromLs, firestoreFromData, pinHash, PIN }) : null;
-        const { ctx, page, st } = await newPage(browser, srv.origin, { kho, ls, fb, gio: canh.ten === 'mo-dau' || canh.gio === 'mo-dau' ? GIO_MO_DAU : canh.gio || GIO_CHAY });
-        const c = new Canh(run, canh.ten, page, st, kho, srv.origin);
-        process.stdout.write(`${canh.ten} [${kho}] `);
-        try { await canh.chay(c, { diem, moDau, pinHash, PIN }); } catch (e) { st.errs.push('cảnh bị dừng: ' + (e.stack || e.message)); await c.snap('cảnh bị dừng').catch(() => {}); }
-        if (st.errs.length) await c.snap('lỗi còn lại').catch(() => {});
-        console.log(`${c.n} bước`);
-        await ctx.close();
-      }
-    }
-  } finally { await browser.close(); srv.stop(); }
+  // Mỗi cảnh có trang riêng, bộ nhớ riêng, không dính gì đến cảnh khác nên chạy được nhiều cảnh cùng lúc. Kết quả của từng cảnh giữ riêng rồi ghép lại theo thứ tự.
+  const jobs = khos.flatMap(kho => CANH.filter(canh => (!only || only.includes(canh.ten)) && !(canh.ten === 'mo-dau' && kho !== khos[0] && !args.includes('--tu-dau'))).map(canh => ({ kho, canh, steps: [] })));
+  const motCanh = async ({ kho, canh, steps }) => {
+    const ls = canh.fb ? canh.ls || {} : canh.ten === 'mo-dau' ? seedLs() : canh.sua ? canh.sua(JSON.parse(JSON.stringify(diem.ls)), { pinHash, PIN }) : diem.ls;
+    const fb = canh.fb ? canh.fb({ diem, seed: duLieuThu(), firestoreFromLs, firestoreFromData, pinHash, PIN }) : null;
+    const { ctx, page, st } = await newPage(browser, srv.origin, { kho, ls, fb, gio: canh.ten === 'mo-dau' || canh.gio === 'mo-dau' ? GIO_MO_DAU : canh.gio || GIO_CHAY });
+    const c = new Canh({ steps, blob: v => { const h = sha(v); run.blobs[h] = v; return h; } }, canh.ten, page, st, kho, srv.origin), t1 = Date.now();
+    try { await canh.chay(c, { diem, moDau, pinHash, PIN }); } catch (e) { st.errs.push('cảnh bị dừng: ' + (e.stack || e.message)); await c.snap('cảnh bị dừng').catch(() => {}); }
+    if (st.errs.length) await c.snap('lỗi còn lại').catch(() => {});
+    console.log(`${canh.ten} [${kho}] ${c.n} bước, ${Math.round((Date.now() - t1) / 1000)} giây`);
+    await ctx.close();
+  };
+  const song = Math.max(1, Number(opt('--song')) || Math.min(8, availableParallelism() * 2)), cho = [...jobs];
+  try { await Promise.all(Array.from({ length: Math.min(song, jobs.length) }, async () => { while (cho.length) await motCanh(cho.shift()); })); }
+  finally { await browser.close(); srv.stop(); }
+  run.steps = jobs.flatMap(j => j.steps);
   const loi = run.steps.reduce((a, s) => a + s.loi.length, 0);
   console.log(`Xong ${run.steps.length} bước trong ${Math.round((Date.now() - t0) / 1000)} giây, ${loi} lỗi.`);
   const res = { goc, gio: GIO_CHAY, diem: sha(JSON.stringify(diem.ls)), steps: run.steps, blobs: run.blobs };
