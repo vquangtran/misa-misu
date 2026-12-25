@@ -340,11 +340,12 @@ Anh đồng ý dùng kiểu này cho mọi form ([PR #57](https://github.com/vqu
 | --- | --- | --- | --- |
 | 25/12/2026 | Màn chúc mừng (`HN-25`) | Bỏ thông báo "còn 0 việc nữa" ở đáy màn (`VD-33`); dòng Thưởng ngày đủ việc nằm trên một hàng ở khổ 390, chữ có xuống hàng thì vẫn thẳng cột | [PR #35](https://github.com/vquangtran/misa-misu/pull/35) |
 | 25/12/2026 | Gia đình › Các con ở đâu | Dòng Hôm nay viết đúng tên nhà ("nhà B4", trước là "nhà b4") | [PR #37](https://github.com/vquangtran/misa-misu/pull/37) |
+| 25/12/2026 | Form bài tập trên máy bố mẹ (`HT-02`) | Chỉ hiện môn của con đang chọn, đổi con thì đổi theo (trước hiện môn của cả hai con, 38 môn) | [PR #61](https://github.com/vquangtran/misa-misu/pull/61) |
 
 Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 
 ## Làm tiếp
 
-- Bố đã duyệt, làm ở PR kế tiếp: thẻ hai cột của `TK-APP-14` cho Mua thời gian và Tài khoản › Chi tiêu; form bài tập trên máy bố mẹ chỉ hiện môn của con đang chọn. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #59: bộ kiểm tra 1047 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Bố đã duyệt, làm ở PR kế tiếp: thẻ hai cột của `TK-APP-14` cho Mua thời gian và Tài khoản › Chi tiêu. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
+- Mốc để so là main sau PR #61: bộ kiểm tra 1056 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.

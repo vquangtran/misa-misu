@@ -349,15 +349,38 @@ const rareHw = x => RARE_HW.includes(norm(x));
 export const dueText = dk => { const d = dk && parse(dk); if (!d || isNaN(d)) return 'Không có hạn';
   const n = Math.round((d - parse(key(today()))) / 864e5);
   return `${WDN(d.getDay())} ${dm(d)}, ${n === 0 ? 'hôm nay' : n === 1 ? 'ngày mai' : n > 0 ? `còn ${n} ngày` : `đã qua ${-n} ngày`}`; };
+// Môn gợi ý của form bài tập: các môn trong thời khoá biểu ở trường và các buổi học thêm của đúng con đang chọn.
+const taskSubjs = kidId => {
+  const subs = tkbOf(kidId) ? [...new Set(tkbStats(tkbOf(kidId)).subjects.map(x => x[0]))] : [];
+  const extra = [...new Set(lessonsOf(kidId).map(l => String(l.name || '').trim()).filter(Boolean))].filter(x => !subs.some(y => norm(y) === norm(x)));
+  return { subs, extra };
+};
+const taskHasSubj = kidId => { const { subs, extra } = taskSubjs(kidId); return subs.length + extra.length > 0; };
+function taskSubjPick(kidId, cur = '') {
+  const { subs, extra } = taskSubjs(kidId), main = subs.filter(x => !rareHw(x)), rare = subs.filter(rareHw);
+  const chip = x => `<button class="btn quiet sm" data-act="task-subj" data-v="${esc(x)}">${subjDot(x)}${esc(x)}</button>`;
+  return `<datalist id="tsubj-list">${[...new Set([...subs, ...extra, ...SUBJECTS])].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+      ${main.length ? `<div class="row">${main.map(chip).join('')}</div>` : ''}
+      ${extra.length ? `<span class="fs">Học thêm</span><div class="row">${extra.map(chip).join('')}</div>` : ''}
+      ${rare.length ? `<details class="adv subj-more" ${rare.some(x => norm(x) === norm(cur)) ? 'open' : ''}><summary>Môn khác, ít có bài tập (${rare.length})</summary><div class="row">${rare.map(chip).join('')}</div></details>` : ''}`;
+}
+// Đổi con trong form: hiện môn của con đó. Bài mới đang chọn một môn chỉ con kia học thì bỏ môn và hạn nộp tự đặt theo môn đó; môn tự gõ và môn của bài đã ghi thì giữ nguyên.
+export function taskKidSet(kidId) {
+  const box = $('#tsubj-pick'), f = $('#tsubj'); if (!box || !S.kids[kidId]) return;
+  const has = id => { const { subs, extra } = taskSubjs(id); return [...subs, ...extra].some(x => norm(x) === norm(f.value)); };
+  const from = !box.dataset.id && f.value && !has(kidId) && kidsList().find(k => k.id !== kidId && has(k.id));
+  if (from) {
+    // Hạn nộp tự đặt theo buổi học tới của môn vừa bỏ thì bỏ theo.
+    const d = nextSubjectDay(from.id, f.value), due = $('#tdue');
+    if (d && due.value === key(d)) { due.value = ''; $('#tdue-v').textContent = dueText(''); }
+    f.value = '';
+  }
+  box.innerHTML = taskSubjPick(kidId, f.value);
+  $('#tsubj-note').hidden = !taskHasSubj(kidId);
+}
 export function taskForm(id, kidPre, lock) {
   const t = id ? S.tasks[id] : null, kids = kidsList();
   const kid = t?.kid || (S.kids[kidPre] ? kidPre : S.kids[UI.tkbKid] ? UI.tkbKid : kids[0]?.id); if (!kid) return;
-  // Môn gợi ý: các môn trong thời khoá biểu ở trường và các buổi học thêm. Mở từ màn của con thì chỉ lấy của con đó.
-  const src = lock ? kids.filter(k => k.id === kid) : kids;
-  const subs = [...new Set(src.flatMap(k => tkbOf(k.id) ? tkbStats(tkbOf(k.id)).subjects.map(x => x[0]) : []))];
-  const extra = [...new Set(src.flatMap(k => lessonsOf(k.id).map(l => String(l.name || '').trim())).filter(Boolean))].filter(x => !subs.some(y => norm(y) === norm(x)));
-  const main = subs.filter(x => !rareHw(x)), rare = subs.filter(rareHw);
-  const chip = x => `<button class="btn quiet sm" data-act="task-subj" data-v="${esc(x)}">${subjDot(x)}${esc(x)}</button>`;
   const kind = t?.kind || 'bt';
   openModal(`<h2>${t ? 'Sửa bài tập' : lock ? 'Thêm bài cần làm' : 'Thêm bài tập'}</h2>
   ${titleCard('ttitle', t?.title, 'Bài gì?', { max: 80, more: `<textarea id="tnotes" class="input" rows="1" maxlength="1000" placeholder="Ghi chú: cô dặn gì, cần mang gì" aria-label="Ghi chú">${esc(t?.notes || '')}</textarea>` })}
@@ -365,10 +388,7 @@ export function taskForm(id, kidPre, lock) {
     ${kids.length > 1 && !lock ? kidRow('Con', 'tkid', 'radio', [kid], '', 'kids') : `<input type="hidden" name="tkid" value="${kid}">`}${lock && !t ? `<input type="hidden" id="tby" value="${kid}">` : ''}
     ${frow('Loại', pillSel('tkind', TASK_KINDS.map(([v, l]) => [v, l]), kind), { id: 'tkind', ic: 'kind' })}
     <div class="fr col subj-f">${frow('Môn', `<input id="tsubj" class="pillin txt" list="tsubj-list" maxlength="40" value="${esc(t?.subj || '')}" placeholder="Toán">`, { id: 'tsubj', cls: 'in', ic: 'book' })}
-      <datalist id="tsubj-list">${[...new Set([...subs, ...extra, ...SUBJECTS])].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
-      ${main.length ? `<div class="row">${main.map(chip).join('')}</div>` : ''}
-      ${extra.length ? `<span class="fs">Học thêm</span><div class="row">${extra.map(chip).join('')}</div>` : ''}
-      ${rare.length ? `<details class="adv subj-more" ${rare.some(x => norm(x) === norm(t?.subj)) ? 'open' : ''}><summary>Môn khác, ít có bài tập (${rare.length})</summary><div class="row">${rare.map(chip).join('')}</div></details>` : ''}
+      <div class="subj-pick" id="tsubj-pick" data-id="${t ? esc(id) : ''}">${taskSubjPick(kid, t?.subj)}</div>
 </div>
   </div>
   <h3 class="ef-h">Hạn nộp</h3>
@@ -376,7 +396,7 @@ export function taskForm(id, kidPre, lock) {
     <div class="fr col"><div class="fr in ei-r due-r"><span class="ei">${FORM_ICO.day}</span><div class="fl"><label for="tdue">Ngày nộp</label><span class="due-v num" id="tdue-v">${dueText(t?.due)}</span></div><input id="tdue" type="date" value="${esc(t?.due || '')}"></div>
       <div class="row"><button class="btn quiet sm" data-act="task-due" data-v="next">Buổi học tới của môn</button><button class="btn quiet sm" data-act="task-due" data-v="1">Ngày mai</button><button class="btn quiet sm" data-act="task-due" data-v="mon">Thứ Hai tới</button><button class="btn quiet sm" data-act="task-due" data-v="">Không có hạn</button></div></div>
   </div>
-  ${subs.length || extra.length ? '<p class="ef-f">Chọn môn thì hạn nộp tự đặt vào buổi học tới của môn đó.</p>' : ''}
+  <p class="ef-f" id="tsubj-note" ${taskHasSubj(kid) ? '' : 'hidden'}>Chọn môn thì hạn nộp tự đặt vào buổi học tới của môn đó.</p>
   <h3 class="ef-h">Các bước</h3>
   ${areaCard('tsteps', 'Các bước', 'steps', (t?.steps || []).map(x => x.t).join('\n'), 'Đọc đề&#10;Làm nháp&#10;Chép vào vở')}
   <p class="ef-f">Mỗi dòng một bước. Con tick từng bước.</p>

@@ -11,7 +11,7 @@ import { avInner, photoOf, tipClose } from './giao-dien.js';
 import { timeClear, timeOpen } from './chon-gio.js';
 import { closeModal, daySet, dismissModal, longTitle, menuRow, menuSheet, openModal, radioVal, setModalDirty } from './form.js';
 import { dayOffForm, dueText, EVENT_HELP, EVENT_KINDS, eventForm, examForm, examIsNearest, examPlan, examSubjChips, lessonForm, missingYear, nextSubjectDay, openTasks, printTkb, readTkbForm, sampleLabel, sampleTkb,
-  planRows, setLearn, taskForm, taskOf, tasksList, tkbDraft, tkbForm, tkbOffer, yearForm } from './hoc-tap.js';
+  planRows, setLearn, taskForm, taskKidSet, taskOf, tasksList, tkbDraft, tkbForm, tkbOffer, yearForm } from './hoc-tap.js';
 import { ATT, attAdd, attClear, attDraw, attTake, bankForm, bookName, CHK, classesList, classForm, classLinkSheet, classLinksSheet, cleanFiles,
   cleanSteps, CLS, CLS_GONE, clsDel, clsPatch, clsPut, delFiles, feeOf, fileOpen, growTitle, hwDueAfter, hwForm, hwList, hwRowInput, hwView, linkList,
   nextClassDay, offOf, okDate, okId, paidOf, printAsk, printSo, sessDayTitle, sessDefaults, sessForm, sessView, soImportGo, soImportPick, soOf,
@@ -991,6 +991,7 @@ document.addEventListener('change', e => {
     if (r) { r.checked = true; $('#modal .ico-now').innerHTML = icon(ic); }
   }
   // Form lịch thi: đổi con thì môn gợi ý đổi theo thời khoá biểu của con đó.
+  if (e.target.name === 'tkid') taskKidSet(e.target.value);
   if (e.target.name === 'xkid') { const box = $('#xsubj-chips'); if (box) box.innerHTML = examSubjChips(e.target.value); }
   // Form con mua thời gian: thả thanh trượt (lúc đang kéo thì sự kiện input tính tiền).
   if (e.target.id === 'bmins') buySet(e.target.value);
