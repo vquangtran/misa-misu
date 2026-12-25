@@ -11,7 +11,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-03` | Mức sử dụng pin (iOS) | Câu kết luận trên biểu đồ; mọi cột xám, chỉ cột đang chọn có màu, số lớn và ngày gắn vào vạch đứng; hai con số ở đáy thẻ | Bản tin sáng › Tiền kiếm được 7 ngày qua; Tài khoản (bố mẹ và con) | Làm ngay (xong) | [PR #43](https://github.com/vquangtran/misa-misu/pull/43), [PR #44](https://github.com/vquangtran/misa-misu/pull/44) |
 | `TK-APP-04` | Sạc pin (iOS) | Thanh trượt có mốc, mốc nên chọn màu xanh lá; gợi ý nằm chung thẻ với thứ nó nói tới | Mua thời gian của con; mọi công tắc | Bố duyệt (xong) | [PR #45](https://github.com/vquangtran/misa-misu/pull/45) |
 | `TK-APP-05` | Dung lượng iPhone (iOS) | Một tổng chia thành thanh nhiều màu có chú thích, rồi danh sách từng phần xếp theo độ lớn; thẻ gợi ý có tên, đường kẻ, câu giải thích | Học tập › Học thêm › Học phí; Tài khoản (bố mẹ và con) | Làm ngay (xong) | [PR #46](https://github.com/vquangtran/misa-misu/pull/46), [PR #47](https://github.com/vquangtran/misa-misu/pull/47) |
-| `TK-APP-06` | Pin (iOS), trang đầu | Thẻ một con số phần trăm thật to, một dòng chữ, một thanh; cặp số Trung bình và Hôm nay cùng vạch trung bình chạy ngang biểu đồ | Tài khoản › Mục tiêu tiết kiệm (bố mẹ và con); Bản tin sáng › Tiền kiếm được 7 ngày qua | Làm ngay (thẻ phần trăm xong) | [PR #48](https://github.com/vquangtran/misa-misu/pull/48) |
+| `TK-APP-06` | Pin (iOS), trang đầu | Thẻ một con số phần trăm thật to, một dòng chữ, một thanh; cặp số Trung bình và Hôm nay cùng vạch trung bình chạy ngang biểu đồ | Tài khoản › Mục tiêu tiết kiệm (bố mẹ và con); Bản tin sáng › Tiền kiếm được 7 ngày qua | Làm ngay (xong) | [PR #48](https://github.com/vquangtran/misa-misu/pull/48), [PR #49](https://github.com/vquangtran/misa-misu/pull/49) |
 | `TK-APP-07` | Pin của một app (iOS) | Cùng kiểu biểu đồ `TK-APP-03`, mỗi app một màu, câu so với 7 ngày trước | Đã có ở Tài khoản › Tiền kiếm được 7 ngày qua | Không có gì thêm để lấy | |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
@@ -123,6 +123,23 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 | Hình góc phải | tròn 13,3, tâm ở 23, cách mép phải 21 | hình 26 ở bên trái | hình 22, tâm ở 24, cách mép phải 20 |
 
 - **Cố ý khác ảnh gốc:** thanh màu xanh lá vì là tiền để dành; chữ xám đậm hơn cho đủ tương phản; dưới thanh còn hàng xu, câu còn thiếu bao nhiêu và nút, vì con đang dùng.
+- **Đã làm** ([PR #49](https://github.com/vquangtran/misa-misu/pull/49)): Bản tin sáng › Tiền kiếm được 7 ngày qua dùng bản rút gọn của biểu đồ (`moneyChart` với `brief`, lớp `.mc.brief`). Bản đầy đủ có trục và số treo trên cột (`TK-APP-03`) giữ ở màn Tài khoản, đúng cách iOS chia hai trang. Trung bình tính trên 6 ngày đã trọn, không tính hôm nay, làm tròn tới nghìn đồng; trung bình bằng 0 thì không vẽ vạch.
+
+| Số đo biểu đồ rút gọn (pt, màn rộng 430; dọc tính từ mép trên thẻ) | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Đệm ngang của thẻ | 16 | 20 | 16 |
+| Câu đầu | 15 bán đậm, đỉnh chữ ở 20,4, cách dòng 22 | đỉnh chữ ở 19 | 15 bán đậm, đỉnh chữ ở 20, cách dòng 22 |
+| Đường kẻ dưới câu | 72 | 73,5 | 72 |
+| Nhãn Trung bình, ngày đang chọn | 13 bán đậm, đáy chữ ở 100 | ngày 16 thường, treo cạnh vạch đứng | 13 bán đậm, đáy chữ ở 101 |
+| Hai con số | 22 bán đậm, đơn vị 15, đáy chữ ở 127,7 | một số 28 vừa | 22 bán đậm, chữ đ 15, đáy chữ ở 128 |
+| Vùng cột | cao 100, đáy ở 250,7, không lưới, không trục | cao 100, lưới 3 đường, có trục | cao 100, đáy ở 251, không lưới, không trục |
+| Cột | rộng 18,7, bo 3 cả bốn góc, #E2E2E2 | rộng 22, bo hai góc trên | rộng 19, bo 3 cả bốn góc, #E2E2E2 |
+| Vạch trung bình | dày 3, #CDCDCF trên nền trắng, #B8B8BA trên cột | không có | dày 3, #CDCDCF trên nền trắng, #B9B9BB trên cột |
+| Chữ cuối vạch | 13 bán đậm, đáy chữ trên vạch 8,7 | không có | 13 bán đậm, đáy chữ trên vạch 9 |
+| Chữ dưới cột | 11 bán đậm, đáy chữ ở 266 | 11 thường | 11 bán đậm, đáy chữ ở 267 |
+| Chú thích | 11 thường, đáy chữ ở 296 | 11 thường | 11 thường, đáy chữ ở 296,5 |
+
+- **Cố ý khác ảnh gốc:** cột cách nhau 41 thay vì 31 để ngón tay bấm trúng; hai con số đứng xa nhau hơn vì số tiền dài hơn phần trăm; ngày đang chọn màu xanh lá thay cam; chữ xám đậm hơn cho đủ tương phản; đáy thẻ vẫn giữ tiền từng con của ngày đang chọn.
 
 ### TK-APP-07: Pin của một app (iOS)
 
@@ -141,5 +158,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #47: bộ kiểm tra 1032 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #49: bộ kiểm tra 1032 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
