@@ -650,6 +650,15 @@ button.day-pick::after{content:"";position:absolute;inset:-8px -6px -4px}
 .slot[data-slot] .slot-pill .ic{width:20px;height:20px}
 .slot-pill i{font-style:normal;font-size:0.9375rem;font-weight:400;color:var(--muted);white-space:nowrap}
 .slot-pill .chev{width:11px;height:11px;stroke:var(--chev);transition:transform .2s}
+/* mục gập được: nút tròn 28 ở mép phải như app Ảnh (iOS), mũi tên xanh 11,7 × 7 nét 2; bấm cả dòng để gập. Nút + và chữ Bây giờ đứng bên trái nút tròn */
+.slot-h:has(>.slot-pill[aria-expanded]){position:relative}
+.slot-pill[aria-expanded]{flex:1;min-width:0}
+.slot-pill[aria-expanded] .chev{box-sizing:border-box;flex:none;width:28px;height:28px;margin:-2px -2px 0 auto;padding:5.2px 4.3px 3.4px;border-radius:50%;background:var(--fill);stroke:var(--blue);stroke-width:2.47}
+.slot-h.sub .slot-pill[aria-expanded] .chev{margin-right:-4px}
+.slot-h:has(>.slot-pill[aria-expanded]):has(>.mini-add){min-height:44px}
+.slot-h>.slot-pill[aria-expanded]~.mini-add{position:absolute;right:34px;top:50%;margin-top:-23px}
+.slot-h>.slot-pill[aria-expanded]~.nowpill{position:absolute;right:80px;top:50%;transform:translateY(-50%);pointer-events:none}
+.slot-h:not(:has(>.mini-add))>.slot-pill[aria-expanded]~.nowpill{right:40px}
 .slot-pill[aria-expanded="false"] .chev{transform:rotate(-90deg)}
 .slot-pill:active{opacity:.6}
 .slot.full .slot-pill i{color:var(--good);font-weight:500}
@@ -684,7 +693,7 @@ button.day-pick::after{content:"";position:absolute;inset:-8px -6px -4px}
    Buổi đang diễn ra có khối xanh nhạt, các buổi khác khối be; sáng, chiều, tối nối nhau bằng ba chấm dọc. */
 .slot[data-slot]{position:relative;background:none;border-radius:0;margin:0 -8px;padding:0 8px}
 .slot[data-slot]:has(>.slot-h:last-child){padding-bottom:0}
-.slot[data-slot]>.slot-h{padding:0 8px}
+.slot[data-slot]>.slot-h{padding:0 0 0 8px}
 .slot[data-slot]>.sub-h{padding:0 12px}
 .slot[data-slot] .slot-list{border-color:transparent}
 .slot.now{background:none}
@@ -980,7 +989,7 @@ button.km-date::after{content:"";position:absolute;inset:-14px -8px}
 .km:not(.plain) .slot{gap:10px}
 .km:not(.plain) .slot-pill{min-height:44px;padding:6px 2px;font-size:1.25rem}
 .km:not(.plain) .slot-pill .ic{width:22px;height:22px}
-.km:not(.plain) .slot-pill .chev{width:14px;height:14px}
+.km:not(.plain) .slot-pill:not([aria-expanded]) .chev{width:14px;height:14px}
 .km:not(.plain) .slot-list .sj-chip{font-size:1rem;padding:6px 14px}
 .km:not(.plain) .day-head{margin:8px 0 4px}
 .km:not(.plain) .day-head h1{font-size:2rem;text-align:center;width:100%}
