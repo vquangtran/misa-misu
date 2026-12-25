@@ -1273,9 +1273,10 @@ button.big-item.fun.locked{cursor:pointer}
 .due-r input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .due-r:focus-within{outline:3px solid var(--accent);outline-offset:-1px;border-radius:12px}
 .ef .fr.subj-f:has(>.ei-r){gap:8px}
-.ef .fr.subj-f:has(>.ei-r)>.row{padding-left:0}
+.ef .fr.subj-f:has(>.ei-r)>.subj-pick>.row{padding-left:0}
+.subj-f>.subj-pick{display:contents}
 .ef .subj-f .row{gap:8px 6px}
-.ef .subj-f>.fs{margin-top:4px}
+.ef .subj-f>.subj-pick>.fs{margin-top:4px}
 .fg.ef .step-r textarea.input:not(.ft-input){min-height:100px;padding:14px 0;line-height:24px;resize:none;field-sizing:content}
 .ef .step-r .ei{align-content:start;top:19.5px}
 /* Phần thêm của .ef cho các form còn lại: dòng có lời giải thích, công tắc, ô số, ô nhiều dòng, giá trị chỉ xem, link, việc ôn, môn học, nhiệm vụ */

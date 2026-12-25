@@ -232,7 +232,18 @@ export const CANH = [
       await c.go('/#lich-hoc');
       await c.click(act('sec-toggle', { key: 'task-done' }));
       await c.click(act('sec-toggle', { key: 'task-done' }));
+      // Môn gợi ý theo con đang chọn: đổi con thì đổi môn, bài mới bỏ môn chỉ con kia học, bài đã ghi giữ nguyên môn.
+      const con = k => c.check(`#modal input[name="tkid"][value="${k}"]`);
+      await c.click(act('page-add'));
+      await con('k-sa');
+      await c.click('#modal ' + act('task-subj', { v: 'Văn' }));
+      await con('k-su');
+      await c.fill({ '#tsubj': 'Đàn' });
+      await con('k-sa');
+      await c.click('#modal ' + act('close'));
       await c.click(act('task-form', { id: 't2' }));
+      await con('k-su');
+      await con('k-sa');
       await c.fill({ '#ttitle': 'Ôn tập Văn bài 5', '#tsteps': 'Đọc bài\nTrả lời câu hỏi' });
       await c.click('#modal ' + act('task-due', { v: '1' }));
       await c.fill({ '#tdue': '2026-11-27' }, 'chọn ngày nộp: chữ dưới dòng Ngày nộp đổi theo');

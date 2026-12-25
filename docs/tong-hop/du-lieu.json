@@ -3080,7 +3080,7 @@
         },
         {
           "ten": "Môn gợi ý trong form bài tập",
-          "mo-ta": "Dưới ô Môn có các viên môn lấy từ thời khoá biểu và các buổi học thêm của các con (mở từ máy của con thì chỉ của con đó). Môn ít khi có bài như thể dục, âm nhạc, đạo đức gom vào một nhóm gập sẵn. Bấm một viên là điền môn."
+          "mo-ta": "Dưới ô Môn có các viên môn lấy từ thời khoá biểu và các buổi học thêm của con đang chọn; đổi con thì môn đổi theo, bài mới đang chọn môn chỉ con kia học thì bỏ môn và hạn nộp tự đặt theo môn đó. Môn ít khi có bài như thể dục, âm nhạc, đạo đức gom vào một nhóm gập sẵn. Bấm một viên là điền môn."
         },
         {
           "ten": "Các bước của bài tập",
