@@ -85,19 +85,23 @@ function parseInvite(v) {
   const s = String(v || '').trim(), gd = /[?&]gd=([^&#\s]*)/i.exec(s), con = /[?&]con=([\w-]{1,40})(?![\w-])/i.exec(s);
   return { code: cleanCode(gd ? gd[1] : s), con: gd && con ? con[1] : null };
 }
+const STAR_D = 'M12 2.6l2.85 5.900 6.500.850-4.750 4.500 1.200 6.450L12 17.200l-5.800 3.100 1.200-6.450L2.650 9.350l6.500-.850z';
+// Ngôi sao của app, vẽ khối cho màn mở đầu; nửa dưới khuất sau nút đầu tiên.
+const BIG_STAR = `<svg class="op-star" viewBox="0 0 168 160" aria-hidden="true"><defs><linearGradient id="op-a" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#FFE98A"/><stop offset=".55" stop-color="#FFC62E"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="op-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E08A00"/><stop offset="1" stop-color="#B86400"/></linearGradient><radialGradient id="op-c" cx=".32" cy=".2" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <g transform="translate(84 84) rotate(-8) scale(7) translate(-12 -11.6)" stroke-width="3.4" stroke-linejoin="round"><path d="${STAR_D}" transform="translate(.35 1.25)" fill="url(#op-b)" stroke="url(#op-b)"/><path d="${STAR_D}" fill="url(#op-a)" stroke="url(#op-a)"/><path d="${STAR_D}" fill="url(#op-c)" stroke="none"/><ellipse cx="9.7" cy="7.6" rx=".8" ry="2.5" transform="rotate(26 9.7 7.6)" fill="#fff" opacity=".7"/></g></svg>`;
+const TWO_PEOPLE = `<svg class="op-ico" viewBox="0 0 62 41" aria-hidden="true"><circle cx="17" cy="11.5" r="8"/><path d="M0 37.5C0 29 7.200 23.500 17 23.500c3.700 0 7 .8 9.700 2.200C22.600 28.800 20.200 33 20.200 38c0 .9.1 1.800.4 2.600H3C1 40.600 0 39.500 0 37.500Z"/><circle cx="43" cy="9.500" r="9.500"/><path d="M23.500 37.200C23.500 28.500 32 23 43 23s19 5.500 19 14.200c0 2.300-1.100 3.400-3.300 3.400H26.800c-2.200 0-3.300-1.100-3.300-3.400Z"/></svg>`;
+// Màn mở đầu (TK-APP-15): tên app, ngôi sao, hai lối vào là hai nút rộng; tấm bên dưới để gõ mã và lời giải thích.
 function showSetup(err) {
   $('#shell').hidden = true; $('#tabs').hidden = true;
   const el = $('#setup'); el.hidden = false;
-  el.innerHTML = `<div class="setup"><div class="card">${brand()}
-    <h1>Mở bảng việc nhà của gia đình</h1>
-    <p class="muted" style="margin:0">Nhà đã có gia đình trên máy khác thì dán link mời vào đây. Chỉ máy đầu tiên mới tạo gia đình mới.</p>
+  el.innerHTML = `<div class="op"><div class="op-hero"><h1>Misa<br>Misu</h1><p>Bảng việc nhà<br>của gia đình</p>${BIG_STAR}</div>
+    <div class="op-acts">${navigator.clipboard?.readText ? `<button class="op-btn" data-setup="paste">Dán link mời</button>` : ''}
+      <button class="op-btn" data-setup="new">Tạo gia đình mới</button></div>
     ${err ? `<div class="note">${esc(err)}</div>` : ''}
-    ${navigator.clipboard?.readText ? `<button class="btn primary" data-setup="paste">Dán link mời</button>` : ''}
-    <div class="field"><label for="famcode">Link mời hoặc mã gia đình</label><input id="famcode" class="input" placeholder="xxxxx-xxxxx-xxxxx-xxxxx" autocomplete="off" autocapitalize="off"></div>
-    <button class="btn ${navigator.clipboard?.readText ? 'ghost' : 'primary'}" data-setup="join">Vào gia đình</button>
-    <div class="or">hoặc</div>
-    <button class="btn ghost" data-setup="new">Tạo gia đình mới</button>
-  </div></div>`;
+    <div class="op-sheet"><div class="op-sh"><label for="famcode">Link mời hoặc mã</label><button class="op-go" data-setup="join">Vào gia đình</button></div>
+      <input id="famcode" class="input" placeholder="xxxxx-xxxxx-xxxxx-xxxxx" autocomplete="off" autocapitalize="off">
+      <div class="op-none">${TWO_PEOPLE}<h2>Nhà mình đã dùng app?</h2><p>Dán link mời gửi từ máy đang dùng. Chỉ máy đầu tiên mới tạo gia đình mới.</p></div></div>
+  </div>`;
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-setup]'); if (!b) return;

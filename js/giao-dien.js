@@ -45,9 +45,9 @@ export const lessonIcon = name => { const n = String(name).toLowerCase(); return
 export const brand = () => `<div class="brand"><span class="brand-mark">${STAR}</span>Misa Misu</div>`;
 export const loading = () => `<div class="card empty"><div class="big">⏳</div><h2>Đang mở bảng việc nhà…</h2><p class="muted">Danh sách các con, việc nhà và phần thưởng sẽ hiện ở đây.</p></div>`;
 export function noKids() {
-  return `<div class="card empty"><div class="big">👧🧒</div><h2>Bắt đầu với các con</h2>
+  return `<div class="empty nk"><div class="big">👧🧒</div><h2>Bắt đầu với các con</h2>
   <p class="muted">Thêm tên và hình đại diện cho từng con, sau đó giao việc nhà cho các con. Nếu có file sao lưu, vào mục Gia đình để nhập.</p>
-  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" data-act="kid-form">Thêm con</button><button class="btn ghost" data-act="seed-form">Nạp lịch gia đình</button></div></div>`;
+  <div class="row" style="justify-content:center;margin-top:20px"><button class="btn primary" data-act="kid-form">Thêm con</button><button class="btn ghost" data-act="seed-form">Nạp lịch gia đình</button></div></div>`;
 }
 
 // ---------- phần dùng chung của các màn ----------

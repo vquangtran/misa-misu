@@ -16265,7 +16265,7 @@
       "chi-tiet": [
         {
           "ten": "Màn mở đầu: Tạo gia đình mới",
-          "mo-ta": "Máy bật Firebase mà chưa có gia đình thì hiện màn Mở bảng việc nhà của gia đình. Bấm Tạo gia đình mới để app sinh mã gia đình mới và mở một bảng trống. Chỉ máy đầu tiên của nhà mới làm việc này."
+          "mo-ta": "Máy bật Firebase mà chưa có gia đình thì hiện màn mở đầu: tên app, ngôi sao, hai nút Dán link mời và Tạo gia đình mới, bên dưới là tấm gõ link mời hoặc mã. Bấm Tạo gia đình mới để app sinh mã gia đình mới và mở một bảng trống. Chỉ máy đầu tiên của nhà mới làm việc này."
         },
         {
           "ten": "Màn mở đầu: vào gia đình bằng link mời hoặc mã",
