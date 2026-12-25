@@ -21,7 +21,7 @@
    Cỡ chữ tính bằng rem (1rem = 16px khi trình duyệt để mặc định) để chữ to lên theo cỡ chữ người dùng đặt cho trình duyệt.
    Cỡ chữ: 11 nhãn thanh điều hướng · 13 dòng phụ, chú thích · 15 nhãn nhóm việc, nút nhỏ · 17 chữ thường, tên việc, tên khối
    · 20 tên buổi, "Còn … việc" · 34 tiêu đề màn. Không tự chỉnh letter-spacing: phông San Francisco đã tự giãn theo cỡ.
-   Độ đậm: 400 mặc định, cả tên việc · 500 nhãn nhỏ, số tiền, mục đang chọn · 600 tên khối, tên buổi, nút chính, con số lớn
+   Độ đậm: 400 mặc định, cả tên việc · 500 nhãn nhỏ, số tiền, mục đang chọn · 600 tên khối (màu --muted), tên buổi, nút chính, con số lớn
    · 700 chỉ cho tiêu đề màn 34, dấu ✓ và bản in. */
 :root{
   --paper:#F2F2F7; --surface:#FFFFFF; --surface-2:#F2F2F7; --fill:rgba(120,120,128,.12); --fill-2:rgba(120,120,128,.22);
@@ -582,11 +582,12 @@ button.day-pick::after{content:"";position:absolute;inset:-8px -6px -4px}
 }
 .slot{display:flex;flex-direction:column;gap:6px}
 .slot-h{display:flex;align-items:center;gap:8px;min-height:38px}
-.slot-pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:4px 2px;border:0;background:none;color:var(--ink);
+/* tên khối màu xám như cài đặt iOS, để nội dung trong thẻ nổi lên; riêng tên buổi của màn Hôm nay (data-slot) giữ màu đen */
+.slot-pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:4px 2px;border:0;background:none;color:var(--muted);
   font-family:var(--display);font-size:1.0625rem;font-weight:600;line-height:1.25;text-decoration:none;text-align:left}
 .slot-pill .ic{width:18px;height:18px;vertical-align:0}
 /* bốn buổi trong ngày là khung của màn Hôm nay: tên buổi to hơn tiêu đề các khối khác một bậc */
-.slot[data-slot] .slot-pill{font-size:1.25rem}
+.slot[data-slot] .slot-pill{font-size:1.25rem;color:var(--ink)}
 .slot[data-slot] .slot-pill .ic{width:20px;height:20px}
 .slot-pill i{font-style:normal;font-size:0.9375rem;font-weight:400;color:var(--muted);white-space:nowrap}
 .slot-pill .chev{width:11px;height:11px;stroke:var(--chev);transition:transform .2s}
