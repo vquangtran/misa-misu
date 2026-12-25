@@ -16,6 +16,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-08` | Thước chọn giờ (hai ảnh: 9:15 và 8:30) | Số giờ to, thước vạch 5 phút kéo ngang, hai đầu mờ dần như mặt bánh xe, vạch giữa đứng yên | Học tập › Học thêm, form buổi học thêm (Từ, Đến); Quy định, form việc nhà (Giờ) | Đã làm | [PR #51](https://github.com/vquangtran/misa-misu/pull/51), [PR #52](https://github.com/vquangtran/misa-misu/pull/52) |
 | `TK-APP-09` | Hướng dẫn kết nối ở màn Điểm truy cập cá nhân (iOS) | Các bước đánh số nằm ngay trên nền, dưới thẻ; mỗi cách một hình bên trái | Gia đình › Chia sẻ và máy của con, bảng Máy của con | Đã làm | [PR #53](https://github.com/vquangtran/misa-misu/pull/53) |
 | `TK-APP-10` | Giới thiệu tính năng trước khi bật (iOS, Thời gian sử dụng) | Hình lớn, tên và một câu mô tả, ba lợi ích có hình bên trái, hai nút sát đáy | Màn hỏi lại trước khi máy thành máy của con | Đã làm | [PR #54](https://github.com/vquangtran/misa-misu/pull/54) |
+| `TK-APP-11` | Form thêm sự kiện (Lịch iOS) | Tên nhóm trên thẻ, icon nét đầu dòng, giá trị là chữ xám kèm mũi tên lên xuống, ô nhập nằm thẳng trên dòng | Form buổi học thêm | Đã làm | [PR #55](https://github.com/vquangtran/misa-misu/pull/55) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -224,6 +225,31 @@ Số đo (ảnh gốc iPhone 430 × 932pt; đo app ở cùng khổ; vị trí d�
 | Nút phụ | 842 đến 894 | chữ Huỷ ở góc | 842 đến 894 |
 | Màu chữ mô tả | #8A8A8D | #6A6A6F | #6A6A6F |
 
+### TK-APP-11: Form thêm sự kiện (Lịch iOS)
+
+- **Màn gì:** form thêm sự kiện: tên, giờ bắt đầu và kết thúc, địa điểm, người mời, tuỳ chọn, ghi chú (hai ảnh, đầu và cuối form).
+- **Lấy:** tên nhóm màu xám nằm trên thẻ; icon nét ở đầu dòng; danh sách chọn là chữ xám với mũi tên lên xuống, không có viên xám; ô nhập nằm thẳng trên dòng, không bọc hộp; viên giờ nhỏ lại; đường kẻ bắt đầu từ cột chữ. Đang dùng ở form buổi học thêm (lớp `.ef`, `.ef-h`, `FORM_ICO`).
+- **Bỏ:** nút X và dấu tích tròn (thanh Huỷ, tên form, Lưu dùng chung cho mọi form, chữ rõ hơn); vạch màu của lịch (đã có dòng Con); thanh đổi loại; dòng Cả ngày, Lặp lại, Thông báo, Link vì buổi học không có.
+- **Khác ảnh, cố ý:** chữ xám đậm hơn cho đủ tương phản; thẻ giữ lề 16 như mọi form (ảnh 20) nên các số ngang tính từ mép thẻ; vùng bấm của viên giờ vẫn cao 44.
+
+Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính từ mép thẻ):
+
+| Chỗ | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Thẻ tên: cao, cỡ chữ | 55 · 22 | 68 · 24 | 55 · 22 |
+| Dòng giờ: cao, cỡ chữ | 52,3 · 17 | 63 · 15 | 52,3 · 17 |
+| Viên giờ: rộng, cao | 70 · 36,3 | 104 · 44 | 70,7 · 36 |
+| Tên nhóm: cỡ, từ thẻ trên, xuống thẻ dưới | 17 đậm vừa · 33 đến 40 · 15,3 | không có | 17 đậm vừa · 35,5 · 16 |
+| Dòng có icon: cao | 54 | không có | 54 |
+| Tâm icon, cột chữ | 31,8 · 60,5 | không có | 31,8 · 60,5 |
+| Đường kẻ: từ, đến mép phải | 60 · 20, dày 1, #E7E7E8 | 14 · 14 | 60,5 · 20, dày 1, đen 10% |
+| Giá trị chọn | chữ xám cỡ 17, mũi tên 8,7 × 12,7 | viên xám, chữ cỡ 15 | chữ xám cỡ 17, mũi tên 9 × 13 |
+| Giá trị chọn, chữ gợi ý | #7F7F7F đến #8A8A8D | #6A6A6F | #737378 (nhạt nhất còn đủ 4,5:1) |
+| Tên nhóm: màu | #85858A | không có | #6A6A6F |
+| Icon: màu, nét | #7F7F7F · 1,4 đến 1,7 | không có | #7F7F7F · 1,5 |
+| Icon mũi tên, ô tô, hai người (rộng × cao) | 20,7 × 20,3 · 25 × 19,7 · 29,7 × 19,7 | không có | 20 × 20,5 · 25 × 20 · 29,5 × 20 |
+| Nền viên giờ, đường kẻ giờ, đường kẻ có icon | #E9E9EA · #C6C6C8 · #E7E7E8 | #EFEFF0 · #D8D8D9 · không có | #E9E9E9 · #C7C7C7 · #E7E7E7 |
+
 ## Sửa kèm, không đến từ ảnh
 
 | Ngày | Màn | Đã sửa | PR |
@@ -236,5 +262,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #54: bộ kiểm tra 1043 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #55: bộ kiểm tra 1043 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
