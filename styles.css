@@ -1233,7 +1233,7 @@ button.big-item.fun.locked{cursor:pointer}
 /* Ngày nộp: giá trị nằm dưới tên dòng, bấm cả dòng để chọn ngày */
 .ef .fr.due-r{min-height:66px}
 .due-r .fl{gap:0}
-.due-v{font-size:0.875rem;line-height:19px;color:var(--accent-ink)}
+.due-v{font-size:0.875rem;line-height:16px;color:var(--accent-ink)}
 .due-r input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:1rem;cursor:pointer}
 .due-r input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .due-r:focus-within{outline:3px solid var(--accent);outline-offset:-1px;border-radius:12px}

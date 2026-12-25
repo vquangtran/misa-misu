@@ -9,8 +9,8 @@ import { againVnd, balance, choresList, choreSlot, choreVnd, DAY_BONUS, dayBonus
   setFamily, setRole, SETTINGS_ID, skipOn, SLOTS, stepMask, stepsAll, stepsOf, TEACH, tkbOf, TODAY_KID, UI, WEEK_BONUS, weekBonusOf, weekGain } from './du-lieu.js';
 import { avInner, photoOf, tipClose } from './giao-dien.js';
 import { timeClear, timeOpen } from './chon-gio.js';
-import { closeModal, daySet, dismissModal, menuRow, menuSheet, openModal, radioVal, setModalDirty } from './form.js';
-import { dayOffForm, EVENT_HELP, EVENT_KINDS, eventForm, examForm, examIsNearest, examPlan, examSubjChips, lessonForm, missingYear, nextSubjectDay, openTasks, printTkb, readTkbForm, sampleLabel, sampleTkb,
+import { closeModal, daySet, dismissModal, longTitle, menuRow, menuSheet, openModal, radioVal, setModalDirty } from './form.js';
+import { dayOffForm, dueText, EVENT_HELP, EVENT_KINDS, eventForm, examForm, examIsNearest, examPlan, examSubjChips, lessonForm, missingYear, nextSubjectDay, openTasks, printTkb, readTkbForm, sampleLabel, sampleTkb,
   planRows, setLearn, taskForm, taskOf, tasksList, tkbDraft, tkbForm, tkbOffer, yearForm } from './hoc-tap.js';
 import { ATT, attAdd, attClear, attDraw, attTake, bankForm, bookName, CHK, classesList, classForm, classLinkSheet, classLinksSheet, cleanFiles,
   cleanSteps, CLS, CLS_GONE, clsDel, clsPatch, clsPut, delFiles, feeOf, fileOpen, growTitle, hwDueAfter, hwForm, hwList, hwRowInput, hwView, linkList,
@@ -192,7 +192,7 @@ document.addEventListener('click', e => {
   if (a === 'task-subj') {
     $('#tsubj').value = b.dataset.v;
     const nx = nextSubjectDay(radioVal('tkid') || document.querySelector('#modal input[name=tkid]')?.value, b.dataset.v);
-    if (nx && !$('#tdue').value) $('#tdue').value = key(nx);
+    if (nx && !$('#tdue').value) { $('#tdue').value = key(nx); $('#tdue-v').textContent = dueText(key(nx)); }
     return toast(nx ? `Buổi ${b.dataset.v} tới: ${WDN(nx.getDay())} ${dm(nx)}.` : `Không thấy ${b.dataset.v} trong thời khoá biểu hay lịch học thêm.`);
   }
   if (a === 'task-due') {
@@ -201,7 +201,7 @@ document.addEventListener('click', e => {
     if (v === 'next') { d = nextSubjectDay(kid, $('#tsubj').value.trim()); if (!d) return toast($('#tsubj').value.trim() ? 'Không thấy môn này trong thời khoá biểu hay lịch học thêm.' : 'Chọn môn trước nhé.'); }
     else if (v === '1') d = addDays(t, 1);
     else if (v === 'mon') d = addDays(weekStart(t), 7);
-    $('#tdue').value = d ? key(d) : ''; return;
+    $('#tdue').value = d ? key(d) : ''; $('#tdue-v').textContent = dueText($('#tdue').value); return;
   }
   if (a === 'task-save') {
     const title = $('#ttitle').value.trim(); if (!title) { $('#ttitle').focus(); return toast('Nhập tên bài nhé.'); }
@@ -993,6 +993,7 @@ document.addEventListener('change', e => {
   if (e.target.name === 'xkid') { const box = $('#xsubj-chips'); if (box) box.innerHTML = examSubjChips(e.target.value); }
   // Form con mua thời gian: thả thanh trượt (lúc đang kéo thì sự kiện input tính tiền).
   if (e.target.id === 'bmins') buySet(e.target.value);
+  if (e.target.id === 'tdue') $('#tdue-v').textContent = dueText(e.target.value);
   if (e.target.id === 'lwhere') { const g = $('#modal .lgo'); if (g) g.hidden = e.target.value !== 'out'; }
   if ((e.target.id === 'tsat' || e.target.id === 'tlunch' || e.target.name === 'tday') && tkbDraft && !$('#modal').hidden) tkbForm(tkbDraft.kid, { ...readTkbForm(), keep: true });
   if (e.target.id === 'import-file' && e.target.files[0]) importBackup(e.target.files[0]);
@@ -1003,6 +1004,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.classList?.contains('ft-long') || e.target.classList?.contains('grow')) growTitle(e.target);
+  if (e.target.id === 'ttitle') e.target.classList.toggle('long', longTitle(e.target.value));
   if (e.target.id === 'shdue') e.target.dataset.touched = '1';
   if (['pzoom', 'px', 'py'].includes(e.target.id)) photoRender();
   if (e.target.id === 'bmins') buySet(e.target.value);

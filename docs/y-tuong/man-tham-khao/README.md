@@ -17,6 +17,7 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-09` | Hướng dẫn kết nối ở màn Điểm truy cập cá nhân (iOS) | Các bước đánh số nằm ngay trên nền, dưới thẻ; mỗi cách một hình bên trái | Gia đình › Chia sẻ và máy của con, bảng Máy của con | Đã làm | [PR #53](https://github.com/vquangtran/misa-misu/pull/53) |
 | `TK-APP-10` | Giới thiệu tính năng trước khi bật (iOS, Thời gian sử dụng) | Hình lớn, tên và một câu mô tả, ba lợi ích có hình bên trái, hai nút sát đáy | Màn hỏi lại trước khi máy thành máy của con | Đã làm | [PR #54](https://github.com/vquangtran/misa-misu/pull/54) |
 | `TK-APP-11` | Form thêm sự kiện (Lịch iOS) | Tên nhóm trên thẻ, icon nét đầu dòng, giá trị là chữ xám kèm mũi tên lên xuống, ô nhập nằm thẳng trên dòng | Form buổi học thêm | Đã làm | [PR #55](https://github.com/vquangtran/misa-misu/pull/55) |
+| `TK-APP-12` | Form thêm lời nhắc (Lịch iOS) | Tên và ghi chú chung một thẻ; giá trị nằm ngay dưới tên dòng, bấm cả dòng để đổi | Form bài tập | Đã làm | [PR #56](https://github.com/vquangtran/misa-misu/pull/56) |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -250,6 +251,26 @@ Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính
 | Icon mũi tên, ô tô, hai người (rộng × cao) | 20,7 × 20,3 · 25 × 19,7 · 29,7 × 19,7 | không có | 20 × 20,5 · 25 × 20 · 29,5 × 20 |
 | Nền viên giờ, đường kẻ giờ, đường kẻ có icon | #E9E9EA · #C6C6C8 · #E7E7E8 | #EFEFF0 · #D8D8D9 · không có | #E9E9E9 · #C7C7C7 · #E7E7E7 |
 
+### TK-APP-12: Form thêm lời nhắc (Lịch iOS)
+
+- **Màn gì:** form thêm lời nhắc: tên và ghi chú, ngày giờ, lặp lại, danh sách.
+- **Lấy:** ô ghi chú nằm ngay dưới tên trong cùng một thẻ; dòng ngày có giá trị nằm dưới tên dòng, đọc được ngay ("Thứ 3 24/11, ngày mai"), bấm cả dòng để chọn ngày; tên nhóm Hạn nộp, Các bước; icon nhỏ hơn form buổi học thêm (cao khoảng 16, nét 1,4). Dùng ở form bài tập, cả trên máy của con (`dueText`, `titleCard` có `more`, lớp `.ef-w`).
+- **Bỏ:** công tắc bật tắt giờ (bài không có giờ; bỏ hạn bằng nút Không có hạn đã có), Lặp lại, vòng tròn màu của danh sách.
+- **Khác ảnh, cố ý:** giá trị ngày màu xanh, vì màu đỏ trong app chỉ dành cho quá hạn, bị phạt, tiền trừ; tên bài quá 20 chữ cái thì cỡ 22 thay vì 28 cho khỏi bị cắt; chữ gợi ý đậm hơn cho đủ tương phản; các viên môn không lùi vào theo cột chữ để form khỏi dài thêm.
+
+Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính từ mép thẻ):
+
+| Chỗ | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Thẻ tên và ghi chú: cao | 114 | 68, ghi chú ở thẻ cuối | 114 |
+| Tên: cao chữ hoa, cỡ | 19,6 · 28 đậm vừa | 24 | 20,5 · 28 đậm vừa |
+| Đỉnh thẻ xuống tên, xuống ghi chú | 26 · 79,3 | 25 · không có | 24,5 · 77,5 (trên iPhone thấp hơn khoảng 1,5 do font khác) |
+| Tên nhóm: cỡ, từ thẻ trên | 17 đậm vừa · 31 | không có | 17 đậm vừa · 35,5 (bằng form buổi học thêm) |
+| Tên dòng xuống giá trị (chân chữ đến chân chữ) | 20,3 | giá trị ở viên bên phải | 20 |
+| Giá trị: cỡ, màu | 14 · #FE373C | 15 trong viên xám | 14 · #0069D9 |
+| Tâm icon, cột chữ | 34,5 · 64,5 | không có | 34,5 · 64,5 |
+| Icon lịch (rộng × cao), nét, màu | 16,7 × 15,3 · 1,25 · #8A8A8D | không có | 17 × 15 · 1,3 · #8A8A8D |
+
 ## Sửa kèm, không đến từ ảnh
 
 | Ngày | Màn | Đã sửa | PR |
@@ -262,5 +283,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #55: bộ kiểm tra 1043 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #56: bộ kiểm tra 1045 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.
