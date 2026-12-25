@@ -373,5 +373,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là nhánh `claude/clever-hamilton-h3ak4r` (đã gộp main sau PR #63): bộ kiểm tra có thêm các cảnh ghi sẵn kết quả đúng, 3255 bước cho cả hai khổ, 0 lỗi.
+- Mốc để so là PR #64 (đã gộp main sau PR #63): bộ kiểm tra có thêm các cảnh ghi sẵn kết quả đúng, 3307 bước cho cả hai khổ, 0 lỗi.
 - Ảnh trong `docs/tong-hop/anh/` đã chụp lại ngày 25/12/2026, đúng giao diện sau PR #63, dùng để so được.

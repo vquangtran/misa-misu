@@ -19072,7 +19072,7 @@
       },
       "ly-do-huong": "Sửa một câu hướng dẫn trong README là xong, và tránh được việc các bước sửa một lần chạy lại làm sai giá.",
       "ra-soat-them": true,
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-02",
@@ -19314,7 +19314,7 @@
         "js/store.js:200",
         "js/store.js:238",
         "js/so-hoc.js:296",
-        "js/so-hoc.js:714"
+        "js/so-hoc.js:735"
       ],
       "de-xuat": "Theo dõi dung lượng trong Firebase Console; file lớn, video thì dán link Google Drive; dọn file của sổ đã xong khi gần đầy.",
       "nguon": "repo",
@@ -19491,7 +19491,7 @@
         "can-them": []
       },
       "ly-do-huong": "Thêm một câu ở mục Sao lưu là đủ để không ai tưởng nhập là khôi phục nguyên trạng.",
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-15",
@@ -19577,7 +19577,7 @@
         "js/nha-minh.js:97",
         "js/nha-minh.js:101",
         "js/so-hoc.js:51",
-        "js/so-hoc.js:825"
+        "js/so-hoc.js:846"
       ],
       "de-xuat": "Khi biết học phí của cô Hải thì vào Sửa sổ, ghi học phí và bật Hiện phần học phí.",
       "nguon": "repo",
@@ -19794,7 +19794,7 @@
         "can-them": []
       },
       "ly-do-huong": "Một dòng để app tự lưu trên trình duyệt khi mở ở localhost là chặn được việc ghi nhầm vào dữ liệu thật.",
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-25",
@@ -20122,7 +20122,7 @@
       },
       "ly-do-huong": "Sửa tài liệu không đổi hành vi của app, và README là thứ mọi phiên sau đọc đầu tiên.",
       "ra-soat-them": true,
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-33",
@@ -20217,7 +20217,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-35",
@@ -20267,7 +20267,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-36",
@@ -20321,7 +20321,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-37",
@@ -20353,7 +20353,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-38",
@@ -20457,7 +20457,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-40",
@@ -20526,7 +20526,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-42",
@@ -20567,7 +20567,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-43",
@@ -20600,7 +20600,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-44",
@@ -20632,7 +20632,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-45",
@@ -20688,7 +20688,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-46",
@@ -20832,7 +20832,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-50",
@@ -20863,7 +20863,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-51",
@@ -20910,7 +20910,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-52",
@@ -20938,7 +20938,7 @@
         "Màn của cô: mở bài đó, bấm Xoá hai lần: bài mất, 2 file con nộp vẫn còn trong kho.",
         "js/thao-tac.js:399-401 (chỉ xoá x.files và info lop, bank, paid), js/thao-tac.js:340-342",
         "Script tái hiện (chạy lại là thấy): tools/tong-hop/ra-soat/kb/VD-52.mjs",
-        "Đã sửa: xoá sổ, xoá buổi, xoá bài thì xoá luôn file con nộp, có Hoàn tác (cảnh kiểm tra co-xoa, so-xoa-nhap)."
+        "Đã sửa: xoá sổ, xoá buổi, xoá bài thì xoá luôn file con nộp, có Hoàn tác; lỡ đóng app ngay sau khi xoá thì lần mở app sau xoá nốt file (cảnh kiểm tra co-xoa, so-xoa-nhap, xoa-roi-dong-app)."
       ],
       "de-xuat": "Khi xoá sổ và xoá bài, xoá thêm file trong x.sub và các mục info còn lại.",
       "nguon": "rà soát",
@@ -20947,7 +20947,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-53",
@@ -21003,7 +21003,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-54",
@@ -21085,7 +21085,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-55",
@@ -21129,7 +21129,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-56",
@@ -21161,7 +21161,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-57",
@@ -21225,7 +21225,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-59",
@@ -21351,7 +21351,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-61",
@@ -21385,7 +21385,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-62",
@@ -21469,7 +21469,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-64",
@@ -21513,7 +21513,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-65",
@@ -21553,7 +21553,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-66",
@@ -21637,7 +21637,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-67",
@@ -21701,7 +21701,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-68",
@@ -21761,7 +21761,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-69",
@@ -21798,7 +21798,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-70",
@@ -21831,7 +21831,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-71",
@@ -21918,7 +21918,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-72",
@@ -21973,7 +21973,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-73",
@@ -22038,7 +22038,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-74",
@@ -22096,7 +22096,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-75",
@@ -22219,7 +22219,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-78",
@@ -22289,7 +22289,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-80",
@@ -22395,7 +22395,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-82",
@@ -22436,7 +22436,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-83",
@@ -22477,7 +22477,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-84",
@@ -22509,7 +22509,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-85",
@@ -22616,7 +22616,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-87",
@@ -22670,7 +22670,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-88",
@@ -22734,7 +22734,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-89",
@@ -22799,7 +22799,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-90",
@@ -22854,7 +22854,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-91",
@@ -23021,7 +23021,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-96",
@@ -23107,7 +23107,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-98",
@@ -23144,7 +23144,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-99",
@@ -23182,7 +23182,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-100",
@@ -23225,7 +23225,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-101",
@@ -23291,7 +23291,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-102",
@@ -23348,7 +23348,7 @@
         ],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-103",
@@ -23501,7 +23501,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-107",
@@ -23584,7 +23584,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-109",
@@ -23635,7 +23635,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-110",
@@ -23677,7 +23677,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-111",
@@ -23718,7 +23718,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-112",
@@ -23759,7 +23759,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-113",
@@ -23800,7 +23800,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-114",
@@ -23837,7 +23837,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-115",
@@ -23882,7 +23882,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-116",
@@ -23926,7 +23926,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-117",
@@ -23964,7 +23964,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-118",
@@ -24009,7 +24009,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     },
     {
       "ma": "VD-119",
@@ -24124,7 +24124,7 @@
         "anh": [],
         "can-them": []
       },
-      "da-sua": "25/12/2026, nhánh claude/clever-hamilton-h3ak4r"
+      "da-sua": "25/12/2026, PR #64"
     }
   ]
 }
