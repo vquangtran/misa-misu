@@ -18,7 +18,7 @@
 import { addDays, DAILY, key, money, newFamilyCode, norm, parse, slug, toast, today } from './chung.js';
 import { HK1_LOP4, HK1_LOP7, HK1_NHOM2, isSa, isSu, isSuTV, NGHI_2411, SA, SA_TV_HW_FROM, SAMPLE_CLASSES, SU, SU_TV_BOOK, SU_TV_DUR, SU_TV_HW_FROM, SU_TV_MODE, TBC_2511 } from './nha-minh.js';
 import { choresList, del, deviceRole, eventsList, isDaily, isDone, isFun, isWeekly, kidName, kidsList, lessonsList, loaded, offOf, placeName,
-  pricesList, priceVnd, put, S, setDone, SETTINGS_ID, stale, stepMask, stepText, TEACH } from './du-lieu.js';
+  pricesList, priceVnd, put, S, setDone, SETTINGS_ID, stale, stepMask, stepText, store, TEACH } from './du-lieu.js';
 import { classesList, classesOf, classLessons, classTitle, CLS, clsPut, fixedFor, okDate, onSoData, paidOf, parseSoRows, sessList, soImportApply,
   soImportPlan } from './so-hoc.js';
 import { FUN_DEFAULT, HW_CHORES, HW_PENALTY, SAMPLE_MERITS, sampleAdds, TABLE_VER, WATER_CHORE } from './quy-dinh.js';
@@ -29,7 +29,7 @@ import { FUN_DEFAULT, HW_CHORES, HW_PENALTY, SAMPLE_MERITS, sampleAdds, TABLE_VE
 // Chỉ làm một lần cho mỗi nhà (k.tableFull): sau đó bố mẹ xoá việc nào thì việc đó không tự quay lại.
 let fillChecked = false;
 export function autoFill() {
-  if (fillChecked || !loaded || stale) return;
+  if (fillChecked || !loaded || stale || store?.broken) return;
   const kids = kidsList(); if (!kids.length) return;
   fillChecked = true;
   const ver = k => Number(k.tableVer) || 0, full = k => Number(k.tableFull) || 0;
@@ -69,7 +69,7 @@ const classSamples = () => kidsList().flatMap(k => SAMPLE_CLASSES.map((sp, i) =>
 let addsChecked = false;
 export const addsAgain = () => { addsChecked = false; autoAdds(); };
 export function autoAdds() {
-  if (addsChecked || !loaded || stale || deviceRole() !== 'parent' || !kidsList().length) return;
+  if (addsChecked || !loaded || stale || store?.broken || deviceRole() !== 'parent' || !kidsList().length) return;
   addsChecked = true;
   const set = S.paid[SETTINGS_ID] || {}, flags = {}, hadChores = choresList().length > 0;
   if (!set.merit) {

@@ -28,6 +28,10 @@ export const setRO = v => { RO = v; };
 export let TEACH = null;
 export const setTeach = v => { TEACH = v; };
 export const FAMILY_KEY = 'be-cham-ngoan-family';
+// Mã nhà do chính máy này tạo (hoặc bố mẹ đã nhận là nhà mới). Nhà mới mà trống thì mời thêm con; nhà vào bằng link mà trống thì hỏi lại link (app.js).
+const NEW_KEY = 'misa-misu-nha-moi';
+export const isNewFamily = () => { try { return localStorage.getItem(NEW_KEY) === family; } catch (e) { return true; } };
+export const setNewFamily = v => { try { localStorage.setItem(NEW_KEY, v); } catch (e) {} };
 export const getFamily = () => { try { return localStorage.getItem(FAMILY_KEY); } catch (e) { return null; } };
 export const setFamily = v => { try { v ? localStorage.setItem(FAMILY_KEY, v) : localStorage.removeItem(FAMILY_KEY); } catch (e) {} };
 // Máy này của ai, nhớ theo từng gia đình: 'parent' (bố mẹ) hoặc mã của một con. Chỉ có tác dụng khi nhà đã đặt mã PIN bố mẹ.

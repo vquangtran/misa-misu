@@ -114,12 +114,12 @@ export async function firebaseStore(config, family, onData, onStatus) {
   const S = empty();
   const got = new Set();
   const cached = new Set();
-  let broken = false;
+  const bad = new Set();   // các nhóm không đọc được
 
   return {
     kind: 'firebase',
-    // Có nhóm không đọc được (ví dụ Rules cũ): dữ liệu trong máy đang thiếu, những việc cần đủ dữ liệu mới đúng (lockPast) thì không làm.
-    get broken() { return broken; },
+    // Có nhóm không đọc được (ví dụ Rules cũ): dữ liệu trong máy đang thiếu, những việc cần đủ dữ liệu mới đúng (lockPast, autoAdds) thì không làm.
+    get broken() { return bad.size > 0; },
     start() {
       for (const col of COLS) {
         fs.onSnapshot(
@@ -129,13 +129,13 @@ export async function firebaseStore(config, family, onData, onStatus) {
             S[col] = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
             got.add(col);
             snap.metadata.fromCache ? cached.add(col) : cached.delete(col);
-            if (got.size === COLS.length) onData(S, { fromCache: cached.size > 0 });
+            if (got.size === COLS.length) onData(S, { fromCache: cached.size > 0, noKids: bad.has('kids') });
           },
           err => {
-            // Một nhóm lỗi (ví dụ Rules cũ chưa có nhóm mới) thì vẫn mở các nhóm còn lại.
-            broken = true; got.add(col);
-            if (got.size === COLS.length) onData(S, { fromCache: cached.size > 0 });
-            onStatus && onStatus('error', err);
+            // Một nhóm lỗi (ví dụ Rules cũ chưa có nhóm mới) thì vẫn mở các nhóm còn lại. noKids: không đọc được cả nhóm các con, chưa thể mở app.
+            bad.add(col); got.add(col);
+            if (got.size === COLS.length) onData(S, { fromCache: cached.size > 0, noKids: bad.has('kids') });
+            onStatus && onStatus(col, err);
           },
         );
       }

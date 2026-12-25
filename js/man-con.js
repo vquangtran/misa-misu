@@ -2,7 +2,7 @@
 import { $, addDays, CHEV, dm, DOWN, durTxt, esc, key, money, norm, nowMin, parse, PLUS, PREV, signed, STAR, today, WD, WDS, weekStart } from './chung.js';
 import { againVnd, balance, dayBonusAt, dayBonuses, dayFull, deviceRole, FEE_DAY_MAX, FEE_STEP, FEE_UNIT, isBirthday, isDaily, isDone, isFun, kidSince, kidsList,
   ledgerVnd, mustFor, placeLow, pricesList, priceVnd, S, setRO, shortPlace, slotAt, stayNow, stepMask, stepsShow, streakOf, UI, weekBonusOf, weekStats } from './du-lieu.js';
-import { ava, barCount, feeCard, loading, moneyChip, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
+import { ava, barCount, feeCard, loading, moneyChip, netBar, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
 import { eventLines, learnPage, openTasks, studyRow, studySoon, taskRow, tasksSoon } from './hoc-tap.js';
 import { choreMeta, dayPlan, markRow, needLine, stepOff, schoolNow, SEC_LABEL, skipNote, slotCount, slotMissed, slotOpenDefault, slotSecs, subHead } from './hom-nay.js';
 import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, gainSection, goalProgress, goalsCard, histSection, KM_BACK, lateAsks, lateGain, moneyNote, pendingList, usedSection } from './tai-khoan.js';
@@ -112,32 +112,32 @@ export function drawKidMode() {
   if (role === 'wait') { el.innerHTML = `<div class="wrap">${loading()}</div>`; return; }
   if (role === 'ask') {
     // Nhà có mã PIN mà máy này chưa chọn: hỏi một lần. Không hiện tiền hay việc của ai, để con không xem được phần của nhau.
-    el.innerHTML = `<div class="wrap"><div class="km-top"><span></span></div><div class="day-head"><h1>Máy này của ai?</h1></div>
+    el.innerHTML = `<div class="wrap"><div class="km-top"><span></span></div>${netBar(true)}<div class="day-head"><h1>Máy này của ai?</h1></div>
     <div class="who-grid">${kids.map(x => `<button class="who-btn" data-act="role-kid" data-kid="${x.id}">${ava(x)}<b>${esc(x.name)}</b></button>`).join('')}</div>
     <button class="btn ghost role-parent" data-act="role-parent">🔒 Bố mẹ</button>
     <p class="foot-note center">Chỉ chọn một lần. Máy của con chỉ hiện phần của con; muốn đổi phải có mã PIN của bố mẹ.</p></div>`;
     return;
   }
-  const hold = lock ? `<button class="hold" data-act="role-parent"><span>🔒 Bố mẹ</span></button>` : `<button class="hold" data-hold="1"><span>Giữ để thoát</span></button>`;
+  const off = netBar(true), hold = lock ? `<button class="hold" data-act="role-parent"><span>🔒 Bố mẹ</span></button>` : `<button class="hold" data-hold="1"><span>Giữ để thoát</span></button>`;
   const kmKid = lock ? role : UI.km.kid;
   const k = kmKid && S.kids[kmKid] ? kids.find(x => x.id === kmKid) : null;
   if (!k) {
     // Chọn bạn nào: mỗi con một thẻ to, kèm hôm nay còn mấy việc và số dư.
     const who = x => { const l = mustFor(x.id, t), n = l.filter(c => isDone(t, x.id, c.id)).length; return `<button class="who-btn" data-act="km-kid" data-kid="${x.id}">${ava(x)}<b>${esc(x.name)}</b><span class="who-s ${l.length && n === l.length ? 'full' : ''}">${!l.length ? 'Hôm nay được nghỉ' : n === l.length ? '✓ Xong hết rồi' : `Còn ${l.length - n} việc`}</span>${moneyChip(x)}</button>`; };
-    el.innerHTML = `<div class="wrap"><div class="km-top"><span></span>${hold}</div><div class="day-head"><h1>Ai đang làm việc nhà?</h1></div>
+    el.innerHTML = `<div class="wrap"><div class="km-top"><span></span>${hold}</div>${off}<div class="day-head"><h1>Ai đang làm việc nhà?</h1></div>
     <div class="who-grid">${kids.map(who).join('')}</div></div>`;
     return;
   }
   // Ba tab của con: việc hôm nay, Học tập (Trên lớp, Học thêm, Thi) và Tài khoản (số dư, lịch sử cộng trừ). Hai tab sau là của riêng con, chỉ xem.
   const tab = ['learn', 'acct'].includes(UI.kmTab) ? UI.kmTab : 'today';
-  const top = `<div class="km-top">${kids.length > 1 && !lock ? `<button class="linkbtn back" data-act="km-kid" data-kid="">${PREV}Đổi bạn</button>` : '<span></span>'}${hold}</div>
+  const top = `<div class="km-top">${kids.length > 1 && !lock ? `<button class="linkbtn back" data-act="km-kid" data-kid="">${PREV}Đổi bạn</button>` : '<span></span>'}${hold}</div>${off}
   <div class="seg modes km-tabs" role="tablist" aria-label="Chọn màn">${[['today', '☀️ Hôm nay'], ['learn', '📚 Học tập'], ['acct', '💰 Tài khoản']].map(([v, l]) => `<label><input type="radio" name="kmtab" value="${v}" ${v === tab ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
   el.classList.toggle('plain', tab !== 'today');
   // Bản tin của con (ban-tin.js): máy của con mở app lần đầu trong ngày, trước 12:00, thì tự mở (chỉ xét một lần mỗi lần mở app).
   // Chế độ cho bé trên máy bố mẹ thì con bấm nút Bản tin ở đầu tab Hôm nay.
   if (lock && UI.kmTinAuto !== false) { UI.kmTinAuto = false; if (tab === 'today' && kidTinDue(k.id)) UI.kmTin = true; }
   if (UI.kmTin && tab === 'today') {
-    el.innerHTML = `<div class="wrap km-tin"><div class="km-top"><button class="linkbtn back" data-act="km-tin-close">${PREV}Hôm nay</button>${hold}</div>${viewKidTin(k)}</div>`;
+    el.innerHTML = `<div class="wrap km-tin"><div class="km-top"><button class="linkbtn back" data-act="km-tin-close">${PREV}Hôm nay</button>${hold}</div>${off}${viewKidTin(k)}</div>`;
     return;
   }
   if (tab !== 'today') {

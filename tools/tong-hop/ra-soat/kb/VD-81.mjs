@@ -2,7 +2,7 @@
 import { mo, act, M, dong } from '../thu.mjs';
 const FAM = 'gia01-gia01-gia01-gia01';
 const m = await mo({ kho: 390, fb: ({ diem, firestoreFromLs, pinHash, PIN }) => { const d = firestoreFromLs(diem.ls, FAM), k = `families/${FAM}/paid/caidat`; d[k] = { ...d[k], pin: pinHash(PIN) }; return d; } });
-const bao = () => m.c.eval(() => { const t = document.body.innerText; return { coChuOffline: /offline|mất mạng|chưa đồng bộ|sẽ đồng bộ/i.test(t), thanhBao: document.querySelector('.topbar')?.innerText || '(không có)' }; });
+const bao = () => m.c.eval(() => { const t = document.body.innerText; return { coChuOffline: /offline|mất mạng|chưa có mạng|chưa đồng bộ|sẽ đồng bộ/i.test(t), thanhBao: document.querySelector('.topbar')?.innerText || '(không có)' }; });
 await m.c.go(`/?gd=${FAM}&con=k-su`);
 console.log('1. Máy của Su (nhà dùng Firebase giả, có mã PIN), còn mạng:', await bao());
 await m.ctx.setOffline(true); await m.c.eval(() => window.dispatchEvent(new Event('offline'))); await m.c.doi(300);

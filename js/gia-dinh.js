@@ -59,9 +59,11 @@ export function viewFamily() {
     ${kids.length ? `${tip}<div class="slot-list list set">${devs}</div>` : ''}
     ${share.length ? `<div class="slot-list list set">${share.join('')}</div>` : ''}
     ${fb ? '' : '<p class="foot-note set-n">Dữ liệu đang lưu trên trình duyệt của máy này. Muốn đồng bộ giữa điện thoại của bố, mẹ và máy của con, hãy bật Firebase theo hướng dẫn trong README của repo.</p>'}</section>`;
+  // Lịch lưu sẵn chỉ để dựng nhà mới: nhà đã có con và đồng bộ qua Firebase thì lịch đang dùng luôn mới hơn, nên không hiện dòng này.
+  // Máy đã nhớ mật khẩu thì vẫn hiện để biết và quên được.
   const mem = getSeedMem(), saved = lastBackup();
   h += `<section class="slot">${secHead('🔐', 'Sao lưu')}<div class="slot-list list set">
-    ${menuRow('data-act="seed-form"', '🔐', 'Nạp lịch gia đình', mem ? 'Lịch lưu sẵn có bản mới thì tự nạp lúc mở app' : 'Lịch lưu sẵn, mở bằng mật khẩu', false, mem ? 'Tự nạp' : '')}
+    ${fb && kids.length && !mem ? '' : menuRow('data-act="seed-form"', '🔐', 'Nạp lịch gia đình', mem ? 'Lịch lưu sẵn có bản mới thì tự nạp lúc mở app' : 'Lịch lưu sẵn, mở bằng mật khẩu', false, mem ? 'Tự nạp' : '')}
     ${menuRow('data-act="export"', '⬇️', 'Tải bản sao lưu', saved ? 'Trên máy này' : '', false, saved)}
     <label class="item nav file-btn"><span class="ico">⬆️</span><span class="txt"><span class="t">Nhập từ file sao lưu</span><span class="s">Chỉ thêm thứ còn thiếu, xem trước rồi mới nhập</span></span>${CHEV}<input type="file" id="import-file" accept=".json,application/json"></label></div>
     ${mem ? '<p class="foot-note set-n">Máy này đã nhớ mật khẩu lịch gia đình. <button class="linkbtn" data-act="seed-forget">Quên mật khẩu</button></p>' : ''}</section>`;

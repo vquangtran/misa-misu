@@ -131,7 +131,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act, id = b.dataset.id;
   if (TEACH ? !TEACH_ACTS.has(a) : !kidMay(a, b)) return;
   // Bản tin của con (ban-tin.js): bấm nút nào trong bản tin cũng đóng bản tin (hôm đó không tự mở nữa) rồi làm việc của nút đó.
-  if (UI.kmTin && b.closest('.km-tin')) { UI.kmTin = false; const kk = deviceRole() !== 'parent' ? deviceRole() : UI.km.kid; if (kk) kidTinSeen(kk); UI.kmDate = null; $('#km').scrollTop = 0; if (a === 'km-tin-close') return render(); }
+  if (UI.kmTin && b.closest('.km-tin')) { UI.kmTin = false; const kk = deviceRole() !== 'parent' ? deviceRole() : UI.km.kid; if (kk) kidTinSeen(kk); UI.kmDate = null; $('#km').scrollTop = 0; render(); if (a === 'km-tin-close') return; }
   if (a === 'km-tin') { UI.kmTin = true; UI.kmDate = null; $('#km').scrollTop = 0; return render(); }
   if (a === 'close') return closeModal();
   if (a.startsWith('quiz-')) return quizAct(a, b);
@@ -1088,7 +1088,7 @@ let holdT = 0;
 document.addEventListener('pointerdown', e => {
   const h = e.target.closest('[data-hold]'); if (!h || deviceRole() !== 'parent') return;
   h.classList.add('holding');
-  holdT = setTimeout(() => { UI.km = { on: false, kid: null }; render(); }, 1200);
+  holdT = setTimeout(() => { UI.km = { on: false, kid: null }; UI.kmTin = false; UI.kmDate = null; render(); }, 1200);
 });
 const cancelHold = () => { clearTimeout(holdT); document.querySelectorAll('.hold.holding').forEach(x => x.classList.remove('holding')); };
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => document.addEventListener(t, cancelHold, true));
