@@ -671,7 +671,7 @@ document.addEventListener('click', e => {
     if (a === 'goal-drop') return xoa('goals', id, `Đã xoá “${g.name}” khỏi danh sách Đã đạt.`);
     const paid = goalPaid(g); return lamXong([...(paid ? [{ col: 'ledger', id: paid, data: null }] : []), goalReopen(id)], `“${g.name}” lại là mục tiêu đang để dành.`);
   }
-  if (a === 'num-step') { const i = $('#' + b.dataset.t), min = b.dataset.min != null ? Number(b.dataset.min) : 1, max = b.dataset.max != null ? Number(b.dataset.max) : Infinity; i.value = Math.min(max, Math.max(min, Math.round(((Number(i.value) || 0) + Number(b.dataset.n)) * 100) / 100)); return feeFromShow(); }
+  if (a === 'num-step') { const i = $('#' + b.dataset.t), min = b.dataset.min != null ? Number(b.dataset.min) : 1, max = Number(b.dataset.max ?? i.max) || Infinity; i.value = Math.min(max, Math.max(min, Math.round(((Number(i.value) || 0) + Number(b.dataset.n)) * 100) / 100)); return feeFromShow(); }
   if (a === 'acct-go') { UI.acctKid = b.dataset.kid; UI.histAll = false; return; }
   if (a === 'hist-all') { UI.histAll = (Number(UI.histAll) || 0) + 1; return render(); }
   if (a === 'pend-all') { UI.pendAll = !UI.pendAll; return render(); }

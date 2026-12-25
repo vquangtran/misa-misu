@@ -68,3 +68,22 @@ export function firestoreFromLs(ls, family) {
   }
   return out;
 }
+
+// Firebase giả có lỗi (vẫn chạy trong trang, không gửi gì ra ngoài). giaLoi(ctx, kiểu): từ lần tải trang sau, Firebase giả chạy kiểu đó; bỏ trống thì về bình thường.
+// cham: không bao giờ trả dữ liệu về, ghi vẫn được; cache: chỉ có bản lưu tạm; quyen-doc, quyen-ghi, het-han-muc, loi-ghi: bị từ chối đọc hay ghi;
+// tai: không tải được SDK (mất mạng lúc mở app); an-danh: Firebase chưa bật đăng nhập ẩn danh.
+const thay = (s, a, b) => { if (!s.includes(a)) throw new Error('không thấy đoạn cần thay: ' + a); return s.replace(a, b); };
+const loiGhi = code => s => thay(thay(s, 'export async function setDoc(ref, data, o) {', `export async function setDoc(ref, data, o) { throw Object.assign(new Error('gia'), { code: '${code}' });`), 'export async function deleteDoc(ref) {', `export async function deleteDoc(ref) { throw Object.assign(new Error('gia'), { code: '${code}' });`);
+export const KIEU_LOI = {
+  cham: s => thay(s, 'setTimeout(() => subs.has(s) && next(snap(ref.path)), 0);', ''),
+  cache: s => thay(s, 'metadata: { fromCache: false,', 'metadata: { fromCache: true,'),
+  'quyen-ghi': loiGhi('permission-denied'), 'het-han-muc': loiGhi('resource-exhausted'), 'loi-ghi': loiGhi('unavailable'),
+  'quyen-doc': s => thay(s, 'export function onSnapshot(ref, opt, next) { const s = { path: ref.path, next }; subs.add(s); setTimeout(() => subs.has(s) && next(snap(ref.path)), 0);', `export function onSnapshot(ref, opt, next, err) { const s = { path: ref.path, next }; setTimeout(() => err(Object.assign(new Error('gia'), { code: 'permission-denied' })), 0);`),
+};
+export async function giaLoi(ctx, kieu = '') {
+  const chuaBat = `export function getAuth(app) { return { app }; }\nexport async function signInAnonymously() { throw Object.assign(new Error('gia'), { code: 'auth/operation-not-allowed' }); }\n`;
+  const sdk = { 'firebase-app.js': FAKE_APP, 'firebase-auth.js': kieu === 'an-danh' ? chuaBat : FAKE_AUTH, 'firebase-firestore.js': KIEU_LOI[kieu] ? KIEU_LOI[kieu](FAKE_FIRESTORE) : FAKE_FIRESTORE };
+  if (kieu && !KIEU_LOI[kieu] && !['tai', 'an-danh'].includes(kieu)) throw new Error('không có kiểu lỗi ' + kieu);
+  for (const [ten, body] of Object.entries(sdk)) await ctx.route('https://www.gstatic.com/firebasejs/**/' + ten, r => kieu === 'tai' ? r.abort()
+    : r.fulfill({ status: 200, contentType: 'text/javascript; charset=utf-8', headers: { 'Access-Control-Allow-Origin': '*' }, body }));
+}

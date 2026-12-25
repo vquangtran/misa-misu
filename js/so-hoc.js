@@ -192,7 +192,7 @@ export const classTask = id => classesList().filter(c => String(id).startsWith(`
 const famHw = c => hwList(soOf(c.code), okDate(c.hwFrom)).map(t => ({ id: `L~${c.code}~${t.id}`, kid: c.kid, title: t.title, kind: 'bt', subj: classSubj(c), due: t.due || '', notes: t.notes || '',
   steps: t.steps, done: !!(t.done || t.got), doneAt: t.doneAt || t.gotAt || '', cls: c, hw: t }));
 
-// ----- file đính kèm -----
+// ---------- file đính kèm ----------
 // File nằm trong sổ của lớp, cắt khúc (xem js/store.js). Ảnh được thu nhỏ trước khi tải lên.
 const FILE_MAX = 8 * 1024 * 1024;
 const fileSize = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
@@ -314,7 +314,7 @@ function attCancel() {
 onCloseModal(attCancel);
 export const delFiles = (code, files) => { for (const f of cleanFiles(files)) Promise.resolve(CLS[code]?.st?.delFile(f.id, f.n)).catch(() => {}); };
 
-// ----- xoá trong sổ: một buổi, một bài, cả sổ -----
+// ---------- xoá trong sổ: một buổi, một bài, cả sổ ----------
 // Xoá các mục list ([nhóm, mã, nội dung]) cùng file của chúng: file cô đính kèm và bài con đã nộp. File xoá rồi thì không lấy lại được,
 // nên chỉ xoá khi hết giờ bấm Hoàn tác, hoặc khi đóng app. Trả về hàm hoàn tác.
 function soDrop(st, list) {
@@ -344,7 +344,7 @@ export function soErase(codes, ops) {
   return () => { for (const code of codes) { CLS_GONE.delete(code); delete HEALED[code]; } back.forEach(f => f()); undo(); syncClasses(); render(); };
 }
 
-// ----- hiển thị sổ: dùng chung cho màn của cô và phần bố mẹ xem -----
+// ---------- hiển thị sổ: dùng chung cho màn của cô và phần bố mẹ xem ----------
 // mode 'edit': màn của cô, bấm vào dòng để sửa. mode 'view': bố mẹ xem, bài tập bấm để mở chi tiết.
 function hwLine(t) {
   const st = hwState(t);
@@ -503,7 +503,7 @@ function soMonths(code, d, mode, hws) {
     + months.map((mk, i) => { const l = ss.filter(s => (s.date || '').slice(0, 7) === mk).reverse(), key = edit ? 'so-m-' + (mk || 'none') : '';
       return `<section class="slot">${!edit && i === 0 ? secHead('📒', 'Các buổi đã học', { cnt: ss.length }) : ''}${secHead('', monthTxt(mk), { cnt: `${l.length} buổi`, key, closed: i > 0, sub: true })}${secIsOpen(key, i > 0) ? `<div class="slot-list list">${l.map(row).join('')}</div>` : ''}</section>`; }).join('');
 }
-// ----- nhập sổ từ file Excel theo dõi tiến độ -----
+// ---------- nhập sổ từ file Excel theo dõi tiến độ ----------
 // Mẫu file: mỗi hàng một buổi, hàng tiêu đề có các cột Buổi, Hình thức, Thời lượng (phút), Ngày học, Chuyên đề / mục tiêu, Lý thuyết / đọc hiểu,
 // Thực hành trên lớp, Bài tập về nhà, SGK / nguồn tham khảo, Trạng thái, Điểm bài tập, Nhận xét BTVN, BTVN (Đã nộp / Đã giao / Chưa giao),
 // Nhận xét học viên, Link slide, Mục tiêu buổi sau. Thiếu cột nào thì bỏ qua cột đó.
@@ -610,7 +610,7 @@ export function printSo(code, title, student, teacher, f) {
     ${free.length ? `<h2 style="font-family:var(--display);margin:12px 0 4px;font-size:17px">Bài tập khác</h2><table class="ptable so-table"><thead><tr><th>Bài tập</th><th>Kết quả</th></tr></thead><tbody>${free.map(t => `<tr><td>${hwCell([t])}</td><td>${rvCell([t])}</td></tr>`).join('')}</tbody></table>` : ''}`, 'landscape');
 }
 
-// ----- màn của cô -----
+// ---------- màn của cô ----------
 // Thẻ tên ở đầu form của cô: nội dung buổi học và tên bài thường dài nên là ô nhiều dòng, tự cao theo chữ.
 const longTitle = (id, val, ph) => `<div class="fg f-title"><div class="ft"><textarea id="${id}" class="input ft-input ft-long" rows="1" maxlength="300" placeholder="${ph}" aria-label="${ph}">${esc(val || '')}</textarea></div></div>`;
 // Form mới thì đặt con trỏ vào ô tên; form sửa thì không bật bàn phím.
@@ -741,7 +741,7 @@ export function hwForm(id) {
   loadThumbs();
 }
 
-// ----- phần của nhà: danh sách sổ, tạo sổ, gửi link cho cô, xem sổ -----
+// ---------- phần của nhà: danh sách sổ, tạo sổ, gửi link cho cô, xem sổ ----------
 // Tab Học thêm: mỗi sổ một thẻ, cô ghi gì trong sổ thì hiện ngay ở đây: buổi vừa học (nội dung học, nhận xét học sinh, mục tiêu buổi sau, tài liệu)
 // và bài tập về nhà con chưa xong; bài đã xong (xem điểm, nhận xét của cô, nộp thêm ảnh) gập lại bên dưới.
 // hwRows(c): { open, nDone, done() } các dòng bài tập của sổ đó, do hoc-tap.js vẽ (cùng kiểu với bài tập ở tab Trên lớp, tick được).

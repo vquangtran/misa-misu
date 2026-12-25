@@ -1,22 +1,24 @@
 // Các cảnh của bộ kiểm tra: mỗi cảnh mở app từ điểm xuất phát (hoặc từ dữ liệu thử, với cảnh mo-dau) rồi bấm qua
 // một nhóm màn. Mỗi thao tác được chụp lại (innerHTML và localStorage) để so giữa hai lần chạy.
 // Thêm tính năng mới thì thêm bước vào cảnh tương ứng; dùng `node tools/kiem-tra/chay.mjs liet-ke '#màn'` để xem các nút.
+// Bước mới thêm ở cuối cảnh (hay thành cảnh mới), để số thứ tự của các bước cũ không đổi, so được với lần chạy trước.
+// Điều phải đúng sau một thao tác (số dư, dữ liệu, lời báo, hoàn tác) thì ghi ở canh-dung.mjs.
 //
 // c.go(đường dẫn), c.hash('#...'), c.click(selector, { text, nth }), c.check(selector), c.fill({ selector: giá trị }),
 // c.hold(selector), c.files(selector, [{ name, mimeType, buffer }]), c.reload(), c.snap(tên). Con: k-su (Su), k-sa (Sa). Sổ học: lop-k-su-0 (Tiếng Việt của Su, đã nhập
 // từ data/so-tieng-viet-su.json), lop-k-su-1 (Toán của Su), lop-k-sa-2 (Tiếng Việt của Sa), lop-k-sa-3 (Toán của Sa, sổ trống).
 
-const MAIN = 'be-cham-ngoan-v1';
-const data = ls => JSON.parse(ls[MAIN]);
-const lopCode = (diem, id) => data(diem.ls).paid[id].code;
-const sua = f => ls => { const d = JSON.parse(ls[MAIN]); f(d, ls); ls[MAIN] = JSON.stringify(d); return ls; };
-const X = '#modal [data-act="close"]';
+export const MAIN = 'be-cham-ngoan-v1';
+export const data = ls => JSON.parse(ls[MAIN]);
+export const lopCode = (diem, id) => data(diem.ls).paid[id].code;
+export const sua = f => ls => { const d = JSON.parse(ls[MAIN]); f(d, ls); ls[MAIN] = JSON.stringify(d); return ls; };
+export const X = '#modal [data-act="close"]';
 // Mã gia đình của Firestore giả (các cảnh firebase-…).
-const FAM = 'gia01-gia01-gia01-gia01';
-const act = (a, attrs = {}) => `[data-act="${a}"]` + Object.entries(attrs).map(([k, v]) => `[data-${k}="${v}"]`).join('');
+export const FAM = 'gia01-gia01-gia01-gia01';
+export const act = (a, attrs = {}) => `[data-act="${a}"]` + Object.entries(attrs).map(([k, v]) => `[data-${k}="${v}"]`).join('');
 // Dải 7 ngày ở màn Hôm nay (của bố mẹ và của con) gập sẵn: mở ra trước khi bấm một ngày. Không tính là một bước, để số bước của các cảnh
 // có từ trước không đổi; cảnh dai-ngay thử riêng nút mở, gập. km: dải trên màn của con.
-const moDai = (c, km) => c.eval(km => new Promise(ok => { const b = document.querySelector((km ? '#km ' : '#app ') + '[data-act="wk-toggle"][aria-expanded="false"]');
+export const moDai = (c, km) => c.eval(km => new Promise(ok => { const b = document.querySelector((km ? '#km ' : '#app ') + '[data-act="wk-toggle"][aria-expanded="false"]');
   if (!b) return ok(); b.click(); requestAnimationFrame(() => setTimeout(ok, 0)); }), !!km); // chờ app vẽ lại màn (render chạy ở khung hình kế tiếp)
 
 export const CANH = [
