@@ -125,7 +125,6 @@ export function autoAdds() {
     for (const c of choresList()) if (!isFun(c) && ['đọc sách 30 phút', 'đọc sách'].includes(norm(c.name)) && !c.unlock) edit(c.id, { unlock: true });
     flags.read = 1;
   }
-  // Việc đọc sách, đọc báo: bấm xong thì con ghi đã đọc gì, bao nhiêu trang (một lần; bố mẹ tắt được ở form việc).
   // Uống đủ 1200ml nước lọc đã thêm là việc phải làm: đổi sang việc được thưởng 5.000đ (một lần). Hôm nay con đã tick thì tính luôn tiền của hôm nay.
   if (!set.water5k) {
     const names = [WATER_CHORE.name, ...WATER_CHORE.also].map(norm), tk = key(today());
@@ -135,6 +134,7 @@ export function autoAdds() {
     }
     flags.water5k = 1;
   }
+  // Việc đọc sách, đọc báo: bấm xong thì con ghi đã đọc gì, bao nhiêu trang (một lần; bố mẹ tắt được ở form việc).
   if (!set.readlog) {
     for (const c of choresList()) if (!isFun(c) && /^đọc (sách|báo|truyện)/.test(norm(c.name)) && !c.readLog) edit(c.id, { readLog: true });
     flags.readlog = 1;

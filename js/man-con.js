@@ -1,12 +1,12 @@
 // Màn của con: máy của con (nhà có mã PIN) và Chế độ cho bé dùng chung màn này, với ba tab Hôm nay, Học tập, Tài khoản.
-import { $, addDays, CHEV, dm, DOWN, durTxt, esc, key, money, norm, nowMin, parse, PLUS, PREV, signed, STAR, today, WD, WDS, weekStart } from './chung.js';
+import { $, addDays, CHEV, dm, DOWN, durTxt, esc, key, money, norm, nowMin, parse, PLUS, PREV, signed, STAR, today, WD, WDN, WDS, weekStart } from './chung.js';
 import { againVnd, balance, dayBonusAt, dayBonuses, dayFull, deviceRole, FEE_DAY_MAX, FEE_STEP, FEE_UNIT, isBirthday, isDaily, isDone, isFun, kidSince, kidsList,
   ledgerVnd, mustFor, placeLow, pricesList, priceVnd, S, setRO, shortPlace, slotAt, stayNow, stepMask, stepsShow, streakOf, UI, weekBonusOf, weekStats } from './du-lieu.js';
 import { ava, barCount, feeCard, loading, moneyChip, netBar, secHead, secIsOpen, subjChips, tintOf } from './giao-dien.js';
 import { eventLines, learnPage, openTasks, studyRow, studySoon, taskRow, tasksSoon } from './hoc-tap.js';
 import { choreMeta, dayPlan, markRow, needLine, stepOff, schoolNow, SEC_LABEL, skipNote, slotCount, slotMissed, slotOpenDefault, slotSecs, subHead } from './hom-nay.js';
 import { acctStats, buyLeft, buyList, buyName, buyWhen, coins, extraSection, funSection, gainSection, goalProgress, goalsCard, histSection, KM_BACK, lateAsks, lateGain, moneyNote, pendingList, usedSection } from './tai-khoan.js';
-import { HW_PENALTY, meritList } from './quy-dinh.js';
+import { HW_PENALTY, meritList, priceTag } from './quy-dinh.js';
 import { kidTinDue, viewKidTin } from './ban-tin.js';
 
 // ---------- thành tích, tin mới, bảng phạt, tài khoản của con ----------
@@ -37,10 +37,10 @@ function kidRules() {
   const ms = meritList(), ps = pricesList('penalty'), gs = pricesList('gift'), n = ms.length + ps.length + gs.length;
   if (!n) return '';
   const part = (label, list, html, note) => list.length ? `${secHead('', label, { cnt: list.length, sub: true })}<div class="slot-list list">${list.map(html).join('')}</div>${note ? `<p class="foot-note" style="margin:0 6px">${note}</p>` : ''}` : '';
-  return `<section class="slot">${secHead('⚖️', 'Thưởng phạt', { cnt: n, key: 'kr-pen' })}${secIsOpen('kr-pen') ? part('Thành tích được thưởng', ms, r => row(r, '🏅', '+' + money(priceVnd(r)), 'plus'), 'Được khen, được điểm tốt thì con bấm Báo thành tích để báo bố. Bố duyệt xong là được cộng tiền.')
-    + part('Lỗi bị phạt', ps, r => row(r, '⚠️', r.all ? 'Mất hết tiền' : r.week ? 'Mất thưởng tuần' : '−' + money(priceVnd(r)), 'minus',
+  return `<section class="slot">${secHead('⚖️', 'Thưởng phạt', { cnt: n, key: 'kr-pen' })}${secIsOpen('kr-pen') ? part('Thành tích được thưởng', ms, r => row(r, '🏅', '+' + money(priceVnd(r)), 'plus'), 'Được khen, được điểm tốt thì con báo bố ở mục Thành tích học tập. Bố duyệt xong là được cộng tiền.')
+    + part('Lỗi bị phạt', ps, r => row(r, '⚠️', priceTag(r), 'minus',
       r.all ? 'Trừ hết số tiền con đang có' : r.week ? 'Mất tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc bị phạt' : againVnd(r) ? `Từ lần 2 trong tuần: <b class="num minus">−${money(againVnd(r))}</b>` : ''), 'Mỗi lần mắc lỗi là bị trừ một lần.')
-    + part('Phiếu thưởng', gs, r => row(r, '🎁', priceVnd(r) ? money(priceVnd(r)) : 'miễn phí', '', r.note ? esc(r.note) : ''), 'Con dùng tiền của mình để đổi. Muốn đổi thì nhờ bố.') : ''}</section>`;
+    + part('Phiếu thưởng', gs, r => row(r, '🎁', priceTag(r), '', r.note ? esc(r.note) : ''), 'Con dùng tiền của mình để đổi. Muốn đổi thì nhờ bố.') : ''}</section>`;
 }
 // Tab Hôm nay của con: dưới Bài cần nộp nhắc mức phạt Thiếu BTVN; trong Thành tích học tập ghi mỗi thành tích được thưởng bao nhiêu.
 const hwPenalty = () => pricesList('penalty').find(r => r.id === HW_PENALTY[0] || norm(r.name) === norm(HW_PENALTY[1].name));
@@ -69,7 +69,7 @@ function kidAcct(k) {
 
 // ---------- xem lại ngày cũ ----------
 // Dải KM_BACK ngày trước và hôm nay trên màn của con (tab Hôm nay, và mục Xem lại ngày cũ ở tab Tài khoản): ✓ đủ việc, ✕ còn thiếu,
-// chấm cam là ngày có việc đang chờ bố duyệt. Bấm một ngày để xem ngày đó ở tab Hôm nay (UI.kmDate).
+// chấm xanh là ngày có việc đang chờ bố duyệt. Bấm một ngày để xem ngày đó ở tab Hôm nay (UI.kmDate).
 // Ở tab Hôm nay dải gập sẵn cho gọn: con bấm dòng ngày tháng trên thẻ đầu để mở, gập (UI.kmWkOpen). Đang xem một ngày cũ thì dải luôn hiện.
 function kmStrip(k, sel) {
   const t = today(), since = kidSince(k.id), lates = lateAsks(k.id);
@@ -77,7 +77,7 @@ function kmStrip(k, sel) {
     const l = d < since ? [] : mustFor(k.id, d), n = l.filter(c => isDone(d, k.id, c.id)).length, isT = key(d) === key(t), on = !!sel && key(d) === key(sel);
     const pct = l.length ? Math.round(n / l.length * 100) : 0, st = !l.length ? 'rest' : n >= l.length ? 'ok' : isT ? 'now' : 'miss', wait = lates.some(x => x.d === key(d));
     const lbl = { ok: 'đủ việc', miss: 'còn thiếu việc', rest: 'không có việc', now: `xong ${pct}%` }[st] + (wait ? ', có việc chờ bố duyệt' : '');
-    return `<button class="wd ${st} ${isT ? 'today' : ''} ${on ? 'on' : ''}" data-act="km-day" data-d="${key(d)}" aria-label="${isT ? 'Hôm nay' : `${WD[d.getDay()]} ${dm(d)}`}: ${lbl}" ${on ? 'aria-current="date"' : ''}>
+    return `<button class="wd ${st} ${isT ? 'today' : ''} ${on ? 'on' : ''}" data-act="km-day" data-d="${key(d)}" aria-label="${isT ? 'Hôm nay' : `${WDN(d.getDay())} ${dm(d)}`}: ${lbl}" ${on ? 'aria-current="date"' : ''}>
       <span>${isT ? 'Nay' : WDS[d.getDay()]}</span><b class="num">${d.getDate()}</b><i class="wd-s ${wait ? 'wait' : ''}" ${st === 'now' ? `style="--p:${pct}%"` : ''}>${wait ? '●' : { ok: '✓', miss: '✕' }[st] || ''}</i></button>`;
   }).join('')}</div>`;
 }

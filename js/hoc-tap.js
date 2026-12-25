@@ -1,5 +1,5 @@
 // Màn Học tập: ba tab Trên lớp (bài tập tự ghi, thời khoá biểu, mốc năm học), Học thêm (cô ghi gì, lịch học thêm, đưa đón), Thi (lịch thi, nội dung và kế hoạch ôn tập).
-import { $, addDays, CHEV, daysTo, DOWN, dm, dmy, dueLabel, durTxt, esc, hm, key, norm, nowMin, parse, PLUS, printHtml, today, toMin, WD, WDN, WDS, WEEK_ORDER,
+import { $, addDays, CHEV, daysTo, DOWN, dm, dmy, dueLabel, durTxt, esc, hm, key, norm, nowMin, parse, PLUS, printHtml, today, toMin, WDN, WDS, WEEK_ORDER,
   weekStart } from './chung.js';
 import { SAMPLE_PERIODS, SAMPLE_TKBS, SAMPLE_YEAR } from './nha-minh.js';
 import { eventsList, eventsOf, eventTitle, holidayOn, kidName, kidsList, lessonHw, lessonMin, lessonsAt, lessonsList, lessonsOf, lessonsOffOn, lessonsOn, memoize,
@@ -9,7 +9,7 @@ import { addBtn, ava, barCount, blankAdd, editBtn, kidChip, kidTabs, lessonIcon,
 import { timeRow } from './chon-gio.js';
 import { areaCard, efF, efH, FORM_ICO, formFoot, frow, kidRow, openModal, pillSel, radioVal, titleCard, toggle } from './form.js';
 import { quizBtn, quizLast, quizRef, quizWeak } from './luyen-thi.js';
-import { classesList, classesSection, classTasks, hwState, linkList, noteLinks, soPage } from './so-hoc.js';
+import { classesList, classesSection, classTask, classTasks, hwState, linkList, noteLinks, soPage } from './so-hoc.js';
 
 // ---------- thời khoá biểu có sẵn ----------
 // Môn học gợi ý khi nhập thời khoá biểu (tiểu học và THCS).
@@ -66,11 +66,10 @@ function eventsOn(k, d, cls) {
     return line({ ...e, from: all.map(x => x.from).sort()[0], to: all.map(x => x.to).sort().slice(-1)[0] }, 'thi', subs.length ? ` · thi ${subs.map(x => esc(x.subj)).join(', ')}` : '');
   }).join('');
 }
-// own: chỉ lấy mốc ghi riêng cho con này (mốc chung cả nhà đã hiện một lần ở đầu màn Hôm nay).
-// on: ngày đang xem ở màn Hôm nay; khác hôm nay thì chỉ hiện mốc và lịch thi của đúng ngày đó (eventsOn).
-export function eventLines(k, cls = 'event-line', own = false, on = null) {
+// Mốc sắp tới của con k, cả mốc riêng và mốc chung của cả nhà. on: ngày đang xem ở màn Hôm nay; khác hôm nay thì chỉ hiện mốc và lịch thi của đúng ngày đó (eventsOn).
+export function eventLines(k, cls = 'event-line', on = null) {
   if (on && key(on) !== key(today())) return eventsOn(k, on, cls);
-  const list = eventsSoon(k.id).filter(e => !own || (e.kids || []).length), seen = new Set();
+  const list = eventsSoon(k.id), seen = new Set();
   return list.map(e => {
     if (e.kind !== 'exam') return eventLine(e, cls, k.id);
     const g = examKey(e); if (seen.has(g)) return ''; seen.add(g);
@@ -171,7 +170,7 @@ function tkbDayView(k, t) {
       <div class="td-row ${v ? '' : 'no'} ${live && v ? 'now' : ''}"><b class="td-n num">${i + 1}</b><span class="td-t num">${esc(r.s)}<br>${esc(r.e)}</span><span class="td-s ${v ? 'sj' + subjTint(v) : ''}">${v ? esc(v) : 'Không có tiết'}${live && v ? '<i>Đang học</i>' : ''}</span></div>`;
   }).join('') : '';
   return `<div class="tkb-days" role="tablist" aria-label="Chọn thứ">${days.map(d => `<button role="tab" aria-selected="${d === wd}" class="${d === wd ? 'on' : ''} ${d === td.getDay() ? 'today' : ''}" data-act="tkb-day" data-d="${d}">${days.length > 5 ? WDS[d] : WDN(d)}</button>`).join('')}</div>
-    <div class="td-head"><b class="kid-sum-t">${dd ? `${dd}, ${WD[wd].toLowerCase()}` : WD[wd]} ${dm(date)}</b><span class="muted small">${sub}</span></div>
+    <div class="td-head"><b class="kid-sum-t">${dd ? dd + ', ' : ''}${WDN(wd)} ${dm(date)}</b><span class="muted small">${sub}</span></div>
     ${rows ? `<div class="td-list">${rows}</div>` : ''}`;
 }
 // Cả tuần: mỗi thứ một dòng, buổi sáng ở trên, buổi chiều ở dưới; các tiết liền nhau cùng môn gộp lại (Toán ×2). Bấm một thứ để xem ngày đó.
@@ -184,7 +183,7 @@ function tkbWeek(k, t) {
   };
   return `<section class="slot">${secHead('', 'Cả tuần')}<div class="slot-list tkb-week" style="--n:${days.length}">${days.map(d => {
     const info = schoolDay(t, d), am = info ? info.list.filter(x => !lunch || x.i < lunch) : [], pm = info && lunch ? info.list.filter(x => x.i >= lunch) : [];
-    return `<button class="twd ${d === wd ? 'on' : ''} ${d === td ? 'today' : ''}" data-act="tkb-day" data-d="${d}" data-kid="${k.id}" aria-label="Xem ${WD[d]}">
+    return `<button class="twd ${d === wd ? 'on' : ''} ${d === td ? 'today' : ''}" data-act="tkb-day" data-d="${d}" data-kid="${k.id}" aria-label="Xem ${WDN(d)}">
       <span class="twd-d"><b>${WDN(d)}</b>${info ? `<span class="num">${esc(info.start)} – ${esc(info.end)}</span>` : ''}${d === td ? '<span class="twd-now">hôm nay</span>' : ''}</span>
       <span class="twd-s">${info ? `${am.length ? `<span class="sj-list">${chips(am)}</span>` : ''}${pm.length ? `<span class="sj-list pm">${chips(pm)}</span>` : ''}` : '<span class="muted small">Không có tiết</span>'}</span></button>`;
   }).join('')}</div></section>`;
@@ -237,8 +236,6 @@ function tripWarnings(trips) {
 }
 export const placeTxt = l => l.home === true ? `🏠 ${esc(placeName(l.at) || 'Ở nhà')}` : l.home === false
   ? `${l.at ? '📍 ' + esc(placeName(l.at)) + ' · ' : ''}${l.go ? whoIcon(l.go) + ' Đi: ' + esc(l.go) : '⚠️ Chưa có người đưa'} · ${l.back ? 'Về: ' + esc(l.back) : '⚠️ chưa có người đón'}` : (l.at ? '📍 ' + esc(placeName(l.at)) : '');
-// Các buổi học thêm trong ngày, dạng viên có giờ và đi lại.
-const lessonChips = list => list.map(l => `<span class="sj-chip sj${subjTint(l.name)}">${lessonIcon(l.name)} ${esc(l.s)} ${esc(l.name)}${l.home === true ? ` · ${esc(l.at ? placeLow(l.at) : 'ở nhà')}` : l.home === false && l.go ? ` · ${whoIcon(l.go)} ${esc(/^tự/i.test(l.go) ? 'tự đi' : isRide(l.go) ? 'đi ' + l.go : l.go + ' đưa')}` : ''}</span>`).join('');
 
 // ---------- màn Học tập: ba tab ----------
 // Ba tab, chia theo nguồn: Trên lớp (bài tập bố mẹ và con tự ghi, thời khoá biểu, mốc năm học), Học thêm (cô ghi gì trong sổ học: buổi vừa học,
@@ -286,7 +283,8 @@ const TASK_KINDS = [['bt', 'Bài tập', '📝'], ['on', 'Ôn tập', '📖'], [
 // Gồm cả bài cô giao trong sổ học của cô (t.cls: sổ nào, t.hw: bài gốc trong sổ), xem classTasks trong so-hoc.js.
 export const tasksList = () => memoize('tasks', () => [...Object.entries(S.tasks || {}).map(([id, t]) => ({ id, ...t, steps: Array.isArray(t.steps) ? t.steps : [] }))
   .filter(t => S.kids[t.kid]), ...classTasks()].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || String(a.title).localeCompare(String(b.title), 'vi')));
-export const taskOf = id => tasksList().find(t => t.id === id);
+// Một bài theo mã. Bài cũ trong sổ của cô không nằm trong danh sách nhắc con, nhưng bố mẹ vẫn mở được từ trang sổ và đánh dấu được.
+export const taskOf = id => tasksList().find(t => t.id === id) || classTask(id);
 export const openTasks = kidId => tasksList().filter(t => !t.done && (!kidId || t.kid === kidId));
 // Môn có trong thời khoá biểu ở trường của con không. Nhà mình có môn vừa học ở trường vừa học thêm cùng tên (Sa: Toán): bài tự ghi thì tính theo trường trước,
 // trường không có môn đó mới tính theo buổi học thêm. Bài cô dạy thêm giao trong sổ (t.cls) thì luôn là bài học thêm.
@@ -564,23 +562,10 @@ export function examForm(id, kidPre, pre = null) {
   ${formFoot(id ? 'exam-del' : '', id, 'exam-save')}`);
 }
 
-// ---------- một ngày của con, học thêm của từng con ----------
-// Những gì có trong ngày d của một con: mốc, giờ ở trường, học thêm, bài phải nộp (dùng cho bản in kế hoạch tuần).
-export function dayAgenda(kidId, d) {
-  const dk = key(d), isT = dk === key(today());
-  return {
-    events: eventsOf(kidId).filter(e => e.from <= dk && dk <= e.to),
-    hol: holidayOn(kidId, d),
-    school: schoolOn(kidId, d),
-    lessons: lessonsAt(kidId, d),
-    lessonsOff: lessonsOn(kidId, d.getDay()).length ? lessonsOffOn(kidId, d) : null,
-    tasks: tasksList().filter(t => t.kid === kidId && (t.due === dk || (isT && !t.done && t.due && t.due < dk))),
-  };
-}
-
+// ---------- thời khoá biểu, học thêm của từng con ----------
 // part: 'tkb' (ở trường và số giờ mỗi tuần) hoặc 'lessons' (học thêm).
 function kidSchedule(k, part) {
-  const t = tkbOf(k.id), wd = today().getDay();
+  const t = tkbOf(k.id);
   let h = '';
   if (part === 'lessons') return `<div class="slots">${classesSection([k], soHw)}${kidLessons(k)}</div>`;
   if (!t && RO) {
@@ -653,12 +638,12 @@ function lessonItem(l, who = false) {
 // ---------- in thời khoá biểu, form thời khoá biểu và buổi học thêm ----------
 export function printTkb(kidId) {
   const k = S.kids[kidId], t = tkbOf(kidId); if (!k || !t) return;
-  const st = tkbStats(t);
-  printHtml(`<h1 style="font-family:var(--display);margin:0;text-align:center;font-size:34px">Thời khoá biểu</h1>
+  const st = tkbStats(t), hoc = WEEK_ORDER.filter(d => lessonsOn(kidId, d).length);
+  printHtml(`<div class="pg"><div><h1 style="font-family:var(--display);margin:0;text-align:center;font-size:34px">Thời khoá biểu</h1>
     <div style="text-align:center;font-size:18px;margin-bottom:12px">${mini(k)} ${esc(k.name)}${t.cls ? ' · ' + esc(t.cls) : ''}${t.year ? ' · Năm học ' + esc(t.year) : ''}</div>
     ${tkbTable(t)}
     ${st.periods ? `<div style="margin-top:10px;font-size:13px">Mỗi tuần ${st.periods} tiết, ngồi trong lớp ${durTxt(st.inClass)}, ở trường ${durTxt(st.atSchool)}.</div>` : ''}
-    ${lessonsOf(kidId).length ? `<h2 style="font-family:var(--display);margin:14px 0 6px;font-size:20px">Học thêm</h2><div class="print-lessons">${WEEK_ORDER.filter(d => lessonsOn(kidId, d).length).map(d => `<div><b>${WDN(d)}</b>${lessonsOn(kidId, d).map(l => `<div>${lessonIcon(l.name)} ${esc(l.s)} – ${esc(l.e)} ${esc(l.name)}</div>`).join('')}</div>`).join('')}</div>` : ''}`, 'landscape');
+    ${hoc.length ? `<h2 style="font-family:var(--display);margin:14px 0 6px;font-size:20px">Học thêm</h2><div class="print-lessons" style="grid-template-columns:repeat(${hoc.length},1fr)">${hoc.map(d => `<div><b>${WDN(d)}</b>${lessonsOn(kidId, d).map(l => `<div>${lessonIcon(l.name)} ${esc(l.s)} – ${esc(l.e)} ${esc(l.name)}</div>`).join('')}</div>`).join('')}</div>` : ''}</div></div>`, 'landscape');
 }
 // Bản nháp đang sửa, để thêm/bớt tiết hay bật Thứ Bảy không làm mất chữ đã gõ.
 export let tkbDraft = null;

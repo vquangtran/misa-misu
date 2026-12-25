@@ -1,8 +1,7 @@
 // Điểm vào của app (index.html nạp file này): vẽ khung và các màn, điều hướng bằng #hash, mở dữ liệu của gia đình
 // (Firebase hoặc trên trình duyệt), màn mở đầu khi chưa có gia đình, màn của cô.
-import { firebaseConfig } from './config.js';
 import { autoIcons, iconSvg } from './icons.js';
-import { firebaseStore, localStore } from './store.js';
+import { firebaseConfig, firebaseStore, localStore } from './store.js';
 import { $, esc, key, newFamilyCode, nowMin, toast, today } from './chung.js';
 import { deviceRole, family, FAMILY_KEY, getFamily, getRole, isNewFamily, keepFamilyInUrl, kidsList, loaded, lockPast, render, setData, setDraw, setFamily, setFamilyCode,
   setLoaded, setNewFamily, setRole, setStale, setStore, setTeach, slotAt, store, TEACH, UI } from './du-lieu.js';
@@ -47,6 +46,8 @@ function draw() {
   drawKidMode();
   if (UI.sheet) drawSheet();
   const tb = $('#app .tabbar .on') || $('#km .tabbar .on'); if (tb) tb.parentElement.scrollLeft = Math.max(0, tb.offsetLeft - 60);
+  // Nhà đông con: hàng tên các con kéo ngang được, cuộn sẵn tới con đang chọn.
+  const kt = $('#app .kid-tabs .on'); if (kt) kt.parentElement.scrollLeft = Math.max(0, kt.offsetLeft - 60);
 }
 // Chỉ hiện khi có điều cần báo (đang tải, mất mạng). Bình thường không chiếm chỗ; trạng thái lưu nằm ở mục Gia đình.
 const topbar = () => store && loaded ? netBar() : UI.net ? '' : '<div class="topbar"><span class="sync wait"><i></i>Đang tải…</span></div>';
@@ -60,7 +61,7 @@ function parseHash() {
   return { view, so };
 }
 // Đang xem bản tin sáng mà sang tab khác (bấm một dòng trong bản tin, hay thanh điều hướng): coi như đã xem, quay lại Hôm nay là màn thường.
-function route() { UI.tinAuto = false; if (UI.todayMode === 'tin') { UI.todayMode = 'day'; tinSeen(); } const r = parseHash(); UI.view = r.view; UI.so = r.so; if (!r.so) UI.soBack = null; if (UI.view !== 'lich-hoc') UI.tkbDay = null; render(); window.scrollTo(0, 0); }
+function route() { UI.tinAuto = false; if (UI.todayMode === 'tin') { UI.todayMode = 'day'; tinSeen(); } const r = parseHash(); if (r.view !== UI.view) UI.histAll = false; UI.view = r.view; UI.so = r.so; if (!r.so) UI.soBack = null; if (UI.view !== 'lich-hoc') UI.tkbDay = null; render(); window.scrollTo(0, 0); }
 window.addEventListener('hashchange', route);
 // Có mạng lại mà lúc nãy chưa tải được Firebase thì mở lại app (trình duyệt không tải lại được phần đã lỗi nếu không mở lại trang).
 window.addEventListener('online', () => UI.net === NET.loi ? location.reload() : render());

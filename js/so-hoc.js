@@ -1,7 +1,6 @@
 // Sổ học của cô: danh sách sổ của nhà, trang sổ học, học phí, bài cô giao, màn của cô (?lop=), file đính kèm, nhập từ file Excel.
-import { firebaseConfig } from './config.js';
 import { icon, iconify, iconSvg } from './icons.js';
-import { firebaseClass, localClass } from './store.js';
+import { firebaseClass, firebaseConfig, localClass } from './store.js';
 import { excelDate, readXlsx } from './xlsx.js';
 import { $, addDays, CHEV, dateTxt, daysBetween, daysTo, dm, DOWN, dueLabel, durTxt, esc, key, money, monthTxt, norm, pad, parse, PLUS, PREV,
   printHtml, toast, today, toMin, uid, WDS } from './chung.js';
@@ -9,7 +8,7 @@ import { FIXED_SCHED, isSuTV, SU_TV_BOOK } from './nha-minh.js';
 import { againVnd, change, del, deviceRole, kidName, kidsList, lessonsList, lessonsOf, loaded, penaltyTimes, pricesList, priceVnd, put, render, RO, S, stale,
   TEACH, UI, writeErr } from './du-lieu.js';
 import { addBtn, ava, barCount, blankAdd, brand, lessonIcon, moreBtn, partBar, pillBar, secHead, secIsOpen, subjDot } from './giao-dien.js';
-import { areaCard, closeModal, efF, efH, ei, formFoot, frow, kidRow, onCloseModal, openModal, pillNum, pillSel, titleCard, toggle } from './form.js';
+import { areaCard, closeModal, efF, efH, ei, formFoot, frow, growTitle, kidRow, onCloseModal, openModal, pillNum, pillSel, titleCard, toggle } from './form.js';
 import { HW_PENALTY } from './quy-dinh.js';
 
 // ---------- sổ học của cô ----------
@@ -347,20 +346,19 @@ export function soErase(codes, ops) {
 
 // ----- hiển thị sổ: dùng chung cho màn của cô và phần bố mẹ xem -----
 // mode 'edit': màn của cô, bấm vào dòng để sửa. mode 'view': bố mẹ xem, bài tập bấm để mở chi tiết.
-function hwLine(code, t, mode) {
+function hwLine(t) {
   const st = hwState(t);
   return `<div class="hw-line"><span class="hw-t">📝 ${esc(t.title)}</span> <span class="hw-st ${t.got && t.chk ? { ok: 'got', wait: 'done', owe: 'late' }[chkKind(t.chk)] : st.k}">${esc(st.txt)}</span>${t.review ? `<div class="hw-rv">${esc(t.review)}</div>` : ''}</div>`;
 }
-// Một buổi trong danh sách: gọn một dòng (tên buổi, ngày, hình thức, thời lượng, tóm tắt), bấm vào thì xổ ra chi tiết ngay tại chỗ
-// (nội dung, nhận xét, sách, mục tiêu buổi sau, bài tập, tài liệu); màn của cô có thêm nút Sửa. Máy nhớ buổi nào đang mở (UI.secOpen).
 // Chi tiết của một buổi: mỗi mục một khối, nhãn nhỏ ở trên, nội dung ở dưới. Nội dung học dạng "Lý thuyết: …" thì tách nhãn ra cho dễ đọc.
 const sbField = (label, html) => html ? `<div class="sb-f"><div class="sb-l">${label}</div><div class="sb-v">${html}</div></div>` : '';
 const sbContent = s => String(s.content || '').split('\n').map(x => x.trim()).filter(Boolean).map(x => { const m = /^([^:]{2,32}):\s*(.+)$/.exec(x); return m ? `<div class="sb-line"><span class="sb-k">${esc(m[1])}</span> ${esc(m[2])}</div>` : `<div class="sb-line">${esc(x)}</div>`; }).join('');
+// Một buổi trong danh sách: gọn một dòng (tên buổi, ngày, hình thức, thời lượng, tóm tắt), bấm vào thì xổ ra chi tiết ngay tại chỗ
+// (nội dung, nhận xét, sách, mục tiêu buổi sau, bài tập, tài liệu); màn của cô có thêm nút Sửa. Máy nhớ buổi nào đang mở (UI.secOpen).
 function sessRow(code, s, hws, mode, inNeed) {
   const edit = mode === 'edit', k = `ss-${code}-${s.id}`, open = !!UI.secOpen[k], att = attView(code, s.files, s.links);
-  const field = sbField, contentHtml = sbContent(s);
-  const body = [field('Nội dung học', contentHtml), field('Nhận xét học sinh', s.note ? esc(s.note) : ''), field('Bài tập về nhà', hws.map(t => hwLine(code, t, mode)).join('')),
-    field('Sách, nguồn tham khảo', s.src ? esc(s.src) : ''), field('Mục tiêu buổi sau', s.next ? esc(s.next) : ''), field('Slide, tài liệu', att)].join('');
+  const body = [sbField('Nội dung học', sbContent(s)), sbField('Nhận xét học sinh', s.note ? esc(s.note) : ''), sbField('Bài tập về nhà', hws.map(hwLine).join('')),
+    sbField('Sách, nguồn tham khảo', s.src ? esc(s.src) : ''), sbField('Mục tiêu buổi sau', s.next ? esc(s.next) : ''), sbField('Slide, tài liệu', att)].join('');
   const sum = [hws.length ? `${hws.length} bài tập` : '', s.note ? 'có nhận xét' : '', att ? 'có tài liệu' : ''].filter(Boolean).join(' · ');
   // Nhãn Thiếu nhận xét chỉ hiện trong mục Cần điền, danh sách theo tháng giữ gọn.
   // Trong mục Cần điền: ghi rõ cô cần ghi thêm gì cho buổi này, trong một khối nền xám chiếm cả bề ngang dưới dòng (không bị nhãn, mũi tên bên phải ép hẹp).
@@ -598,25 +596,6 @@ export function soImportApply(x, paid) {
   }
   return true;
 }
-// Chi tiết một buổi (màn của cô, chỉ xem): mọi thứ cô đã ghi, bài giao trong buổi và kết quả bài tập buổi trước cô đã tick. Có nút Sửa.
-export function sessView(id) {
-  const d = soOf(TEACH), s = sessList(d).find(x => x.id === id); if (!s) return;
-  const hws = hwList(d), mine = hws.filter(t => t.session === id), chk = hws.filter(t => t.chkBy === id);
-  const para = (label, v) => v ? `${efH(label)}<div class="fg ef"><div class="fr col"><div class="so-p">${esc(v)}</div></div></div>` : '';
-  const hwItem = t => `<div class="item"><span class="ico">📝</span><div class="txt"><div class="t">${esc(t.title)}</div><div class="s">${esc([t.due ? `hạn ${dm(parse(t.due))}` : '', t.steps.length ? `${t.steps.filter(x => x.done).length}/${t.steps.length} bước` : ''].filter(Boolean).join(' · '))}</div>${t.review ? `<div class="s cmt"><b>Nhận xét bài làm:</b> ${esc(t.review)}</div>` : ''}${attView(TEACH, t.files, t.links)}</div><div class="acts">${hwBadgeHtml(t)}</div></div>`;
-  openModal(`<h2>Buổi ${s.no}</h2>
-  <div class="fg f-title"><div class="ft"><div class="hw-title">${esc(s.topic || sessDayTitle(s.date))}</div></div></div>
-  <div class="fg ef">${frow('Ngày học', `<span class="fv-val">${esc(s.date ? dateTxt(s.date) : 'Chưa có ngày')}</span>`)}
-    ${frow('Trạng thái', `<span class="fv-val">${s.state === 'plan' ? '<span class="badge wait">Chưa học</span>' : 'Đã học'}</span>`)}
-    ${s.mode ? frow('Hình thức', `<span class="fv-val">${esc((SESS_MODES.find(x => x[0] === s.mode) || [])[1] || '')}</span>`) : ''}
-    ${Number(s.mins) ? frow('Thời lượng', `<span class="fv-val">${esc(durTxt(Number(s.mins)))}</span>`) : ''}</div>
-  ${para('Nội dung học', s.content)}${para('Nhận xét học sinh', s.note)}
-  ${mine.length ? `${efH('Bài tập về nhà')}<div class="slot-list list">${mine.map(hwItem).join('')}</div>` : ''}
-  ${chk.length ? `${efH('Bài tập buổi trước')}<div class="slot-list list">${chk.map(hwItem).join('')}</div>` : ''}
-  ${para('Sách, nguồn tham khảo', s.src)}${para('Mục tiêu buổi sau', s.next)}
-  ${attView(TEACH, s.files, s.links) ? `${efH('Slide, tài liệu')}<div class="fg ef"><div class="fr col">${attView(TEACH, s.files, s.links)}</div></div>` : ''}
-  <div class="foot"><button class="btn quiet" data-act="close">Đóng</button><button class="btn primary" data-act="sess-form" data-id="${s.id}">Sửa</button></div>`);
-}
 export function printSo(code, title, student, teacher, f) {
   const d = soOf(code), fees = soFees(d, f).reverse(), paid = paidOf(d), ss = sessList(d).filter(s => s.state !== 'plan' && s.date), hws = hwList(d), free = hws.filter(t => !ss.some(s => s.id === t.session));
   const hwCell = l => l.map(t => `<div>${esc(t.title)}${t.due ? ` (hạn ${dm(parse(t.due))})` : ''}</div>`).join(''), rvCell = l => l.map(t => `<div>${esc([hwState(t).txt, t.review].filter(Boolean).join('. '))}</div>`).join('');
@@ -634,7 +613,6 @@ export function printSo(code, title, student, teacher, f) {
 // ----- màn của cô -----
 // Thẻ tên ở đầu form của cô: nội dung buổi học và tên bài thường dài nên là ô nhiều dòng, tự cao theo chữ.
 const longTitle = (id, val, ph) => `<div class="fg f-title"><div class="ft"><textarea id="${id}" class="input ft-input ft-long" rows="1" maxlength="300" placeholder="${ph}" aria-label="${ph}">${esc(val || '')}</textarea></div></div>`;
-export const growTitle = el => { if (el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; } };
 // Form mới thì đặt con trỏ vào ô tên; form sửa thì không bật bàn phím.
 const teachFocus = (id, isNew) => { growTitle($('#' + id)); (isNew ? $('#' + id) : $('#modal .dialog'))?.focus(); };
 // Màn của cô dùng cùng khung với màn của nhà: máy tính có thanh bên trái (logo và ba mục), điện thoại có thanh tab nổi ở đáy,
@@ -704,7 +682,7 @@ export function sessDefaults(d, dk) {
 }
 export function sessForm(id, preDate) {
   if (id && !okId(id)) return;
-  const d = soOf(TEACH), s = id ? d.sessions[id] : null, ss = sessList(d), last = ss.filter(x => x.state !== 'plan').pop(), info = d.info.lop || {};
+  const d = soOf(TEACH), s = id ? d.sessions[id] : null, ss = sessList(d), info = d.info.lop || {};
   const day0 = okDate(preDate) || key(today()), hws = id ? hwList(d).filter(t => t.session === id) : [], def = sessDefaults(d, day0);
   const mins = s ? Number(s.mins) || 0 : def.mins, sdk = s ? okDate(s.date) : day0, due0 = hwDueAfter(d, sdk), dueDef = due0 ? key(due0) : '';
   // Bài tập buổi trước để cô tick: bài chưa kiểm tra của buổi liền trước, hoặc đã tới hạn (trừ bài cũ không nhắc con); bài cô đã tick ở buổi này thì hiện lại để sửa.
@@ -738,29 +716,28 @@ export function sessForm(id, preDate) {
   ${formFoot(s ? 'sess-del' : '', id, 'sess-save')}`);
   $('#modal .dialog')?.focus();
 }
-export function hwForm(id, sessPre) {
-  if (id && !okId(id)) return;
-  const d = soOf(TEACH), t = id ? d.tasks[id] : null, ss = sessList(d).reverse(), nx = nextClassDay(d);
-  const sess = t ? t.session || '' : sessPre || '';
-  attStart(TEACH, t?.files);
-  openModal(`<h2>${t ? 'Bài tập' : 'Giao bài tập'}</h2>
-  ${longTitle('htitle', t?.title, 'Bài gì?')}
+// Sửa một bài cô đã giao: hạn nộp, hướng dẫn, đính kèm, nhận bài, chấm điểm. Giao bài mới thì ghi ở form buổi học.
+export function hwForm(id) {
+  const d = soOf(TEACH), t = okId(id) ? d.tasks[id] : null, ss = sessList(d).reverse(); if (!t) return;
+  attStart(TEACH, t.files);
+  openModal(`<h2>Bài tập</h2>
+  ${longTitle('htitle', t.title, 'Bài gì?')}
   <div class="fg ef">
-    <div class="fr col">${frow('Hạn nộp', `<input id="hdue" class="pillin num" type="date" value="${esc(t ? okDate(t.due) : nx ? key(nx) : '')}">`, { id: 'hdue', cls: 'in' })}
+    <div class="fr col">${frow('Hạn nộp', `<input id="hdue" class="pillin num" type="date" value="${esc(okDate(t.due))}">`, { id: 'hdue', cls: 'in' })}
       <div class="row"><button class="btn quiet sm" data-act="hw-due" data-v="next">Buổi học tới</button><button class="btn quiet sm" data-act="hw-due" data-v="1">Ngày mai</button><button class="btn quiet sm" data-act="hw-due" data-v="7">Một tuần nữa</button><button class="btn quiet sm" data-act="hw-due" data-v="">Không có hạn</button></div></div>
-    ${ss.length ? frow('Của buổi', pillSel('hsess', [['', 'Không gắn buổi'], ...ss.map(s => [s.id, `Buổi ${s.no}${s.date ? ' · ' + dm(parse(s.date)) : ''}`])], ss.some(s => s.id === sess) ? sess : ''), { id: 'hsess' }) : ''}
+    ${ss.length ? frow('Của buổi', pillSel('hsess', [['', 'Không gắn buổi'], ...ss.map(s => [s.id, `Buổi ${s.no}${s.date ? ' · ' + dm(parse(s.date)) : ''}`])], ss.some(s => s.id === t.session) ? t.session : ''), { id: 'hsess' }) : ''}
   </div>
-  ${id && hwList(d).find(x => x.id === id)?.old ? efF('Đây là bài cũ nên không nhắc con. Muốn con làm bài này thì đổi hạn nộp sang ngày sắp tới.') : ''}
-  <div class="fg ef ef-w">${frow('Hướng dẫn', `<textarea id="hnotes" class="input" rows="3" maxlength="2000" placeholder="Làm vào vở nào, trang mấy, cần chú ý gì…">${esc(t?.notes || '')}</textarea>`, { id: 'hnotes', cls: 'col', ic: 'note' })}
-    ${frow('Các bước', `<textarea id="hsteps" class="input" rows="2" placeholder="Ôn lại lý thuyết&#10;Làm phiếu bài tập">${esc(cleanSteps(t?.steps).map(x => x.t).join('\n'))}</textarea>`, { id: 'hsteps', cls: 'col', ic: 'steps', sub: 'Không bắt buộc. Mỗi dòng một bước, con tick từng bước.' })}</div>
+  ${hwList(d).find(x => x.id === id)?.old ? efF('Đây là bài cũ nên không nhắc con. Muốn con làm bài này thì đổi hạn nộp sang ngày sắp tới.') : ''}
+  <div class="fg ef ef-w">${frow('Hướng dẫn', `<textarea id="hnotes" class="input" rows="3" maxlength="2000" placeholder="Làm vào vở nào, trang mấy, cần chú ý gì…">${esc(t.notes || '')}</textarea>`, { id: 'hnotes', cls: 'col', ic: 'note' })}
+    ${frow('Các bước', `<textarea id="hsteps" class="input" rows="2" placeholder="Ôn lại lý thuyết&#10;Làm phiếu bài tập">${esc(cleanSteps(t.steps).map(x => x.t).join('\n'))}</textarea>`, { id: 'hsteps', cls: 'col', ic: 'steps', sub: 'Không bắt buộc. Mỗi dòng một bước, con tick từng bước.' })}</div>
   <div class="fg ef ef-w">${frow('Đính kèm', attBox(), { cls: 'col', ic: 'clip', sub: 'Phiếu bài tập, ảnh chụp đề… con mở được ngay trong bài. Mỗi file tối đa 8 MB.' })}
-    ${frow('Link', `<textarea id="hlinks" class="input" rows="2" maxlength="2000" placeholder="https://…">${esc(linkList(t?.links).join('\n'))}</textarea>`, { id: 'hlinks', cls: 'col', ic: 'link', sub: 'Canva, Google Drive… mỗi dòng một link' })}</div>
-  ${t && cleanFiles(t.sub).length ? `<div class="fg ef">${frow('Bài con nộp', subFiles(TEACH, id, cleanFiles(t.sub), false) + `<div class="row"><button class="btn quiet sm" data-act="sub-dl" data-id="${esc(id)}">⬇️ Tải tất cả ${cleanFiles(t.sub).length} file về máy</button></div>`, { cls: 'col', sub: `${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' · nộp ngày ' + dm(parse(t.subAt)) : ''} · bấm vào file để xem` })}</div>` : ''}
-  ${t ? `<div class="fg ef ef-w">${frow('Nhận bài', segPick('hgot', [['0', 'Chưa nhận'], ['1', 'Đã nhận']], t.got ? '1' : '0'), { sub: cleanFiles(t.sub).length && t.done ? `Con đã nộp ${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' ngày ' + dm(parse(t.subAt)) : ''}. Xem xong thì chọn Đã nhận` : cleanFiles(t.sub).length ? `Con đã tải lên ${cleanFiles(t.sub).length} file nhưng chưa bấm Nộp bài` : t.done ? `Con báo đã làm xong${okDate(t.doneAt) ? ' ngày ' + dm(parse(t.doneAt)) : ''}` : 'Con chưa báo làm xong. Ghi điểm thì bài tự tính là đã nhận' })}
+    ${frow('Link', `<textarea id="hlinks" class="input" rows="2" maxlength="2000" placeholder="https://…">${esc(linkList(t.links).join('\n'))}</textarea>`, { id: 'hlinks', cls: 'col', ic: 'link', sub: 'Canva, Google Drive… mỗi dòng một link' })}</div>
+  ${cleanFiles(t.sub).length ? `<div class="fg ef">${frow('Bài con nộp', subFiles(TEACH, id, cleanFiles(t.sub), false) + `<div class="row"><button class="btn quiet sm" data-act="sub-dl" data-id="${esc(id)}">⬇️ Tải tất cả ${cleanFiles(t.sub).length} file về máy</button></div>`, { cls: 'col', sub: `${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' · nộp ngày ' + dm(parse(t.subAt)) : ''} · bấm vào file để xem` })}</div>` : ''}
+  <div class="fg ef ef-w">${frow('Nhận bài', segPick('hgot', [['0', 'Chưa nhận'], ['1', 'Đã nhận']], t.got ? '1' : '0'), { sub: cleanFiles(t.sub).length && t.done ? `Con đã nộp ${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' ngày ' + dm(parse(t.subAt)) : ''}. Xem xong thì chọn Đã nhận` : cleanFiles(t.sub).length ? `Con đã tải lên ${cleanFiles(t.sub).length} file nhưng chưa bấm Nộp bài` : t.done ? `Con báo đã làm xong${okDate(t.doneAt) ? ' ngày ' + dm(parse(t.doneAt)) : ''}` : 'Con chưa báo làm xong. Ghi điểm thì bài tự tính là đã nhận' })}
     ${frow('Điểm', `<input id="hscore" class="pillin txt" maxlength="30" value="${esc(t.score || '')}" placeholder="9/10">`, { id: 'hscore' })}
-    ${frow('Nhận xét bài làm', `<textarea id="hreview" class="input" rows="3" maxlength="2000" placeholder="Con làm tốt phần nào, cần sửa gì…">${esc(t.review || '')}</textarea>`, { id: 'hreview', cls: 'col', ic: 'note', sub: 'Con và phụ huynh đều đọc được' })}</div>` : ''}
-  ${formFoot(t ? 'hw-del' : '', id, 'hw-save', t ? 'Lưu' : 'Giao bài')}`);
-  teachFocus('htitle', !t);
+    ${frow('Nhận xét bài làm', `<textarea id="hreview" class="input" rows="3" maxlength="2000" placeholder="Con làm tốt phần nào, cần sửa gì…">${esc(t.review || '')}</textarea>`, { id: 'hreview', cls: 'col', ic: 'note', sub: 'Con và phụ huynh đều đọc được' })}</div>
+  ${formFoot('hw-del', id, 'hw-save')}`);
+  teachFocus('htitle');
   loadThumbs();
 }
 
@@ -911,8 +888,8 @@ export function printAsk(tid, who = 'bố mẹ') {
     if (navigator.canShare && navigator.canShare({ files: got })) { navigator.share({ files: got, title: w.title, text: txt }).then(() => toast('Đã gửi file.'), e => { if (e?.name !== 'AbortError') printFallback(got, txt, 'người nhận'); }); return; }
     return printFallback(got, txt, 'người nhận');
   }
-  // Máy của con (Nhờ bố mẹ in): lời nhắn ngắn, file gửi kèm. Bài có link thì ghi link ở dòng dưới để mẹ mở được.
-  const text = `Mẹ in hộ con với ạ${links.length ? '\n' + links.join('\n') : ''}`;
+  // Máy của con (Nhờ bố mẹ in): lời nhắn ngắn, file gửi kèm. Bài có link thì ghi link ở dòng dưới để bố mẹ mở được.
+  const text = `Bố mẹ in hộ con với ạ${links.length ? '\n' + links.join('\n') : ''}`;
   if (!got) { printPrefetch(tid, c.code, w.files); return toast('Đang tải file, bấm lại sau vài giây nhé.'); }
   if (navigator.canShare && navigator.canShare({ files: got })) {
     navigator.share({ files: got, title: w.title, text }).then(() => toast(`Đã gửi cho ${who}.`), e => { if (e?.name !== 'AbortError') printFallback(got, text, who); });

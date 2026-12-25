@@ -3,7 +3,7 @@
 // gửi gì ra ngoài. Dữ liệu ban đầu đặt ở window.__FS_GIA__ = { 'families/<mã>/<nhóm>/<id>': {...} }.
 // Chỉ có những hàm js/store.js dùng. Ghi xong thì báo cho các nơi đang nghe ở lượt sau (như Firestore thật, không báo ngay).
 
-export const FAKE_CONFIG = 'export const firebaseConfig = { apiKey: "gia", authDomain: "gia.invalid", projectId: "gia", appId: "gia" };\n';
+export const FAKE_CONFIG = 'export const firebaseConfig = { apiKey: "gia", authDomain: "gia.invalid", projectId: "gia", appId: "gia", localhost: true };\n';
 
 export const FAKE_APP = 'export function initializeApp(config) { return { config }; }\n';
 

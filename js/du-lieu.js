@@ -73,7 +73,7 @@ const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name).loca
 export const kidsList = () => Object.entries(S.kids).map(([id, k]) => ({ id, ...k })).sort(byOrder);
 export const choresList = () => Object.entries(S.chores).map(([id, c]) => ({ id, ...c })).sort(byOrder);
 // Mục giá (trang Quy định): { name, icon, kind: 'merit' | 'gift' | 'penalty' | 'fee', price (đồng; phí sử dụng là đồng mỗi 30 phút (FEE_MIN); phiếu thưởng giá 0 là miễn phí),
-//   all: true = phạt mất hết tiền đang có, week: true = phạt mất hết tiền được thưởng trong tuần }.
+//   all: true = phạt mất hết tiền đang có, week: true = phạt mất tiền cả tuần: tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt }.
 // Mục cũ chỉ có cost (sao) và không có kind là phiếu thưởng.
 export const priceKind = r => ['penalty', 'fee', 'merit'].includes(r.kind) ? r.kind : 'gift';
 // Phí sử dụng tính cho mỗi FEE_MIN phút dùng: giá của mục là đồng mỗi 30 phút, dùng 1 giờ trừ gấp đôi.
@@ -89,8 +89,8 @@ export const priceVnd = r => r.price != null ? Math.max(0, Number(r.price) || 0)
 export const pricesList = kind => Object.entries(S.rewards).map(([id, r]) => ({ id, ...r })).filter(r => !kind || priceKind(r) === kind)
   .sort((a, b) => (a.all ? 2 : a.week ? 1 : 0) - (b.all ? 2 : b.week ? 1 : 0) || priceVnd(a) - priceVnd(b) || String(a.name).localeCompare(String(b.name), 'vi'));
 // Việc nhà: { name, icon, money (đồng), kids, days, order,
-//   kind: 'must' (phải làm, có tiền) | 'extra' (làm thêm, có tiền, không bắt buộc)
-//         | 'fun' (thích làm, không có tiền, mở khoá khi xong việc phải làm),
+//   kind: 'must' (việc mỗi ngày: money = 0 là Việc phải làm, money > 0 là Việc được thưởng) | 'extra' (Việc làm thêm)
+//         | 'fun' (Việc thích làm, không cộng tiền, mở khoá khi xong việc phải làm),
 //   slot: 'sang' | 'chieu' | 'toi' | '' , time: "HH:MM", by: true = phải xong trước giờ đó, minutes,
 //   perWeek: số lần mỗi tuần (ngày nào trong `days` cũng được), steps: [danh sách con],
 //   variants: [nội dung xen kẽ], shared: true = việc chung, một con đánh dấu là tính cho cả nhà,
@@ -105,7 +105,7 @@ export const isExtra = c => c.kind === 'extra';
 export const isMust = c => !isFun(c) && !isExtra(c);
 // Tiền của một việc. Việc cũ chỉ có số sao thì quy đổi theo STAR_VND.
 export const choreVnd = c => isFun(c) ? 0 : c.money != null ? Math.max(0, Math.round(Number(c.money) || 0)) : (Number(c.stars) || 1) * STAR_VND;
-// done lưu số tiền nhận được. Giá trị nhỏ hơn 100 là dữ liệu cũ tính bằng sao; 0.5 là "đã làm" với việc không có tiền.
+// done lưu số tiền nhận được. Giá trị nhỏ hơn 100 là dữ liệu cũ tính bằng sao; 0.5 là "đã làm" với việc không cộng tiền từng lần.
 export const doneVnd = v => { v = Number(v) || 0; return v <= 0 ? 0 : v >= 100 ? v : Number.isInteger(v) ? v * STAR_VND : 0; };
 export const doneVal = c => choreVnd(c) || 0.5;
 // Sổ tài khoản: mục mới ghi amount (đồng), mục cũ ghi delta (sao).
@@ -126,8 +126,10 @@ export function dayBonusAt(k, dk) {
 // Số tiền thưởng đang áp dụng của con (theo ngày hoặc theo tuần), và câu mô tả dùng trong các dòng giải thích.
 const bonusOf = k => isDaily(k) ? dayBonusOf(k) : weekBonusOf(k);
 const bonusRule = k => !bonusOf(k) ? '' : isDaily(k) ? `ngày nào làm đủ việc thì thưởng ${money(bonusOf(k))}` : `làm đủ cả tuần thì thưởng ${money(bonusOf(k))}`;
-export const bonusRules = kids => [...new Set(kids.map(bonusRule))].filter(Boolean).join(' / ');
-// Việc phải làm (kind 'must', money 0): không cộng tiền từng lần, quyết định thưởng làm đủ việc (theo ngày hoặc cả tuần).
+// Hai con thưởng khác nhau thì ghi rõ mức nào của con nào.
+export const bonusRules = kids => { const by = new Map(); for (const k of kids) { const r = bonusRule(k); if (r) by.set(r, [...(by.get(r) || []), k.name]); }
+  return [...by].map(([r, ten]) => by.size > 1 || ten.length < kids.length ? `${r} (${ten.join(', ')})` : r).join('; '); };
+// Việc phải làm (kind 'must', money 0): không cộng tiền từng lần, quyết định thưởng ngày đủ việc hoặc thưởng đủ tuần.
 export const isWeekly = c => isMust(c) && !choreVnd(c);
 // c.weeklyFrom: thứ Hai của tuần việc này bắt đầu là việc phải làm (khi chuyển từ việc được thưởng sang), để các tuần trước giữ nguyên cách tính cũ.
 // Việc mới thêm (c.since) cũng chỉ là việc phải làm từ tuần được thêm.
@@ -167,9 +169,9 @@ export const prepFor = (c, kidId, d) => !c.prep || (c.prep === 'school' ? school
 const needPrep = (l, d) => oldWay(d) || lessonHw(l);
 export const prepLessons = (kidId, d) => lessonsAt(kidId, addDays(d, 1)).filter(l => needPrep(l, d));
 // Hôm sau lẽ ra đi học (theo thời khoá biểu, chưa có thì Thứ Hai đến Thứ Sáu) mà nghỉ học chính: trả về mốc nghỉ, không thì null.
-export const schoolBreak = (kidId, d) => { const x = addDays(d, 1), h = holidayOn(kidId, x), t = tkbOf(kidId); return h && (t ? schoolDay(t, x.getDay()) : x.getDay() >= 1 && x.getDay() <= 5) ? h : null; };
+const schoolBreak = (kidId, d) => { const x = addDays(d, 1), h = holidayOn(kidId, x), t = tkbOf(kidId); return h && (t ? schoolDay(t, x.getDay()) : x.getDay() >= 1 && x.getDay() <= 5) ? h : null; };
 // Hôm sau lẽ ra có buổi học thêm cần chuẩn bị mà nghỉ học thêm: trả về mốc nghỉ.
-export const lessonBreak = (kidId, d) => { const x = addDays(d, 1), h = lessonsOffOn(kidId, x); return h && lessonsOn(kidId, x.getDay()).some(l => needPrep(l, d)) ? h : null; };
+const lessonBreak = (kidId, d) => { const x = addDays(d, 1), h = lessonsOffOn(kidId, x); return h && lessonsOn(kidId, x.getDay()).some(l => needPrep(l, d)) ? h : null; };
 // Việc chuẩn bị cho hôm sau (c.prep) mà hôm sau nghỉ: { h: mốc nghỉ, what: 'school' | 'lessons' }. Việc này hiện mờ, không cần làm.
 export const prepBreak = (c, kidId, d) => { const h = !c.prep ? null : c.prep === 'school' ? schoolBreak(kidId, d) : lessonBreak(kidId, d); return h ? { h, what: c.prep === 'school' ? 'school' : 'lessons' } : null; };
 // Mục con chỉ áp dụng khi hôm sau đi học: dòng kết thúc bằng "(mai đi học)". Hôm sau không đi học thì mục đó không hiện và không phải tick.
@@ -209,7 +211,7 @@ export const skipOn = (kidId, d) => !!skipEntry(kidId, d);
 export const claimers = (c, d) => c.claim ? (c.kids || []).filter(x => S.kids[x] && isDone(d, x, c.id)) : [];
 export const takenBy = (c, kidId, d) => c.claim && !isDone(d, kidId, c.id) ? claimers(c, d).filter(x => x !== kidId) : [];
 export const claimVal = (c, n) => n > 1 && choreVnd(c) ? Math.max(100, Math.round(choreVnd(c) / n)) : doneVal(c);
-// Việc phải làm (bắt buộc) của con trong ngày d: tính vào tiến độ ngày, chuỗi ngày và thưởng làm đủ việc.
+// Việc phải làm của con trong ngày d: tính vào tiến độ ngày, chuỗi ngày và thưởng ngày đủ việc (hoặc thưởng đủ tuần).
 // Việc "ai làm trước thì tính" đã có con khác làm thì con này không phải làm nữa.
 // Việc X lần mỗi tuần chỉ phải làm khi không thể để sang ngày khác nữa (dueOn), hoặc đã làm hôm đó.
 export function mustFor(kidId, d) {
@@ -354,7 +356,7 @@ export const slotName = v => (SLOTS.find(x => x[0] === (v || '')) || SLOTS[3])[1
 // Tiền thưởng ngày đủ việc từ ngày a đến ngày b (khoá "YYYY-MM-DD").
 export const dayBonusIn = (kidId, a = '', b = '9999') => dayBonuses(kidId).reduce((s, x) => s + (x.dk >= a && x.dk <= b ? x.amount : 0), 0);
 // Tiền con được thưởng trong tuần chứa ngày d, tính tới hết ngày d: tiền việc nhà, thưởng ngày đủ việc, thưởng thêm,
-// trừ phần đã bị phạt "mất tiền thưởng của tuần" trước đó (ledger.wipe = thứ Hai của tuần).
+// trừ phần đã bị phạt "mất tiền cả tuần" trước đó (ledger.wipe = thứ Hai của tuần).
 export function weekGain(kidId, d = today()) {
   const a = key(weekStart(d)), b = key(d);
   let s = earned(kidId, a, b) + dayBonusIn(kidId, a, b);
@@ -519,8 +521,8 @@ export function todayKid(kids = kidsList()) {
 
 // ---------- máy của ai: bố mẹ hay con ----------
 // Nhà đặt mã PIN bố mẹ thì mỗi máy phải chọn một lần: máy của bố mẹ (nhập PIN, thấy và sửa mọi thứ) hay máy của một con
-// (chỉ thấy phần của con đó, kiểu Chế độ cho bé, không thêm, sửa, xoá được gì). Mã PIN lưu dạng băm trong nhóm `paid`
-// (nhóm cũ không còn dùng, đã có sẵn trong Rules nên không phải dán lại Rules).
+// (chỉ thấy phần của con đó, kiểu Chế độ cho bé; con làm được gì: KID_ACTS trong thao-tac.js). Mã PIN lưu dạng băm trong nhóm `paid`
+// (nhóm đã có sẵn trong Rules nên không phải dán lại Rules).
 // Đây là khoá ở giao diện: ai có mã gia đình vẫn đọc được dữ liệu trên Firestore, nên không thay cho việc giữ kín link mời.
 export const SETTINGS_ID = 'caidat';
 export const pinHash = () => S.paid?.[SETTINGS_ID]?.pin || null;

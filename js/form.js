@@ -35,10 +35,14 @@ export const pillSel = (id, opts, val, cls = '') => `<select id="${id}" class="p
 export const pillNum = (id, val, { step = 0, unit = 'đ', attr = '', ph = '' } = {}) => `<div class="pillnum">${step ? `<button data-act="num-step" data-t="${id}" data-n="${-step}" data-min="0" aria-label="Bớt ${step.toLocaleString('vi-VN')}">−</button>` : ''}<input id="${id}" class="num" type="number" inputmode="numeric" value="${val}" placeholder="${ph}" ${attr}><span>${unit}</span>${step ? `<button data-act="num-step" data-t="${id}" data-n="${step}" data-min="0" aria-label="Thêm ${step.toLocaleString('vi-VN')}">+</button>` : ''}</div>`;
 // more: ô ghi chú nằm ngay dưới tên, chung một thẻ (form bài tập); tên ở đó to hơn, tên dài thì nhỏ lại (longTitle) cho khỏi bị cắt.
 export const longTitle = v => String(v || '').length > 20;
-// Thẻ trên cùng của form: tên thật to; nếu có bộ biểu tượng thì hình đang chọn nằm bên phải, bấm để đổi.
+// Ô nhiều dòng tự cao theo chữ đang có.
+export const growTitle = el => { if (el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; } };
+// Thẻ trên cùng của form: tên thật to, dài thì xuống dòng cho thấy đủ; nếu có bộ biểu tượng thì hình đang chọn nằm bên phải, bấm để đổi.
+// Ô có danh sách gợi ý (attr có list) phải là input một dòng, nên tên dài thì chữ nhỏ lại. enterkeyhint="done": bấm Enter là xong, không xuống dòng (thao-tac.js).
 export const titleCard = (id, val, ph, { max = 40, icoName = '', icons = [], ico = '', attr = '', more = '' } = {}) => {
-  const cur = ico || icons[0] || '';
-  return `<div class="fg f-title${more ? ' f-note' : ''}"><div class="ft"><input id="${id}" class="input ft-input${more && longTitle(val) ? ' long' : ''}" maxlength="${max}" value="${esc(val || '')}" placeholder="${ph}" aria-label="${ph}" autocomplete="off" ${attr}>
+  const cur = ico || icons[0] || '', one = attr.includes('list='), v = esc(val || ''), long = (more || one) && longTitle(val) ? ' long' : '';
+  const at = `id="${id}" maxlength="${max}" placeholder="${ph}" aria-label="${ph}" autocomplete="off" ${attr}`;
+  return `<div class="fg f-title${more ? ' f-note' : ''}"><div class="ft">${one ? `<input class="input ft-input${long}" value="${v}" ${at}>` : `<textarea class="input ft-input ft-long${long}" rows="1" enterkeyhint="done" ${at}>${v}</textarea>`}
     ${icoName ? `<button class="ico-btn" data-act="ico-toggle" aria-expanded="false" aria-label="Chọn biểu tượng"><span class="ico-now">${icon(cur)}</span></button>` : ''}</div>
     ${icoName ? `<div class="ico-pick" hidden>${pickGrid(icoName, icons.includes(cur) ? icons : [cur, ...icons], cur)}</div>` : ''}${more}</div>`;
 };
@@ -73,10 +77,11 @@ export function openModal(html, wide, keep) {
     if (!foot.children.length) foot.remove();
   }
   m.hidden = false;
+  dlg.querySelectorAll('.ft-long').forEach(growTitle);
   if (keep) { dlg.scrollTop = top; return; }
   modalDirty = false;
   // Form thêm mới thì đặt con trỏ vào ô đầu tiên. Form sửa không bật bàn phím che mất nội dung.
-  const f = dlg.querySelector('input.input:not([type=date]):not([type=time]):not([type=number])');
+  const f = dlg.querySelector('.ft-input,input.input:not([type=date]):not([type=time]):not([type=number])');
   if (f && !f.value && !wide) f.focus(); else dlg.focus();
   dlg.querySelectorAll('.pick input:checked').forEach(x => { const sp = x.nextElementSibling, box = x.closest('.pick'); if (sp && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, sp.offsetLeft - box.clientWidth / 2); });
 }

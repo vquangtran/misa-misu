@@ -709,7 +709,7 @@ export const CANH = [
       await c.click(act('acct-preset', { id: 'pen-hw' }), { label: 'ghi phạt Thiếu BTVN lần 1' });
       await c.click(act('acct-preset', { id: 'pen-hw' }), { label: 'ghi phạt Thiếu BTVN lần 2' });
       await c.click(act('acct-preset', { id: 'gia-danh-nhau' }));
-      await c.click(act('acct-preset', { id: 'gia-danh-nhau' }), { label: 'bấm lần nữa: mất tiền thưởng tuần' });
+      await c.click(act('acct-preset', { id: 'gia-danh-nhau' }), { label: 'bấm lần nữa: mất tiền cả tuần' });
       await c.fill({ '#aamt': '7000', '#anote': 'Làm vỡ cốc' });
       await c.click(act('acct-custom'));
       await c.check('input[name="akind"][value="bonus"]');
@@ -733,7 +733,9 @@ export const CANH = [
       await c.click(act('ledger-undo'), { nth: 0 });
       await c.click(act('ledger-undo'), { nth: 0, label: 'bấm lần nữa để huỷ' });
       await c.click(act('acct-kid', { kid: 'k-sa' }));
+      await c.click('#app ' + act('tin-kid'), { label: 'dòng Chờ bố duyệt của Sa: sang đầu màn Hôm nay để duyệt' });
       await c.click(act('merit-ok', { id: 'l4' }));
+      await c.hash('#tai-khoan');
       await c.click(act('acct-menu'));
       await c.click('#modal ' + act('bal-form'));
       await c.fill({ '[data-bal="k-sa"]': '120000' });
@@ -1084,8 +1086,6 @@ export const CANH = [
       await c.click(act('sess-toggle'), { nth: 0 });
       await c.click(act('so-plan-more'));
       await c.click(act('sec-toggle', { key: 'so-m-2026-10' }));
-      await c.click(act('sess-view'), { nth: 0, optional: true });
-      await c.click(X, { optional: true });
       await c.click(act('sess-form', { id: 'xl-12' }));
       await c.click(X);
       await c.click(act('sess-form'), { nth: 0 });
@@ -1297,7 +1297,7 @@ export const CANH = [
   },
 
   // Thẻ Chờ bố duyệt có 23 mục: chỉ hiện 5 mục đầu, nút Xem thêm 18 mục mở hết, Thu gọn gập lại; duyệt một mục thì mục kế tiếp hiện lên.
-  // Thẻ chỉ dư một hai mục (tới 7 mục) thì hiện hết, không có nút. Thẻ ở Tài khoản (chỉ của con đang chọn) gập cùng cách.
+  // Thẻ chỉ dư một hai mục (tới 7 mục) thì hiện hết, không có nút. Tài khoản chỉ có một dòng đếm số mục đang chờ của con đang chọn, bấm thì sang thẻ này.
   {
     ten: 'cho-duyet-nhieu',
     sua: sua(d => { for (let i = 0; i < 20; i++) d.ledger['l-nhieu' + String(i).padStart(2, '0')] = { kid: i % 2 ? 'k-sa' : 'k-su', amount: 0, ask: 5000, kind: 'bonus', note: 'Thành tích thử ' + (i + 1), icon: '⭐', at: `2026-11-${13 + Math.floor(i / 2)}T${10 + i % 2}:00:00.000Z`, pending: true }; }),
@@ -1306,8 +1306,9 @@ export const CANH = [
       await c.click(act('pend-all'), { label: 'Xem thêm 18 mục' });
       await c.click(act('pend-all'), { label: 'Thu gọn' });
       await c.click(act('merit-ok', { id: 'l-nhieu00' }), { label: 'duyệt mục đầu: mục thứ sáu hiện lên, còn Xem thêm 17 mục' });
-      await c.hash('#tai-khoan');
-      await c.click(act('pend-all'), { label: 'Tài khoản của Su (10 mục): thẻ Chờ bố duyệt cũng gập, bấm Xem thêm 5 mục' });
+      await c.hash('#tai-khoan', 'Tài khoản của Su: một dòng mấy mục chờ bố duyệt, không có nút Duyệt');
+      if (await c.eval(() => !!document.querySelector('#app [data-act="merit-ok"], #app [data-act="pend-all"]'))) throw new Error('Tài khoản vẫn còn thẻ duyệt riêng');
+      await c.click('#app ' + act('tin-kid'), { label: 'bấm dòng đó: sang thẻ Chờ bố duyệt đầu màn Hôm nay' });
     },
   },
 

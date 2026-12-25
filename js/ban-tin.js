@@ -150,7 +150,7 @@ const moneyPart = kids => part('tin-money', head('💰', 'Tiền kiếm được
 function goalPart(kids) {
   const rows = kids.map(k => { const g = goalProgress(k.id)[0]; if (!g) return '';
     return nav(`href="#tai-khoan" data-act="acct-go" data-kid="${esc(k.id)}"`, esc(g.icon || '🎁'), `${esc(k.name)} · ${esc(g.name)}`,
-      `${money(g.have)} / ${money(g.price)}${bar(g.have, g.price)}${esc(earnPlan(k.id, g.need))}`, g.need <= 0 ? '<span class="badge ok">Đủ tiền mua</span>' : ''); }).filter(Boolean);
+      `${money(g.have)} / ${money(g.price)}${bar(g.have, g.price)}${esc(earnPlan(k.id, g))}`, g.need <= 0 ? '<span class="badge ok">Đủ tiền mua</span>' : ''); }).filter(Boolean);
   return rows.length ? part('tin-goal', head('🎁', 'Mục tiêu tiết kiệm'), `<div class="slot-list list">${rows.join('')}</div>`) : '';
 }
 
@@ -233,7 +233,7 @@ export function viewKidTin(k) {
   // Tiền của con và mục tiêu số 1.
   const bal = balance(k.id), g = goalProgress(k.id)[0];
   h += kidPart('💰', 'Tiền của con', `<button class="big-item tin-money-k" data-act="km-acct"><span class="tin-nums"><span><span class="cap">Đang có</span><b class="num ${bal < 0 ? 'minus' : ''}">${money(bal)}</b></span><span><span class="cap">Tuần này</span><b class="num plus">+${money(weekGain(k.id))}</b></span></span>
-    ${g ? `<span class="tin-goal-k"><span class="t">${esc(g.icon || '🎁')} Để dành mua ${esc(g.name)}</span>${bar(g.have, g.price)}<span class="s">${g.need > 0 ? esc(earnPlan(k.id, g.need)) : 'Đủ tiền rồi! Nhờ bố mẹ mua cho con nhé 🎉'}</span></span>` : ''}</button>`);
+    ${g ? `<span class="tin-goal-k"><span class="t">${esc(g.icon || '🎁')} Để dành mua ${esc(g.name)}</span>${bar(g.have, g.price)}<span class="s">${g.need > 0 ? esc(earnPlan(k.id, g)) : 'Đủ tiền rồi! Nhờ bố mẹ mua cho con nhé 🎉'}</span></span>` : ''}</button>`);
   // Tin vui hôm qua và hôm nay: bố đã duyệt, bố thưởng thêm, bố đã thêm thời gian, cô đã nhận bài (kèm điểm, nhận xét bài làm).
   const recent = iso => { const dk = iso ? key(new Date(iso)) : ''; return dk === tk ? 'Hôm nay' : dk === yk ? 'Hôm qua' : ''; };
   const good = [];

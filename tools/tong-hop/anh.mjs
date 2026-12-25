@@ -556,7 +556,7 @@ export const ANH = [
   { file: 'DL-07', ma: ['DL-07'], vai: BM, man: 'Hôm nay khi mất mạng: dòng Đang offline, sẽ đồng bộ sau', trangThai: 'mất mạng (Firestore giả)', cao: 'man', fb: fbNha,
     async buoc(c) { await c.go(`/?gd=${FAM}#hom-nay`); await c.page.context().setOffline(true); await c.doi(300); await coChu(c, 'Đang offline, sẽ đồng bộ sau'); } },
   { file: 'DL-07', tt: 'dang-tai', ma: ['DL-07', 'GD-15'], vai: BM, man: 'Màn chờ lúc dữ liệu của nhà chưa về', trangThai: 'đang tải (Firestore giả bản chậm)', cao: 'man', fb: fbNha,
-    async buoc(c) { await fsCham(c); await c.go(`/?gd=${FAM}#hom-nay`); await coChu(c, 'Đang mở bảng việc nhà'); await coChu(c, 'Đang tải'); } },
+    async buoc(c) { await fsCham(c); await c.go(`/?gd=${FAM}#hom-nay`); await coChu(c, 'Đang mở Misa Misu'); await coChu(c, 'Đang tải'); } },
   { file: 'DL-04', tt: 'loi', ma: ['VD-90', 'DL-04', 'DL-07'], vai: 'máy đã có gia đình', man: 'Màn mở đầu khi không kết nối được Firebase', trangThai: 'lỗi kết nối (chặn file SDK giả)', cao: 'man', fb: fbNha, ls: { 'be-cham-ngoan-family': FAM },
     async buoc(c) { await c.page.context().route('https://www.gstatic.com/firebasejs/**/firebase-app.js', r => r.abort()); await c.go('/'); await c.doi(300); await coChu(c, 'Không kết nối được Firebase'); boLoi(c, /console\.error|firebase-app\.js|Failed to fetch/); } },
   { file: 'DL-04', tt: 'ma-sai', ma: ['DL-04'], vai: 'máy mới', man: 'Màn mở đầu khi mã gia đình quá ngắn', trangThai: 'mã sai', cao: 'man', fb: () => ({}),

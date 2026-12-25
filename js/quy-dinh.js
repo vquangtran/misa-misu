@@ -1,13 +1,12 @@
 // Màn Quy định: nơi duy nhất thêm, sửa, xoá việc nhà (bốn loại) và mục giá (thành tích, phạt, phí sử dụng, phiếu thưởng); bảng mẫu.
-import { icon } from './icons.js';
-import { DAILY, daysLabel, DOWN, esc, key, money, norm, printHtml, slug, toast, today, toMin, uid, WDS, WEEK_ORDER, weekStart } from './chung.js';
+import { $, DAILY, daysLabel, DOWN, esc, key, money, norm, printHtml, slug, toast, today, toMin, uid, WDS, WEEK_ORDER, weekStart } from './chung.js';
 import { TABLE_BAL_DATE, TABLE_BALANCES } from './nha-minh.js';
 import { againVnd, balance, bonusRules, choresList, choreSlot, choreVnd, clearMemo, DAY_BONUS, dayBonusOf, del, FEE_UNIT, isDaily, isExtra, isFun,
-  isMust, isWeekly, kidName, kidsList, perWeekOf, placeLow, placeName, placeNames, priceKind, pricesList, priceVnd, put, RO, S, SLOTS, stepText,
+  isMust, isWeekly, kidName, kidsList, perWeekOf, placeLow, placeName, placeNames, priceKind, pricesList, priceVnd, put, RO, S, SETTINGS_ID, SLOTS, stepText,
   UI, WEEK_BONUS, weekBonusOf } from './du-lieu.js';
 import { addBtn, blankAdd, editBtn, feeCard, moreBtn, pillBar, plusBtn, secHead, secIsOpen, suggest } from './giao-dien.js';
 import { timeRow } from './chon-gio.js';
-import { areaCard, DAY_SETS, daySet, efF, efH, formFoot, frow, kidRow, openModal, pickGrid, pillNum, pillSel, titleCard, toggle } from './form.js';
+import { areaCard, DAY_SETS, daySet, efF, efH, formFoot, frow, kidRow, openModal, pillNum, pillSel, titleCard, toggle } from './form.js';
 
 // ---------- biểu tượng, loại mục giá ----------
 const CHORE_ICONS = ['🛏️', '🪥', '🧸', '🍽️', '🪴', '📚', '🎒', '👕', '🧹', '🧽', '🗑️', '📦', '🛋️', '🧦', '👟', '🧺', '🛁', '🥢', '🐶', '🐟', '🍚', '✏️', '🎹', '🏃', '🪢', '🏫', '🎧', '🪑', '🤝', '🌙', '🎬', '🎮', '📺', '🧩', '🗣️', '💧'];
@@ -17,14 +16,14 @@ const PRICE_ICONS = {
   fee: ['📱', '📺', '🎮', '💻', '🎧'],
   merit: ['👏', '⭐', '🌟', '🥈', '🏆', '🏅', '🥇', '🎖️', '📝', '📖', '🎤', '🎨', '⚽'],
 };
-// Các loại mục giá trong trang Quy định (nhóm "rewards"): thành tích học tập, ở trường và ở lớp học thêm (con tự báo, bố duyệt), phạt, phí sử dụng theo giờ, phiếu thưởng.
+// Các loại mục giá trong trang Quy định (nhóm "rewards"): thành tích học tập, ở trường và ở lớp học thêm (con tự báo, bố duyệt), phạt, phí sử dụng (mua thời gian, giá mỗi 30 phút), phiếu thưởng.
 export const PRICE_KINDS = [['merit', 'Thành tích', '🏅'], ['penalty', 'Phạt', '⚠️'], ['fee', 'Phí sử dụng', '📱'], ['gift', 'Phiếu thưởng', '🎁']];
 
 // ---------- bảng mẫu ----------
 // Bảng thưởng phạt mẫu, dùng cho gia đình mới hoặc thêm vào bảng đang có. Bản 2 (11/2026) theo bảng gia đình đã chốt.
-// kind 'must': việc phải làm mỗi ngày. kind 'extra': việc làm thêm, làm thì được tiền, không bắt buộc.
-// Việc mỗi ngày (kind 'must') có money = 0 là việc BẮT BUỘC: không cộng tiền từng lần, ngày nào làm đủ hết thì ngày đó được thưởng.
-// Việc được thưởng (việc mỗi ngày có money > 0): làm lần nào cộng tiền lần đó, không tính vào thưởng làm đủ việc.
+// Việc mỗi ngày (kind 'must') có money = 0 là Việc phải làm: không cộng tiền từng lần, ngày nào làm đủ hết thì ngày đó được thưởng.
+// Việc mỗi ngày có money > 0 là Việc được thưởng: làm lần nào cộng tiền lần đó, không tính vào thưởng ngày đủ việc.
+// kind 'extra': Việc làm thêm, làm lúc nào được tiền lúc đó.
 // Việc thích làm mặc định của mỗi con.
 export const FUN_DEFAULT = 'Chơi game hoặc dùng iPad/điện thoại 15 phút';
 // Việc được thưởng uống đủ nước mỗi ngày (cả ngày, không theo buổi), 5.000đ mỗi ngày. Nhà đang dùng được thêm một lần
@@ -40,8 +39,8 @@ export const SAMPLE_CHORES = [
   { name: 'Hoàn thành bài tập ở lớp', icon: '🏫', money: 0, days: [1, 2, 3, 4, 5], slot: 'toi' },
   { name: 'Tự chuẩn bị, cất cặp', icon: '🎒', money: 0, days: [1, 2, 3, 4, 5], slot: 'toi' },
   { name: 'Dọn bàn học', icon: '🪑', money: 0, days: DAILY, slot: 'toi' },
-  // prep: chỉ hiện vào tối trước ngày con có buổi học thêm. ver: mục mới của bản này.
-  { name: 'Chuẩn bị sách vở cho buổi học thêm hôm sau', icon: '🎒', money: 0, days: DAILY, slot: 'toi', prep: true, ver: 2 },
+  // prep: chỉ hiện vào tối trước ngày con có buổi học thêm.
+  { name: 'Chuẩn bị sách vở cho buổi học thêm hôm sau', icon: '🎒', money: 0, days: DAILY, slot: 'toi', prep: true },
   { name: 'Đánh răng, rửa mặt', also: ['Đánh răng rửa mặt', 'Đánh răng'], icon: '🪥', money: 0, days: DAILY, slot: 'sang' },
   { name: 'Tập thể dục ít nhất 15 phút', also: ['Nhảy dây mỗi ngày', 'Nhảy dây'], icon: '🏃', money: 15000, days: DAILY, slot: 'chieu', minutes: 15 },
   // unlock: đọc sách xong thì việc thích làm mới mở khoá.
@@ -51,7 +50,7 @@ export const SAMPLE_CHORES = [
   { ...WATER_CHORE, steps: WATER_CHORE.steps.slice(), days: DAILY },
   { name: 'Checklist trước khi đi ngủ', also: ['Chuẩn bị trước khi ngủ'], icon: '🌙', money: 5000, days: DAILY, slot: 'toi',
     steps: ['Cặp sách đã chuẩn bị', 'Quần áo ngày mai đã chuẩn bị', 'Bàn học đã gọn', 'Sách đã cất đúng chỗ', 'Đã đánh răng, rửa mặt', 'Đã tráng bình nước (mai đi học)'] },
-  // Việc nhà cần làm mỗi ngày: nằm trong lịch từng buổi, làm thì được tiền, không tính vào thưởng làm đủ việc.
+  // Việc được thưởng: nằm trong lịch từng buổi, làm lần nào cộng tiền lần đó, không tính vào thưởng ngày đủ việc.
   { name: 'Thu quần áo', icon: '👕', money: 5000, days: DAILY, slot: 'chieu', claim: true },
   { name: 'Sắp xếp giày dép', icon: '👟', money: 3000, days: DAILY, slot: 'chieu' },
   { name: 'Xếp bát vào máy', also: ['Rửa bát'], icon: '🍽️', money: 10000, days: DAILY, slot: 'toi', claim: true },
@@ -73,9 +72,9 @@ const SAMPLE_PRICES = [
   { name: 'Trì hoãn', icon: '🐢', kind: 'penalty', price: 10000 },
   { name: 'Nói tục', icon: '🤐', kind: 'penalty', price: 10000 },
   { name: 'Cãi lời', icon: '🙉', kind: 'penalty', price: 10000 },
-  // week: mất hết tiền được thưởng trong tuần (tiền để dành từ các tuần trước giữ nguyên).
+  // week: mất tiền cả tuần, tức tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt (tiền để dành từ các tuần trước giữ nguyên).
   { name: 'Đánh nhau', also: ['Réo “mẹ” trong lúc làm việc'], icon: '🥊', kind: 'penalty', price: 0, week: true },
-  { name: 'Nói dối, không trung thực', also: ['Nói dối'], icon: '🙅', kind: 'penalty', price: 0, week: true, ver: 2 },
+  { name: 'Nói dối, không trung thực', also: ['Nói dối'], icon: '🙅', kind: 'penalty', price: 0, week: true },
   { name: 'Điện thoại', icon: '📱', kind: 'fee', price: 25000 },
   { name: 'Xem TV', also: ['Tivi'], icon: '📺', kind: 'fee', price: 25000 },
   { name: 'Chơi game', icon: '🎮', kind: 'fee', price: 25000 },
@@ -109,10 +108,10 @@ function choreSummary(c) {
   const sl = SLOTS.find(x => x[0] === choreSlot(c));
   return [(c.kids || []).map(kidName).map(esc).join(', ') || 'chưa giao cho ai',
     perWeekOf(c) ? `${perWeekOf(c)} lần/tuần (${daysLabel(c.days)})` : daysLabel(c.days),
-    choreSlot(c) ? `${toMin(c.time) !== null ? (c.by ? 'trước ' : '') + esc(c.time) : sl[1].replace('Buổi ', '').toLowerCase()}` : '',
+    toMin(c.time) !== null ? (c.by ? 'trước ' : '') + esc(c.time) : choreSlot(c) && !isExtra(c) ? sl[1].replace('Buổi ', '').toLowerCase() : '',
     Number(c.minutes) ? `${Number(c.minutes)} phút` : '', (c.steps || []).length ? `${c.steps.length} mục con` : '',
-    (c.variants || []).length ? `xen kẽ: ${c.variants.map(esc).join(' / ')}` : '', c.shared ? 'việc chung' : '', c.claim ? 'ai làm trước thì tính' : '', c.prep === 'school' ? 'chỉ khi hôm sau đi học' : c.prep ? 'tối trước buổi học thêm' : '',
-    c.imp ? '<span class="late">quan trọng</span>' : '', c.unlock && !isFun(c) ? 'xong mới mở khoá việc thích làm' : '', c.readLog && !isFun(c) ? 'ghi đã đọc gì, bao nhiêu trang' : '', c.place ? `chỉ ở ${esc(placeLow(c.place))}` : ''].filter(Boolean).join(' · ');
+    (c.variants || []).length ? `xen kẽ: ${c.variants.map(esc).join(' / ')}` : '', c.shared ? 'việc chung' : '', c.claim ? 'ai làm trước thì tính' : '', c.prep === 'school' ? 'chỉ khi hôm sau đi học' : c.prep ? 'chỉ khi hôm sau có học thêm' : '',
+    c.imp && isMust(c) ? '<span class="late">quan trọng</span>' : '', c.unlock && !isFun(c) ? 'xong mới mở khoá việc thích làm' : '', c.readLog && !isFun(c) ? 'ghi đã đọc gì, bao nhiêu trang' : '', c.place ? `chỉ ở ${esc(placeLow(c.place))}` : ''].filter(Boolean).join(' · ');
 }
 // Đoán biểu tượng theo tên việc, để thêm nhanh không phải chọn.
 const ICON_GUESS = [[/nhảy dây/, '🪢'], [/uống|nước lọc/, '💧'], [/giường|chăn/, '🛏️'], [/răng|rửa mặt/, '🪥'], [/đồ chơi|lego/, '🧸'], [/bát|chén|dọn mâm/, '🍽️'], [/cây|tưới/, '🪴'], [/cặp/, '🎒'], [/quần áo|gấp áo/, '👕'], [/quét/, '🧹'], [/lau/, '🧽'],
@@ -121,25 +120,23 @@ const ICON_GUESS = [[/nhảy dây/, '🪢'], [/uống|nước lọc/, '💧'], [
 export const guessIcon = name => (ICON_GUESS.find(([rx]) => rx.test(String(name).toLowerCase())) || [0, '✅'])[1];
 const giftTagOf = (kind, vnd) => kind === 'gift' && !vnd ? 'miễn phí' : money(vnd) + (kind === 'fee' ? FEE_UNIT : '');
 const giftTag = r => priceVnd(r) ? money(priceVnd(r)) : 'Miễn phí';
-export const priceTag = r => priceKind(r) === 'merit' ? '+' + money(priceVnd(r)) : priceKind(r) === 'penalty' ? (r.all ? 'Mất hết tiền' : r.week ? 'Mất tiền thưởng tuần' : '−' + money(priceVnd(r)))
+export const priceTag = r => priceKind(r) === 'merit' ? '+' + money(priceVnd(r)) : priceKind(r) === 'penalty' ? (r.all ? 'Mất hết tiền' : r.week ? 'Mất tiền cả tuần' : '−' + money(priceVnd(r)))
   : priceKind(r) === 'fee' ? money(priceVnd(r)) + FEE_UNIT : giftTag(r);
 
 
 // ---------- thêm theo bảng mẫu, cập nhật theo bảng mẫu ----------
-function missingSamples() {
-  const cn = new Set(Object.values(S.chores).map(c => norm(c.name))), pn = new Set(Object.values(S.rewards).map(r => norm(r.name)));
-  return { chores: SAMPLE_CHORES.filter(c => ![c.name, ...(c.also || [])].some(n => cn.has(norm(n)))), prices: SAMPLE_PRICES.filter(r => ![r.name, ...(r.also || [])].some(n => pn.has(norm(n)))) };
+// Mã các mục của bảng mẫu mà nhà mình không cần (cài đặt khongMau): bố mẹ đã xoá, đã đổi tên hay đã bấm Không cần. App không mời thêm lại nữa.
+const skipIds = () => S.paid?.[SETTINGS_ID]?.khongMau || [];
+export const skipOps = (ids, drop = []) => { const old = skipIds(), next = [...new Set([...old, ...ids])].filter(x => !drop.includes(x)); return next.join() === old.join() ? [] : [{ col: 'paid', id: SETTINGS_ID, data: { khongMau: next }, merge: true }]; };
+// Xoá hay đổi tên một mục đang trùng với bảng mẫu (tên mới hoặc tên cũ của bảng): ghi nhớ mục đó.
+export function skipSample(col, id) {
+  const n = norm(S[col][id]?.name), [list, pre] = col === 'chores' ? [SAMPLE_CHORES, 'mau-'] : [SAMPLE_PRICES, 'gia-'], m = list.find(x => pre + slug(x.name) === id || [x.name, ...(x.also || [])].some(y => norm(y) === n));
+  return m ? skipOps([pre + slug(m.name)]) : [];
 }
-export function addSamples(kidIds) {
-  const m = missingSamples(); let order = Object.keys(S.chores).length;
-  m.chores.forEach(({ also, ver, ...c }) => put('chores', uid(), { ...c, kids: kidIds, order: order++, since: key(today()) }));
-  m.prices.forEach(({ also, ver, ...r }) => put('rewards', uid(), r));
-  return m.chores.length + m.prices.length;
-}
-// Việc và mục giá có trong bảng mẫu mà nhà mình chưa có (tính cả tên cũ). Việc giao cho mọi con, bắt đầu từ hôm nay.
+// Việc và mục giá có trong bảng mẫu mà nhà mình chưa có (tính cả tên cũ), trừ các mục không cần (all: kể cả các mục đó). Việc giao cho mọi con, bắt đầu từ hôm nay.
 // Mã cố định theo tên, để hai máy cùng thêm một lúc không sinh ra hai việc trùng nhau.
 // Thứ tự: chen vào cạnh việc của bảng mà nhà mình đã có, để trong mỗi buổi các việc vẫn theo thứ tự của bảng.
-export function sampleAdds() {
+export function sampleAdds(all = false) {
   const kids = kidsList(), chores = choresList(), prices = pricesList(), ops = [];
   const SL = { sang: 'buổi sáng', chieu: 'buổi chiều', toi: 'buổi tối', '': 'lúc nào cũng được' };
   const hit = (list, m) => list.find(x => [m.name, ...(m.also || [])].some(y => norm(y) === norm(x.name)));
@@ -151,16 +148,24 @@ export function sampleAdds() {
     const j = have.findIndex((x, n) => n > i && x);
     order[i] = j < 0 ? chores.length + i : (have[j].order ?? 0) - (j - i) / 1000;
   });
-  SAMPLE_CHORES.forEach(({ also, ver, ...m }, i) => {
+  SAMPLE_CHORES.forEach(({ also, ...m }, i) => {
     const nid = 'mau-' + slug(m.name); if (have[i] || S.chores[nid]) return;
     ops.push({ col: 'chores', nid, add: { ...m, kids: kids.map(k => k.id), order: order[i], since: key(today()) }, ico: m.icon, t: `Thêm việc “${m.name}”`,
       s: [isFun(m) ? 'việc thích làm' : isWeekly(m) ? 'việc phải làm' : isExtra(m) ? `việc làm thêm, ${money(m.money)}` : `${money(m.money)} mỗi lần`, isExtra(m) ? '' : SL[m.slot], m.prep ? 'chỉ hiện vào tối trước ngày có học thêm' : ''].filter(Boolean).join(' · ') });
   });
-  for (const { also, ver, ...m } of SAMPLE_PRICES) {
+  for (const { also, ...m } of SAMPLE_PRICES) {
     const nid = 'gia-' + slug(m.name); if (hit(prices, { ...m, also }) || S.rewards[nid]) continue;
-    ops.push({ col: 'rewards', nid, add: m, ico: m.icon, t: `Thêm ${m.kind === 'penalty' ? 'lỗi' : 'mục'} “${m.name}”`, s: m.week ? 'mất hết tiền được thưởng trong tuần' : m.all ? 'mất hết tiền đang có' : giftTagOf(m.kind, m.price) });
+    ops.push({ col: 'rewards', nid, add: m, ico: m.icon, t: `Thêm ${m.kind === 'penalty' ? 'lỗi' : 'mục'} “${m.name}”`, s: m.week ? 'mất tiền cả tuần' : m.all ? 'mất hết tiền đang có' : giftTagOf(m.kind, m.price) });
   }
-  return ops;
+  const bo = skipIds(); return all ? ops : ops.filter(o => !bo.includes(o.nid));
+}
+export const sampleOps = list => list.map(o => ({ col: o.col, id: o.nid, data: o.add }));
+// Chọn mục của bảng mẫu để thêm. Mở từ gợi ý đầu trang Quy định, hoặc từ nút ⋯ của trang (lúc đó thấy cả các mục đã bấm Không cần).
+export function sampleForm() {
+  const l = sampleAdds(true), bo = skipIds(); if (!l.length) return toast('Nhà mình đã có đủ các mục của bảng mẫu.');
+  openModal(`<h2>Thêm từ bảng mẫu</h2><p class="muted small lead">Nhà mình chưa có ${l.length} mục này. Bật những mục muốn thêm. Mục để tắt thì app không mời lại nữa, cần thì mở lại ở nút ⋯ của trang Quy định.</p>
+  <div class="fg ef">${l.map(o => `<div class="fr">${toggle('m-' + o.nid, `${esc(o.ico)} ${esc(o.add.name)} <span class="fs">${esc(o.s)}</span>`, !bo.includes(o.nid))}</div>`).join('')}</div>
+  <div class="foot"><button class="btn danger left" data-act="mau-skip">Không cần mục nào</button><button class="btn quiet" data-act="close">Để sau</button><button class="btn primary" data-act="mau-add">Thêm</button></div>`);
 }
 // Hai việc quan trọng về bài tập về nhà và mục phạt Thiếu BTVN: app thêm sẵn một lần cho mỗi nhà (autoAdds trong mot-lan.js), máy bố mẹ
 // cũng dùng mục phạt này để tự trừ tiền khi cô báo thiếu BTVN (hwPenSync trong so-hoc.js).
@@ -198,7 +203,7 @@ export function tableUpdate() {
     const n = norm(r.name), m = hit(SAMPLE_PRICES, n); if (!m || priceKind(r) !== m.kind) continue;
     const next = {}, notes = [];
     if (norm(m.name) !== n && !pnames.has(norm(m.name))) { Object.assign(next, { name: m.name, icon: m.icon }); notes.push(`đổi tên thành “${m.name}”`); }
-    if (!!r.all !== !!m.all || !!r.week !== !!m.week) { Object.assign(next, { all: !!m.all, week: !!m.week, price: m.price }); notes.push(m.week ? 'mất hết tiền được thưởng trong tuần, thay cho mất hết tiền đang có' : m.all ? 'mất hết tiền đang có' : `trừ ${money(m.price)}`); }
+    if (!!r.all !== !!m.all || !!r.week !== !!m.week) { Object.assign(next, { all: !!m.all, week: !!m.week, price: m.price }); notes.push(m.week ? 'mất tiền cả tuần, thay cho mất hết tiền đang có' : m.all ? 'mất hết tiền đang có' : `trừ ${money(m.price)}`); }
     else if (!m.all && !m.week && priceVnd(r) !== m.price) { next.price = m.price; notes.push(`${giftTagOf(priceKind(r), priceVnd(r))} thành ${giftTagOf(m.kind, m.price)}`); }
     if (m.skip && r.note === SKIP_NOTE_OLD) next.note = m.note;
     if (notes.length) ops.push({ col: 'rewards', id: r.id, ico: next.icon || r.icon || '🏷️', next, t: r.name, s: notes.join(' · ') });
@@ -242,7 +247,7 @@ export function tableUpdateRun(apply, bals = []) {
   }
   return () => { for (const [col, id, old] of before) put(col, id, old); for (const [col, id] of added) del(col, id); };
 }
-// Việc đang có tiền từng lần mà trùng tên với việc phải làm trong bảng mẫu (gấp chăn, không kén ăn, bài tập, cất cặp, dọn bàn học, đánh răng...).
+// Việc được thưởng mà trùng tên với việc phải làm trong bảng mẫu (gấp chăn, không kén ăn, bài tập, cất cặp, dọn bàn học, đánh răng...).
 export function weeklyCandidates() {
   const names = new Set(SAMPLE_CHORES.filter(isWeekly).flatMap(c => [c.name, ...(c.also || [])]).map(norm));
   return choresList().filter(c => isMust(c) && !isWeekly(c) && names.has(norm(c.name)));
@@ -269,17 +274,17 @@ export function viewPrices() {
   // Mặc định mỗi nhóm là một lưới ô gọn (tên và số tiền, bấm để sửa); chữ Chi tiết đổi sang danh sách có đủ ngày, buổi, ai làm.
   const full = !!UI.ruleFull;
   let h = `<div class="day-head tools rule-h"><h1>Quy định</h1>${chores.length || pricesList().length ? `<button class="linkbtn" data-act="rule-full" aria-label="${full ? 'Xem gọn' : 'Xem chi tiết từng mục'}">${full ? 'Gọn' : 'Chi tiết'}</button>` : ''}${pillBar(moreBtn('price-menu', 'In bảng giá, phiếu thưởng, kế hoạch tuần'), plusBtn('Thêm việc nhà, thành tích, phạt, phí, phiếu thưởng', off))}</div>`;
-  const miss = missingSamples(), n = miss.chores.length + miss.prices.length;
+  const miss = off ? [] : sampleAdds(), n = miss.length;
   const upd = tableUpdate(), allDaily = kids.length > 0 && kids.every(isDaily);
   if (upd) h += suggest('Bảng mẫu có bản mới', `${upd.ops.length} thay đổi${upd.ops.some(o => o.col === 'kids') ? ', trong đó có thưởng theo ngày thay cho thưởng đủ tuần' : ''}. Xem trước rồi mới áp dụng.`, 'Xem thay đổi', 'table-update');
-  if (n && kids.length) h += suggest(`Bảng mẫu còn ${n} mục chưa có ở đây`, miss.chores.length ? `${miss.chores.length} việc, ${miss.prices.length} mục phạt, phí và phiếu thưởng.` : 'Các mục phạt, phí sử dụng và phiếu thưởng.', 'Thêm vào', 'seed-prices');
+  if (n) h += suggest(`Bảng mẫu còn ${n} mục chưa có ở đây`, `${miss.slice(0, 4).map(o => esc(o.add.name)).join(', ')}${n > 4 ? ` và ${n - 4} mục khác` : ''}.`, 'Xem', 'mau-form');
   // Số tiền nằm ngay dưới tên, để tên việc không bị ép thành nhiều dòng trên màn hình hẹp.
   const choreRow = c => `<div class="item"><span class="ico">${esc(c.icon || '✅')}</span><div class="txt"><div class="t">${esc(c.name)}</div><div class="s">${isWeekly(c) || isFun(c) ? '' : `<b class="num plus">+${money(choreVnd(c))}</b> · `}${choreSummary(c)}</div></div>
     <div class="acts">${editBtn('chore-form', c.id, c.name)}</div></div>`;
   const weekly = chores.filter(c => choreKindOf(c) === 'week'), each = chores.filter(c => choreKindOf(c) === 'each'), extra = chores.filter(isExtra), fun = chores.filter(isFun);
   // Việc phải làm: không tính tiền từng lần, làm đủ thì được thưởng (theo ngày, hoặc cả tuần với con chưa chuyển).
   const cand = weeklyCandidates();
-  if (!weekly.length && cand.length) h += suggest('Chuyển sang việc phải làm?', `${cand.map(c => esc(c.name)).join(', ')}: không cộng tiền từng lần nữa, ${allDaily ? bonusRules(kids) || 'làm đủ việc thì thưởng' : `làm đủ tất cả các ngày thì cuối tuần thưởng ${money(WEEK_BONUS)} mỗi con`}.`, `Chuyển ${cand.length} việc`, 'weekly-convert');
+  if (!weekly.length && cand.length) h += suggest('Chuyển sang việc phải làm?', `${cand.map(c => esc(c.name)).join(', ')}: không cộng tiền từng lần nữa, ${allDaily ? esc(bonusRules(kids)) || 'làm đủ việc thì thưởng' : `làm đủ tất cả các ngày thì cuối tuần thưởng ${money(WEEK_BONUS)} mỗi con`}.`, `Chuyển ${cand.length} việc`, 'weekly-convert');
   // Mỗi nhóm một nhãn màu, bấm nhãn để gập lại khi chỉ muốn xem nhóm khác. Nút + của nhóm thêm đúng loại đó.
   const sec = (key, tint, kind, cnt, body, note = '') => { const [, label, ic] = CHORE_KINDS.find(x => x[0] === kind);
     return `<section class="slot ${tint}">${secHead(ic, label, { cnt, key, add: off ? '' : addBtn('chore-form', `Thêm: ${label}`, `data-kind="${kind}"`) })}${secIsOpen(key) ? body + (note ? `<p class="foot-note" style="margin:0 6px">${note}</p>` : '') : ''}</section>`; };
@@ -295,28 +300,29 @@ export function viewPrices() {
   h += sec('bg-each', 'tn1', 'each', each.length || '', list(each, ['Việc nằm trong lịch mỗi ngày, làm lần nào cộng tiền lần đó', 'each']), each.length && weekly.length ? `Làm lần nào cộng tiền lần đó. Không tính vào ${allDaily ? 'thưởng ngày đủ việc' : 'thưởng đủ tuần'}.` : '');
   h += sec('bg-extra', 'tn4', 'extra', extra.length || '', list(extra, ['Việc không bắt buộc, làm lúc nào được tiền lúc đó', 'extra']));
   h += sec('bg-fun', 'tn2', 'fun', fun.length || '', list(fun, ['Con thích làm gì khi xong việc? Ví dụ: chơi game 15 phút', 'fun']), fun.length ? 'Không có tiền. Mở khoá khi xong việc phải làm của buổi đó và các việc mở khoá (ví dụ đọc sách 30 phút). Con xin thêm, xin sửa ở màn của con, bố duyệt ở màn Hôm nay.' : '');
-  const EMPTY = { merit: 'Con tự báo, bố duyệt mới cộng tiền. Ví dụ: được điểm 10 ở trường hay ở lớp học thêm', penalty: 'Lỗi nào thì bị trừ tiền. Ví dụ: nổi nóng, trì hoãn', fee: 'Dùng điện thoại, xem tivi mất bao nhiêu tiền mỗi 30 phút', gift: 'Con dùng tiền để đổi. Ví dụ: chọn phim tối nay' }, TINT = { merit: 'tn3', penalty: 's-late', fee: 'tn2', gift: 'tn5' };
+  const EMPTY = { merit: 'Con tự báo, bố duyệt mới cộng tiền. Ví dụ: được điểm 10 ở trường hay ở lớp học thêm', penalty: 'Lỗi nào thì bị trừ tiền. Ví dụ: nổi nóng, trì hoãn', fee: 'Con mua 30 phút dùng điện thoại, xem TV, chơi game hết bao nhiêu tiền', gift: 'Con dùng tiền để đổi. Ví dụ: chọn phim tối nay' }, TINT = { merit: 'tn3', penalty: 's-late', fee: 'tn2', gift: 'tn5' };
   for (const [kind, label, ic] of PRICE_KINDS) {
     const list = pricesList(kind);
     h += `<section class="slot ${TINT[kind]}">${secHead(ic, label, { cnt: list.length || '', key: 'bg-' + kind, add: addBtn('price-form', `Thêm: ${label}`, `data-kind="${kind}"`) })}${!secIsOpen('bg-' + kind) ? '' : list.length
-      ? `${!full ? kind === 'fee' ? `<div class="ct-grid">${list.map(feeTile).join('')}</div>` : ruleGrid('price-' + kind, list.map(r => ruleTile('price-form', r.id, r.icon || ic, r.name, r.week && !r.all ? 'Mất thưởng tuần' : priceTag(r)))) : `<div class="slot-list list">${list.map(r => `<div class="item"><span class="ico">${esc(r.icon || ic)}</span><div class="txt"><div class="t">${esc(r.name)}</div><div class="s"><b class="num ${kind === 'gift' ? '' : kind === 'merit' ? 'plus' : 'minus'}">${priceTag(r)}</b>${againVnd(r) ? ` · từ lần 2 trong tuần −${money(againVnd(r))}` : r.all ? ' · trừ hết số tiền đang có' : r.week ? ' · tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt' : r.skip ? ' · miễn việc phải làm một ngày' : ''}</div></div>
+      ? `${!full ? kind === 'fee' ? `<div class="ct-grid">${list.map(feeTile).join('')}</div>` : ruleGrid('price-' + kind, list.map(r => ruleTile('price-form', r.id, r.icon || ic, r.name, priceTag(r)))) : `<div class="slot-list list">${list.map(r => `<div class="item"><span class="ico">${esc(r.icon || ic)}</span><div class="txt"><div class="t">${esc(r.name)}</div><div class="s"><b class="num ${kind === 'gift' ? '' : kind === 'merit' ? 'plus' : 'minus'}">${priceTag(r)}</b>${againVnd(r) ? ` · từ lần 2 trong tuần −${money(againVnd(r))}` : r.all ? ' · trừ hết số tiền đang có' : r.week ? ' · tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt' : r.skip ? ' · miễn việc phải làm một ngày' : ''}</div></div>
       <div class="acts">${editBtn('price-form', r.id, r.name)}</div></div>`).join('')}</div>`}${kind === 'merit' ? '<p class="foot-note" style="margin:0 6px">Ở trường hay ở lớp học thêm đều tính như nhau. Con tự báo ở màn của con khi đạt được, bố duyệt thì mới cộng tiền.</p>' : ''}` : blankAdd(EMPTY[kind], 'price-form', `data-kind="${kind}"`)}</section>`;
   }
   return h + `</div>`;
 }
 export function printPrices() {
-  const chores = choresList().filter(c => !isFun(c)), kids = kidsList();
+  const chores = choresList(), kids = kidsList(), of = kind => chores.filter(c => choreKindOf(c) === kind), week = of('week');
   const cell = (icon, name, val, cls = '') => `<div class="pp-i"><span>${esc(icon)} ${esc(name)}:</span> <b class="${cls}">${esc(val)}</b></div>`;
-  const rules = bonusRules(kids);
+  const rules = esc(bonusRules(kids)), pay = c => cell(c.icon, c.name, '+' + money(choreVnd(c)));
   const sec = (title, items) => items.length ? `<h2>${title}</h2><div class="pp-grid">${items.join('')}</div>` : '';
-  printHtml(`<div class="price-poster"><h1>Tiền tiêu vặt của ${esc(kids.map(k => k.name).join(', ') || 'các con')}</h1>
-    ${sec('Thưởng', chores.filter(c => !isWeekly(c)).map(c => cell(c.icon, c.name, money(choreVnd(c)))))}
-    ${chores.some(isWeekly) ? `<h2>Việc phải làm${rules ? `: ${rules}` : ''}</h2><div class="pp-line">${chores.filter(isWeekly).map(c => `${esc(c.icon || '')} ${esc(c.name)}`).join(' · ')}</div>` : ''}
-    ${rules && !chores.some(isWeekly) ? `<div class="pp-line">🏆 Việc phải làm: <b>${rules}</b></div>` : ''}
+  printHtml(`<div class="pg"><div class="price-poster"><h1>Tiền tiêu vặt của ${esc(kids.map(k => k.name).join(', ') || 'các con')}</h1>
+    ${week.length ? `<h2>Việc phải làm</h2>${rules ? `<div class="pp-line">⭐ <b>${rules[0].toUpperCase() + rules.slice(1)}</b></div>` : ''}<div class="pp-line">${week.map(c => `${esc(c.icon || '')} ${esc(c.name)}`).join(' · ')}</div>` : ''}
+    ${sec('Việc được thưởng, làm lần nào cộng tiền lần đó', of('each').map(pay))}
+    ${rules && !week.length && of('each').length ? `<div class="pp-line">⭐ <b>${rules[0].toUpperCase() + rules.slice(1)}</b></div>` : ''}
+    ${sec('Việc làm thêm, không bắt buộc', of('extra').map(pay))}
     ${sec('Thành tích học tập, ở trường và học thêm (con báo, bố duyệt)', meritList().map(r => cell(r.icon, r.name, '+' + money(priceVnd(r)))))}
-    ${sec('Phạt', pricesList('penalty').map(r => cell(r.icon, r.name, r.all ? 'mất hết tiền' : r.week ? 'mất tiền thưởng của tuần' : 'trừ ' + money(priceVnd(r)) + (againVnd(r) ? `, từ lần 2 trong tuần ${money(againVnd(r))}` : ''), 'minus')))}
+    ${sec('Phạt', pricesList('penalty').map(r => cell(r.icon, r.name, r.all ? 'mất hết tiền' : r.week ? 'mất tiền cả tuần' : 'trừ ' + money(priceVnd(r)) + (againVnd(r) ? `, từ lần 2 trong tuần ${money(againVnd(r))}` : ''), 'minus')))}
     ${sec('Phí sử dụng', pricesList('fee').map(r => cell(r.icon, r.name, money(priceVnd(r)) + FEE_UNIT, 'minus')))}
-    ${sec('Phiếu thưởng', pricesList('gift').map(r => cell(r.icon, r.name, giftTag(r))))}</div>`);
+    ${sec('Phiếu thưởng', pricesList('gift').map(r => cell(r.icon, r.name, giftTag(r))))}</div></div>`);
 }
 export function printCoupons() {
   const gs = pricesList('gift');
@@ -348,13 +354,11 @@ export function choreForm(id, kindPre, pre) {
   const adv = c && (pw || (c.variants || []).length || c.shared || c.claim || c.prep || c.imp || c.unlock || c.readLog || c.place || toMin(c.time) !== null || Number(c.minutes));
   const ico = c?.icon || (pre?.name && CHORE_ICONS.includes(guessIcon(pre.name)) ? guessIcon(pre.name) : CHORE_ICONS[0]);
   openModal(`<h2>${c ? 'Sửa việc' : 'Thêm việc'}</h2>
-  <div class="fg f-title"><div class="ft"><input id="cname" class="input ft-input" maxlength="40" value="${esc(c?.name || pre?.name || '')}" placeholder="Tên việc" aria-label="Tên việc" autocomplete="off" data-wbs="${esc(wbs)}" ${c ? '' : 'data-new="1"'}>
-      <button class="ico-btn" data-act="ico-toggle" aria-expanded="false" aria-label="Chọn biểu tượng"><span class="ico-now">${icon(ico)}</span></button></div>
-    <div class="ico-pick" hidden>${pickGrid('cico', CHORE_ICONS.includes(ico) ? CHORE_ICONS : [ico, ...CHORE_ICONS], ico)}</div></div>
+  ${titleCard('cname', c?.name || pre?.name, 'Tên việc', { icoName: 'cico', icons: CHORE_ICONS, ico, attr: `data-wbs="${esc(wbs)}" ${c ? '' : 'data-new="1"'}` })}
   <div class="fg ef">
-    ${frow('Loại việc', pillSel('ckind', CHORE_KINDS.map(([v, l]) => [v, l]), kind), { id: 'ckind', sub: kindHelp(kind, wbs), subId: 'ckind-help' })}
-    ${frow('Tiền mỗi lần', `<div class="pillnum"><button data-act="num-step" data-t="cmoney" data-n="-5000" data-min="0" aria-label="Bớt 5.000đ">−</button><input id="cmoney" class="num" type="number" min="0" step="1000" inputmode="numeric" value="${c && choreVnd(c) ? choreVnd(c) : pre?.money || 5000}"><span>đ</span><button data-act="num-step" data-t="cmoney" data-n="5000" data-min="0" aria-label="Thêm 5.000đ">+</button></div>`, { id: 'cmoney', cls: 'cmoney-f', hidden: kind === 'fun' || kind === 'week' })}
-    ${frow('Buổi', pillSel('cslot', SLOTS.map(([v, label]) => [v, label]), slot, 's-' + (slot || 'any')), { id: 'cslot' })}
+    ${frow('Loại việc', pillSel('ckind', CHORE_KINDS.map(([v, l]) => [v, l]), kind), { id: 'ckind', sub: esc(kindHelp(kind, wbs)), subId: 'ckind-help' })}
+    ${frow('Tiền mỗi lần', `<div class="pillnum"><button data-act="num-step" data-t="cmoney" data-n="-5000" data-min="0" aria-label="Bớt 5.000đ">−</button><input id="cmoney" class="num" type="number" min="0" step="1000" inputmode="numeric" value="${c && choreVnd(c) ? choreVnd(c) : pre?.money || 5000}"><span>đ</span><button data-act="num-step" data-t="cmoney" data-n="5000" data-min="0" aria-label="Thêm 5.000đ">+</button></div>`, { id: 'cmoney', cls: 'cmoney-f' })}
+    ${frow('Buổi', pillSel('cslot', SLOTS.map(([v, label]) => [v, label]), slot, 's-' + (slot || 'any')), { id: 'cslot', cls: 'cslot-f' })}
     <div class="fr col">${frow('Lặp lại', pillSel('cdays', [...DAY_SETS, ['custom', 'Chọn ngày']], daySet(days)), { id: 'cdays', cls: 'in' })}
       <div class="seg days7">${WEEK_ORDER.map(d => `<label><input type="checkbox" name="cday" value="${d}" ${days.includes(d) ? 'checked' : ''}><span>${WDS[d]}</span></label>`).join('')}</div></div>
     ${kidRow('Giao cho', 'ckid', 'checkbox', ck)}
@@ -368,9 +372,9 @@ export function choreForm(id, kindPre, pre) {
     ${frow('Làm trong bao lâu', `<div class="pillnum"><input id="cmin" class="num" type="number" min="0" max="600" step="5" inputmode="numeric" value="${Number(c?.minutes) || ''}" placeholder="0"><span>phút</span></div>`, { id: 'cmin' })}
     ${frow('Chỉ làm ở', `<input id="cplace" class="input" list="cplace-list" maxlength="24" value="${esc(placeName(c?.place))}" placeholder="Ở đâu cũng được"><datalist id="cplace-list">${placeNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>`, { id: 'cplace', cls: 'col', sub: 'Chỉ hiện vào ngày các con ở đó, theo lịch Các con ở đâu. Ví dụ: hút bụi chỉ ở 6th Element' })}
     ${frow('Số lần mỗi tuần', pillSel('cpw', [0, 1, 2, 3, 4, 5, 6].map(n => [n, n ? `${n} lần mỗi tuần` : 'Mọi ngày đã chọn']), pw), { id: 'cpw', sub: 'Ví dụ: chạy bộ 3 buổi, ngày nào cũng được' })}
-    <div class="fr">${toggle('cimp', 'Việc quan trọng <span class="fs">Xếp vào nhóm Việc quan trọng, nằm đầu mỗi buổi ở màn Hôm nay và màn của con</span>', c?.imp)}</div>
-    <div class="fr">${toggle('cread', 'Hỏi con đã đọc gì, bao nhiêu trang <span class="fs">Bấm xong thì con ghi tên sách và số trang, ghi rồi mới được tính</span>', c?.readLog)}</div>
-    <div class="fr">${toggle('cunlock', 'Xong việc này mới mở khoá việc thích làm <span class="fs">Ví dụ: đọc sách 30 phút xong mới được chơi game, dùng iPad</span>', c?.unlock)}</div>
+    <div class="fr cimp-f">${toggle('cimp', 'Việc quan trọng <span class="fs">Xếp vào nhóm Việc quan trọng, nằm đầu mỗi buổi ở màn Hôm nay và màn của con</span>', c?.imp)}</div>
+    <div class="fr cread-f">${toggle('cread', 'Hỏi con đã đọc gì, bao nhiêu trang <span class="fs">Bấm xong thì con ghi tên sách và số trang, ghi rồi mới được tính</span>', c?.readLog)}</div>
+    <div class="fr cread-f">${toggle('cunlock', 'Xong việc này mới mở khoá việc thích làm <span class="fs">Ví dụ: đọc sách 30 phút xong mới được chơi game, dùng iPad</span>', c?.unlock)}</div>
     <div class="fr">${toggle('cprep', 'Chỉ khi hôm sau có học thêm <span class="fs">Chỉ hiện vào hôm trước buổi học thêm cần chuẩn bị (sách vở, bài tập). Không tính buổi như bóng rổ; chọn ở form của từng buổi học thêm</span>', c?.prep && c.prep !== 'school')}</div>
     <div class="fr">${toggle('cprepsch', 'Chỉ khi hôm sau đi học <span class="fs">Chỉ hiện vào hôm trước ngày con đi học, theo thời khoá biểu và ngày nghỉ</span>', c?.prep === 'school')}</div>
     <div class="fr">${toggle('cclaim', 'Ai làm trước thì tính <span class="fs">Một con làm thì con kia không phải làm nữa. Cùng làm thì tính cả hai, chia đều tiền</span>', c?.claim)}</div>
@@ -379,8 +383,17 @@ export function choreForm(id, kindPre, pre) {
       <input id="cvar" class="input f-area" maxlength="80" value="${esc((c?.variants || []).join(', '))}" placeholder="Ví dụ: tiếng Việt, tiếng Anh"></div>
   </details>
   <div class="foot">${c ? `<button class="btn danger left" data-act="chore-del" data-id="${id}">Xoá việc này</button>` : ''}<button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="chore-save" data-id="${id || ''}">Lưu</button></div>`);
+  choreRows();
 }
-export const PRICE_HELP = { merit: 'Con tự báo khi đạt được, bố duyệt thì mới cộng tiền', penalty: 'Trừ tiền khi con mắc lỗi', fee: 'Trừ tiền theo thời gian dùng điện thoại, tivi…', gift: 'Con dùng tiền trong tài khoản để đổi' }, PRICE_FEE = 'Tính cho mỗi 30 phút sử dụng';
+// Dòng nào loại việc đang chọn không dùng tới thì ẩn: Việc phải làm và Việc thích làm không có tiền từng lần; Việc làm thêm không xếp vào buổi nào;
+// Việc quan trọng chỉ cho việc nằm trong lịch mỗi ngày; Việc thích làm không hỏi đã đọc gì và không mở khoá chính nó.
+export function choreRows() {
+  const kind = $('#ckind').value, an = { 'cmoney-f': ['week', 'fun'], 'cslot-f': ['extra'], 'cimp-f': ['extra', 'fun'], 'cread-f': ['fun'] };
+  for (const [cls, kinds] of Object.entries(an)) document.querySelectorAll('#modal .' + cls).forEach(x => (x.hidden = kinds.includes(kind)));
+}
+// Các cặp công tắc chỉ dùng được một (form việc nhà, form mục giá): bật cái này thì cái kia tự tắt, để lưu xong đúng như đang thấy.
+export const ONE_OF = { cclaim: 'cshared', cshared: 'cclaim', cprep: 'cprepsch', cprepsch: 'cprep', pall: 'pweek', pweek: 'pall' };
+export const PRICE_HELP = { merit: 'Con tự báo khi đạt được, bố duyệt thì mới cộng tiền', penalty: 'Trừ tiền khi con mắc lỗi', fee: 'Con dùng tiền mua thời gian dùng điện thoại, xem TV, chơi game', gift: 'Con dùng tiền trong tài khoản để đổi' }, PRICE_FEE = 'Giá của mỗi 30 phút mua';
 export function priceForm(id, kindPre) {
   const r = id ? S.rewards[id] : null, kind = r ? priceKind(r) : PRICE_KINDS.some(x => x[0] === kindPre) ? kindPre : 'penalty';
   const icons = [...new Set([...PRICE_ICONS[kind], ...Object.values(PRICE_ICONS).flat()])];
@@ -388,12 +401,19 @@ export function priceForm(id, kindPre) {
   ${titleCard('pname', r?.name, 'Tên mục', { icoName: 'pico', icons, ico: r?.icon })}
   <div class="fg ef">
     ${frow('Loại', pillSel('pkind', PRICE_KINDS.map(([v, l]) => [v, l]), kind), { id: 'pkind', sub: PRICE_HELP[kind], subId: 'pkind-help' })}
-    ${frow('Số tiền', pillNum('pprice', r ? priceVnd(r) : 10000, { step: 5000, attr: 'min="0" step="1000"' }), { id: 'pprice', sub: kind === 'fee' ? PRICE_FEE : '', subId: 'pprice-help' })}
-    ${frow('Từ lần 2 trong tuần', pillNum('pagain', r ? againVnd(r) : 0, { step: 5000, attr: 'min="0" step="1000"' }), { id: 'pagain', cls: 'pall-f', hidden: kind !== 'penalty', sub: 'Mắc lại trong cùng tuần thì phạt mức này. Để 0 nếu lần nào cũng như nhau' })}
-    <div class="fr pall-f" ${kind === 'penalty' ? '' : 'hidden'}>${toggle('pweek', 'Mất hết tiền được thưởng trong tuần <span class="fs">Tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt. Tiền để dành từ các tuần trước giữ nguyên</span>', r?.week && !r?.all)}</div>
-    <div class="fr pall-f" ${kind === 'penalty' ? '' : 'hidden'}>${toggle('pall', 'Mất hết tiền trong tài khoản <span class="fs">Không tính theo số tiền ở trên</span>', r?.all)}</div>
-    <div class="fr pgift-f" ${kind === 'gift' ? '' : 'hidden'}>${toggle('pskip', 'Phiếu nghỉ việc nhà <span class="fs">Đổi xong thì việc phải làm của ngày đó được miễn</span>', r?.skip)}</div>
-    ${frow('Mô tả trên phiếu', `<input id="pnote" class="input" maxlength="70" value="${esc(r?.note || '')}" placeholder="Ví dụ: Con được chọn phim cả nhà xem tối nay">`, { id: 'pnote', cls: 'col pgift-f', hidden: kind !== 'gift' })}
+    ${frow('Số tiền', pillNum('pprice', r ? priceVnd(r) : 10000, { step: 5000, attr: 'min="0" step="1000"' }), { id: 'pprice', cls: 'pprice-f', sub: kind === 'fee' ? PRICE_FEE : '', subId: 'pprice-help' })}
+    ${frow('Từ lần 2 trong tuần', pillNum('pagain', r ? againVnd(r) : 0, { step: 5000, attr: 'min="0" step="1000"' }), { id: 'pagain', cls: 'pagain-f', sub: 'Mắc lại trong cùng tuần thì phạt mức này. Để 0 nếu lần nào cũng như nhau' })}
+    <div class="fr pall-f">${toggle('pweek', 'Mất tiền cả tuần <span class="fs">Tiền việc nhà và tiền thưởng từ Thứ Hai tới lúc phạt. Tiền để dành từ các tuần trước giữ nguyên</span>', r?.week && !r?.all)}</div>
+    <div class="fr pall-f">${toggle('pall', 'Mất hết tiền trong tài khoản <span class="fs">Trừ hết số tiền con đang có</span>', r?.all)}</div>
+    <div class="fr pgift-f">${toggle('pskip', 'Phiếu nghỉ việc nhà <span class="fs">Đổi xong thì việc phải làm của ngày đó được miễn</span>', r?.skip)}</div>
+    ${frow('Mô tả trên phiếu', `<textarea id="pnote" class="input" rows="2" maxlength="70" placeholder="Ví dụ: Con được chọn phim cả nhà xem tối nay">${esc(r?.note || '')}</textarea>`, { id: 'pnote', cls: 'col pgift-f' })}
   </div>
   ${formFoot(r ? 'price-del' : '', id, 'price-save')}`);
+  priceRows();
+}
+// Dòng nào loại đang chọn không dùng tới thì ẩn. Phạt mất hết tiền hay mất tiền cả tuần thì không tính theo số tiền ghi ở mục.
+export function priceRows() {
+  const kind = $('#pkind').value, het = kind === 'penalty' && ($('#pall').checked || $('#pweek').checked);
+  const an = { 'pprice-f': het, 'pagain-f': kind !== 'penalty' || het, 'pall-f': kind !== 'penalty', 'pgift-f': kind !== 'gift' };
+  for (const [cls, hide] of Object.entries(an)) document.querySelectorAll('#modal .' + cls).forEach(x => (x.hidden = hide));
 }

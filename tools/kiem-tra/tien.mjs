@@ -36,7 +36,7 @@ globalThis.localStorage = { getItem: k => mem.has(k) ? mem.get(k) : null, setIte
 const el = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : el(), apply: () => el(), set: () => true, construct: () => el() });
 globalThis.document = el(); globalThis.window = globalThis; globalThis.addEventListener = () => {};
 globalThis.requestAnimationFrame = () => 0; globalThis.cancelAnimationFrame = () => {}; globalThis.MutationObserver = class { observe() {} };
-globalThis.location = { hash: '', search: '', origin: '', pathname: '' }; globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
+globalThis.location = { hash: '', search: '', origin: '', pathname: '', hostname: 'localhost' }; globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 
 const nap = async dir => ({ D: await import(pathToFileURL(path.join(dir, 'du-lieu.js')).href), C: await import(pathToFileURL(path.join(dir, 'chung.js')).href), L: await import(pathToFileURL(path.join(dir, 'store.js')).href),
   T: await import(pathToFileURL(path.join(dir, 'tai-khoan.js')).href) });
