@@ -271,6 +271,14 @@ Số đo (ảnh gốc iPhone 430pt; đo app ở khổ 430; vị trí ngang tính
 | Tâm icon, cột chữ | 34,5 · 64,5 | không có | 34,5 · 64,5 |
 | Icon lịch (rộng × cao), nét, màu | 16,7 × 15,3 · 1,25 · #8A8A8D | không có | 17 × 15 · 1,3 · #8A8A8D |
 
+### Kiểu form của TK-APP-11 và 12 cho mọi form
+
+Anh đồng ý dùng kiểu này cho mọi form ([PR #57](https://github.com/vquangtran/misa-misu/pull/57)): việc nhà, mục giá, mốc năm học và ngày nghỉ, lịch thi, thời khoá biểu, thông tin con, mục tiêu, việc thích làm, việc làm thêm, việc con đã làm, thành tích, đọc sách, phiếu nghỉ, khớp số dư, mã PIN, nạp lịch, sổ học, link cho cô, và các form của cô (buổi học, bài tập, tài khoản nhận học phí, nhập Excel), bài cô giao.
+
+- **Thẻ chính** không có icon; nhóm phụ có tên nằm trên thẻ và icon nhỏ (cao khoảng 16, nét 1,4) như TK-APP-12. Lời giải thích dài nằm dưới thẻ.
+- **Số đo dùng lại nguyên** của hai form đầu: chữ dòng 17, dòng 52,5, dòng có icon 54, viên giờ và viên số cao 36 (vùng bấm 44), đường kẻ, màu icon, màu chữ xám.
+- **Giữ như cũ, cố ý:** ô trong bảng giờ các tiết và bảng Các con ở đâu (bỏ ô thì khó biết chỗ nào gõ được); form Mua thời gian (đã theo màn tham khảo riêng); các menu ⋯ và nút +.
+
 ## Sửa kèm, không đến từ ảnh
 
 | Ngày | Màn | Đã sửa | PR |
@@ -283,5 +291,5 @@ Chưa thử màn chúc mừng trên iPhone thật, mới xem trong Chromium.
 ## Làm tiếp
 
 - Chưa có ý nào chờ bố trả lời. Bố không chọn: bong bóng gợi ý chỉ vào dòng ngày tháng ở Hôm nay. Không có nhánh hay PR nào còn dở.
-- Mốc để so là main sau PR #56: bộ kiểm tra 1045 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
+- Mốc để so là main sau PR #57: bộ kiểm tra 1045 bước mỗi khổ, 0 lỗi ở cả 390 và 1280.
 - Ảnh trong `docs/tong-hop/anh/` còn là giao diện trước PR #34, không dùng để so.

@@ -5,7 +5,7 @@ import { $, CHEV, daysBetween, dm, esc, key, money, norm, parse, toast, today, W
 import { ageOf, DAY_BONUS, dayBonusOf, family, hasStays, isDaily, kidName, kidsList, modeLabel, pinHash, placeName, placeNames, render, RO, S, SETTINGS_ID,
   shortPlace, stayInfo, stayLine, store, weekBonusOf } from './du-lieu.js';
 import { addBtn, ava, avatarOf, avInner, blankAdd, editBtn, photoOf, pillBar, plusBtn, secHead, subjTint, tintOf, tipBox } from './giao-dien.js';
-import { formFoot, frow, menuRow, menuSheet, openModal, pillNum, titleCard, toggle } from './form.js';
+import { efF, efH, formFoot, frow, menuRow, menuSheet, openModal, pillNum, titleCard, toggle } from './form.js';
 
 // ---------- các con ở đâu ----------
 function stayStrip() {
@@ -77,7 +77,7 @@ export function pinForm(mode) {
   const set = mode === 'set';
   openModal(`<h2>${set ? (pinHash() ? 'Đổi mã PIN' : 'Đặt mã PIN bố mẹ') : 'Bố mẹ'}</h2>
   <p class="muted small lead">${set ? 'Từ 4 đến 8 chữ số. Có mã PIN rồi thì máy nào cũng phải chọn một lần: máy của bố mẹ (nhập mã này) hay máy của một con. Đừng cho các con biết mã.' : 'Nhập mã PIN của bố mẹ để máy này thấy và sửa được mọi thứ.'}</p>
-  <div class="fg">${frow('Mã PIN', `<input id="pin" class="pillin txt num" type="${set ? 'text' : 'password'}" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="••••">`, { id: 'pin' })}</div>
+  <div class="fg ef">${frow('Mã PIN', `<input id="pin" class="pillin txt num" type="${set ? 'text' : 'password'}" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="••••">`, { id: 'pin' })}</div>
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="pin-ok" data-mode="${set ? 'set' : 'unlock'}">${set ? 'Lưu' : 'Mở'}</button></div>`);
 }
 // Màn giới thiệu trước khi máy thành máy của con (theo màn tham khảo TK-APP-10): hình của con, máy này làm được gì, hai nút ở đáy.
@@ -150,17 +150,20 @@ export function kidForm(id) {
   photoEdit = { img: null, out: undefined };
   openModal(`<h2>${k ? 'Sửa thông tin con' : 'Thêm con'}</h2>
   ${titleCard('kname', k?.name, 'Tên của con', { max: 30 })}
-  <div class="fg">
+  <div class="fg ef">
     ${frow('Ngày sinh', `<input id="kbday" class="pillin num" type="date" value="${esc(k?.birthday || '')}">`, { id: 'kbday' })}
     ${!k || isDaily(k) ? frow('Thưởng ngày đủ việc', pillNum('kdb', k ? dayBonusOf(k) : DAY_BONUS, { step: 5000, attr: 'min="0" step="1000"' }), { id: 'kdb', sub: `Ngày nào con xong hết việc phải làm thì app tự cộng tiền này. Để 0 nếu không thưởng.${k ? ' Đổi số tiền thì tính từ hôm nay.' : ''}` })
       : frow('Thưởng đủ tuần', pillNum('kwb', weekBonusOf(k), { step: 5000, attr: 'min="0" step="5000"' }), { id: 'kwb', sub: 'Xong hết việc phải làm từ Thứ Hai đến Chủ nhật thì app tự cộng tiền này. Để 0 nếu không thưởng. Đổi số tiền thì tính từ tuần này.' })
         + `<div class="fr">${toggle('kday', `Chuyển sang thưởng theo ngày <span class="fs">Ngày nào đủ việc thì thưởng ${money(DAY_BONUS)}, thay cho thưởng đủ tuần. Tính từ Thứ Hai tuần này, các tuần trước giữ nguyên</span>`, false)}</div>`}
   </div>
-  <div class="fg"><div class="fr col"><div class="fl"><span class="lbl">Ảnh của con</span><span class="fs">Ảnh được thu nhỏ và chỉ lưu trong dữ liệu của gia đình. Không có ảnh thì dùng hình đại diện bên dưới.</span></div>
+  ${efH('Ảnh của con')}
+  <div class="fg ef"><div class="fr col">
     <div class="photo-pick"><span class="ava photo-prev" style="background:${k ? tintOf(k) : 'var(--t3)'}">${photoOf(k) ? `<img src="${photoOf(k)}" alt="">` : k ? avInner(avatarOf(k)) : icon('📷')}</span>
       <div class="col"><div class="row"><label class="btn quiet sm file-btn">Chọn ảnh<input type="file" id="kphoto" accept="image/*"></label><button class="btn quiet sm" data-act="photo-del" ${photoOf(k) ? '' : 'hidden'}>Bỏ ảnh</button></div>
       <div class="photo-adj" hidden><label class="small">Phóng to<input type="range" id="pzoom" min="1" max="4" step="0.05" value="2"></label><label class="small">Lên xuống<input type="range" id="py" min="0" max="1" step="0.01" value="0.4"></label><label class="small">Trái phải<input type="range" id="px" min="0" max="1" step="0.01" value="0.5"></label></div></div></div></div></div>
-  <div class="fg"><div class="fr col"><div class="fl"><span class="lbl">Hình đại diện</span></div><div>${avatarGrid(k ? avatarOf(k) : '')}</div></div></div>
+  ${efF('Ảnh được thu nhỏ và chỉ lưu trong dữ liệu của gia đình. Không có ảnh thì dùng hình đại diện bên dưới.')}
+  ${efH('Hình đại diện')}
+  <div class="fg ef"><div class="fr col"><div>${avatarGrid(k ? avatarOf(k) : '')}</div></div></div>
   ${formFoot(k ? 'kid-del' : '', id, 'kid-save')}`);
 }
 
@@ -274,8 +277,8 @@ export async function autoSeed() {
 export function seedForm() {
   openModal(`<h2>Nạp lịch gia đình</h2>
   <p class="muted small lead">Lịch của các con được lưu sẵn trong app dưới dạng mã hoá. Gõ mật khẩu gia đình để nạp vào máy này. Dữ liệu được gộp vào bảng hiện có, không xoá gì.</p>
-  <div class="fg">
-    ${frow('Mật khẩu', `<input id="seedpass" class="input" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false">`, { id: 'seedpass', cls: 'col' })}
+  <div class="fg ef">
+    ${frow('Mật khẩu', `<input id="seedpass" class="input" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Gõ mật khẩu gia đình">`, { id: 'seedpass', cls: 'col' })}
     <div class="fr">${toggle('seedmem', 'Nhớ trên máy này <span class="fs">Tự nạp khi lịch có bản mới</span>', true)}</div>
   </div>
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="seed-load">Nạp lịch</button></div>`);

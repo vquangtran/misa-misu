@@ -441,7 +441,7 @@ export function readForm(d, kid, cid, late) {
   const ch = S.chores[cid]; if (!ch) return;
   const last = lastReadLog(kid, cid), con = UI.km?.on || deviceRole() !== 'parent' ? 'Con' : esc(kidName(kid));
   openModal(`<h2>${esc(ch.icon || '📚')} ${esc(ch.name)}</h2><p class="muted small lead">${late ? `Ngày ${dm(d)} con đọc gì, bao nhiêu trang? Ghi xong thì gửi bố duyệt.` : `${con} đọc gì, bao nhiêu trang? Ghi xong bấm Xong thì việc mới được tính.`}</p>
-  <div class="fg">${frow('Đọc gì', `<input id="rwhat" class="input" maxlength="60" value="${esc(last?.what || '')}" placeholder="Ví dụ: Dế Mèn phiêu lưu ký, báo Nhi Đồng" autocomplete="off">`, { id: 'rwhat', cls: 'col', sub: 'Tên sách, truyện hay báo' })}
+  <div class="fg ef">${frow('Đọc gì', `<input id="rwhat" class="input" maxlength="60" value="${esc(last?.what || '')}" placeholder="Ví dụ: Dế Mèn phiêu lưu ký, báo Nhi Đồng" autocomplete="off">`, { id: 'rwhat', cls: 'col', sub: 'Tên sách, truyện hay báo' })}
     ${frow('Bao nhiêu trang', pillNum('rpages', '', { step: 1, unit: 'trang', attr: 'min="1" max="999" step="1"', ph: '0' }), { id: 'rpages' })}</div>
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="${late ? 'late-ask' : 'read-save'}" data-kid="${esc(kid)}" data-chore="${esc(cid)}" data-d="${key(d)}" ${late ? 'data-go="1"' : ''}>${late ? 'Gửi bố duyệt' : 'Xong'}</button></div>`);
 }

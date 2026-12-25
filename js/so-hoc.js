@@ -9,7 +9,7 @@ import { FIXED_SCHED, isSuTV, SU_TV_BOOK } from './nha-minh.js';
 import { againVnd, del, deviceRole, kidName, kidsList, lessonsList, lessonsOf, loaded, penaltyTimes, pricesList, priceVnd, put, render, RO, S, stale,
   TEACH, UI, writeErr } from './du-lieu.js';
 import { addBtn, ava, barCount, blankAdd, brand, lessonIcon, moreBtn, partBar, pillBar, secHead, secIsOpen, subjDot } from './giao-dien.js';
-import { closeModal, formFoot, frow, kidRow, onCloseModal, openModal, pillNum, pillSel, titleCard, toggle } from './form.js';
+import { areaCard, closeModal, efF, efH, ei, formFoot, frow, kidRow, onCloseModal, openModal, pillNum, pillSel, titleCard, toggle } from './form.js';
 import { HW_PENALTY } from './quy-dinh.js';
 
 // ---------- sổ học của cô ----------
@@ -379,13 +379,15 @@ export function bankForm(clsId) {
   const code = clsId ? classesList().find(x => x.id === clsId)?.code : TEACH; if (!code) return;
   const b = bankOf(soOf(code));
   openModal(`<h2>Tài khoản nhận học phí</h2>
-  <div class="fg">
+  <div class="fg ef">
     ${frow('Ngân hàng', `<input id="bbank" class="pillin txt" list="bank-list" maxlength="40" value="${esc(b.bank)}" placeholder="Vietcombank">`, { id: 'bbank' })}
     <datalist id="bank-list">${BANKS.map(x => `<option value="${x}">`).join('')}</datalist>
     ${frow('Số tài khoản', `<input id="bnumber" class="pillin txt num" inputmode="numeric" maxlength="30" autocomplete="off" value="${esc(b.number)}" placeholder="0123456789">`, { id: 'bnumber' })}
     ${frow('Chủ tài khoản', `<input id="bholder" class="pillin txt" maxlength="60" autocomplete="off" value="${esc(b.holder)}" placeholder="NGUYEN THI A">`, { id: 'bholder' })}
   </div>
-  <div class="fg">${frow('Ghi chú', `<textarea id="bnote" class="input" rows="2" maxlength="200" placeholder="Ví dụ: nội dung chuyển khoản ghi tên con và tháng">${esc(b.note)}</textarea>`, { id: 'bnote', cls: 'col', sub: clsId ? 'Cô cũng thấy thông tin này ở tab Báo cáo và sửa lại được.' : 'Phụ huynh thấy thông tin này khi xem sổ. Cô sửa lại lúc nào cũng được.' })}</div>
+  ${efH('Ghi chú')}
+  ${areaCard('bnote', 'Ghi chú', 'note', b.note, 'Ví dụ: nội dung chuyển khoản ghi tên con và tháng', 'rows="2" maxlength="200"')}
+  ${efF(clsId ? 'Cô cũng thấy thông tin này ở tab Báo cáo và sửa lại được.' : 'Phụ huynh thấy thông tin này khi xem sổ. Cô sửa lại lúc nào cũng được.')}
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="bank-save" data-id="${clsId || ''}">Lưu</button></div>`);
   $('#modal .dialog')?.focus();
 }
@@ -497,9 +499,9 @@ export function soImportPick(clsId) {
     const done = fresh.filter(x => x.data.state === 'done').length;
     openModal(`<h2>Nhập từ file Excel</h2>
     <p class="muted small lead">${esc(f.name)}</p>
-    <div class="fg">${frow('Buổi đã học', `<span class="fv-val num">${done}</span>`)}${frow('Buổi kế hoạch', `<span class="fv-val num">${fresh.length - done}</span>`)}${frow('Bài tập về nhà', `<span class="fv-val num">${tasks.length}</span>`)}
+    <div class="fg ef">${frow('Buổi đã học', `<span class="fv-val num">${done}</span>`)}${frow('Buổi kế hoạch', `<span class="fv-val num">${fresh.length - done}</span>`)}${frow('Bài tập về nhà', `<span class="fv-val num">${tasks.length}</span>`)}
       ${parsed.sessions.length > fresh.length ? frow('Bỏ qua', `<span class="fv-val num">${parsed.sessions.length - fresh.length}</span>`, { sub: 'Buổi đã có trong sổ (cùng ngày hoặc đã nhập trước), giữ nguyên' }) : ''}</div>
-    ${months.length ? `<div class="fg"><div class="fr">${toggle('so-imp-paid', `Đánh dấu đã đóng học phí ${months.map(m => 'tháng ' + Number(m.slice(5))).join(', ')} <span class="fs">Tháng này (tháng ${today().getMonth() + 1}) vẫn để chưa đóng</span>`, true)}</div></div>` : ''}
+    ${months.length ? `<div class="fg ef"><div class="fr">${toggle('so-imp-paid', `Đánh dấu đã đóng học phí ${months.map(m => 'tháng ' + Number(m.slice(5))).join(', ')} <span class="fs">Tháng này (tháng ${today().getMonth() + 1}) vẫn để chưa đóng</span>`, true)}</div></div>` : ''}
     <p class="muted small lead">Bài tập Đã nộp được tính là cô đã nhận, kèm điểm và nhận xét. Bài nhập từ file không bị trừ tiền phạt.</p>
     <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="so-import-go"${fresh.length ? '' : ' disabled'}>Nhập ${fresh.length} buổi</button></div>`);
   };
@@ -540,19 +542,19 @@ export function soImportApply(x, paid) {
 export function sessView(id) {
   const d = soOf(TEACH), s = sessList(d).find(x => x.id === id); if (!s) return;
   const hws = hwList(d), mine = hws.filter(t => t.session === id), chk = hws.filter(t => t.chkBy === id);
-  const para = (label, v) => v ? `<div class="fg">${frow(label, `<div class="so-p">${esc(v)}</div>`, { cls: 'col' })}</div>` : '';
+  const para = (label, v) => v ? `${efH(label)}<div class="fg ef"><div class="fr col"><div class="so-p">${esc(v)}</div></div></div>` : '';
   const hwItem = t => `<div class="item"><span class="ico">📝</span><div class="txt"><div class="t">${esc(t.title)}</div><div class="s">${esc([t.due ? `hạn ${dm(parse(t.due))}` : '', t.steps.length ? `${t.steps.filter(x => x.done).length}/${t.steps.length} bước` : ''].filter(Boolean).join(' · '))}</div>${t.review ? `<div class="s cmt"><b>Nhận xét bài làm:</b> ${esc(t.review)}</div>` : ''}${attView(TEACH, t.files, t.links)}</div><div class="acts">${hwBadgeHtml(t)}</div></div>`;
   openModal(`<h2>Buổi ${s.no}</h2>
   <div class="fg f-title"><div class="ft"><div class="hw-title">${esc(s.topic || sessDayTitle(s.date))}</div></div></div>
-  <div class="fg">${frow('Ngày học', `<span class="fv-val">${esc(s.date ? dateTxt(s.date) : 'Chưa có ngày')}</span>`)}
+  <div class="fg ef">${frow('Ngày học', `<span class="fv-val">${esc(s.date ? dateTxt(s.date) : 'Chưa có ngày')}</span>`)}
     ${frow('Trạng thái', `<span class="fv-val">${s.state === 'plan' ? '<span class="badge wait">Chưa học</span>' : 'Đã học'}</span>`)}
     ${s.mode ? frow('Hình thức', `<span class="fv-val">${esc((SESS_MODES.find(x => x[0] === s.mode) || [])[1] || '')}</span>`) : ''}
     ${Number(s.mins) ? frow('Thời lượng', `<span class="fv-val">${esc(durTxt(Number(s.mins)))}</span>`) : ''}</div>
   ${para('Nội dung học', s.content)}${para('Nhận xét học sinh', s.note)}
-  ${mine.length ? `<p class="fg-cap">Bài tập về nhà</p><div class="slot-list list">${mine.map(hwItem).join('')}</div>` : ''}
-  ${chk.length ? `<p class="fg-cap">Bài tập buổi trước</p><div class="slot-list list">${chk.map(hwItem).join('')}</div>` : ''}
+  ${mine.length ? `${efH('Bài tập về nhà')}<div class="slot-list list">${mine.map(hwItem).join('')}</div>` : ''}
+  ${chk.length ? `${efH('Bài tập buổi trước')}<div class="slot-list list">${chk.map(hwItem).join('')}</div>` : ''}
   ${para('Sách, nguồn tham khảo', s.src)}${para('Mục tiêu buổi sau', s.next)}
-  ${attView(TEACH, s.files, s.links) ? `<div class="fg">${frow('Slide, tài liệu', attView(TEACH, s.files, s.links), { cls: 'col', sub: 'Bấm để mở' })}</div>` : ''}
+  ${attView(TEACH, s.files, s.links) ? `${efH('Slide, tài liệu')}<div class="fg ef"><div class="fr col">${attView(TEACH, s.files, s.links)}</div></div>` : ''}
   <div class="foot"><button class="btn quiet" data-act="close">Đóng</button><button class="btn primary" data-act="sess-form" data-id="${s.id}">Sửa</button></div>`);
 }
 export function printSo(code, title, student, teacher, f) {
@@ -651,28 +653,28 @@ export function sessForm(id, preDate) {
   attStart(TEACH, s?.files);
   openModal(`<h2>${s ? `Buổi ${ss.find(x => x.id === id)?.no || ''}` : 'Ghi buổi học'}</h2>
   <div class="fg f-title"><div class="ft"><div class="hw-title" id="stitle">${esc(s?.topic || sessDayTitle(sdk))}</div></div></div>
-  <div class="fg">
+  <div class="fg ef">
     ${frow('Ngày học', `<input id="sdate" class="pillin num" type="date" value="${esc(sdk)}">`, { id: 'sdate' })}
     ${frow('Trạng thái', segPick('sstate', [['done', 'Đã học'], ['plan', 'Chưa học']], s?.state || 'done'))}
     ${frow('Hình thức', segPick('smode', SESS_MODES.filter(x => x[0]), s ? s.mode || '' : def.mode), { sub: feeOf(info).on ? 'Học phí buổi Online và Offline khác nhau, cô chọn đúng hình thức nhé' : '' })}
     ${frow('Thời lượng', pillNum('smins', mins, { step: 15, unit: 'phút' }), { id: 'smins' })}
   </div>
-  <p class="fg-cap">Cô cần ghi</p>
-  <div class="fg">${frow('Nội dung học', `<textarea id="scontent" class="input" rows="3" maxlength="2000" placeholder="Hôm nay học gì?">${esc(s?.content || '')}</textarea>`, { id: 'scontent', cls: 'col' })}
-    ${frow('Nhận xét học sinh', `<textarea id="snote" class="input" rows="3" maxlength="2000" placeholder="Con học thế nào, cần chú ý gì…">${esc(s?.note || '')}</textarea>`, { id: 'snote', cls: 'col', sub: 'Chỉ phụ huynh xem được.' })}
-    <div class="fr col"><div class="fl"><span class="lbl">Bài tập về nhà</span></div>
+  ${efH('Cô cần ghi')}
+  <div class="fg ef ef-w">${frow('Nội dung học', `<textarea id="scontent" class="input" rows="3" maxlength="2000" placeholder="Hôm nay học gì?">${esc(s?.content || '')}</textarea>`, { id: 'scontent', cls: 'col', ic: 'book' })}
+    ${frow('Nhận xét học sinh', `<textarea id="snote" class="input" rows="3" maxlength="2000" placeholder="Con học thế nào, cần chú ý gì…">${esc(s?.note || '')}</textarea>`, { id: 'snote', cls: 'col', ic: 'note', sub: 'Chỉ phụ huynh xem được.' })}
+    <div class="fr col ei-r">${ei('steps')}<div class="fl"><span class="lbl">Bài tập về nhà</span></div>
       ${hws.length ? `<div class="list menu">${hws.map(t => `<button class="item nav" data-act="sess-save" data-id="${id}" data-hw="${t.id}"><span class="ico">📝</span><span class="txt"><span class="t">${esc(t.title)}</span><span class="s">${esc(hwState(t).txt)}</span></span>${CHEV}</button>`).join('')}</div>` : ''}
       <div class="hw-rows" id="shw-list" data-base="${hws.length}">${hws.length ? '' : hwRowInput(1)}</div>
       <button class="linkbtn hw-add" data-act="hw-row-add">${PLUS}Thêm nhiệm vụ</button></div>
-    ${frow('Hạn nộp', `<input id="shdue" class="pillin num" type="date" value="${esc(dueDef)}">`, { id: 'shdue', sub: 'Mặc định là buổi học tới' })}
-    <div class="fr"><button class="btn quiet sm" data-act="sess-save" data-id="${id || ''}" data-hw="new">📎 Đính kèm file (nếu có)</button></div></div>
-  ${prevHw.length ? `<p class="fg-cap">Bài tập buổi trước</p>
-  <div class="fg">${prevHw.map(t => hwCheckRow(t)).join('')}</div><p class="foot-note" style="margin:-8px 6px 0">Chọn Thiếu hoặc Không làm thì con bị trừ tiền theo mục phạt Thiếu BTVN của nhà.</p>` : ''}
-  <p class="fg-cap">Thêm nếu cần (không bắt buộc)</p>
-  <div class="fg">${frow('Sách, nguồn tham khảo', `<input id="ssrc" class="input" maxlength="200" value="${esc(s?.src || '')}" placeholder="Ví dụ: SGK tập 1, bài 1–4">`, { id: 'ssrc', cls: 'col' })}
-    ${frow('Mục tiêu buổi sau', `<input id="snext" class="input" maxlength="300" value="${esc(s?.next || '')}" placeholder="Ví dụ: chữa bài tập, sang chuyên đề mới">`, { id: 'snext', cls: 'col' })}
-    ${frow('Slide, tài liệu', attBox(), { cls: 'col', sub: 'File hoặc ảnh, mỗi file tối đa 8 MB' })}
-    ${frow('Link', `<textarea id="slinks" class="input" rows="2" maxlength="2000" placeholder="https://…">${esc(linkList(s?.links).join('\n'))}</textarea>`, { id: 'slinks', cls: 'col', sub: 'Canva, Google Drive… mỗi dòng một link' })}</div>
+    ${frow('Hạn nộp', `<input id="shdue" class="pillin num" type="date" value="${esc(dueDef)}">`, { id: 'shdue', ic: 'day', sub: 'Mặc định là buổi học tới' })}
+    <div class="fr ei-r">${ei('clip')}<button class="btn quiet sm" data-act="sess-save" data-id="${id || ''}" data-hw="new">Đính kèm file (nếu có)</button></div></div>
+  ${prevHw.length ? `${efH('Bài tập buổi trước')}
+  <div class="fg ef">${prevHw.map(t => hwCheckRow(t)).join('')}</div>${efF('Chọn Thiếu hoặc Không làm thì con bị trừ tiền theo mục phạt Thiếu BTVN của nhà.')}` : ''}
+  ${efH('Thêm nếu cần (không bắt buộc)')}
+  <div class="fg ef ef-w">${frow('Sách, nguồn tham khảo', `<input id="ssrc" class="input" maxlength="200" value="${esc(s?.src || '')}" placeholder="Ví dụ: SGK tập 1, bài 1–4">`, { id: 'ssrc', cls: 'col', ic: 'book' })}
+    ${frow('Mục tiêu buổi sau', `<input id="snext" class="input" maxlength="300" value="${esc(s?.next || '')}" placeholder="Ví dụ: chữa bài tập, sang chuyên đề mới">`, { id: 'snext', cls: 'col', ic: 'goal' })}
+    ${frow('Slide, tài liệu', attBox(), { cls: 'col', ic: 'clip', sub: 'File hoặc ảnh, mỗi file tối đa 8 MB' })}
+    ${frow('Link', `<textarea id="slinks" class="input" rows="2" maxlength="2000" placeholder="https://…">${esc(linkList(s?.links).join('\n'))}</textarea>`, { id: 'slinks', cls: 'col', ic: 'link', sub: 'Canva, Google Drive… mỗi dòng một link' })}</div>
   ${formFoot(s ? 'sess-del' : '', id, 'sess-save')}`);
   $('#modal .dialog')?.focus();
 }
@@ -683,19 +685,19 @@ export function hwForm(id, sessPre) {
   attStart(TEACH, t?.files);
   openModal(`<h2>${t ? 'Bài tập' : 'Giao bài tập'}</h2>
   ${longTitle('htitle', t?.title, 'Bài gì?')}
-  <div class="fg">
+  <div class="fg ef">
     <div class="fr col">${frow('Hạn nộp', `<input id="hdue" class="pillin num" type="date" value="${esc(t ? okDate(t.due) : nx ? key(nx) : '')}">`, { id: 'hdue', cls: 'in' })}
       <div class="row"><button class="btn quiet sm" data-act="hw-due" data-v="next">Buổi học tới</button><button class="btn quiet sm" data-act="hw-due" data-v="1">Ngày mai</button><button class="btn quiet sm" data-act="hw-due" data-v="7">Một tuần nữa</button><button class="btn quiet sm" data-act="hw-due" data-v="">Không có hạn</button></div></div>
     ${ss.length ? frow('Của buổi', pillSel('hsess', [['', 'Không gắn buổi'], ...ss.map(s => [s.id, `Buổi ${s.no}${s.date ? ' · ' + dm(parse(s.date)) : ''}`])], ss.some(s => s.id === sess) ? sess : ''), { id: 'hsess' }) : ''}
   </div>
-  <div class="fg">${frow('Hướng dẫn', `<textarea id="hnotes" class="input" rows="3" maxlength="2000" placeholder="Làm vào vở nào, trang mấy, cần chú ý gì…">${esc(t?.notes || '')}</textarea>`, { id: 'hnotes', cls: 'col' })}
-    ${frow('Các bước', `<textarea id="hsteps" class="input" rows="2" placeholder="Ôn lại lý thuyết&#10;Làm phiếu bài tập">${esc(cleanSteps(t?.steps).map(x => x.t).join('\n'))}</textarea>`, { id: 'hsteps', cls: 'col', sub: 'Không bắt buộc. Mỗi dòng một bước, con tick từng bước.' })}</div>
-  <div class="fg">${frow('Đính kèm', attBox(), { cls: 'col', sub: 'Phiếu bài tập, ảnh chụp đề… con mở được ngay trong bài. Mỗi file tối đa 8 MB.' })}
-    ${frow('Link', `<textarea id="hlinks" class="input" rows="2" maxlength="2000" placeholder="https://…">${esc(linkList(t?.links).join('\n'))}</textarea>`, { id: 'hlinks', cls: 'col', sub: 'Canva, Google Drive… mỗi dòng một link' })}</div>
-  ${t && cleanFiles(t.sub).length ? `<div class="fg">${frow('Bài con nộp', subFiles(TEACH, id, cleanFiles(t.sub), false) + `<div class="row"><button class="btn quiet sm" data-act="sub-dl" data-id="${esc(id)}">⬇️ Tải tất cả ${cleanFiles(t.sub).length} file về máy</button></div>`, { cls: 'col', sub: `${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' · nộp ngày ' + dm(parse(t.subAt)) : ''} · bấm vào file để xem` })}</div>` : ''}
-  ${t ? `<div class="fg">${frow('Nhận bài', segPick('hgot', [['0', 'Chưa nhận'], ['1', 'Đã nhận']], t.got ? '1' : '0'), { sub: cleanFiles(t.sub).length && t.done ? `Con đã nộp ${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' ngày ' + dm(parse(t.subAt)) : ''}. Xem xong thì chọn Đã nhận` : cleanFiles(t.sub).length ? `Con đã tải lên ${cleanFiles(t.sub).length} file nhưng chưa bấm Nộp bài` : t.done ? `Con báo đã làm xong${okDate(t.doneAt) ? ' ngày ' + dm(parse(t.doneAt)) : ''}` : 'Con chưa báo làm xong. Ghi điểm thì bài tự tính là đã nhận' })}
+  <div class="fg ef ef-w">${frow('Hướng dẫn', `<textarea id="hnotes" class="input" rows="3" maxlength="2000" placeholder="Làm vào vở nào, trang mấy, cần chú ý gì…">${esc(t?.notes || '')}</textarea>`, { id: 'hnotes', cls: 'col', ic: 'note' })}
+    ${frow('Các bước', `<textarea id="hsteps" class="input" rows="2" placeholder="Ôn lại lý thuyết&#10;Làm phiếu bài tập">${esc(cleanSteps(t?.steps).map(x => x.t).join('\n'))}</textarea>`, { id: 'hsteps', cls: 'col', ic: 'steps', sub: 'Không bắt buộc. Mỗi dòng một bước, con tick từng bước.' })}</div>
+  <div class="fg ef ef-w">${frow('Đính kèm', attBox(), { cls: 'col', ic: 'clip', sub: 'Phiếu bài tập, ảnh chụp đề… con mở được ngay trong bài. Mỗi file tối đa 8 MB.' })}
+    ${frow('Link', `<textarea id="hlinks" class="input" rows="2" maxlength="2000" placeholder="https://…">${esc(linkList(t?.links).join('\n'))}</textarea>`, { id: 'hlinks', cls: 'col', ic: 'link', sub: 'Canva, Google Drive… mỗi dòng một link' })}</div>
+  ${t && cleanFiles(t.sub).length ? `<div class="fg ef">${frow('Bài con nộp', subFiles(TEACH, id, cleanFiles(t.sub), false) + `<div class="row"><button class="btn quiet sm" data-act="sub-dl" data-id="${esc(id)}">⬇️ Tải tất cả ${cleanFiles(t.sub).length} file về máy</button></div>`, { cls: 'col', sub: `${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' · nộp ngày ' + dm(parse(t.subAt)) : ''} · bấm vào file để xem` })}</div>` : ''}
+  ${t ? `<div class="fg ef ef-w">${frow('Nhận bài', segPick('hgot', [['0', 'Chưa nhận'], ['1', 'Đã nhận']], t.got ? '1' : '0'), { sub: cleanFiles(t.sub).length && t.done ? `Con đã nộp ${cleanFiles(t.sub).length} file${okDate(t.subAt) ? ' ngày ' + dm(parse(t.subAt)) : ''}. Xem xong thì chọn Đã nhận` : cleanFiles(t.sub).length ? `Con đã tải lên ${cleanFiles(t.sub).length} file nhưng chưa bấm Nộp bài` : t.done ? `Con báo đã làm xong${okDate(t.doneAt) ? ' ngày ' + dm(parse(t.doneAt)) : ''}` : 'Con chưa báo làm xong. Ghi điểm thì bài tự tính là đã nhận' })}
     ${frow('Điểm', `<input id="hscore" class="pillin txt" maxlength="30" value="${esc(t.score || '')}" placeholder="9/10">`, { id: 'hscore' })}
-    ${frow('Nhận xét bài làm', `<textarea id="hreview" class="input" rows="3" maxlength="2000" placeholder="Con làm tốt phần nào, cần sửa gì…">${esc(t.review || '')}</textarea>`, { id: 'hreview', cls: 'col', sub: 'Con và phụ huynh đều đọc được' })}</div>` : ''}
+    ${frow('Nhận xét bài làm', `<textarea id="hreview" class="input" rows="3" maxlength="2000" placeholder="Con làm tốt phần nào, cần sửa gì…">${esc(t.review || '')}</textarea>`, { id: 'hreview', cls: 'col', ic: 'note', sub: 'Con và phụ huynh đều đọc được' })}</div>` : ''}
   ${formFoot(t ? 'hw-del' : '', id, 'hw-save', t ? 'Lưu' : 'Giao bài')}`);
   teachFocus('htitle', !t);
   loadThumbs();
@@ -733,25 +735,25 @@ export function classForm(id, kidPre, namePre) {
   openModal(`<h2>${c ? 'Sửa sổ học' : 'Sổ học của cô'}</h2>
   ${titleCard('clname', c?.name || namePre, 'Môn gì?', { attr: 'list="cl-list"' })}
   <datalist id="cl-list">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-  <div class="fg">
+  <div class="fg ef">
     ${kids.length > 1 ? kidRow('Con', 'clkid', 'radio', [kid]) : `<input type="hidden" name="clkid" value="${kid}">`}
     ${frow('Tên cô', `<input id="clteacher" class="pillin txt" maxlength="30" value="${esc(c?.teacher || '')}" placeholder="Cô Lan">`, { id: 'clteacher' })}
     ${frow('Tên sổ', `<input id="clbook" class="pillin txt" maxlength="40" value="${esc(c?.book || '')}" placeholder="Nhật ký học ${esc(c?.name || namePre || 'Toán')}">`, { id: 'clbook', sub: 'Không bắt buộc. Để trống thì gọi là Nhật ký học và tên môn.' })}
   </div>
-  <div class="fg">
+  <div class="fg ef">
     ${frow('Học phí', pillNum('clfee', feeOf(c).fee || '', { step: 10000, ph: '0' }), { id: 'clfee', sub: 'Không bắt buộc. App đếm số buổi cô đã dạy mỗi tháng rồi nhân ra học phí; cô cũng thấy con số này.' })}
     ${frow('Buổi Online', pillNum('clfeeon', feeOf(c).on || '', { step: 5000, ph: '0' }), { id: 'clfeeon', sub: 'Chỉ ghi khi buổi Online có mức khác. App tính theo hình thức cô ghi ở từng buổi.' })}
     ${frow('Tính theo', pillSel('clfeeby', [['buoi', 'Mỗi buổi'], ['gio', 'Mỗi giờ']], feeOf(c).by), { id: 'clfeeby' })}
     <div class="fr">${toggle('clfeeshow', 'Hiện phần học phí <span class="fs">Bảng số buổi và học phí theo tháng, ở màn của cô và phần bố mẹ xem. Tắt để tạm ẩn</span>', !feeOf(c).off)}</div>
   </div>
-  <p class="muted small lead">Lưu xong app tạo một link riêng cho cô. Cô mở link là ghi được buổi học, nhận xét và giao bài tập; cô không thấy việc nhà, tiền hay phần khác của gia đình. Đặt tên môn trùng với buổi học thêm (ví dụ Toán) thì hạn nộp bài tự đặt vào buổi học tới.</p>
+  ${efF('Lưu xong app tạo một link riêng cho cô. Cô mở link là ghi được buổi học, nhận xét và giao bài tập; cô không thấy việc nhà, tiền hay phần khác của gia đình. Đặt tên môn trùng với buổi học thêm (ví dụ Toán) thì hạn nộp bài tự đặt vào buổi học tới.')}
   ${formFoot(c ? 'cls-del' : '', id, 'cls-save', 'Lưu', 'Xoá sổ')}`);
 }
 export function classLinkSheet(id, c = classesList().find(x => x.id === id)) {
   if (!c) return;
   openModal(`<h2>Link cho ${esc(c.teacher || 'cô')}</h2>
   <p class="muted small lead">Gửi link này cho ${esc(c.teacher || 'cô')} qua Zalo. Cô mở link trên điện thoại hoặc máy tính là vào thẳng ${esc(c.book ? c.book : 'sổ học ' + c.name)} của ${esc(kidName(c.kid))}, không cần đăng ký hay mật khẩu. Link này là chìa khoá của sổ, chỉ gửi cho cô.</p>
-  <div class="fg"><div class="fr col"><div class="copyrow"><input class="input" id="cl-link" readonly value="${esc(teacherLink(c.code))}" onfocus="this.select()"><button class="btn primary sm" data-act="cls-copy" data-id="${c.id}">Sao chép</button></div></div></div>
+  <div class="fg ef"><div class="fr col"><div class="copyrow"><input class="input" id="cl-link" readonly value="${esc(teacherLink(c.code))}" onfocus="this.select()"><button class="btn primary sm" data-act="cls-copy" data-id="${c.id}">Sao chép</button></div></div></div>
   <div class="foot"><button class="btn quiet" data-act="close">Xong</button></div>`);
 }
 // Link của tất cả các cô trong một chỗ: sao chép từng link, hoặc cả danh sách để lưu lại.
@@ -760,7 +762,7 @@ export function classLinksSheet(kidId) {
   const all = list.map(c => `${c.teacher || 'Cô'} – ${c.name} của ${kidName(c.kid)}:\n${teacherLink(c.code)}`).join('\n\n');
   openModal(`<h2>Link cho các cô</h2>
   <p class="muted small lead">Mỗi cô một link riêng. Gửi đúng link cho từng cô qua Zalo: cô mở là vào thẳng sổ học của lớp mình, không cần đăng ký hay mật khẩu. Link là chìa khoá của sổ, đừng gửi nhầm cô.</p>
-  <div class="fg">${list.map(c => `<div class="fr col"><div class="fl"><span class="lbl">${esc(c.teacher || 'Cô')} · ${esc(c.name)} của ${esc(kidName(c.kid))}</span></div>
+  <div class="fg ef">${list.map(c => `<div class="fr col"><div class="fl"><span class="lbl">${esc(c.teacher || 'Cô')} · ${esc(c.name)} của ${esc(kidName(c.kid))}</span></div>
     <div class="copyrow"><input class="input" readonly value="${esc(teacherLink(c.code))}" onfocus="this.select()" aria-label="Link của ${esc(c.teacher || 'cô')}"><button class="btn primary sm" data-act="cls-copy" data-link="${esc(teacherLink(c.code))}" data-who="${esc(c.teacher || 'cô')}">Sao chép</button></div></div>`).join('')}</div>
   ${list.length > 1 ? `<div class="row"><button class="btn quiet sm" data-act="cls-copy" data-link="${esc(all)}" data-who="">Sao chép cả ${list.length} link kèm tên cô</button></div>` : ''}
   <div class="foot"><button class="btn quiet" data-act="close">Xong</button></div>`);
@@ -855,11 +857,11 @@ const SUB_BUSY = {};   // mã bài → số file đang tải lên
 function subSection(tid, code, w) {
   const files = cleanFiles(w.sub), busy = SUB_BUSY[tid] || 0;
   if (w.got && !files.length) return '';
-  return `<div class="fg"><div class="fr col"><div class="fl"><span class="lbl">Nộp bài</span><span class="fs">${!files.length ? 'Chụp ảnh từng trang bài làm hoặc chọn ảnh, file PDF. Đủ hết các trang thì bấm nút Nộp bài.'
-      : w.done ? `Đã nộp ${files.length} file${okDate(w.subAt) ? ' ngày ' + dm(parse(w.subAt)) : ''}. Cô xem được ngay.` : `Đã tải lên ${files.length} file, <b>chưa nộp</b>. Còn trang nào thì chụp thêm, đủ rồi bấm nút Nộp bài.`}</span></div>
+  return `${efH('Nộp bài')}<div class="fg ef"><div class="fr col">
     ${subFiles(code, tid, files, !w.got)}
     ${busy ? `<div class="att-busy" role="status">Đang nộp ${busy} file…</div>` : ''}
-    ${w.got ? '' : `<label class="btn ${files.length ? 'quiet' : 'primary'} sm file-btn sub-btn">📷 ${files.length ? 'Thêm ảnh hoặc file' : 'Chụp ảnh hoặc chọn file'}<input type="file" id="sub-file" data-tid="${esc(tid)}" accept="image/*,application/pdf" multiple></label>`}</div></div>`;
+    ${w.got ? '' : `<label class="btn ${files.length ? 'quiet' : 'primary'} sm file-btn sub-btn">📷 ${files.length ? 'Thêm ảnh hoặc file' : 'Chụp ảnh hoặc chọn file'}<input type="file" id="sub-file" data-tid="${esc(tid)}" accept="image/*,application/pdf" multiple></label>`}</div></div>${efF(`${!files.length ? 'Chụp ảnh từng trang bài làm hoặc chọn ảnh, file PDF. Đủ hết các trang thì bấm nút Nộp bài.'
+      : w.done ? `Đã nộp ${files.length} file${okDate(w.subAt) ? ' ngày ' + dm(parse(w.subAt)) : ''}. Cô xem được ngay.` : `Đã tải lên ${files.length} file, <b>chưa nộp</b>. Còn trang nào thì chụp thêm, đủ rồi bấm nút Nộp bài.`}`)}`;
 }
 export const subMay = t => !!t && (deviceRole() === 'parent' || t.kid === deviceRole());
 export async function subAdd(tid, list) {
@@ -890,13 +892,13 @@ export function hwView(tid) {
   if (cleanFiles(w.files).length) printPrefetch(tid, c.code, w.files);
   openModal(`<h2>Bài cô giao</h2>
   <div class="fg f-title"><div class="ft"><div class="hw-title">${esc(w.title)}</div></div></div>
-  <div class="fg">${frow('Môn', `<span class="fv-val">${subjDot(t.subj)}${esc(c.name)}${c.teacher ? ' · ' + esc(c.teacher) : ''}</span>`)}
+  <div class="fg ef">${frow('Môn', `<span class="fv-val">${subjDot(t.subj)}${esc(c.name)}${c.teacher ? ' · ' + esc(c.teacher) : ''}</span>`)}
     ${frow('Hạn nộp', `<span class="fv-val ${st.k === 'late' ? 'late' : ''}">${w.due ? esc(`${dateTxt(w.due)}${w.got || w.done ? '' : ' · ' + (daysTo(w.due) < 0 ? st.txt : daysTo(w.due) < 2 ? dueLabel(w.due) : `còn ${daysTo(w.due)} ngày`)}`) : 'Chưa có hạn'}</span>`)}
     ${frow('Tình trạng', `<span class="fv-val hw-st ${st.k}">${esc(w.got ? (w.chk ? 'Cô đã kiểm tra: ' + CHK[w.chk] : 'Cô đã nhận bài') : w.done ? (subs ? 'Đã nộp bài, chờ cô nhận' : 'Đã báo làm xong, chờ cô nhận') : subs ? 'Chưa nộp' : 'Đang làm')}</span>`)}
     ${w.score ? frow('Điểm', `<span class="fv-val"><b class="num">${esc(w.score)}</b></span>`) : ''}</div>
-  ${w.review ? `<div class="fg">${frow('Cô nhận xét', `<div class="so-p">${esc(w.review)}</div>`, { cls: 'col' })}</div>` : ''}
-  ${w.notes ? `<div class="fg">${frow('Cô dặn', `<div class="so-p">${esc(w.notes)}</div>`, { cls: 'col' })}</div>` : ''}
-  ${attView(c.code, w.files, w.links) ? `<div class="fg">${frow('Đính kèm', attView(c.code, w.files, w.links), { cls: 'col', sub: 'Bấm để mở' })}
+  ${w.review ? `${efH('Cô nhận xét')}<div class="fg ef"><div class="fr col"><div class="so-p">${esc(w.review)}</div></div></div>` : ''}
+  ${w.notes ? `${efH('Cô dặn')}<div class="fg ef"><div class="fr col"><div class="so-p">${esc(w.notes)}</div></div></div>` : ''}
+  ${attView(c.code, w.files, w.links) ? `${efH('Đính kèm')}<div class="fg ef"><div class="fr col">${attView(c.code, w.files, w.links)}</div>
     ${cleanFiles(w.files).length ? (deviceRole() !== 'parent' ? `<div class="fr col"><div class="fl"><span class="lbl">Cần in bài?</span><span class="fs">Bấm nút, chọn Zalo rồi chọn bố hoặc mẹ để gửi file</span></div>
       <div class="row print-ask"><button class="btn quiet sm" data-act="print-ask" data-id="${esc(tid)}">🖨️ Nhờ bố mẹ in</button></div></div>`
       : `<div class="fr col"><div class="fl"><span class="lbl">In bài</span><span class="fs">Bấm nút, chọn Zalo (hoặc ứng dụng khác) rồi chọn người nhận</span></div>
