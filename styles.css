@@ -1192,7 +1192,7 @@ button.big-item.fun.locked{cursor:pointer}
 .fg .row{gap:10px 6px}
 .fg .btn.sm{border:0;box-shadow:none;background:var(--fill);border-radius:999px;font-weight:400}
 .fg .btn.sm:active:not([disabled]){transform:none;opacity:.55}
-/* Thẻ form kiểu Lịch của iOS (TK-APP-11), dùng ở form buổi học thêm và bài tập (.ef-w, theo Lời nhắc, TK-APP-12: cột chữ lùi thêm 4): tên nhóm trên thẻ, icon nét ở đầu dòng, giá trị là chữ xám có mũi tên lên xuống, ô nhập nằm thẳng trên dòng. */
+/* Thẻ form kiểu Lịch của iOS (TK-APP-11), dùng cho mọi form (.ef-w, theo Lời nhắc, TK-APP-12: icon nhỏ hơn, cột chữ lùi thêm 4): tên nhóm trên thẻ, icon nét ở đầu dòng, giá trị là chữ xám có mũi tên lên xuống, ô nhập nằm thẳng trên dòng. */
 .dialog:has(>.ef) .ft{min-height:55px}
 .dialog:has(>.ef) .ft-input{font-size:1.375rem}
 .fg.ef{--pill:color-mix(in srgb,var(--label) 8.6%,transparent);padding:0 20px 0 21px}
@@ -1209,7 +1209,7 @@ button.big-item.fun.locked{cursor:pointer}
 .ef .pillin{margin-right:-4px;min-width:78px;padding:0 11px;border:4px solid transparent;background-clip:padding-box;font-size:1.0625rem}
 .ef .pillin.txt,.fg.ef .input:not(.ft-input){min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:1.0625rem;color:var(--label)}
 .ef .pillin.txt{text-align:right}
-.ef .pillin.txt::-webkit-calendar-picker-indicator{display:none!important}
+.ef .pillin.txt::-webkit-calendar-picker-indicator,.dialog:has(>.ef) .ft-input::-webkit-calendar-picker-indicator{display:none!important}
 .fg.ef .input:not(.ft-input):focus,.ef .pillin.txt:focus{box-shadow:none;outline:none}
 .ef .input::placeholder,.ef .pillin::placeholder{color:var(--ef-val);opacity:1}
 .ef .pillsel{padding:0 17px 0 0;border-radius:0;background-color:transparent;color:var(--ef-val);font-size:1.0625rem;text-align:right;
@@ -1243,6 +1243,42 @@ button.big-item.fun.locked{cursor:pointer}
 .ef .subj-f>.fs{margin-top:4px}
 .fg.ef .step-r textarea.input:not(.ft-input){min-height:100px;padding:14px 0;line-height:24px;resize:none;field-sizing:content}
 .ef .step-r .ei{align-content:start;top:19.5px}
+/* Phần thêm của .ef cho các form còn lại: dòng có lời giải thích, công tắc, ô số, ô nhiều dòng, giá trị chỉ xem, link, việc ôn, môn học, nhiệm vụ */
+.fg.ef{--sep:color-mix(in srgb,var(--label) 9.3%,transparent)}
+.ef.f-adv[open]>summary+.fr{border-top:0}
+.ef .fr:not(.col,.in):has(>.fl>.fs:not(:empty)){grid-template-rows:minmax(44px,auto) auto;gap:0 12px;padding-top:3px;padding-bottom:13px}
+.ef .fr:not(.col,.in):has(>.fl>.fs)>.fl>.fs{margin-top:-3px}
+.ef button.pillin{max-width:none;white-space:nowrap}
+.dialog:has(>.ef)>.lead{margin:-4px 21px 0}
+.ef .fr:not(.col,.in):has(>.fl>.fs:not(:empty))>.ei,.ef .fr.col.ei-r>.ei{bottom:auto;height:50px}
+.ef .toggle{font-size:1.0625rem;color:var(--label)}
+.dialog:has(>.ef) .hw-title{padding:12px 0}
+.ef .fr:has(>.toggle .fs){padding:11px 0 13px}
+.ef .pillin.txt{width:auto;min-width:0;flex:1}
+.ef .fr:has(>.pillin.txt)>.fl{flex:none}
+.ef .fr:not(.col):has(>.fl>.fs):has(>.pillin.txt){grid-template-columns:auto minmax(0,1fr)}
+.ef .fr:has(>.fl>.fs)>.pillin.txt{justify-self:stretch}
+.dialog:has(>.ef) input.input,.ef .pillin.txt{text-overflow:ellipsis}
+.ef .pillnum{margin-right:-4px;border:4px solid transparent;background-clip:padding-box;font-size:1.0625rem}
+.ef .pillnum input{width:72px;min-width:36px;max-width:104px;min-height:36px;padding:0;color:var(--label)}
+@supports (field-sizing:content){.ef .pillnum input{width:auto;field-sizing:content}}
+.ef .pillnum button{width:28px;height:28px}
+.ef .pillnum button+input{margin-left:6px}
+.ef .pillnum span{padding-left:2px}
+.ef .pillnum button::after{inset:-8px}
+.ef .fr.col:has(>.input){gap:0;padding-bottom:6px}
+.fg.ef textarea.input:not(.ft-input){padding:10px 0;line-height:24px;resize:none;field-sizing:content}
+.ef .fv-val,.ef .so-p{font-size:1.0625rem}
+.ef .fv-val:not(.late,.hw-st){color:var(--ef-val)}
+.fg.ef .copyrow .btn.primary{padding:0;background:none;color:var(--accent-ink);font-size:1.0625rem;font-weight:400}
+.fg.ef .copyrow .input:not(.ft-input){font-size:0.9375rem;color:var(--ef-val)}
+.ef .fr.plan-f{padding:4px 0 14px}
+.ef .plan-rows,.ef .subj-rows,.ef .hw-rows{gap:0}
+.ef .plan-row+.plan-row,.ef .subj-row+.subj-row{border-top:1px solid var(--sep)}
+.fg.ef .hw-in+.hw-in:not(.ft-input){border-top:1px solid var(--sep)}
+.fg.ef .plan-row .plan-d:not(.ft-input){width:116px;font-size:0.875rem;color:var(--accent-ink)}
+.ef .subj-row{min-height:48px;font-size:0.9375rem}
+.ef .subj-lunch{margin:4px 0}
 .fg.f-pad{padding:14px;display:flex;flex-direction:column;gap:10px}
 .fg.lgo{gap:0}
 .fg>.list{padding:2px 0}

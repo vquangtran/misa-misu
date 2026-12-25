@@ -7,7 +7,7 @@ import { eventsList, eventsOf, eventTitle, holidayOn, kidName, kidsList, lessonM
 import { addBtn, ava, barCount, blankAdd, editBtn, kidChip, kidTabs, lessonIcon, mini, noKids, pillBar, plusBtn, secHead, secIsOpen, subjDot, subjTint,
   suggest } from './giao-dien.js';
 import { timeRow } from './chon-gio.js';
-import { FORM_ICO, formFoot, frow, kidRow, openModal, pillSel, radioVal, titleCard, toggle } from './form.js';
+import { areaCard, efF, efH, FORM_ICO, formFoot, frow, kidRow, openModal, pillSel, radioVal, titleCard, toggle } from './form.js';
 import { quizBtn, quizLast, quizRef, quizWeak } from './luyen-thi.js';
 import { classesList, classesSection, classTasks, hwState, linkList, noteLinks, soPage } from './so-hoc.js';
 
@@ -105,7 +105,7 @@ export function eventForm(id, kidPre, pre = null) {
   const kind = e?.kind || 'event';
   openModal(`<h2>${id ? 'Sửa mốc' : pre ? 'Thêm ngày nghỉ' : 'Thêm mốc năm học'}</h2>
   ${titleCard('ename', e?.name, pre ? 'Lý do nghỉ (không bắt buộc)' : 'Tên mốc', { max: 60, icoName: 'eico', icons: EVENT_ICONS, ico: e?.icon || EVENT_KINDS.find(x => x[0] === kind)[2], attr: id ? '' : 'data-new="1"' })}
-  <div class="fg">
+  <div class="fg ef">
     ${frow('Loại', pillSel('ekind', EVENT_KINDS.filter(x => x[0] !== 'exam').map(([v, l]) => [v, l]), kind), { id: 'ekind', sub: EVENT_HELP[kind], subId: 'ekind-help' })}
     ${frow('Nghỉ gì', pillSel('eoff', OFF_KINDS, offOf(e)), { id: 'eoff', cls: 'ehol-f', hidden: kind !== 'holiday', sub: 'Học chính là ở trường. Nghỉ học thêm thì các buổi học thêm ngày đó nghỉ' })}
     ${frow('Từ ngày', `<input id="efrom" class="pillin num" type="date" value="${esc(e?.from || '')}">`, { id: 'efrom' })}
@@ -126,7 +126,7 @@ export function yearForm() {
   const pre = kids.filter(k => /(^|\D)4(\D|$)/.test(tkbOf(k.id)?.cls || '')).map(k => k.id);
   openModal(`<h2>Mốc ${SAMPLE_YEAR.label}</h2>
   <p class="muted small lead">Khung thời gian năm học khối 4 theo hướng dẫn của Bộ GD&ĐT và Sở GD&ĐT Hà Nội: ${miss.length} mốc, từ ngày tập trung đến bế giảng. Thêm xong sửa lại tuỳ ý.</p>
-  ${kids.length > 1 ? `<div class="fg">${kidRow('Cho con nào', 'ykid', 'checkbox', pre, 'Không chọn ai thì là mốc chung của cả nhà')}</div>` : ''}
+  ${kids.length > 1 ? `<div class="fg ef">${kidRow('Cho con nào', 'ykid', 'checkbox', pre, 'Không chọn ai thì là mốc chung của cả nhà')}</div>` : ''}
   <div class="fg"><div class="list">${miss.map(e => `<div class="item"><span class="ico">${e.icon}</span><div class="txt"><div class="t">${esc(e.name)}</div><div class="s num">${esc(eventRange({ ...e, to: e.to || e.from }))}</div></div></div>`).join('')}</div></div>
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="year-add">Thêm ${miss.length} mốc</button></div>`);
 }
@@ -378,7 +378,7 @@ export function taskForm(id, kidPre, lock) {
   </div>
   ${subs.length || extra.length ? '<p class="ef-f">Chọn môn thì hạn nộp tự đặt vào buổi học tới của môn đó.</p>' : ''}
   <h3 class="ef-h">Các bước</h3>
-  <div class="fg ef ef-w"><div class="fr ei-r step-r"><span class="ei">${FORM_ICO.steps}</span><textarea id="tsteps" class="input" rows="3" placeholder="Đọc đề&#10;Làm nháp&#10;Chép vào vở" aria-label="Các bước">${esc((t?.steps || []).map(x => x.t).join('\n'))}</textarea></div></div>
+  ${areaCard('tsteps', 'Các bước', 'steps', (t?.steps || []).map(x => x.t).join('\n'), 'Đọc đề&#10;Làm nháp&#10;Chép vào vở')}
   <p class="ef-f">Mỗi dòng một bước. Con tick từng bước.</p>
   ${formFoot(t ? 'task-del' : '', id, 'task-save')}`);
 }
@@ -518,7 +518,7 @@ export function examForm(id, kidPre, pre = null) {
   openModal(`<h2>${id ? 'Sửa lịch thi' : 'Thêm lịch thi'}</h2>
   ${titleCard('xname', e?.name, 'Kỳ thi gì? Ví dụ: Kiểm tra học kì I', { max: 60, icoName: 'xico', icons: EXAM_ICONS, ico: e?.icon || '📝', attr: 'list="xname-list"' })}
   <datalist id="xname-list">${names.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
-  <div class="fg">
+  <div class="fg ef">
     <div class="fr col exam-subj">${frow('Môn thi', `<input id="xsubj" class="pillin txt" list="xsubj-list" maxlength="40" value="${esc(e?.subj || '')}" placeholder="Toán">`, { id: 'xsubj', cls: 'in' })}
       <datalist id="xsubj-list">${[...new Set([...subs, ...SUBJECTS])].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
       <div class="row" id="xsubj-chips">${examSubjChips(kid)}</div>
@@ -527,10 +527,14 @@ export function examForm(id, kidPre, pre = null) {
     ${frow('Đến ngày', `<input id="xto" class="pillin num" type="date" value="${esc(e?.to && e.to !== e.from ? e.to : '')}">`, { id: 'xto', sub: 'Bỏ trống nếu chỉ một ngày' })}
     ${kids.length > 1 ? kidRow('Của con nào', 'xkid', 'radio', [kid]) : `<input type="hidden" name="xkid" value="${kid}">`}
   </div>
-  <div class="fg">${frow('Nội dung ôn tập', `<textarea id="xcontent" class="input" rows="4" maxlength="2000" placeholder="Phân số&#10;Hình bình hành, hình thoi&#10;Đề cương cô phát">${esc(e?.content || '')}</textarea>`, { id: 'xcontent', cls: 'col', sub: 'Mỗi dòng một phần cần ôn' })}</div>
-  <div class="fg"><div class="fr col"><div class="fl"><span class="lbl">Kế hoạch ôn tập</span><span class="fs">Ngày nào ôn gì. Tới ngày, việc ôn hiện ở màn Hôm nay để con tick.</span></div>
+  ${efH('Nội dung ôn tập')}
+  ${areaCard('xcontent', 'Nội dung ôn tập', 'book', e?.content, 'Phân số&#10;Hình bình hành, hình thoi&#10;Đề cương cô phát', 'rows="4" maxlength="2000"')}
+  ${efF('Mỗi dòng một phần cần ôn.')}
+  ${efH('Kế hoạch ôn tập')}
+  <div class="fg ef ef-w"><div class="fr col plan-f">
     <div class="plan-rows" id="xplan">${planRows(plan.length ? plan : [{}])}</div>
     <div class="row"><button class="linkbtn hw-add" data-act="plan-row-add">${PLUS}Thêm việc ôn</button><span style="flex:1"></span><button class="btn quiet sm" data-act="plan-fill">Chia nội dung đều tới ngày thi</button></div></div></div>
+  ${efF('Ngày nào ôn gì. Tới ngày, việc ôn hiện ở màn Hôm nay để con tick.')}
   ${formFoot(id ? 'exam-del' : '', id, 'exam-save')}`);
 }
 
@@ -649,13 +653,14 @@ export function tkbForm(kidId, draft) {
   const filled = d => draft.rows.filter(r => String((r.d || {})[d] || '').trim()).length;
   const offer = tkbOffer(k) && tkbSig(draft) !== tkbSig(sampleTkb(tkbOffer(k)));
   openModal(`<h2>Thời khoá biểu của ${esc(k.name)}</h2>
-  <div class="fg">
+  <div class="fg ef">
     ${frow('Lớp', `<input id="tcls" class="pillin txt" maxlength="20" value="${esc(draft.cls || '')}" placeholder="Lớp 4A">`, { id: 'tcls' })}
     ${frow('Năm học', `<input id="tyear" class="pillin txt" maxlength="20" value="${esc(draft.year || '')}" placeholder="2026 – 2027">`, { id: 'tyear' })}
     <div class="fr">${toggle('tsat', 'Học cả Thứ Bảy', days.includes(6))}</div>
     ${frow('Nghỉ trưa', pillSel('tlunch', [[0, 'Không nghỉ trưa'], ...Array.from({ length: Math.max(0, n - 1) }, (_, i) => [i + 1, `Sau tiết ${i + 1}`])], lunch <= 0 || lunch >= n ? 0 : lunch), { id: 'tlunch' })}
   </div>
-  <div class="fg"><div class="fr col"><div class="fl"><span class="lbl">1. Giờ của các tiết</span></div>
+  ${efH('1. Giờ của các tiết')}
+  <div class="fg"><div class="fr col">
     <table class="tkb-times"><thead><tr><th>Tiết</th><th>Bắt đầu</th><th>Kết thúc</th><th></th></tr></thead><tbody>
     ${draft.rows.map((r, i) => `<tr data-r="${i}"><td class="num"><b>${i + 1}</b></td>
       <td><input class="input num" type="time" data-f="s" value="${esc(r.s || '')}" aria-label="Tiết ${i + 1} bắt đầu"></td>
@@ -664,10 +669,12 @@ export function tkbForm(kidId, draft) {
     </tbody></table>
     <div class="row"><button class="btn quiet sm" data-act="tkb-row-add">+ Thêm tiết</button></div></div></div>
   ${offer ? suggest(`Có sẵn ${esc(sampleLabel(tkbOffer(k)))}`, `Giờ và môn của ${tkbOffer(k).times.length} tiết, Thứ Hai đến Thứ Sáu. Điền xong vẫn sửa được.`, 'Điền sẵn', 'tkb-sample') : ''}
-  <div class="fg"><div class="fr col"><div class="fl"><span class="lbl">2. Môn học từng ngày</span><span class="fs">Nhập xong ${WDN(ed)} thì chọn ngày tiếp theo. Gõ vài chữ đầu để chọn môn có sẵn.</span></div>
+  ${efH('2. Môn học từng ngày')}
+  <div class="fg ef"><div class="fr col subj-f2">
     <div class="seg">${days.map(d => `<label><input type="radio" name="tday" value="${d}" ${d === ed ? 'checked' : ''}><span>${WDN(d)}${filled(d) ? ` <i class="cnt num">${filled(d)}</i>` : ''}</span></label>`).join('')}</div>
     <div class="subj-rows">${draft.rows.map((r, i) => `${i > 0 && i === lunch ? '<div class="subj-lunch">🍱 Nghỉ trưa</div>' : ''}
       <label class="subj-row"><span class="num"><b>Tiết ${i + 1}</b> ${esc(r.s || '')}</span><input class="input" list="subj-list" maxlength="24" data-r="${i}" data-d="${ed}" value="${esc((r.d || {})[ed] || '')}" placeholder="Không có tiết"></label>`).join('')}</div></div></div>
+  ${efF(`Nhập xong ${WDN(ed)} thì chọn ngày tiếp theo. Gõ vài chữ đầu để chọn môn có sẵn.`)}
   <datalist id="subj-list">${subjects.map(s => `<option value="${esc(s)}">`).join('')}</datalist>
   ${formFoot(saved ? 'tkb-del' : '', kidId, 'tkb-save', 'Lưu', 'Xoá thời khoá biểu')}`, false, !!draft.keep);
 }

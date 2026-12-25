@@ -97,7 +97,7 @@ function kidMay(a, b) {
 const confirmArm = {};
 // Sao chép link; máy không cho sao chép thì hiện link để bấm giữ rồi chép.
 function copyLink(link, title, done) {
-  const fallback = () => openModal(`<h2>${title}</h2><div class="fg"><input class="input" readonly value="${esc(link)}" onfocus="this.select()"></div><div class="foot"><button class="btn primary" data-act="close">Xong</button></div>`);
+  const fallback = () => openModal(`<h2>${title}</h2><div class="fg ef"><input class="input" readonly value="${esc(link)}" onfocus="this.select()"></div><div class="foot"><button class="btn primary" data-act="close">Xong</button></div>`);
   if (navigator.clipboard) navigator.clipboard.writeText(link).then(() => { closeModal(); toast(done); }, fallback); else fallback();
 }
 function armed(btn, label) {

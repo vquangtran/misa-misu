@@ -6,8 +6,8 @@ import { ava, mini } from './giao-dien.js';
 
 // ---------- form dạng nhóm thẻ: mỗi dòng một nhãn bên trái và giá trị bên phải ----------
 // Một dòng: nhãn (kèm dòng giải thích nhỏ) bên trái, giá trị bên phải. cls 'col': giá trị nằm dưới nhãn, rộng hết dòng.
-// ic: tên một icon nét ở đầu dòng (FORM_ICO), chỉ dùng trong thẻ kiểu .ef (form buổi học thêm, bài tập).
-// Mỗi icon ghi [rộng, cao, nét, hình] theo đúng cỡ hiện ra (pt), đo theo ảnh: form buổi học thêm cao khoảng 20, form bài tập khoảng 16.
+// ic: tên một icon nét ở đầu dòng (FORM_ICO), chỉ dùng trong thẻ kiểu .ef (mọi form).
+// Mỗi icon ghi [rộng, cao, nét, hình] theo đúng cỡ hiện ra (pt), đo theo ảnh: form buổi học thêm cao khoảng 20 (TK-APP-11), các form khác khoảng 16 (TK-APP-12).
 export const FORM_ICO = Object.fromEntries(Object.entries({
   at: [20.5, 20.5, 1.5, '<path d="M19.7.8.8 8.6l8.2 2.9 2.9 8.2z"/>'],
   car: [25, 19.7, 0, '<path fill="currentColor" fill-rule="evenodd" d="M5.3 1.9C5.7.7 6.6 0 7.9 0h9.2c1.3 0 2.2.7 2.6 1.9l1.9 5.6c1.9.8 3.4 2.2 3.4 4.6v6c0 .9-.7 1.6-1.6 1.6h-1.4c-.9 0-1.6-.7-1.6-1.6v-1.4H4.6v1.4c0 .9-.7 1.6-1.6 1.6H1.6C.7 19.7 0 19 0 18.1v-6c0-2.4 1.5-3.8 3.4-4.6zM7.3 2.2 5.7 7h13.6l-1.6-4.8a.7.7 0 0 0-.7-.5H8a.7.7 0 0 0-.7.5zM3.8 11.9a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0zM18.2 11.9a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0z"/>'],
@@ -18,9 +18,17 @@ export const FORM_ICO = Object.fromEntries(Object.entries({
   book: [17.6, 14.6, 1.4, '<path d="M8.8 2.7C7.3 1.4 4.9.7 1.7.7c-.6 0-1 .4-1 1v9.5c0 .6.4 1 1 1 3.2 0 5.6.4 7.1 1.7 1.5-1.3 3.9-1.7 7.1-1.7.6 0 1-.4 1-1V1.7c0-.6-.4-1-1-1-3.2 0-5.6.7-7.1 2zM8.8 2.7v11.2"/>'],
   day: [16.7, 15.3, 1.3, '<rect x=".65" y=".65" width="15.4" height="14" rx="2.3"/><path fill="currentColor" stroke="none" d="M0 5V2.9A2.9 2.9 0 0 1 2.9 0h10.9a2.9 2.9 0 0 1 2.9 2.9V5zM4 7.4h1.7v1.6H4zM7.5 7.4h1.7v1.6H7.5zM11 7.4h1.7v1.6H11zM4 10.5h1.7v1.6H4zM7.5 10.5h1.7v1.6H7.5z"/>'],
   steps: [17, 13, 1.4, '<path d="M5.7 1.2h10.6M5.7 6.5h10.6M5.7 11.8h10.6"/><path fill="currentColor" stroke="none" d="M0 1.2a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0zM0 6.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0zM0 11.8a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0z"/>'],
+  note: [17, 13.4, 1.4, '<path d="M.7 1h15.6M.7 4.8h15.6M.7 8.6h15.6M.7 12.4h9.6"/>'],
+  clip: [16, 17, 1.4, '<path d="m14.9 7.9-6.5 6.5a4.2 4.2 0 0 1-6-6l6.7-6.6a2.8 2.8 0 0 1 4 4l-6.6 6.5a1.4 1.4 0 0 1-2-2l6-5.9"/>'],
+  link: [17, 17, 1.4, '<path d="M7 9.2a3.5 3.5 0 0 0 5.3.4l2.9-2.9a3.5 3.5 0 0 0-5-5L9 2.9M10 7.8a3.5 3.5 0 0 0-5.3-.4l-2.9 2.9a3.5 3.5 0 0 0 5 5L8 14.1"/>'],
+  goal: [16.4, 16.4, 1.4, '<circle cx="8.2" cy="8.2" r="7.5"/><circle cx="8.2" cy="8.2" r="3.4"/>'],
 }).map(([k, [w, h, n, p]]) => [k, `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="none" ${n ? `stroke="currentColor" stroke-width="${n}" ` : ''}stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`]));
-const ei = ic => ic ? `<span class="ei">${FORM_ICO[ic]}</span>` : '';
+export const ei = ic => ic ? `<span class="ei">${FORM_ICO[ic]}</span>` : '';
 export const frow = (label, right, { sub = '', id = '', cls = '', hidden = false, subId = '', ic = '' } = {}) => `<div class="fr ${cls}${ic ? ' ei-r' : ''}" ${hidden ? 'hidden' : ''}>${ei(ic)}<div class="fl">${id ? `<label for="${id}">${label}</label>` : `<span class="lbl">${label}</span>`}${sub || subId ? `<span class="fs" ${subId ? `id="${subId}"` : ''}>${sub}</span>` : ''}</div>${right}</div>`;
+// Tên nhóm nằm trên thẻ, lời giải thích nằm dưới thẻ, và thẻ chỉ có một ô ghi nhiều dòng (tên nhóm ở trên đã nói ô đó là gì).
+export const efH = t => `<h3 class="ef-h">${t}</h3>`;
+export const efF = t => `<p class="ef-f">${t}</p>`;
+export const areaCard = (id, label, ic, val, ph, attr = 'rows="3"') => `<div class="fg ef ef-w"><div class="fr ei-r step-r">${ei(ic)}<textarea id="${id}" class="input" ${attr} placeholder="${ph}" aria-label="${label}">${esc(val || '')}</textarea></div></div>`;
 // Giá trị dạng viên: bấm vào là mở danh sách chọn của máy.
 export const pillSel = (id, opts, val, cls = '') => `<select id="${id}" class="pillsel ${cls}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
 // Ô số dạng viên, có đơn vị; step > 0 thì thêm nút − và +.

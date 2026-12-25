@@ -335,7 +335,7 @@ export function funForm(kidId, choreId, askId) {
   openModal(`<h2>${c ? 'Sửa việc thích làm' : 'Thêm việc thích làm'}</h2>
   <p class="muted small lead">${x ? 'Yêu cầu này đang chờ bố duyệt. Con sửa lại rồi gửi lần nữa cũng được.' : c ? 'Con sửa xong thì gửi; bố xem và duyệt thì việc này mới đổi.' : 'Việc con thích làm khi đã xong việc phải làm. Bố xem và duyệt thì việc này mới có trong lịch của con.'}</p>
   ${titleCard('fname', cur.name, 'Con thích làm gì?')}
-  <div class="fg">
+  <div class="fg ef">
     ${frow('Làm trong bao lâu', pillNum('fmin', Number(cur.minutes) || '', { step: 5, unit: 'phút', attr: 'min="0" max="600"', ph: '0' }), { id: 'fmin' })}
     ${frow('Buổi', pillSel('fslot', SLOTS.map(([v, label]) => [v, label]), cur.slot || ''), { id: 'fslot', sub: 'Xong việc phải làm của buổi đó là được làm' })}
     ${frow('Lặp lại', pillSel('fdays', sets, dk), { id: 'fdays' })}
@@ -363,7 +363,7 @@ export function extraForm(kidId, askId) {
   openModal(`<h2>${x ? 'Sửa việc làm thêm' : 'Thêm việc làm thêm'}</h2>
   <p class="muted small lead">${x ? 'Việc này đang chờ bố duyệt. Con sửa lại rồi gửi lần nữa cũng được.' : 'Việc con muốn làm thêm để có thêm tiền. Bố xem và duyệt thì việc này mới có trong lịch của con, làm lần nào được tiền lần đó.'}</p>
   ${titleCard('ename', cur.name, 'Con muốn làm việc gì?')}
-  <div class="fg">
+  <div class="fg ef">
     ${frow('Tiền mỗi lần', pillNum('emoney', extraVnd(cur.money) || '', { step: 1000, attr: `min="0" max="${EXTRA_MAX}" step="1000"`, ph: '0' }), { id: 'emoney', sub: 'Con muốn được bao nhiêu mỗi lần làm. Bố có thể đổi khi duyệt' })}
     ${frow('Lặp lại', pillSel('edays', sets, dk), { id: 'edays' })}
   </div>
@@ -377,7 +377,7 @@ export function extraReview(id) {
   openModal(`<h2>Duyệt việc làm thêm</h2>
   <p class="muted small lead">${who} xin thêm việc này. Duyệt thì việc có trong lịch của ${who}, không bắt buộc, làm lần nào được tiền lần đó. Muốn đổi buổi, giờ hay giao cho con khác thì sửa ở trang Quy định.</p>
   ${titleCard('ename', x.name, 'Tên việc')}
-  <div class="fg">
+  <div class="fg ef">
     ${frow('Tiền mỗi lần', pillNum('emoney', extraVnd(x.money) || '', { step: 1000, attr: `min="0" max="${EXTRA_MAX}" step="1000"`, ph: '0' }), { id: 'emoney', sub: `${who} xin ${money(extraVnd(x.money))} mỗi lần` })}
     ${frow('Lặp lại', pillSel('edays', sets, dk), { id: 'edays' })}
   </div>
@@ -389,7 +389,7 @@ export function jobForm(kidId) {
   openModal(`<h2>Con đã làm việc gì?</h2>
   <p class="muted small lead">Việc con vừa làm giúp mà không có trong lịch. Bố xem và duyệt thì tiền mới vào tài khoản của con. Việc đã có trong lịch thì con đóng dấu ở đó, không cần báo.</p>
   ${titleCard('jname', '', 'Ví dụ: Rửa xe giúp bố')}
-  <div class="fg">${frow('Tiền con muốn được', pillNum('jmoney', 5000, { step: 1000, attr: `min="0" max="${EXTRA_MAX}" step="1000"`, ph: '0' }), { id: 'jmoney', sub: 'Bố có thể đổi khi duyệt' })}</div>
+  <div class="fg ef">${frow('Tiền con muốn được', pillNum('jmoney', 5000, { step: 1000, attr: `min="0" max="${EXTRA_MAX}" step="1000"`, ph: '0' }), { id: 'jmoney', sub: 'Bố có thể đổi khi duyệt' })}</div>
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="job-ask" data-kid="${kidId}">Gửi bố duyệt</button></div>`);
   $('#jname').focus();
 }
@@ -400,7 +400,7 @@ export function jobReview(id) {
   openModal(`<h2>Duyệt việc con đã làm</h2>
   <p class="muted small lead">${who} báo đã làm việc này ${WDN(dt.getDay())} ${dm(dt)}. Duyệt thì cộng tiền vào tài khoản của ${who}, chỉ lần này.</p>
   ${titleCard('jname', l.note, 'Tên việc')}
-  <div class="fg">${frow('Số tiền', pillNum('jmoney', extraVnd(l.ask) || '', { step: 1000, attr: `min="0" max="${EXTRA_MAX}" step="1000"`, ph: '0' }), { id: 'jmoney', sub: `${who} xin ${money(extraVnd(l.ask))}` })}</div>
+  <div class="fg ef">${frow('Số tiền', pillNum('jmoney', extraVnd(l.ask) || '', { step: 1000, attr: `min="0" max="${EXTRA_MAX}" step="1000"`, ph: '0' }), { id: 'jmoney', sub: `${who} xin ${money(extraVnd(l.ask))}` })}</div>
   <div class="foot"><button class="btn danger left" data-act="merit-no" data-id="${id}">Không duyệt</button><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="job-ok" data-id="${id}">Duyệt</button></div>`);
 }
 // Con báo thành tích: chọn một mục có sẵn, ghi thêm môn nếu muốn, rồi gửi bố duyệt.
@@ -413,7 +413,7 @@ export function meritSheet(kidId) {
 export function meritForm(kidId, rid) {
   const r = meritList().find(x => x.id === rid); if (!r || !S.kids[kidId]) return;
   openModal(`<h2>${esc(r.icon || '🏅')} ${esc(r.name)}</h2><p class="muted small lead">Bố duyệt thì con được cộng <b class="num plus">+${money(priceVnd(r))}</b>.</p>
-  <div class="fg">${frow('Môn gì, bài gì?', `<input id="mnote" class="input" maxlength="60" placeholder="Ví dụ: Toán ở trường, Tiếng Anh học thêm">`, { id: 'mnote', cls: 'col', sub: 'Không bắt buộc, ghi để bố mẹ dễ xem' })}</div>
+  <div class="fg ef">${frow('Môn gì, bài gì?', `<input id="mnote" class="input" maxlength="60" placeholder="Ví dụ: Toán ở trường, Tiếng Anh học thêm">`, { id: 'mnote', cls: 'col', sub: 'Không bắt buộc, ghi để bố mẹ dễ xem' })}</div>
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="merit-ask" data-id="${rid}" data-kid="${kidId}">Gửi bố duyệt</button></div>`);
 }
 // Phiếu nghỉ việc nhà: hỏi con muốn nghỉ ngày nào rồi mới trừ tiền.
@@ -421,14 +421,14 @@ export function skipForm(rid, kidId) {
   const r = S.rewards[rid]; if (!r) return;
   openModal(`<h2>${esc(r.icon || '🎟️')} ${esc(r.name)}</h2>
   <p class="muted small lead">${esc(kidName(kidId))} đổi phiếu này mất ${money(priceVnd(r))}. Việc phải làm của ngày được chọn được miễn${isDaily(S.kids[kidId]) ? ', chuỗi ngày không bị đứt. Ngày nghỉ không có thưởng ngày đủ việc' : ', vẫn giữ thưởng đủ tuần'}.</p>
-  <div class="fg">${frow('Nghỉ ngày nào', `<input id="askip" class="pillin num" type="date" value="${key(today())}" min="${key(today())}">`, { id: 'askip' })}</div>
+  <div class="fg ef">${frow('Nghỉ ngày nào', `<input id="askip" class="pillin num" type="date" value="${key(today())}" min="${key(today())}">`, { id: 'askip' })}</div>
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="acct-preset" data-id="${rid}" data-go="1">Đổi phiếu</button></div>`);
 }
 
 // Khớp số dư: bố mẹ gõ số tiền thật của từng con, app ghi một khoản "Khớp số dư" bằng phần chênh lệch.
 export function balForm() {
   openModal(`<h2>Khớp số dư</h2><p class="muted small lead">Gõ số tiền thật đang có của từng con (ví dụ theo tài khoản ngân hàng). App ghi một khoản điều chỉnh bằng phần chênh lệch, lịch sử cũ giữ nguyên. Bỏ trống nếu không đổi.</p>
-  <div class="fg">${kidsList().map(k => frow(`${mini(k)} ${esc(k.name)}`, pillNum(`bal-${k.id}`, '', { attr: `step="1" data-bal="${k.id}"`, ph: Math.max(0, balance(k.id)) }), { id: `bal-${k.id}`, sub: `Trong app: ${money(balance(k.id))}` })).join('')}</div>
+  <div class="fg ef">${kidsList().map(k => frow(`${mini(k)} ${esc(k.name)}`, pillNum(`bal-${k.id}`, '', { attr: `step="1" data-bal="${k.id}"`, ph: Math.max(0, balance(k.id)) }), { id: `bal-${k.id}`, sub: `Trong app: ${money(balance(k.id))}` })).join('')}</div>
   <div class="foot"><button class="btn quiet" data-act="close">Huỷ</button><button class="btn primary" data-act="bal-save">Lưu số dư</button></div>`);
 }
 
@@ -497,7 +497,7 @@ export function goalForm(id, kidPre) {
   const kid = g?.kid || (S.kids[kidPre] ? kidPre : kids[0]?.id); if (!kid) return;
   openModal(`<h2>${g ? 'Sửa mục tiêu' : 'Thêm mục tiêu'}</h2>
   ${titleCard('gname', g?.name, 'Con muốn mua gì?', { icoName: 'gico', icons: GOAL_ICONS, ico: g?.icon })}
-  <div class="fg">
+  <div class="fg ef">
     ${kids.length > 1 ? kidRow('Của con', 'gkid', 'radio', [kid]) : `<input type="hidden" name="gkid" value="${kid}">`}
     ${frow('Giá', pillNum('gprice', g ? Number(g.price) || 0 : 200000, { step: 50000, attr: 'min="0" step="1000"' }), { id: 'gprice' })}
   </div>
