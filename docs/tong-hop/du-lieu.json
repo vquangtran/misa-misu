@@ -2722,7 +2722,7 @@
         },
         {
           "ten": "Bản tin: Tiền kiếm được 7 ngày qua",
-          "mo-ta": "Biểu đồ cột 7 ngày gần nhất, mỗi ngày một cột, mỗi con một màu, kèm tổng của từng con. Tính tiền việc được thưởng, việc làm thêm, thưởng ngày đủ việc và thưởng thêm. 7 ngày chưa có tiền nào thì ghi rõ."
+          "mo-ta": "Biểu đồ cột 7 ngày gần nhất, mỗi ngày một cột, mỗi con một màu, kèm tổng của từng con. Trên biểu đồ là hai con số Trung bình mỗi ngày (6 ngày đã trọn, không tính hôm nay, làm tròn tới nghìn đồng) và ngày đang chọn; vạch ngang đánh dấu mức trung bình. Tính tiền việc được thưởng, việc làm thêm, thưởng ngày đủ việc và thưởng thêm. 7 ngày chưa có tiền nào thì ghi rõ."
         },
         {
           "ten": "Bản tin: Mục tiêu tiết kiệm",

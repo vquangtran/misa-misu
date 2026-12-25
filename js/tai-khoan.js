@@ -150,16 +150,20 @@ function versusBefore(sums, rows, t) {
 // Một câu kết luận, biểu đồ cột (cột đang chọn có màu, kèm số tiền và ngày), rồi tiền từng khúc của ngày đang chọn. Chưa có tiền ngày nào thì trả về ''.
 // rows: mỗi khúc của cột một dòng { name, get(ngày) }; say(tổng từng khúc, so với tuần trước đó) trả về câu kết luận.
 // Bấm một cột để xem ngày đó (UI.tinDay); lúc đầu chọn ngày gần nhất có tiền.
-export function moneyChart(rows, say) {
+// brief: bản rút gọn cho Bản tin sáng, bỏ trục và số treo trên cột, thay bằng hai con số Trung bình và ngày đang chọn, vạch ngang là mức trung bình
+// của 6 ngày đã trọn (không tính hôm nay).
+export function moneyChart(rows, say, brief = false) {
   const t = today(), days = Array.from({ length: 7 }, (_, i) => addDays(t, i - 6));
   const amt = days.map(d => rows.map(r => r.get(key(d)))), sums = amt.map(a => a.reduce((s, x) => s + x, 0)), max = Math.max(0, ...sums);
   if (!max) return '';
-  const top = niceTop(max), pick = days.findIndex(d => key(d) === UI.tinDay), on = pick >= 0 ? pick : sums.findLastIndex(x => x > 0);
+  const top = brief ? max : niceTop(max), pick = days.findIndex(d => key(d) === UI.tinDay), on = pick >= 0 ? pick : sums.findLastIndex(x => x > 0);
   const cols = days.map((d, j) => `<button class="${j === on ? 'on' : ''}" data-act="tin-day" data-d="${key(d)}" aria-pressed="${j === on}" aria-label="${WDN(d.getDay())} ${dm(d)}: ${rows.map((r, i) => `${esc(r.name)} ${money(amt[j][i])}`).join(', ')}">
-      <span class="mc-c">${rows.map((r, i) => amt[j][i] ? `<i class="k${i % 4}" style="height:${+(amt[j][i] / top * 100).toFixed(2)}px"></i>` : '').join('')}</span><span class="mc-d">${WDS[d.getDay()]}${j ? '' : `<br>${dm(d)}`}</span></button>`).join('');
-  return `<div class="mc"><p class="mc-t">${say(rows.map((r, i) => amt.reduce((s, a) => s + a[i], 0)), versusBefore(sums, rows, t))}</p>
-    <div class="mc-plot"><div class="mc-in"><div class="mc-v ${on < 4 ? 'r' : ''}" style="--x:${((on + .5) / 7 * 100).toFixed(2)}%"><b class="num">${money(sums[on])}</b><span>${WDN(days[on].getDay())} ${dm(days[on])}</span></div>${cols}</div>
-      <div class="mc-y num" aria-hidden="true"><span>${money(top)}</span><span>${money(top / 2)}</span><span>0đ</span></div></div>
+      <span class="mc-c">${rows.map((r, i) => amt[j][i] ? `<i class="k${i % 4}" style="height:${+(amt[j][i] / top * 100).toFixed(2)}px"></i>` : '').join('')}</span><span class="mc-d">${WDS[d.getDay()]}${j || brief ? '' : `<br>${dm(d)}`}</span></button>`).join('');
+  const avg = Math.round(sums.slice(0, 6).reduce((s, x) => s + x, 0) / 6000) * 1000, big = v => money(v).replace('đ', '<small>đ</small>');
+  const two = `<div class="mc-two"><div><span>Trung bình</span><b class="num">${big(avg)}</b></div><div class="on"><span>${on === 6 ? 'Hôm nay' : on === 5 ? 'Hôm qua' : `${WDN(days[on].getDay())} ${dm(days[on])}`}</span><b class="num">${big(sums[on])}</b></div></div>`;
+  return `<div class="mc${brief ? ' brief' : ''}"><p class="mc-t">${say(rows.map((r, i) => amt.reduce((s, a) => s + a[i], 0)), versusBefore(sums, rows, t))}</p>
+    ${brief ? `${two}<div class="mc-plot"><div class="mc-in">${cols}</div>${avg ? `<div class="mc-avg" style="--y:${(avg / top * 100).toFixed(1)}px" aria-hidden="true"><span>Trung bình</span></div>` : ''}</div>` : `<div class="mc-plot"><div class="mc-in"><div class="mc-v ${on < 4 ? 'r' : ''}" style="--x:${((on + .5) / 7 * 100).toFixed(2)}%"><b class="num">${money(sums[on])}</b><span>${WDN(days[on].getDay())} ${dm(days[on])}</span></div>${cols}</div>
+      <div class="mc-y num" aria-hidden="true"><span>${money(top)}</span><span>${money(top / 2)}</span><span>0đ</span></div></div>`}
     ${rows.length > 1 ? `<div class="mc-key">${rows.map((r, i) => `<span><i class="k${i % 4}"></i>${esc(r.name)}</span>`).join('')}</div>` : ''}
     <div class="mc-sum">${rows.map((r, i) => `<div><span>${esc(r.name)}</span><b class="num">${money(amt[on][i])}</b></div>`).join('')}</div></div>`;
 }

@@ -1417,6 +1417,29 @@ textarea.input.ft-input.ft-long{resize:none;overflow:hidden;min-height:0;margin:
 .mc-sum span,.mc-sum b{display:block}
 .mc-sum span{font-size:0.8125rem;line-height:18px;color:var(--muted)}
 .mc-sum b{margin-top:4px;font-family:var(--display);font-size:1.375rem;font-weight:500;line-height:28px;color:var(--label)}
+/* Bản rút gọn cho Bản tin sáng, theo thẻ đầu trang Pin của iOS: hai con số ở trên, cột cao 100 không lưới không trục, vạch trung bình dày 3 đè lên cột.
+   Cột thưa hơn ảnh gốc để vùng bấm đủ rộng; chữ Trung bình ở cuối vạch có chỗ riêng bên phải các cột. */
+.mc.brief{--avg:rgba(88,88,96,.3);padding:15px 16px 21px}
+.brief .mc-t{padding-bottom:12.5px}
+:root[data-theme="dark"] .mc.brief{--avg:rgba(235,235,245,.34)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mc.brief{--avg:rgba(235,235,245,.34)}}
+.mc-two{display:flex;gap:24px;margin-top:15px;color:var(--muted)}
+.mc-two>div{min-width:68px}
+.mc-two .on{color:var(--good)}
+.mc-two span,.mc-two b{display:block;white-space:nowrap}
+.mc-two span{font-size:0.8125rem;font-weight:600;line-height:18px}
+.mc-two b{margin-top:1px;font-family:var(--display);font-size:1.375rem;font-weight:600;line-height:28px}
+.mc-two small{margin-left:1px;font-size:0.9375rem;font-weight:600}
+.brief .mc-plot{position:relative;margin-top:14px;padding-right:78px}
+.brief .mc-in::before,.brief .mc-in::after,.brief .mc-c::before{content:none}
+.brief .mc-c{width:19px;height:100px}
+.brief .mc-c i{width:19px}
+.brief .mc-c i:last-child{border-bottom-left-radius:3px;border-bottom-right-radius:3px}
+.brief .on .k0{background:var(--good-fill)}
+.brief .mc-d{font-weight:600}
+.brief .mc-key{margin-top:13px}
+.mc-avg{position:absolute;top:calc(98.5px - var(--y));left:0;right:0;height:3px;pointer-events:none;background:var(--avg)}
+.mc-avg span{position:absolute;right:0;bottom:7px;font-size:0.8125rem;font-weight:600;line-height:18px;color:var(--muted)}
 .tin-praise{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:var(--r);background:var(--star-soft)}
 .tin-praise-h{font-family:var(--display);font-size:1.0625rem;font-weight:600}
 .tin-praise p{margin:0;font-size:0.9375rem}

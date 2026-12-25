@@ -144,9 +144,9 @@ function soPart(kids) {
 }
 
 // ---------- tiền kiếm được 7 ngày qua ----------
-// Biểu đồ của cả nhà, mỗi con một khúc (moneyChart ở tai-khoan.js; biểu đồ riêng của từng con nằm ở màn Tài khoản).
+// Biểu đồ rút gọn của cả nhà, mỗi con một khúc, có vạch trung bình (moneyChart ở tai-khoan.js; biểu đồ riêng của từng con nằm ở màn Tài khoản).
 const moneyPart = kids => part('tin-money', head('💰', 'Tiền kiếm được 7 ngày qua'), (moneyChart(kids.map(k => ({ name: k.name, get: dk => gainOn(k.id, dk) })),
-    (tot, vs) => `${kids.map((k, i) => `${esc(k.name)} kiếm được ${money(tot[i])}`).join(', ')}${vs && `, ${vs} tuần trước đó`}.`)
+    (tot, vs) => `${kids.map((k, i) => `${esc(k.name)} kiếm được ${money(tot[i])}`).join(', ')}${vs && `, ${vs} tuần trước đó`}.`, true)
   || '<div class="slot-list pad"><p class="muted small" style="margin:0">7 ngày qua các con chưa được cộng tiền nào.</p></div>') + GAIN_NOTE);
 
 // ---------- mục tiêu tiết kiệm ----------
