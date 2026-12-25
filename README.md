@@ -75,7 +75,7 @@ Hàng trên cùng chọn con, mỗi con kèm số dư viết gọn (*Su 110k*). 
 
 **Phiếu thưởng:** con đổi bằng tiền trong tài khoản; phiếu giá 0đ là miễn phí. Phiếu *Một ngày không làm việc nhà* hỏi con muốn nghỉ ngày nào, rồi miễn việc phải làm của ngày đó mà không làm đứt chuỗi ngày (ngày nghỉ không có thưởng ngày đủ việc; con còn tính thưởng đủ tuần thì vẫn giữ thưởng tuần).
 
-**Mục tiêu tiết kiệm:** con đặt mục tiêu (xe đạp 500.000đ...), có thanh tiến độ và các đồng xu được tô dần. Tiền trong tài khoản chia cho các mục tiêu theo thứ tự ưu tiên. App tính còn thiếu bao nhiêu, khoảng mấy tuần nữa, hoặc làm thêm mấy lần việc gì. Đủ tiền thì bấm *Mua*.
+**Mục tiêu tiết kiệm:** con đặt mục tiêu (xe đạp 500.000đ...), mỗi mục tiêu một thẻ ghi phần trăm đã để dành bằng số lớn, tên và số tiền (*140.000đ trong 500.000đ*), thanh tiến độ và các đồng xu được tô dần. Tiền trong tài khoản chia cho các mục tiêu theo thứ tự ưu tiên. App tính còn thiếu bao nhiêu, khoảng mấy tuần nữa, hoặc làm thêm mấy lần việc gì. Đủ tiền thì bấm *Mua*.
 
 ## Quy định
 

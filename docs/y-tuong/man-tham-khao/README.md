@@ -11,6 +11,8 @@ Bố gửi ảnh chụp màn hình các app khác có thiết kế đặc biệt
 | `TK-APP-03` | Mức sử dụng pin (iOS) | Câu kết luận trên biểu đồ; mọi cột xám, chỉ cột đang chọn có màu, số lớn và ngày gắn vào vạch đứng; hai con số ở đáy thẻ | Bản tin sáng › Tiền kiếm được 7 ngày qua; Tài khoản (bố mẹ và con) | Làm ngay (xong) | [PR #43](https://github.com/vquangtran/misa-misu/pull/43), [PR #44](https://github.com/vquangtran/misa-misu/pull/44) |
 | `TK-APP-04` | Sạc pin (iOS) | Thanh trượt có mốc, mốc nên chọn màu xanh lá; gợi ý nằm chung thẻ với thứ nó nói tới | Mua thời gian của con; mọi công tắc | Bố duyệt (xong) | [PR #45](https://github.com/vquangtran/misa-misu/pull/45) |
 | `TK-APP-05` | Dung lượng iPhone (iOS) | Một tổng chia thành thanh nhiều màu có chú thích, rồi danh sách từng phần xếp theo độ lớn; thẻ gợi ý có tên, đường kẻ, câu giải thích | Học tập › Học thêm › Học phí; Tài khoản (bố mẹ và con) | Làm ngay (xong) | [PR #46](https://github.com/vquangtran/misa-misu/pull/46), [PR #47](https://github.com/vquangtran/misa-misu/pull/47) |
+| `TK-APP-06` | Pin (iOS), trang đầu | Thẻ một con số phần trăm thật to, một dòng chữ, một thanh; cặp số Trung bình và Hôm nay cùng vạch trung bình chạy ngang biểu đồ | Tài khoản › Mục tiêu tiết kiệm (bố mẹ và con); Bản tin sáng › Tiền kiếm được 7 ngày qua | Làm ngay (thẻ phần trăm xong) | [PR #48](https://github.com/vquangtran/misa-misu/pull/48) |
+| `TK-APP-07` | Pin của một app (iOS) | Cùng kiểu biểu đồ `TK-APP-03`, mỗi app một màu, câu so với 7 ngày trước | Đã có ở Tài khoản › Tiền kiếm được 7 ngày qua | Không có gì thêm để lấy | |
 
 Các ảnh sau đánh số nối tiếp, không dùng lại mã. Mã này khác nhóm `TK-xx` (Tài khoản) của `docs/tong-hop/du-lieu.json`.
 
@@ -101,6 +103,31 @@ Mỗi mục ghi: màn gì, điểm đặc biệt, điểm yếu, áp dụng vào
 - **Cố ý khác ảnh:** Chưa đóng nằm trên cùng vì cần bố mẹ làm; không dùng khúc màu đỏ (đỏ trong app là chưa đóng, bị phạt); không có phần trống của thanh vì học phí không có mức tối đa; bỏ nút xếp theo và ô tìm kiếm vì chỉ có vài cô. Bảng màu đã kiểm cho người khó phân biệt màu, sáng và tối.
 - **Bố duyệt, đã làm** ([PR #47](https://github.com/vquangtran/misa-misu/pull/47)): mục Đã dùng vào đâu ở Tài khoản, trên Lịch sử, cả máy bố mẹ và máy con (`usedOf`, `usedSection` ở `js/tai-khoan.js`; thanh dùng chung `partBar` ở `js/giao-dien.js`). Tổng là đã dùng cộng đang có, nên luôn khớp số dư; khớp số dư không tính là đã dùng. Ở đây có khúc đỏ, là khoản Phạt. Danh sách từng khoản gập sẵn sau dòng chữ Xem từng khoản, chỗ nút Size của ảnh.
 - **Số đo (pt, màn rộng 430):** thẻ cách mép 20; đệm ngang 20; chữ hàng đầu 17, bên phải xám #7F7F7F; thanh 349×21, bo góc 3, khúc cách nhau 1, cách hàng chữ trên 18; chú thích 12, chấm 8, cách chữ 4,5, mục cách nhau 11, hàng cách nhau 26; tên nhóm 17 bán đậm #85858A, cách thẻ 15; dòng: hình 29 cách mép thẻ 17,5, chữ bắt đầu ở 61, tên 17, dòng dưới 12 #8A8A8D, dòng cao 70,6, số 17 xám, mũi tên 7×12 #C5C5C6; câu giải thích 15 cách dòng 23. Màu sau khi đổi sang sRGB: đỏ #FE373C, cam #FE8C29, vàng #FECC02, xanh lá #35C759, xanh ngọc #00C8B3, xám #AEAEB1 và #C7C7CB, chữ xanh #0088FE.
+
+### TK-APP-06: Pin (iOS), trang đầu
+
+- **Màn gì:** Cài đặt › Pin: thẻ phần trăm pin còn lại, rồi thẻ Daily Usage rút gọn (trung bình và hôm nay, biểu đồ cột có vạch trung bình); bấm vào mới sang trang Mức sử dụng pin (`TK-APP-03`).
+- **Điểm đặc biệt:** thẻ đầu chỉ có một con số 34, dấu % nhỏ bằng nửa, một dòng chữ và một thanh. Biểu đồ rút gọn bỏ hết lưới, trục và số, chỉ giữ một vạch trung bình.
+- **Điểm yếu:** nút (i) nhỏ và nhạt; vạch trung bình không ghi số ngay tại vạch.
+- **Đã làm** ([PR #48](https://github.com/vquangtran/misa-misu/pull/48)): thẻ Mục tiêu tiết kiệm (`goalsCard` ở `js/tai-khoan.js`, lớp `.goal`), cả máy bố mẹ và máy con. Tên mục tiêu và số tiền nằm trên dòng chữ ("Bộ Lego: 140.000đ trong 500.000đ"), hình của mục tiêu ở chỗ nút (i). Có từ hai mục tiêu thì ghi thêm Mục tiêu số 1, Ưu tiên 2 cạnh hình. Chưa đủ tiền thì không làm tròn lên 100%.
+
+| Số đo thẻ phần trăm (pt, màn rộng 430; dọc tính từ mép trên thẻ) | Ảnh gốc | Trước | Sau |
+| --- | --- | --- | --- |
+| Đệm ngang của thẻ | 20 | 16 | 20 |
+| Số lớn | 34 bán đậm #000000, đáy chữ ở 47,3 | 13 thường, ở cuối thanh | 34 bán đậm #000000, đáy chữ ở 47 |
+| Dấu % | 16 bán đậm, cùng đáy với số | 13 | 16 bán đậm, cùng đáy với số |
+| Tên | 13 bán đậm #000000, đáy chữ ở 76 | 17 vừa | 13 bán đậm #000000, đáy chữ ở 76 |
+| Chữ cạnh tên | 13 bán đậm #86858A | 17 | 13 bán đậm #6A6A6F |
+| Thanh | cao 10, từ 85,3 tới 95,3, nền #DDDDDF | cao 4, nền xanh nhạt, chia 4 khúc | cao 10, từ 85 tới 95, nền #DDDDDF |
+| Màu thanh | #B5B4B9 sang #8F8E95, trái nhạt phải đậm | #34C759 | #81DC98 sang #34C759, trái nhạt phải đậm |
+| Hình góc phải | tròn 13,3, tâm ở 23, cách mép phải 21 | hình 26 ở bên trái | hình 22, tâm ở 24, cách mép phải 20 |
+
+- **Cố ý khác ảnh gốc:** thanh màu xanh lá vì là tiền để dành; chữ xám đậm hơn cho đủ tương phản; dưới thanh còn hàng xu, câu còn thiếu bao nhiêu và nút, vì con đang dùng.
+
+### TK-APP-07: Pin của một app (iOS)
+
+- **Màn gì:** bấm một app ở Cài đặt › Pin: câu so với 7 ngày trước, biểu đồ cột màu xanh dương với số và ngày treo trên vạch đứng.
+- **Kết luận:** đúng kiểu biểu đồ đã làm cho từng con ở màn Tài khoản (`TK-APP-03`). Không lấy màu riêng cho từng mục, vì trong app xanh lá là tiền được cộng.
 
 ## Sửa kèm, không đến từ ảnh
 

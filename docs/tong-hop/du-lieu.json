@@ -6748,7 +6748,7 @@
         },
         {
           "ten": "Tiến độ mục tiêu: thanh và đồng xu",
-          "mo-ta": "Mỗi mục tiêu có thanh tiến độ (đã có bao nhiêu, bao nhiêu phần trăm) và một hàng đồng xu được tô dần. Mỗi xu là một mệnh giá (từ 5.000đ, chọn sao cho không quá 40 xu), bên dưới ghi \"Đã tô 3/10 xu\". Đồng xu cũng hiện to ở cuối tab Hôm nay của con và in trên tờ kế hoạch tuần để con tự tô."
+          "mo-ta": "Mỗi mục tiêu một thẻ: phần trăm đã để dành bằng số lớn, tên và số tiền trên một dòng (\"140.000đ trong 500.000đ\"), thanh tiến độ và một hàng đồng xu được tô dần. Mỗi xu là một mệnh giá (từ 5.000đ, chọn sao cho không quá 40 xu), bên dưới ghi \"Đã tô 3/10 xu\". Đồng xu cũng hiện to ở cuối tab Hôm nay của con và in trên tờ kế hoạch tuần để con tự tô."
         },
         {
           "ten": "Còn thiếu bao nhiêu, mấy tuần nữa",
