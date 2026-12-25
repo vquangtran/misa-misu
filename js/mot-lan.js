@@ -67,6 +67,7 @@ const classSamples = () => kidsList().flatMap(k => SAMPLE_CLASSES.map((sp, i) =>
 //   hk1q: việc ôn của hai lịch thi trên gắn thêm phần bài thử (q) để nút Làm bài thử của việc ôn mở đúng phần.
 //   Các cờ còn lại ghi ngay ở từng đoạn bên dưới.
 let addsChecked = false;
+export const addsAgain = () => { addsChecked = false; autoAdds(); };
 export function autoAdds() {
   if (addsChecked || !loaded || stale || deviceRole() !== 'parent' || !kidsList().length) return;
   addsChecked = true;
@@ -288,7 +289,7 @@ export function autoAdds() {
     for (const [id, l] of Object.entries(S.ledger)) if (l && l.icon === '💯') put('ledger', id, { ...l, icon: '🌟' });
     flags.sao10 = 1;
   }
-  if (Object.keys(flags).length) put('paid', SETTINGS_ID, { ...set, ...flags });
+  if (Object.keys(flags).length) put('paid', SETTINGS_ID, { ...(S.paid[SETTINGS_ID] || {}), ...flags });
 }
 
 // ---------- sổ học: tự nhập, tự sửa từ data/*.json (cờ trong info/fixes của sổ) ----------

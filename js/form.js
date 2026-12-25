@@ -68,7 +68,7 @@ export function openModal(html, wide, keep) {
   if (h2 && foot) {
     const bar = document.createElement('div'); bar.className = 'sheet-bar';
     const side = b => b || document.createElement('span');
-    bar.append(side(foot.querySelector('[data-act=close]')), h2, side(foot.querySelector('.btn.primary')));
+    bar.append(side(foot.querySelector('[data-act=close]:not(.primary)')), h2, side(foot.querySelector('.btn.primary')));
     dlg.prepend(bar);
     if (!foot.children.length) foot.remove();
   }

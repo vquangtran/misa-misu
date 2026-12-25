@@ -12,7 +12,8 @@ import { drawTeacher, getLop, openClass, setLop, syncClasses } from './so-hoc.js
 import { drawSheet, viewToday } from './hom-nay.js';
 import { viewAccount } from './tai-khoan.js';
 import { keepRuleScroll, viewPrices } from './quy-dinh.js';
-import { autoSeed, viewFamily } from './gia-dinh.js';
+import { viewFamily } from './gia-dinh.js';
+import { autoSeed } from './sao-luu.js';
 import { drawKidMode } from './man-con.js';
 import { autoAdds, autoFill } from './mot-lan.js';
 import { tinDue, tinSeen, viewBanTin } from './ban-tin.js';

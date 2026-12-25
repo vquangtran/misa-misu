@@ -44,7 +44,7 @@ export const moCheDoBe = async (c, kid = 'k-su') => { await c.go('/#hom-nay'); a
 export const moDai = (c, km) => c.click((km ? '#km ' : '#app ') + act('wk-toggle') + '[aria-expanded="false"]', { optional: true });
 export const tabCon = (c, v) => c.check(`#km input[name="kmtab"][value="${v}"]`); // v: today | learn | acct (xem trong #km)
 
-let srv = null, browser = null;
+let srv = null, browser = null, san = null;   // san: lần mở máy chủ và trình duyệt (dùng chung, kể cả khi gọi mo() nhiều lần cùng lúc)
 const freePort = () => new Promise((ok, no) => { const s = createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => ok(p)); }); s.on('error', no); });
 async function startServer() {
   const port = await freePort();
@@ -81,7 +81,7 @@ class May {
   eval(f, a) { return this.page.evaluate(f, a); }
 }
 export async function mo({ kho = 390, ls, sua, gio, fb, toi = false, dsf = 1 } = {}) {
-  if (!srv) { srv = await startServer(); browser = await chromium.launch(); }
+  await (san ||= (async () => { srv = await startServer(); browser = await chromium.launch(); })());
   const dx = diem();
   let l = ls ? { ...ls } : JSON.parse(JSON.stringify(dx.ls));
   if (sua) { const d = JSON.parse(l[MAIN]); sua(d, l); l[MAIN] = JSON.stringify(d); }
@@ -101,4 +101,4 @@ export async function mo({ kho = 390, ls, sua, gio, fb, toi = false, dsf = 1 } =
       return [...new Set(out)].slice(0, 30); }),
     dong: () => ctx.close() };
 }
-export async function dong() { if (browser) await browser.close(); if (srv) srv.stop(); browser = srv = null; }
+export async function dong() { if (browser) await browser.close(); if (srv) srv.stop(); browser = srv = san = null; }

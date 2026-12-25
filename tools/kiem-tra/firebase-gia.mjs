@@ -20,7 +20,9 @@ const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(Object.fro
 window.__fsGiaDump = () => JSON.stringify(Object.fromEntries([...docs].sort((a, b) => a[0] < b[0] ? -1 : 1)), (k, x) => x && x.__bytes ? { __bytes: x.__bytes } : x);
 const subs = new Set();
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v) && !v.__bytes;
-function merge(a, b) { const out = isObj(a) ? { ...a } : {}; for (const [k, v] of Object.entries(b)) out[k] = isObj(v) && isObj(out[k]) ? merge(out[k], v) : v; return out; }
+const BO = '__bo_truong__';
+export const deleteField = () => BO;
+function merge(a, b) { const out = isObj(a) ? { ...a } : {}; for (const [k, v] of Object.entries(b)) if (v === BO) delete out[k]; else out[k] = isObj(v) ? merge(out[k], v) : v; return out; }
 function snap(path) {
   const pre = path + '/', list = [];
   for (const [k, v] of docs) if (k.startsWith(pre) && !k.slice(pre.length).includes('/')) list.push({ id: k.slice(pre.length), data: () => clone(v) });

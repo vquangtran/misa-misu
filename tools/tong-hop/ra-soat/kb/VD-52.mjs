@@ -12,7 +12,7 @@ const boMe = (d, l) => { l['be-cham-ngoan-role'] = JSON.stringify({ local: 'pare
 // 2a. Cô xoá bài đó
 m = await mo({ kho: 390, gio: gio(2), ls, sua: boMe });
 await m.c.go('/?lop=' + m.lop('lop-k-su-1')); await m.c.click(act('t-tab', { v: 'bai' })); await m.c.click(act('hw-form'), { nth: 0 });
-await m.c.click(M + act('hw-del')); await m.c.click(M + act('hw-del'));
+await m.c.click(M + act('hw-del')); await m.c.click(M + act('hw-del')); await m.c.doi(8500);   // hết giờ bấm Hoàn tác thì file mới bị xoá
 const lsA = await m.ls();
 console.log('Sau khi cô xoá bài: bài còn trong sổ =', !!soCua(lsA, await m.du()).tasks['hw-thu'], '| file còn trong kho:', khoa(lsA).filter(k => k.includes('tep')).length);
 await m.dong();
@@ -21,6 +21,7 @@ m = await mo({ kho: 390, gio: gio(3), ls, sua: (d, l) => { boMe(d, l); const k =
 await m.c.go('/#lich-hoc/so/lop-k-su-1'); await m.c.click(act('so-menu')); await m.c.click(M + act('cls-form'));
 await m.c.click(M + act('cls-del')); await m.c.click(M + act('cls-del'));
 console.log('Thông báo:', (await m.chu()).split('--- #toast ---')[1]?.trim());
+await m.c.doi(8500);
 const lsB = await m.ls(), d = await m.du();
 console.log('Sổ còn trong danh sách của nhà:', !!d.paid['lop-k-su-1']);
 for (const k of khoa(lsB)) console.log('  còn lại:', k, k.includes('misa-misu-so') ? lsB[k] : `(${lsB[k].length} ký tự)`);

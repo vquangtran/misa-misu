@@ -1,7 +1,7 @@
 // Lõi của app: trạng thái (dữ liệu S, UI, nơi lưu), ghi dữ liệu, máy của ai, tính tiền, thưởng, chuỗi ngày, và phần dữ liệu của
 // lịch (thời khoá biểu, mốc năm học, học thêm, các con ở đâu, các buổi trong ngày). Không import màn nào.
 // Biến trạng thái là biến let: module khác đọc được giá trị mới nhất nhưng không gán lại được, nên đổi bằng các hàm set… ở đây.
-import { COLS } from './store.js';
+import { applyOps, COLS, undoOps, XOA } from './store.js';
 import { addDays, dm, key, money, norm, nowMin, parse, toast, today, toMin, WDN, WEEK_ORDER, weekStart } from './chung.js';
 import { PLACE_ALIAS, PLACE_NAMES } from './nha-minh.js';
 
@@ -46,15 +46,23 @@ export function writeErr(e) {
 // Ghi không chờ: Firestore tự lưu tạm khi mất mạng và gửi lại sau.
 // Những nhóm quyết định ngày nào con phải làm việc gì: sửa hay xoá một mục trong đó thì chốt các ngày đã qua trước (lockPast), để tiền thưởng cũ không đổi.
 const SHAPES = ['chores', 'timetables', 'lessons', 'stays', 'events'];
-export const put = (col, id, data) => { if (SHAPES.includes(col)) lockPast(true); Promise.resolve(store.put(col, id, data)).catch(writeErr); };
-export const del = (col, id) => {
-  if (SHAPES.includes(col)) lockPast(true);
-  if (col === 'chores') keepGone(id);
-  Promise.resolve(store.del(col, id)).catch(writeErr);
-};
+const before = ops => { if (ops.some(o => SHAPES.includes(o.col))) lockPast(true); for (const o of ops) if (o.col === 'chores' && o.data === null) keepGone(o.id); };
+const write = ops => ops.length ? Promise.resolve(store.many(ops)).catch(writeErr) : Promise.resolve();
+export const put = (col, id, data) => { before([{ col, id, data }]); Promise.resolve(store.put(col, id, data)).catch(writeErr); };
+export const del = (col, id) => { before([{ col, id, data: null }]); Promise.resolve(store.del(col, id)).catch(writeErr); };
 export const setDone = (d, kid, chore, val) => { Promise.resolve(store.setDone(d, kid, chore, val)).catch(writeErr); };
-// Ghi nhiều mục một lần (xem many ở store.js).
-export const many = ops => ops.length ? Promise.resolve(store.many(ops)).catch(writeErr) : Promise.resolve();
+// Ghi nhiều mục một lần (xem many ở store.js). Trả về hàm hoàn tác: gọi thì dữ liệu về như trước khi ghi.
+export function change(ops) {
+  if (!ops.length) return () => {};
+  const gone = { ...S.paid[GONE_ID] }; before(ops); const back = undoOps(S, ops);
+  // Tên ghi lại khi xoá việc (viec-cu) cũng về như trước: thêm lại việc đã xoá rồi hoàn tác, hay xoá việc rồi hoàn tác.
+  for (const o of ops) if (o.col === 'chores' && (gone[o.id] || S.paid[GONE_ID]?.[o.id])) back.push({ col: 'paid', id: GONE_ID, data: { [o.id]: gone[o.id] || XOA }, merge: true });
+  write(ops); return () => { before(back); write(back); };
+}
+// Tính f() như thể dữ liệu của nhà là D (ví dụ một file sao lưu), không ghi gì.
+export function inData(D, f) { const keep = S; S = D; memo = {}; try { return f(); } finally { S = keep; memo = {}; } }
+// Nếu ghi ops thì f() ra sao (ví dụ số dư): tính trên một bản chép.
+export const whatIf = (ops, f) => { const D = Object.fromEntries(Object.entries(S).map(([c, m]) => [c, { ...m }])); applyOps(D, ops); return inData(D, f); };
 
 // ---------- việc nhà, tiền, thưởng, chuỗi ngày ----------
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.name).localeCompare(String(b.name), 'vi');
@@ -226,7 +234,7 @@ export const schedOn = (c, kidId, d) => { const f = needOf(kidId, d), x = f?.fin
 //   c = ai làm trước thì tính; 3/2 = việc 3 lần mỗi tuần, tính cả hôm đó còn 2 ngày làm được (Chủ nhật ghi mọi việc X lần mỗi tuần, hôm đó không làm được thì ghi 3/0).
 // Chỉ chốt phải làm những gì, không chốt kết quả: đóng dấu muộn, bỏ dấu, dùng phiếu nghỉ cho ngày cũ vẫn tính lại như thường.
 // Ngày chưa chốt (từ hôm đó chưa máy bố mẹ nào mở app) thì tính theo bảng việc hiện tại.
-const NEED = '~need';
+export const NEED = '~need';
 const needOf = (kidId, d) => { const dk = key(d); return memoize('nd' + kidId + dk, () => {
   const l = dk < key(today()) ? S.done[dk]?.[kidId]?.[NEED] : null; if (!Array.isArray(l)) return null;
   return l.map(x => { const [id, f = ''] = String(x).split('|'), m = /^(c?)(?:(\d+)\/(\d+))?$/.exec(f) || []; return { id, claim: !!m[1], pw: Number(m[2]) || 0, left: Number(m[3]) || 0 }; });
@@ -249,19 +257,42 @@ function needList(kidId, d) {
 // Chốt mọi ngày đã qua chưa chốt của từng con, từ đầu tuần con bắt đầu. Chỉ máy của bố mẹ làm, khi mở app và khi sang ngày mới, lúc dữ liệu đã tải mới từ máy chủ;
 // force: ngay trước khi chính máy này sửa bảng việc hay lịch (put, del), kể cả lúc đang offline.
 export function lockPast(force) {
-  if (TEACH || !loaded || !store || store.broken || (stale && !force) || deviceRole() !== 'parent') return;
+  if (TEACH || !loaded || !store || store.broken || (stale && !force) || deviceRole() !== 'parent' || !Object.keys(S.kids).length) return;
+  const ops = lockOps(); if (ops.length) { write(ops); memo = {}; }
+}
+// Các mục cần ghi để chốt. Bản sao lưu đang nhập cũng được chốt bằng hàm này (readBackup trong sao-luu.js).
+export function lockOps() {
   const end = today(), days = {}, ops = [];
   for (const kidId of Object.keys(S.kids)) for (let d = weekStart(kidSince(kidId)), i = 0; d < end && i < 3660; d = addDays(d, 1), i++)
     if (!needOf(kidId, d)) (days[key(d)] = days[key(d)] || {})[kidId] = { [NEED]: needList(kidId, d) };
   for (const [dk, day] of Object.entries(days)) ops.push({ col: 'done', id: dk, data: day, merge: true });
   if (!S.paid?.[SETTINGS_ID]?.chot) ops.push({ col: 'paid', id: SETTINGS_ID, data: { chot: key(end) }, merge: true });
-  if (ops.length) { many(ops); memo = {}; }
+  return ops;
+}
+// Các mục cần ghi để xoá hẳn một con cùng mọi thứ của con đó. Việc nhà và mốc chung thì chỉ bỏ con ra; việc không còn con nào vẫn giữ (Quy định ghi là chưa giao cho ai).
+// Số dư, thưởng các ngày đã qua của những con khác đứng yên: việc ai làm trước thì tính mà hôm đó chỉ con này làm thì các con khác vẫn không phải làm.
+export function kidDelOps(id) {
+  const ops = [], bo = (col, x) => ops.push({ col, id: x, data: null }), con = l => (l || []).includes(id), rest = l => l.filter(k => k !== id);
+  for (const [dk, day] of Object.entries(S.done)) if (day?.[id]) {
+    const x = { [id]: XOA }, did = k => c => Number(day[k]?.[c]) > 0, only = c => did(id)(c) && !Object.keys(day).some(k => k !== id && S.kids[k] && did(k)(c));
+    for (const [k, m] of Object.entries(day)) if (k !== id && Array.isArray(m?.[NEED])) {
+      const l = m[NEED].filter(v => { const [c, f = ''] = String(v).split('|'); return !f.startsWith('c') || !only(c); });
+      if (l.length < m[NEED].length) x[k] = { [NEED]: l };
+    }
+    ops.push({ col: 'done', id: dk, data: x, merge: true });
+  }
+  for (const col of ['lessons', 'tasks', 'goals', 'ledger', 'paid']) for (const [x, v] of Object.entries(S[col])) if (v?.kid === id || (col === 'paid' && x.startsWith(id + '_'))) bo(col, x);
+  for (const [x, v] of Object.entries(S.events)) if (con(v.kids)) rest(v.kids).length ? ops.push({ col: 'events', id: x, data: { kids: rest(v.kids) }, merge: true }) : bo('events', x);
+  for (const [x, v] of Object.entries(S.chores)) if (con(v.kids)) ops.push({ col: 'chores', id: x, data: { kids: rest(v.kids) }, merge: true });
+  if (S.timetables[id]) bo('timetables', id);
+  bo('kids', id); return ops;
 }
 // Trước khi xoá một việc đã từng có dấu hoặc đã nằm trong ngày được chốt: ghi lại tên, hình, tiền và loại.
+export const goneInfo = c => ({ name: c.name || '', icon: c.icon || '', money: choreVnd(c), kind: isMust(c) ? 'must' : c.kind });
 function keepGone(id) {
   const c = S.chores[id]; if (!c) return;
   if (Object.values(S.done).some(day => Object.values(day || {}).some(m => m && (id in m || (m[NEED] || []).some(x => String(x).split('|')[0] === id)))))
-    many([{ col: 'paid', id: GONE_ID, data: { [id]: { name: c.name || '', icon: c.icon || '', money: choreVnd(c), kind: isMust(c) ? 'must' : c.kind } }, merge: true }]);
+    write([{ col: 'paid', id: GONE_ID, data: { [id]: goneInfo(c) }, merge: true }]);
 }
 // Nội dung xen kẽ: lần làm thứ n dùng variants[n % số nội dung].
 export function variantOf(c, kid, d) {
@@ -478,6 +509,8 @@ export function todayKid(kids = kidsList()) {
 // Đây là khoá ở giao diện: ai có mã gia đình vẫn đọc được dữ liệu trên Firestore, nên không thay cho việc giữ kín link mời.
 export const SETTINGS_ID = 'caidat';
 export const pinHash = () => S.paid?.[SETTINGS_ID]?.pin || null;
+// Mã khôi phục đã băm (dùng khi quên mã PIN, xem gia-dinh.js).
+export const pinMa = () => S.paid?.[SETTINGS_ID]?.pinMa || null;
 // 'parent': toàn quyền. Mã của một con: máy của con đó. 'ask': nhà có PIN mà máy này chưa chọn. 'wait': máy của con, đang chờ dữ liệu.
 export function deviceRole() {
   const r = getRole(), kid = r && r !== 'parent';

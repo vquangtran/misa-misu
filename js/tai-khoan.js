@@ -2,9 +2,9 @@
 import { $, addDays, CHEV, DAILY, daysLabel, dm, DOWN, durTxt, esc, key, money, norm, nowMin, pad, parse, PLUS, signed, toast, today, WDN, WDS, weekStart } from './chung.js';
 import { againVnd, balance, choreOf, choresList, choreSlot, choreVnd, dayBonuses, dayBonusIn, dayBonusOf, doneVnd, earned, FEE_DAY_MAX, FEE_MIN, feeMinsOn, FEE_STEP, firstDone,
   isDaily, isDone, isExtra, isFun, isWeekly, kidName, kidsList, ledgerVnd, memoize, penaltyTimes, penaltyVnd, priceKind, pricesList, priceVnd, readLogOf, RO, S, slotAt,
-  slotName, SLOTS, streakOf, todayKid, UI, weekBonuses, weekBonusOf, weekStats } from './du-lieu.js';
+  slotName, SLOTS, streakOf, todayKid, UI, weekBonuses, weekBonusOf, weekGain, weekStats } from './du-lieu.js';
 import { addBtn, bar, barCount, blankAdd, feeCard, kidTabs, mini, moreBtn, noKids, partBar, pillBar, plusBtn, secHead, secIsOpen } from './giao-dien.js';
-import { DAY_SETS, formFoot, frow, kidRow, openModal, pillNum, pillSel, setModalDirty, titleCard } from './form.js';
+import { DAY_SETS, formFoot, frow, kidRow, menuRow, menuSheet, openModal, pillNum, pillSel, setModalDirty, titleCard } from './form.js';
 import { meritList, priceTag } from './quy-dinh.js';
 
 // ---------- việc thích làm, việc làm thêm con xin, thành tích chờ duyệt ----------
@@ -83,7 +83,7 @@ export function statement(kidId) {
 const kShort = n => (n < 0 ? '−' : '') + (Math.abs(n) / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + 'k';
 // Hai con số đầu màn Tài khoản: đang có bao nhiêu (kèm mục tiêu tiết kiệm số 1) và tuần này kiếm được bao nhiêu.
 export function acctStats(k) {
-  const ak = k.id, ws = weekStart(today()), st = weekStats(k, ws), we = key(addDays(ws, 6)), dbw = dayBonusIn(ak, key(ws), we), wk = earned(ak, key(ws), we) + dbw, wb = weekBonusOf(k), bal = balance(ak);
+  const ak = k.id, ws = weekStart(today()), st = weekStats(k, ws), we = key(addDays(ws, 6)), dbw = dayBonusIn(ak, key(ws), we), wk = weekGain(ak), wb = weekBonusOf(k), bal = balance(ak);
   const fullDays = dayBonuses(ak).filter(x => x.dk >= key(ws)).length;
   const bonusNote = isDaily(k) ? (dayBonusOf(k) ? (fullDays ? ` · ⭐ ${fullDays} ngày đủ việc +${money(dbw)}` : ` · ngày đủ việc +${money(dayBonusOf(k))}`) : '') : wb ? (st.done >= st.possible ? ` · 🏆 thưởng ${money(wb)}` : ` · đủ tuần +${money(wb)}`) : '';
   const g = goalProgress(ak)[0], gp = g ? goalPct(g) : 0, sn = streakOf(ak);
@@ -206,7 +206,8 @@ export function usedSection(kidId) {
 // ---------- lịch sử ----------
 // Lịch sử tài khoản của một con. Chỉ xem (máy của con) thì không có nút Huỷ.
 export function histSection(kidId) {
-  const rows = statement(kidId), shown = rows.slice(0, UI.histAll ? 300 : 30);
+  // UI.histAll: số lần đã bấm Xem thêm. Lúc đầu 30 dòng, mỗi lần bấm hiện tới 300 dòng nữa, cho tới hết.
+  const rows = statement(kidId), n = Number(UI.histAll) || 0, shown = rows.slice(0, 300 * n || 30), rest = rows.length - shown.length, next = Math.min(rest, 300 * (n + 1) - shown.length);
   let h = `<section class="slot">${secHead('🧾', 'Lịch sử', { cnt: rows.length || '', key: 'acct-hist' })}`;
   if (!secIsOpen('acct-hist')) return h + `</section>`;
   if (!rows.length) h += `<p class="foot-note" style="margin:0 6px">${RO ? 'Tiền việc nhà, tiền thưởng, phạt, phí sử dụng và chi tiêu của con sẽ hiện ở đây.' : 'Mỗi việc nhà được tiền, mỗi lần thưởng, phạt, phí sử dụng hay chi tiêu sẽ được ghi ở đây.'}</p>`;
@@ -215,7 +216,7 @@ export function histSection(kidId) {
     const time = dt && l.id ? ` · ${dm(dt)} ${pad(dt.getHours())}:${pad(dt.getMinutes())}` : '';
     return `<div class="item"><span class="ico">${esc(['chores', 'week', 'day'].includes(l.kind) ? ki : l.icon || ki)}</span><div class="txt"><div class="t">${kt}</div><div class="s">${esc(l.note || '')}${time}${l.legacy ? ` · quy đổi từ ${Math.abs(Number(l.delta) || 0)} sao` : ''}</div></div>
     <div class="acts"><span class="delta num ${plus ? 'plus' : 'minus'}">${signed(l.vnd)}</span>${l.id && !RO ? `<button class="linkbtn undo" data-act="ledger-undo" data-id="${l.id}">Huỷ</button>` : ''}</div></div>`;
-  }).join('')}</div>${rows.length > shown.length ? `<div class="row"><button class="btn quiet sm" data-act="hist-all">Xem thêm ${rows.length - shown.length} dòng</button></div>` : ''}`;
+  }).join('')}</div>${rest ? `<div class="row"><button class="btn quiet sm" data-act="hist-all">Xem thêm ${next} dòng${rest > next ? ` (còn ${rest})` : ''}</button></div>` : ''}`;
   return h + `</section>`;
 }
 
@@ -489,8 +490,18 @@ export function goalsCard(kidId) {
       ${RO ? '' : `<div class="row">${!g.need ? `<button class="btn primary sm" data-act="goal-buy" data-id="${g.id}">Mua ${esc(g.name)}</button>` : ''}${i > 0 ? `<button class="btn quiet sm" data-act="goal-up" data-id="${g.id}">↑ Ưu tiên hơn</button>` : ''}<button class="btn quiet sm" data-act="goal-form" data-id="${g.id}">Sửa</button></div>`}</div>`;
   });
   h += `</section>`;
-  if (done.length) h += `<section class="slot">${secHead('', 'Đã đạt', { cnt: done.length, key: 'goal-done', closed: true })}${secIsOpen('goal-done', true) ? `<div class="slot-list list">${done.map(g => `<div class="item"><span class="ico">${esc(g.icon || '🎁')}</span><div class="txt"><div class="t">${esc(g.name)}</div><div class="s">${money(g.price)}${g.doneAt ? ` · mua ngày ${dm(parse(g.doneAt))}` : ''}</div></div><span class="badge ok">Đã đạt 🎉</span></div>`).join('')}</div>` : ''}</section>`;
+  if (done.length) h += `<section class="slot">${secHead('', 'Đã đạt', { cnt: done.length, key: 'goal-done', closed: true })}${secIsOpen('goal-done', true) ? `<div class="slot-list list">${done.map(g => { const [tag, end] = RO ? ['div', ''] : [`button`, CHEV];
+    return `<${tag} class="item${RO ? '' : ' nav'}" ${RO ? '' : `data-act="goal-done" data-id="${g.id}"`}><span class="ico">${esc(g.icon || '🎁')}</span><span class="txt"><span class="t">${esc(g.name)}</span><span class="s">${money(g.price)}${g.doneAt ? ` · mua ngày ${dm(parse(g.doneAt))}` : ''}</span></span><span class="badge ok">Đã đạt 🎉</span>${end}</${tag}>`; }).join('')}</div>` : ''}</section>`;
   return h;
+}
+// Khoản chi ghi lúc mua mục tiêu g: mục tiêu nhớ mã khoản ở lid; mục tiêu mua từ trước khi có lid thì tìm theo ghi chú và số tiền. Khoản đã huỷ thì ''.
+export const goalNote = g => `Mua ${g.name} (mục tiêu tiết kiệm)`;
+export const goalPaid = g => (g.lid ? [g.lid] : Object.keys(S.ledger)).find(id => { const l = S.ledger[id]; return l && l.kid === g.kid && (g.lid || (l.kind === 'spend' && l.note === goalNote(g) && ledgerVnd(l) === -(Number(g.price) || 0))); }) || '';
+// Bấm một mục trong nhóm Đã đạt: đưa về đang để dành (bấm Mua nhầm), hoặc xoá khỏi danh sách.
+export function goalDoneSheet(id) {
+  const g = S.goals[id]; if (!g?.done) return; const paid = goalPaid(g);
+  menuSheet(esc(g.name), [menuRow(`data-act="goal-back" data-id="${id}"`, esc(g.icon || '🎁'), 'Đưa về đang để dành', paid ? `Huỷ khoản mua, trả lại ${money(-ledgerVnd(S.ledger[paid]))} cho ${esc(kidName(g.kid))}` : 'Khoản mua đã huỷ rồi, số dư không đổi'),
+    menuRow(`data-act="goal-drop" data-id="${id}"`, '🗑️', 'Xoá khỏi danh sách', paid ? 'Khoản mua vẫn còn trong Lịch sử' : '')]);
 }
 export function goalForm(id, kidPre) {
   const g = id ? S.goals[id] : null, kids = kidsList();

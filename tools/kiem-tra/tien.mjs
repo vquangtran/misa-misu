@@ -4,6 +4,9 @@
 //   2. Sang ngày mới, chốt các ngày đã qua (lockPast) không đổi số dư, thưởng, chuỗi ngày: thấy sao chốt đúng như vậy.
 //   3. Hôm nay thêm, sửa, xoá việc nhà, buổi học thêm, thời khoá biểu, mốc năm học, lịch các con ở đâu: thưởng các ngày và các tuần đã qua đứng yên.
 //   4. Có --cu <thư mục js của bản cũ>: cùng một dữ liệu thì bản mới ra đúng số dư của bản cũ (cập nhật app không làm đổi tiền của con).
+//   5. Nhập bản sao lưu (js/sao-luu.js): vào nhà trống hay nhà tạo lại thì số dư, thưởng, lịch sử y như nhà cũ; vào nhà đang dùng thì không mất dấu, khoản tiền nào,
+//      không đổi tiền các ngày đã qua; mất dấu, mất khoản, mất cả một con thì nhập lại là đủ; nhà tạo lại đã dùng vài ngày thì cộng đủ cả hai phần; hoàn tác thì y như trước.
+//   6. Xoá một con: không còn gì của con đó, tiền các ngày đã qua của những con khác đứng yên; hoàn tác thì y như trước. Xoá một việc rồi hoàn tác cũng vậy.
 //
 //   node tools/kiem-tra/tien.mjs [--lan 400] [--hat 1] [--cu <thư mục>] [--song <số tiến trình, mặc định bằng số nhân của máy>]
 //
@@ -37,7 +40,7 @@ globalThis.location = { hash: '', search: '', origin: '', pathname: '' }; global
 
 const nap = async dir => ({ D: await import(pathToFileURL(path.join(dir, 'du-lieu.js')).href), C: await import(pathToFileURL(path.join(dir, 'chung.js')).href), L: await import(pathToFileURL(path.join(dir, 'store.js')).href),
   T: await import(pathToFileURL(path.join(dir, 'tai-khoan.js')).href) });
-const moi = await nap(JS), cu = CU ? await nap(path.resolve(CU)) : null;
+const moi = await nap(JS), cu = CU ? await nap(path.resolve(CU)) : null, N = await import(pathToFileURL(path.join(JS, 'sao-luu.js')).href);
 const { key, parse, addDays, weekStart, today } = moi.C;
 
 // ---------- số ngẫu nhiên có hạt ----------
@@ -131,8 +134,10 @@ function motNha(hat) {
   for (const id of kids) for (let d = weekStart(D.kidSince(id)); d < today(); d = addDays(d, 1)) if (!Array.isArray(X.done[key(d)]?.[id]?.['~need'])) bao(hat, 'chốt lần đầu', [`${id} ${key(d)} chưa chốt`]);
   // Dùng bản mới thêm vài ngày.
   ghi = (S, dk, kid, id, v) => { D.setDone(dk, kid, id, v); };
+  const lucLuu = int(luc1, luc2); let file = null;
   for (let i = luc1; i <= luc2; i++) {
     const d = addDays(T0, i); gio(d, 20); D.clearMemo();
+    if (i === lucLuu) file = luu(X);
     for (let n = int(1, 4); n > 0; n--) {
       dongDau(D, X, d, 0.6); D.clearMemo();
       if (hit(0.2)) { const x = addDays(d, -int(1, 6)); dongDau(D, X, x, 0.3); D.clearMemo(); }
@@ -152,6 +157,76 @@ function motNha(hat) {
     { const l = lech(b0, quaKhu(moi, X)); if (l.length) bao(hat, `chốt ngày ${dk}`, l); }
     for (const id of kids) { const b = { full: D.dayFull(id, d), balance: D.balance(id) - (today().getDay() === 1 ? 0 : 0), db: D.dayBonusIn(id, dk, dk) };
       if (String(b.full) !== String(a[id].full) || b.db !== a[id].db || b.balance < a[id].balance) bao(hat, `sang ngày sau ${dk}`, [`${id}: ${JSON.stringify(a[id])} → ${JSON.stringify(b)}`]); }
+  }
+  thuNhap(hat, structuredClone(X), file, kids);
+  thuXoa(hat, structuredClone(X), kids);
+}
+
+// ---------- xoá một con, xoá một việc ----------
+function thuXoa(hat, X0, kids) {
+  const { D } = moi, X = moApp(X0), y = canonS(X), y0 = JSON.stringify(X), truoc = quaKhu(moi, X), k = pick(kids);
+  let undo = D.change(D.kidDelOps(k)); D.clearMemo();
+  const sot = JSON.stringify(X).includes(`"${k}"`); if (sot) bao(hat, 'xoá một con', [`còn sót ${k}: ${moi.L.COLS.filter(c => JSON.stringify(X[c]).includes(`"${k}"`)).join(', ')}`]);
+  { const { [k]: _, ...con } = truoc, l = lech(con, quaKhu(moi, X)); if (l.length) bao(hat, `xoá ${k}`, l); }
+  soDu(hat, D, Object.keys(X.kids), 'xoá một con');
+  undo(); D.clearMemo(); if (canonS(X) !== y) bao(hat, 'hoàn tác xoá con', khacGi(JSON.parse(y0), X));
+  for (const id of some(Object.keys(X.chores), 0.4)) { undo = D.change([{ col: 'chores', id, data: null }]); D.clearMemo(); { const l = lech(truoc, quaKhu(moi, X)); if (l.length) bao(hat, `xoá việc ${id}`, l); } undo(); D.clearMemo(); if (canonS(X) !== y) bao(hat, 'hoàn tác xoá việc', khacGi(JSON.parse(y0), X)); }
+}
+
+// ---------- nhập bản sao lưu ----------
+const luu = S => JSON.parse(JSON.stringify({ app: 'be-cham-ngoan', exportedAt: new Date().toISOString(), data: S }));
+// So hai bộ dữ liệu, không kể thứ tự các khoá. Mục paid/viec-cu rỗng (đã thêm lại đủ các việc từng xoá) thì như không có.
+const canonS = S => { const { 'viec-cu': cu, ...paid } = S.paid; return canon({ ...S, paid: Object.keys(cu || {}).length ? S.paid : paid }); };
+const canon = v => Array.isArray(v) ? `[${v.map(canon)}]` : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => k + ':' + canon(v[k]))}}` : JSON.stringify(v);
+const khacGi = (A, B) => moi.L.COLS.flatMap(c => [...new Set([...Object.keys(A[c]), ...Object.keys(B[c])])].filter(id => canon(A[c][id]) !== canon(B[c][id])).map(id => `${c}/${id}: ${JSON.stringify(A[c][id])} → ${JSON.stringify(B[c][id])}`));
+const trong = () => Object.fromEntries(moi.L.COLS.map(c => [c, {}]));
+// Mở app trên dữ liệu S (chốt các ngày đã qua như khi mở thật); trả về S đang dùng.
+function moApp(S) {
+  const { D } = moi; let X = null; mem.clear(); mem.set('be-cham-ngoan-v1', JSON.stringify(S)); D.setLoaded(false); D.setStale(false);
+  D.setStore(moi.L.localStore(data => { D.setData(data); X = data; D.setLoaded(true); D.clearMemo(); })); D.store.start(); D.lockPast(); D.clearMemo(); return X;
+}
+const TAT = new Set(['cu', 'thay']);
+function nhap(X, j, off = TAT) { const { D } = moi; D.lockPast(true); const p = N.importPlan(N.readBackup(j)), undo = D.change(N.importOps(p, off)); D.lockPast(); D.clearMemo(); return { p, undo }; }
+// Mọi thứ của từng con (cả hôm nay), theo tên con: số dư, thưởng, chuỗi ngày, số dòng lịch sử và tên các dòng.
+const caNha = (D, X) => { D.clearMemo(); const q = quaKhu(moi, X); return Object.fromEntries(Object.entries(X.kids).map(([id, k]) => [k.name, { ...q[id], du: D.balance(id), chuoi: D.streakOf(id), dong: moi.T.statement(id).map(r => `${r.vnd}:${String(r.note).split(': ').map(x => x.split(', ').sort().join(',')).join(':').replaceAll(' ', '_')}`).sort().join(' ') }])); };
+const dauCua = S => { const m = {}; for (const [dk, day] of Object.entries(S.done)) for (const [k, o] of Object.entries(day)) for (const [c, v] of Object.entries(o)) if (!c.includes('~')) m[`${dk} ${k} ${c}`] = v; return m; };
+function doiMa(j, m) { let s = JSON.stringify(j); for (const [a, b] of Object.entries(m)) s = s.replaceAll(`"${a}"`, `"${b}"`); return JSON.parse(s); }
+function thuNhap(hat, X0, file, kids) {
+  const { D } = moi, day = luu(X0);
+  // Vào nhà trống: y như nhà cũ.
+  let X = moApp(X0); const goc = caNha(D, X);
+  X = moApp(trong()); nhap(X, day); { const l = lech(goc, caNha(D, X)); if (l.length) bao(hat, 'nhập vào nhà trống', l); }
+  // Vào nhà tạo lại (đã gõ tên con, có vài việc trùng tên, đã qua vài ngày): y như nhà cũ, không ra hai việc trùng tên.
+  const lai = Object.fromEntries(kids.map(k => [k, 'n' + k])), nhaLai = trong(), wk = key(weekStart(today()));
+  for (const k of kids) nhaLai.kids[lai[k]] = { name: X0.kids[k].name, order: 0, since: key(addDays(today(), -int(0, 3))), dayBonus: 15000, dayFrom: wk };
+  for (const c of some(Object.values(X0.chores), 0.4)) nhaLai.chores[ma('m')] = { ...viec(kids, 0), name: c.name, kids: [lai[kids[0]]], since: key(addDays(today(), -int(0, 3))) };
+  X = moApp(nhaLai); let r = nhap(X, day); { const l = lech(goc, caNha(D, X)); if (l.length) bao(hat, 'nhập vào nhà tạo lại', l); }
+  { const t = Object.values(X.chores).map(c => c.name), g = Object.values(X0.chores).map(c => c.name); if (t.length !== g.length) bao(hat, 'nhập vào nhà tạo lại', [`việc: ${g.sort().join(' ')} → ${t.sort().join(' ')}`]); }
+  r.undo(); D.clearMemo(); if (Object.keys(X.done).some(dk => Object.values(X.done[dk]).some(o => Object.keys(o).some(c => !c.includes('~'))))) bao(hat, 'hoàn tác ở nhà tạo lại', ['vẫn còn dấu']);
+  // Vào chính nhà đang dùng, file cũ: không mất gì, tiền các ngày đã qua đứng yên, hoàn tác thì y như trước.
+  X = moApp(X0); const truoc = quaKhu(moi, X), dau = dauCua(X), so = structuredClone(X.ledger), y = canonS(X), y0 = JSON.stringify(X);
+  r = nhap(X, file); { const l = lech(truoc, quaKhu(moi, X)); if (l.length) bao(hat, 'nhập file cũ vào nhà đang dùng', l); }
+  { const s = dauCua(X), l = Object.keys(dau).filter(k => s[k] !== dau[k]).concat(Object.keys(s).filter(k => !(k in dau))); if (l.length) bao(hat, 'nhập file cũ vào nhà đang dùng: dấu', l); if (canon(X.ledger) !== canon(so)) bao(hat, 'nhập file cũ vào nhà đang dùng', ['sổ tài khoản đổi']); }
+  r.undo(); D.clearMemo(); if (canonS(X) !== y) bao(hat, 'hoàn tác nhập file cũ', khacGi(JSON.parse(y0), X));
+  // Bật thêm nhóm thay theo file, việc đã xoá: tiền các ngày đã qua vẫn đứng yên.
+  r = nhap(X, file, new Set()); { const l = lech(truoc, quaKhu(moi, X)); if (l.length) bao(hat, 'nhập file cũ, thay theo file', l); } r.undo(); D.clearMemo(); if (canonS(X) !== y) bao(hat, 'hoàn tác thay theo file', khacGi(JSON.parse(y0), X));
+  // Mất dấu, mất khoản tiền, mất cả một con rồi nhập lại file vừa tải: đủ như trước.
+  const hong = structuredClone(X); for (const day of Object.values(hong.done)) for (const o of Object.values(day)) for (const c of Object.keys(o)) if (!c.includes('~') && hit(0.3)) delete o[c];
+  for (const id of Object.keys(hong.ledger)) if (hit(0.3)) delete hong.ledger[id];
+  if (hit(0.4)) { const k = pick(kids); delete hong.kids[k]; delete hong.timetables[k]; for (const c of ['lessons', 'ledger']) for (const [id, x] of Object.entries(hong[c])) if (x.kid === k) delete hong[c][id]; for (const day of Object.values(hong.done)) delete day[k];
+    for (const c of ['chores', 'events']) for (const [id, x] of Object.entries(hong[c])) if (x.kids.includes(k)) { if (x.kids.length > 1) hong[c][id] = { ...x, kids: x.kids.filter(y => y !== k) }; else delete hong[c][id]; } }
+  X = moApp(hong); if (Object.keys(X.ledger).length || Object.keys(X.kids).some(D.firstDone)) { nhap(X, day); const l = lech(goc, caNha(D, X)); if (l.length) bao(hat, 'mất dữ liệu rồi nhập lại', l); }
+  // Nhà tạo lại đã dùng một thời gian (sau ngày sao lưu) rồi mới nhập: số dư là tổng của hai bên.
+  const goc2 = caNha(D, moApp(file.data)); gio(addDays(weekStart(today()), 7), 7); const cuBay = caNha(D, moApp(file.data)), d0 = today(), sau = trong();
+  for (const k of kids) sau.kids[lai[k]] = { name: X0.kids[k].name, order: 0, since: key(d0), dayBonus: 20000, dayFrom: key(d0) };
+  for (const c of some(Object.values(file.data.chores), 0.5)) sau.chores[ma('m')] = { ...c, kids: Object.values(lai), since: key(d0) };
+  gio(d0, 20); X = moApp(sau); const g = ghi; ghi = (S, dk, kid, id, v) => D.setDone(dk, kid, id, v);
+  for (let i = 0; i < 6; i++) { gio(addDays(d0, i), 20); D.lockPast(); D.clearMemo(); dongDau(D, X, today(), 0.95); if (hit(0.4)) D.put('ledger', ma('g'), khoan(pick(Object.values(lai)))); } ghi = g;
+  D.lockPast(); D.clearMemo(); if (Object.keys(X.ledger).length || Object.keys(X.kids).some(D.firstDone)) {
+    const a = caNha(D, X), f = caNha(D, moApp(file.data)); X = moApp(structuredClone(X)); nhap(X, file); const b = caNha(D, X);
+    // Không tính phần của hôm nay: thêm việc của file vào lúc này thì hôm nay có thêm việc phải làm.
+    for (const n of Object.keys(a)) if (b[n].balance !== a[n].balance + f[n].du) bao(hat, 'nhập vào nhà tạo lại đã dùng', [`${n}: đang có ${a[n].balance}, trong file ${f[n].du} (lúc sao lưu ${goc2[n].du}, đầu tuần sau ${cuBay[n].du}), nhập xong ${b[n].balance}`, ...lech({ x: { ngay: a[n].day, tuan: a[n].week } }, { x: { ngay: b[n].day, tuan: b[n].week } }), `trong file: ${f[n].day} | ${f[n].week}`]);
+    soDu(hat, D, Object.keys(X.kids), 'nhập vào nhà tạo lại đã dùng');
   }
 }
 // Một lần sửa bất kỳ trong bảng việc hay lịch.

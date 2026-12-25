@@ -39,11 +39,25 @@ const FIREBASE_VERSION = '10.12.2';
 const FB = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
 
 const empty = () => Object.fromEntries(COLS.map(c => [c, {}]));
-// Gộp b vào a như setDoc(…, { merge: true }) của Firestore: đối tượng lồng nhau thì gộp từng trường, mảng và giá trị đơn thì thay hẳn.
+// Ghi nhiều mục một lần (many ở hai kiểu lưu): [{ col, id, data, merge }]. data null là xoá cả mục, merge là gộp vào mục đang có (giữ những trường
+// không nhắc tới), trong đó trường nào mang giá trị XOA thì bỏ trường đó đi.
+export const XOA = Object.freeze({ xoa: 1 });
 const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v);
-const deep = (a, b) => { const o = { ...(isMap(a) ? a : {}) }; for (const [k, v] of Object.entries(b)) o[k] = isMap(v) ? deep(o[k], v) : v; return o; };
-// Ghi nhiều mục một lần (many ở hai kiểu lưu): [{ col, id, data, merge }]. data null là xoá, merge là gộp vào mục đang có (giữ những trường không nhắc tới).
-const applyOps = (S, ops) => { for (const { col, id, data, merge } of ops) if (data === null) delete S[col][id]; else S[col][id] = merge ? deep(S[col][id], data) : data; };
+// Gộp b vào a như setDoc(…, { merge: true }) của Firestore: đối tượng lồng nhau thì gộp từng trường, mảng và giá trị đơn thì thay hẳn.
+const deep = (a, b) => { const o = { ...(isMap(a) ? a : {}) }; for (const [k, v] of Object.entries(b)) if (v === XOA) delete o[k]; else o[k] = isMap(v) ? deep(o[k], v) : v; return o; };
+export const applyOps = (S, ops) => { for (const { col, id, data, merge } of ops) if (data === null) delete S[col][id]; else S[col][id] = merge ? deep(S[col][id], data) : data; };
+// Các mục cần ghi để dữ liệu về như trước khi ghi ops (nút Hoàn tác). Gọi trước khi ghi. Mục ghi kiểu gộp thì chỉ trả lại đúng những trường đã đụng tới,
+// không đè lên thứ máy khác vừa ghi vào cùng mục đó.
+const nguoc = (a, b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, !isMap(a) || !(k in a) ? XOA : v !== XOA && isMap(v) && isMap(a[k]) ? nguoc(a[k], v) : a[k]]));
+export function undoOps(S, ops) {
+  const T = Object.fromEntries(Object.entries(S).map(([c, m]) => [c, { ...m }])), out = [];
+  for (const o of ops) {
+    const cur = T[o.col][o.id];
+    out.unshift(cur === undefined ? { col: o.col, id: o.id, data: null } : o.merge && o.data ? { col: o.col, id: o.id, data: nguoc(cur, o.data), merge: true } : { col: o.col, id: o.id, data: cur });
+    applyOps(T, [o]);
+  }
+  return out;
+}
 
 export function localStore(onData) {
   const KEY = 'be-cham-ngoan-v1';
@@ -138,12 +152,12 @@ export async function firebaseStore(config, family, onData, onStatus) {
     // của máy, có mạng lại là gửi hết.
     many(ops) {
       applyOps(S, ops);
-      const jobs = [];
+      const jobs = [], bo = v => v === XOA ? fs.deleteField() : isMap(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, bo(x)])) : v;
       for (let i = 0; i < ops.length; i += 400) {
         const b = fs.writeBatch(db);
         for (const { col, id, data, merge } of ops.slice(i, i + 400)) {
           const ref = fs.doc(db, ...base, col, id);
-          if (data === null) b.delete(ref); else if (merge) b.set(ref, data, { merge: true }); else b.set(ref, data);
+          if (data === null) b.delete(ref); else if (merge) b.set(ref, bo(data), { merge: true }); else b.set(ref, data);
         }
         jobs.push(b.commit());
       }

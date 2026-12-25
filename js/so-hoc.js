@@ -6,7 +6,7 @@ import { excelDate, readXlsx } from './xlsx.js';
 import { $, addDays, CHEV, dateTxt, daysBetween, daysTo, dm, DOWN, dueLabel, durTxt, esc, key, money, monthTxt, norm, pad, parse, PLUS, PREV,
   printHtml, toast, today, toMin, uid, WDS } from './chung.js';
 import { FIXED_SCHED, isSuTV, SU_TV_BOOK } from './nha-minh.js';
-import { againVnd, del, deviceRole, kidName, kidsList, lessonsList, lessonsOf, loaded, penaltyTimes, pricesList, priceVnd, put, render, RO, S, stale,
+import { againVnd, change, del, deviceRole, kidName, kidsList, lessonsList, lessonsOf, loaded, penaltyTimes, pricesList, priceVnd, put, render, RO, S, stale,
   TEACH, UI, writeErr } from './du-lieu.js';
 import { addBtn, ava, barCount, blankAdd, brand, lessonIcon, moreBtn, partBar, pillBar, secHead, secIsOpen, subjDot } from './giao-dien.js';
 import { areaCard, closeModal, efF, efH, ei, formFoot, frow, kidRow, onCloseModal, openModal, pillNum, pillSel, titleCard, toggle } from './form.js';
@@ -126,19 +126,20 @@ function clsWrite(code, op, col, id, data) {
   const k = CLS[code];
   if (!k || !k.st) { toast('Sổ học đang mở, thử lại sau giây lát.'); return false; }
   const cur = k.data[col] || (k.data[col] = {});
-  if (op === 'del') delete cur[id]; else cur[id] = op === 'patch' ? { ...(cur[id] || {}), ...data } : data;
-  Promise.resolve(op === 'del' ? k.st.del(col, id) : k.st[op](col, id, data)).catch(writeErr);
+  cur[id] = op === 'patch' ? { ...(cur[id] || {}), ...data } : data;
+  Promise.resolve(k.st[op](col, id, data)).catch(writeErr);
   render();
   return true;
 }
 export const clsPut = (code, col, id, data) => clsWrite(code, 'put', col, id, data);
 export const clsPatch = (code, col, id, data) => clsWrite(code, 'patch', col, id, data);
-export const clsDel = (code, col, id) => clsWrite(code, 'del', col, id);
 
 // Sổ học do người ngoài nhà (cô, hoặc ai đó có link của cô) ghi, nên đọc ra là lọc lại: mã chỉ gồm chữ và số, ngày đúng dạng,
 // danh sách file và các bước đúng kiểu. Nhờ vậy dữ liệu lạ trong sổ không chen được gì vào trang của nhà.
+// Mỗi buổi, mỗi bài, mỗi lần nộp tối đa FILES_MAX file; đọc ra thì lấy tới 20 vì bài nộp từ trước có thể đã có nhiều hơn.
+const FILES_MAX = 10;
 export const okId = v => typeof v === 'string' && /^[\w-]{1,40}$/.test(v), okDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
-export const cleanFiles = l => (Array.isArray(l) ? l : []).filter(f => f && okId(f.id)).slice(0, 10).map(f => ({ id: f.id, n: Math.min(20, Math.max(1, Math.round(Number(f.n)) || 1)), name: String(f.name || 'file').slice(0, 120), type: String(f.type || '').slice(0, 100), size: Math.max(0, Number(f.size) || 0) }));
+export const cleanFiles = l => (Array.isArray(l) ? l : []).filter(f => f && okId(f.id)).slice(0, 20).map(f => ({ id: f.id, n: Math.min(20, Math.max(1, Math.round(Number(f.n)) || 1)), name: String(f.name || 'file').slice(0, 120), type: String(f.type || '').slice(0, 100), size: Math.max(0, Number(f.size) || 0) }));
 export const cleanSteps = l => (Array.isArray(l) ? l : []).filter(x => x && typeof x.t === 'string' && x.t).slice(0, 15).map(x => ({ t: x.t.slice(0, 200), done: !!x.done }));
 // Buổi học xếp theo ngày, buổi chưa có ngày (kế hoạch) nằm cuối; số buổi đếm theo thứ tự đó.
 export function sessList(d) {
@@ -268,8 +269,8 @@ export const attDraw = () => { const el = $('#att-box'); if (el && ATT) { el.inn
 export async function attAdd(list) {
   const a = ATT, st = a && CLS[a.code]?.st; if (!a || !st) return;
   if (!navigator.onLine && st.kind !== 'local') return toast('Cần có mạng để tải file lên.');
-  for (const raw of [...list].slice(0, 10)) {
-    if (a.files.length + a.busy >= 10) { toast('Mỗi bài tối đa 10 file.'); break; }
+  for (const raw of list) {
+    if (a.files.length + a.busy >= FILES_MAX) { toast(`Mỗi bài tối đa ${FILES_MAX} file.`); break; }
     a.busy++; attDraw();
     try {
       const file = await shrinkImage(raw);
@@ -300,6 +301,36 @@ function attCancel() {
 }
 onCloseModal(attCancel);
 export const delFiles = (code, files) => { for (const f of cleanFiles(files)) Promise.resolve(CLS[code]?.st?.delFile(f.id, f.n)).catch(() => {}); };
+
+// ----- xoá trong sổ: một buổi, một bài, cả sổ -----
+// Xoá các mục list ([nhóm, mã, nội dung]) cùng file của chúng: file cô đính kèm và bài con đã nộp. File xoá rồi thì không lấy lại được,
+// nên chỉ xoá khi hết giờ bấm Hoàn tác, hoặc khi đóng app. Trả về hàm hoàn tác.
+function soDrop(st, list) {
+  const files = list.flatMap(([, , x]) => [...cleanFiles(x?.files), ...cleanFiles(x?.sub)]);
+  for (const [col, id] of list) Promise.resolve(st.del(col, id)).catch(writeErr);
+  const stop = () => { clearTimeout(t); window.removeEventListener('pagehide', go); };
+  const go = () => { stop(); for (const f of files) Promise.resolve(st.delFile(f.id, f.n)).catch(() => {}); };
+  const t = setTimeout(go, 8000); window.addEventListener('pagehide', go);
+  return () => { stop(); for (const [col, id, x] of list) Promise.resolve(st.put(col, id, x)).catch(writeErr); };
+}
+// Cô xoá một buổi học hay một bài đã giao.
+export function clsDrop(code, col, id) {
+  const k = CLS[code], x = k?.data[col]?.[id]; if (!x) return null;
+  if (!k.st) { toast('Sổ học đang mở, thử lại sau giây lát.'); return null; }
+  delete k.data[col][id]; const undo = soDrop(k.st, [[col, id, x]]); render();
+  return () => { k.data[col][id] = x; undo(); render(); };
+}
+// Bố mẹ xoá hẳn sổ của các lớp codes (mọi buổi học, bài tập, thông tin trong sổ, để link của cô không còn mở được gì), cùng lúc ghi ops vào dữ liệu của nhà
+// (gỡ sổ, hay xoá cả một con). Sổ còn đang tải thì chưa xoá được vì chưa biết trong sổ có gì. Trả về hàm hoàn tác.
+export function soErase(codes, ops) {
+  if (codes.some(code => CLS[code] && !CLS[code].loaded)) { toast('Sổ học đang mở, thử lại sau giây lát.'); return null; }
+  const so = codes.map(code => CLS[code]).filter(k => k?.st).map(k => [k.st, Object.entries(k.data).flatMap(([col, m]) => Object.entries(m || {}).map(([id, x]) => [col, id, x]))]);
+  for (const code of codes) CLS_GONE.add(code);
+  const undo = change(ops); syncClasses();   // gỡ khỏi nhà và thôi nghe sổ trước, để không bước tự sửa nào ghi lại vào sổ đang xoá
+  const back = so.map(([st, list]) => soDrop(st, list));
+  render();
+  return () => { for (const code of codes) { CLS_GONE.delete(code); delete HEALED[code]; } back.forEach(f => f()); undo(); syncClasses(); render(); };
+}
 
 // ----- hiển thị sổ: dùng chung cho màn của cô và phần bố mẹ xem -----
 // mode 'edit': màn của cô, bấm vào dòng để sửa. mode 'view': bố mẹ xem, bài tập bấm để mở chi tiết.
@@ -860,8 +891,8 @@ function subSection(tid, code, w) {
   return `${efH('Nộp bài')}<div class="fg ef"><div class="fr col">
     ${subFiles(code, tid, files, !w.got)}
     ${busy ? `<div class="att-busy" role="status">Đang nộp ${busy} file…</div>` : ''}
-    ${w.got ? '' : `<label class="btn ${files.length ? 'quiet' : 'primary'} sm file-btn sub-btn">📷 ${files.length ? 'Thêm ảnh hoặc file' : 'Chụp ảnh hoặc chọn file'}<input type="file" id="sub-file" data-tid="${esc(tid)}" accept="image/*,application/pdf" multiple></label>`}</div></div>${efF(`${!files.length ? 'Chụp ảnh từng trang bài làm hoặc chọn ảnh, file PDF. Đủ hết các trang thì bấm nút Nộp bài.'
-      : w.done ? `Đã nộp ${files.length} file${okDate(w.subAt) ? ' ngày ' + dm(parse(w.subAt)) : ''}. Cô xem được ngay.` : `Đã tải lên ${files.length} file, <b>chưa nộp</b>. Còn trang nào thì chụp thêm, đủ rồi bấm nút Nộp bài.`}`)}`;
+    ${w.got || files.length + busy >= FILES_MAX ? '' : `<label class="btn ${files.length ? 'quiet' : 'primary'} sm file-btn sub-btn">📷 ${files.length ? 'Thêm ảnh hoặc file' : 'Chụp ảnh hoặc chọn file'}<input type="file" id="sub-file" data-tid="${esc(tid)}" accept="image/*,application/pdf" multiple></label>`}</div></div>${efF(`${!files.length ? 'Chụp ảnh từng trang bài làm hoặc chọn ảnh, file PDF. Đủ hết các trang thì bấm nút Nộp bài.'
+      : w.done ? `Đã nộp ${files.length} file${okDate(w.subAt) ? ' ngày ' + dm(parse(w.subAt)) : ''}. Cô xem được ngay.` : `Đã tải lên ${files.length} file, <b>chưa nộp</b>. Còn trang nào thì chụp thêm, đủ rồi bấm nút Nộp bài.`}${!w.got && files.length >= FILES_MAX ? ` Mỗi bài nộp tối đa ${FILES_MAX} file, muốn thêm thì bỏ bớt file cũ.` : ''}`)}`;
 }
 export const subMay = t => !!t && (deviceRole() === 'parent' || t.kid === deviceRole());
 export async function subAdd(tid, list) {
@@ -869,8 +900,10 @@ export async function subAdd(tid, list) {
   const code = t.cls.code, st = CLS[code]?.st; if (!st) return toast('Sổ học đang mở, thử lại sau giây lát.');
   if (t.hw.got) return toast('Cô đã nhận bài này rồi.');
   if (!navigator.onLine && st.kind !== 'local') return toast('Cần có mạng để nộp bài.');
+  const picked = [...list], room = FILES_MAX - cleanFiles(t.hw.sub).length - (SUB_BUSY[tid] || 0), over = picked.length - Math.max(0, room);
+  if (room <= 0) return toast(`Mỗi bài nộp tối đa ${FILES_MAX} file. Muốn thêm thì bỏ bớt file cũ.`);
   const added = [];
-  for (const raw of [...list].slice(0, 10)) {
+  for (const raw of picked.slice(0, room)) {
     SUB_BUSY[tid] = (SUB_BUSY[tid] || 0) + 1; if (!$('#modal').hidden) hwView(tid);
     try {
       const file = await shrinkImage(raw);
@@ -881,10 +914,10 @@ export async function subAdd(tid, list) {
     finally { SUB_BUSY[tid]--; }
   }
   if (!added.length) { if (!$('#modal').hidden) hwView(tid); return; }
-  const cur = soOf(code).tasks[t.hw.id] || {}, sub = [...cleanFiles(cur.sub), ...added].slice(0, 20);
+  const cur = soOf(code).tasks[t.hw.id] || {}, sub = [...cleanFiles(cur.sub), ...added];
   if (!clsPatch(code, 'tasks', t.hw.id, { sub, subAt: key(today()) })) return;
   if (!$('#modal').hidden) hwView(tid);
-  toast(cur.done ? `Đã nộp thêm ${added.length} file. Cô xem được ngay.` : `Đã tải lên ${added.length} file (tất cả ${sub.length} file). Còn trang nào thì chụp thêm, đủ rồi bấm Nộp bài.`);
+  toast(over > 0 ? `Mỗi bài nộp tối đa ${FILES_MAX} file: đã nhận ${added.length} file, còn ${over} file chưa thêm được.` : cur.done ? `Đã nộp thêm ${added.length} file. Cô xem được ngay.` : `Đã tải lên ${added.length} file (tất cả ${sub.length} file). Còn trang nào thì chụp thêm, đủ rồi bấm Nộp bài.`);
 }
 export function hwView(tid) {
   const t = classTasks().find(x => x.id === tid); if (!t || !t.cls) return;

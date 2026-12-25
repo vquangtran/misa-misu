@@ -4,8 +4,9 @@ import { icon } from './icons.js';
 import { $, addDays, CHEV, confetti, dateTxt, daysTo, dm, dueLabel, durTxt, esc, hm, key, money, monthTxt, newFamilyCode, norm, parse, toast, today,
   toMin, uid, WDN, weekStart } from './chung.js';
 import { SAMPLE_YEAR } from './nha-minh.js';
-import { againVnd, balance, choresList, choreSlot, choreVnd, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_STEP, isDaily, isDone, isFun,
-  isWeekly, keepFamilyInUrl, kidName, kidsList, offLabel, penaltyTimes, pinHash, placeName, priceKind, pricesList, priceVnd, put, render, S, setDone,
+import { XOA } from './store.js';
+import { againVnd, balance, change, choreSlot, choreVnd, DAY_BONUS, dayBonusOf, del, deviceRole, eventTitle, FEE_DAY_MAX, FEE_STEP, isDaily, isDone, isFun,
+  isWeekly, keepFamilyInUrl, kidDelOps, kidName, kidsList, offLabel, penaltyTimes, pinHash, pinMa, placeName, priceKind, pricesList, priceVnd, put, render, S, setDone,
   setFamily, setRole, SETTINGS_ID, skipOn, SLOTS, stepMask, stepsAll, stepsOf, TEACH, tkbOf, TODAY_KID, UI, WEEK_BONUS, weekBonusOf, weekGain } from './du-lieu.js';
 import { avInner, photoOf, tipClose } from './giao-dien.js';
 import { timeClear, timeOpen } from './chon-gio.js';
@@ -13,15 +14,17 @@ import { closeModal, daySet, dismissModal, longTitle, menuRow, menuSheet, openMo
 import { dayOffForm, dueText, EVENT_HELP, EVENT_KINDS, eventForm, examForm, examIsNearest, examPlan, examSubjChips, lessonForm, missingYear, nextSubjectDay, openTasks, printTkb, readTkbForm, sampleLabel, sampleTkb,
   planRows, setLearn, taskForm, taskKidSet, taskOf, tasksList, tkbDraft, tkbForm, tkbOffer, yearForm } from './hoc-tap.js';
 import { ATT, attAdd, attClear, attDraw, attTake, bankForm, bookName, CHK, classesList, classForm, classLinkSheet, classLinksSheet, cleanFiles,
-  cleanSteps, CLS, CLS_GONE, clsDel, clsPatch, clsPut, delFiles, feeOf, fileOpen, growTitle, hwDueAfter, hwForm, hwList, hwRowInput, hwView, linkList,
-  nextClassDay, offOf, okDate, okId, paidOf, printAsk, printSo, sessDayTitle, sessDefaults, sessForm, sessView, soImportGo, soImportPick, soOf,
+  classesOf, cleanSteps, CLS, clsDrop, clsPatch, clsPut, delFiles, feeOf, fileOpen, growTitle, hwDueAfter, hwForm, hwList, hwRowInput, hwView, linkList,
+  nextClassDay, offOf, okDate, okId, paidOf, printAsk, printSo, sessDayTitle, sessDefaults, sessForm, sessView, soErase, soImportGo, soImportPick, soOf,
   soStats, subAdd, subMay } from './so-hoc.js';
 import { dayPlan, drawSheet, funNeedForm, markChore, printSheet, QA, QA_PAY, qaChips, qaData, qaReps, qaWho, quickAdd, readForm, todayMenu } from './hom-nay.js';
-import { balForm, buyCost, buyDone, buyForm, buyLeft, buyMins, buySet, extraAsks, extraForm, extraReview, extraVnd, jobForm, jobReview, KM_BACK, lateAsks, lateId, funAsks, funDiff, funForm, funOf, goalForm, goalsOf, meritForm, meritSheet, skipForm } from './tai-khoan.js';
+import { balForm, buyCost, buyDone, buyForm, buyLeft, buyMins, buySet, extraAsks, extraForm, extraReview, extraVnd, jobForm, jobReview, KM_BACK, lateAsks, lateId, funAsks, funDiff, funForm, funOf, goalDoneSheet, goalForm, goalNote, goalPaid, goalsOf, meritForm, meritSheet, skipForm } from './tai-khoan.js';
 import { addSamples, CHORE_KIND_SUB, CHORE_KINDS, choreForm, guessIcon, kindHelp, meritList, PRICE_FEE, PRICE_HELP, PRICE_KINDS, priceForm,
   printCoupons, printPrices, TABLE_VER, tableUpdate, tableUpdateForm, tableUpdateRun, weeklyCandidates } from './quy-dinh.js';
-import { decryptSeed, exportBackup, hashPin, importBackup, importData, inviteLink, kidDevMenu, kidForm, kidLink, photoEdit, photoLoad, photoRender, pinForm, pinMenu, roleKidForm,
-  seedForm, setPhotoEdit, setSeedChecked, setSeedMem, stayForm } from './gia-dinh.js';
+import { hashMa, hashPin, inviteLink, kidDelSheet, kidDevMenu, kidForm, kidLink, newPinMa, photoEdit, photoLoad, photoRender, pinForm, pinLostForm, pinMaSheet, pinMenu, roleKidForm,
+  setPhotoEdit, stayForm } from './gia-dinh.js';
+import { decryptSeed, exportBackup, importBackup, importGo, importPick, importSheet, seedForm, setSeedChecked, setSeedMem } from './sao-luu.js';
+import { addsAgain } from './mot-lan.js';
 import { kidTinSeen, tinSeen } from './ban-tin.js';
 import { quizAct } from './luyen-thi.js';
 
@@ -53,7 +56,7 @@ function pageAdd() {
 // ---------- máy của con và màn của cô được làm gì ----------
 // Việc máy của con được làm: đánh dấu việc, bài tập của chính mình, gập mở các buổi, xin thêm hoặc xin sửa việc thích làm, xin thêm việc làm thêm (bố duyệt), và xin vào phần bố mẹ.
 // Thêm các nút chỉ để xem ở mục Học tập: đổi tab, chọn thứ, mở nhóm đã qua; và tick việc ôn thi của mình.
-const KID_ACTS = new Set(['close', 'tin-day', 'tick', 'step', 'read-save', 'slot-toggle', 'task-done', 'task-step', 'role-kid', 'role-kid-ok', 'role-parent', 'pin-ok',
+const KID_ACTS = new Set(['close', 'tin-day', 'tick', 'step', 'read-save', 'slot-toggle', 'task-done', 'task-step', 'role-kid', 'role-kid-ok', 'role-parent', 'pin-ok', 'pin-lost', 'pin-ma-ok',
   'km-tin', 'km-tin-close', 'wk-toggle', 'tkb-go', 'learn-tab', 'tkb-day', 'exam-step', 'sess-toggle', 'quiz-open', 'quiz-home', 'quiz-part', 'quiz-hint', 'quiz-pick', 'quiz-check', 'quiz-self', 'quiz-next', 'quiz-retry', 'hist-all', 'sec-toggle', 'merit-open', 'merit-pick', 'merit-ask', 'merit-cancel', 'fun-form', 'fun-ask', 'fun-cancel', 'fun-need', 'extra-form', 'extra-ask', 'extra-cancel', 'job-form', 'job-ask', 'km-day', 'late-ask', 'late-cancel', 'num-step', 'km-acct', 'task-form', 'task-save', 'task-del', 'task-subj', 'task-due', 'hw-view', 'file-open', 'print-ask', 'sub-del', 'buy-form', 'buy-min', 'buy-ok']);
 // Việc màn của cô được làm: chỉ những gì thuộc sổ học.
 const TEACH_ACTS = new Set(['close', 't-tab', 't-menu', 'sess-form', 'sess-view', 'sess-toggle', 'none', 'so-plan-more', 'so-off', 'sess-save', 'hw-row-add', 'so-import', 'so-import-go', 'sess-del', 'hw-form', 'hw-save', 'hw-del', 'hw-due', 'file-open', 'sub-dl', 'att-del', 'so-print', 'sec-toggle', 'num-step', 'bank-form', 'bank-save']);
@@ -93,19 +96,34 @@ function kidMay(a, b) {
 }
 
 // ---------- bộ xử lý data-act ----------
-// Nút xoá và các việc khó hoàn tác: bấm lần đầu thì đổi chữ trên nút, bấm lần nữa trong 4 giây mới làm.
-const confirmArm = {};
+// Nút xoá và các việc khó hoàn tác: bấm lần đầu thì đổi chữ trên nút, bấm lần nữa vào đúng nút đó trong 4 giây mới làm.
+// Hết 4 giây, bấm sang nút khác hay màn vẽ lại thì thôi: chữ trên nút về như cũ và lần sau lại hỏi từ đầu, nên không bao giờ làm nhầm cho con khác.
+let arm = null;   // nút đang chờ bấm lần nữa: { btn, el: chỗ ghi chữ, old: chữ lúc đầu, t: hẹn giờ }
+function disarm() { if (!arm) return; clearTimeout(arm.t); if (arm.el.isConnected) arm.el.innerHTML = arm.old; arm = null; }
+function armed(btn, label) {
+  const again = arm?.btn === btn; disarm(); if (again) return true;
+  const el = btn.querySelector(':scope>.txt>.t') || btn;
+  arm = { btn, el, old: el.innerHTML, t: setTimeout(disarm, 4000) }; el.textContent = label; return false;
+}
+// Xoá một mục, hoặc ghi một loạt ops (xem change ở du-lieu.js), rồi báo msg kèm nút Hoàn tác.
+const xoa = (col, id, msg) => lamXong([{ col, id, data: null }], msg);
+function lamXong(ops, msg, back = 'Đã hoàn tác.') { const undo = change(ops); return toast(msg, () => { undo(); toast(back); }); }
 // Việc đọc sách: hỏi đã đọc gì, bao nhiêu trang trước khi đánh dấu (readForm).
 const asksRead = cid => !!S.chores[cid]?.readLog && !isFun(S.chores[cid]);
+// Ghi mã PIN, mã khôi phục (đã băm) vào cài đặt của nhà, không đụng tới các cài đặt khác. newMa: tạo mã khôi phục mới rồi hiện cho bố mẹ ghi lại.
+const setPin = data => change([{ col: 'paid', id: SETTINGS_ID, data, merge: true }]);
+const newMa = first => { const ma = newPinMa(); return hashMa(ma).then(h => { setPin({ pinMa: h }); render(); pinMaSheet(ma, first); }); };
+// Cô xoá một buổi học hay một bài. File vừa tải lên trong form mà chưa lưu thì xoá luôn.
+function soXoa(col, id, msg) {
+  const at = attClear(); if (at) delFiles(TEACH, at.added);
+  closeModal(); const undo = clsDrop(TEACH, col, id); return undo && toast(msg, () => { undo(); toast('Đã hoàn tác.'); });
+}
+// Mục tiêu đã mua lại thành mục tiêu đang để dành.
+const goalReopen = id => ({ col: 'goals', id, data: { done: false, doneAt: XOA, lid: XOA }, merge: true });
 // Sao chép link; máy không cho sao chép thì hiện link để bấm giữ rồi chép.
 function copyLink(link, title, done) {
   const fallback = () => openModal(`<h2>${title}</h2><div class="fg ef"><input class="input" readonly value="${esc(link)}" onfocus="this.select()"></div><div class="foot"><button class="btn primary" data-act="close">Xong</button></div>`);
   if (navigator.clipboard) navigator.clipboard.writeText(link).then(() => { closeModal(); toast(done); }, fallback); else fallback();
-}
-function armed(btn, label) {
-  const k = btn.dataset.act + btn.dataset.id;
-  if (confirmArm[k]) return true;
-  confirmArm[k] = 1; (btn.querySelector(':scope>.txt>.t') || btn).textContent = label; setTimeout(() => { delete confirmArm[k]; }, 4000); return false;
 }
 
 document.addEventListener('click', e => {
@@ -128,7 +146,7 @@ document.addEventListener('click', e => {
     if (!/^\d{4,8}$/.test(pin)) return toast('Mã PIN gồm 4 đến 8 chữ số.');
     if (set && deviceRole() !== 'parent') return;
     hashPin(pin).then(h => {
-      if (set) { put('paid', SETTINGS_ID, { ...(S.paid[SETTINGS_ID] || {}), pin: h }); setRole('parent'); closeModal(); render(); return toast('Đã đặt mã PIN. Máy này là máy của bố mẹ.'); }
+      if (set) { const first = !pinMa(); setPin({ pin: h }); setRole('parent'); closeModal(); render(); return first ? newMa(true) : toast('Đã đổi mã PIN. Mã khôi phục vẫn dùng được.'); }
       if (h !== pinHash()) { const i = $('#pin'); if (i) { i.value = ''; i.focus(); } return toast('Mã PIN chưa đúng.'); }
       setRole('parent'); closeModal(); keepFamilyInUrl(); render(); toast('Máy này là máy của bố mẹ.');
     }).catch(() => toast('Máy này không kiểm tra được mã PIN.'));
@@ -136,10 +154,20 @@ document.addEventListener('click', e => {
   }
   if (a === 'pin-clear') {
     if (!armed(b, 'Bấm lần nữa để bỏ mã PIN')) return;
-    const { pin, ...rest } = S.paid[SETTINGS_ID] || {};
-    Object.keys(rest).length ? put('paid', SETTINGS_ID, rest) : del('paid', SETTINGS_ID);
-    closeModal();
+    setPin({ pin: XOA, pinMa: XOA }); closeModal();
     return toast('Đã bỏ mã PIN. Mọi máy lại thấy như bố mẹ.');
+  }
+  // Mã khôi phục (khi quên mã PIN): tạo mới ở máy của bố mẹ, hiện một lần; gõ đúng ở máy nào thì máy đó thành máy của bố mẹ rồi đặt mã PIN mới.
+  if (a === 'pin-ma') { if (pinMa() && !armed(b, 'Bấm lần nữa để tạo mã mới')) return; return newMa(); }
+  if (a === 'pin-ma-copy') { navigator.clipboard?.writeText(b.dataset.ma).then(() => toast('Đã sao chép mã khôi phục.'), () => toast('Máy này không cho sao chép. Ghi lại mã giúp em nhé.')); return; }
+  if (a === 'pin-lost') return pinLostForm();
+  if (a === 'pin-ma-ok') {
+    const i = $('#pinma'), ma = (i?.value || '').trim(); if (!ma) { i?.focus(); return toast('Gõ mã khôi phục nhé.'); }
+    hashMa(ma).then(h => {
+      if (h !== pinMa()) { i.select(); return toast('Mã khôi phục chưa đúng.'); }
+      setRole('parent'); keepFamilyInUrl(); render(); pinForm('set'); toast('Đúng mã rồi. Đặt mã PIN mới nhé.');
+    }).catch(() => toast('Máy này không kiểm tra được mã khôi phục.'));
+    return;
   }
   if (a === 'copy-kid-link') {
     const k = S.kids[b.dataset.kid]; if (!k) return;
@@ -216,7 +244,7 @@ document.addEventListener('click', e => {
     closeModal(); put('tasks', id || uid(), data); if (UI.view === 'lich-hoc') setLearn('bai-tap');
     return toast(data.due ? `Đã lưu. Hạn nộp: ${dueLabel(data.due)}.` : 'Đã lưu bài tập.');
   }
-  if (a === 'task-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('tasks', id); return toast('Đã xoá bài tập.'); }
+  if (a === 'task-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('tasks', id, 'Đã xoá bài tập.'); }
   if (a === 'task-done') {
     const t = taskOf(id); if (!t) return;
     const on = !t.done, steps = t.steps.map(x => ({ ...x, done: on ? true : x.done }));
@@ -330,9 +358,7 @@ document.addEventListener('click', e => {
   }
   if (a === 'sess-del') {
     if (!armed(b, 'Bấm lần nữa để xoá')) return;
-    const old = soOf(TEACH).sessions[id], at = attClear();
-    delFiles(TEACH, [...(old?.files || []), ...(at?.added || [])]);
-    closeModal(); clsDel(TEACH, 'sessions', id); return toast('Đã xoá buổi học.');
+    return soXoa('sessions', id, 'Đã xoá buổi học.');
   }
   if (a === 'hw-save') {
     const title = $('#htitle').value.replace(/\s+/g, ' ').trim(); if (!title) { $('#htitle').focus(); return toast('Nhập tên bài nhé.'); }
@@ -349,9 +375,7 @@ document.addEventListener('click', e => {
   }
   if (a === 'hw-del') {
     if (!armed(b, 'Bấm lần nữa để xoá')) return;
-    const old = soOf(TEACH).tasks[id], at = attClear();
-    delFiles(TEACH, [...(old?.files || []), ...(at?.added || [])]);
-    closeModal(); clsDel(TEACH, 'tasks', id); return toast('Đã xoá bài tập.');
+    return soXoa('tasks', id, 'Đã xoá bài tập.');
   }
   if (a === 't-menu') return menuSheet('Báo cáo', [menuRow('data-act="so-print"', '🖨️', 'In báo cáo', 'Số buổi, học phí và nội dung từng buổi, khổ ngang', !soStats(soOf(TEACH)).done.length),
     menuRow('data-act="so-import"', '📥', 'Nhập từ file Excel', 'Chép các buổi từ file theo dõi tiến độ vào sổ')]);
@@ -404,15 +428,11 @@ document.addEventListener('click', e => {
   }
   if (a === 'cls-del') {
     if (!armed(b, 'Bấm lần nữa để xoá cả sổ')) return;
-    const c = S.paid[id], k = c && CLS[c.code]; if (!c) return closeModal();
-    closeModal(); CLS_GONE.add(c.code);
-    // Xoá luôn nội dung sổ (buổi học, bài tập, file) để link của cô không còn mở được gì.
-    if (k?.st && k.loaded) {
-      for (const [sid, x] of Object.entries(k.data.sessions || {})) { delFiles(c.code, x.files); Promise.resolve(k.st.del('sessions', sid)).catch(() => {}); }
-      for (const [tid, x] of Object.entries(k.data.tasks || {})) { delFiles(c.code, x.files); Promise.resolve(k.st.del('tasks', tid)).catch(() => {}); }
-      for (const iid of ['lop', 'bank', 'paid']) Promise.resolve(k.st.del('info', iid)).catch(() => {});
-    }
-    del('paid', id); return toast('Đã xoá sổ học.');
+    const c = S.paid[id]; if (!c) return closeModal();
+    const undo = soErase([c.code], [{ col: 'paid', id, data: null }]); if (!undo) return;
+    // Đang đứng ở trang của sổ vừa xoá thì về tab Học thêm.
+    closeModal(); if (UI.so === id) { UI.learn = 'hoc-them'; location.hash = '#lich-hoc'; }
+    return toast('Đã xoá sổ học.', () => { undo(); toast('Đã hoàn tác, sổ học vẫn như trước.'); });
   }
   if (a === 'tkb-form') return tkbForm(b.dataset.kid, b.dataset.sample ? sampleTkb(tkbOffer(S.kids[b.dataset.kid])) : undefined);
   if (a === 'tkb-sample') { const sp = tkbDraft && tkbOffer(S.kids[tkbDraft.kid]); if (!sp) return; tkbForm(tkbDraft.kid, { ...sampleTkb(sp), keep: true }); return toast(`Đã điền ${sampleLabel(sp)}. Xem lại rồi bấm Lưu.`); }
@@ -447,7 +467,7 @@ document.addEventListener('click', e => {
     closeModal(); put('timetables', kidId, f); UI.tkbKid = kidId;
     return toast(`Đã lưu thời khoá biểu của ${kidName(kidId)}.`);
   }
-  if (a === 'tkb-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('timetables', id); return toast('Đã xoá thời khoá biểu.'); }
+  if (a === 'tkb-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('timetables', id, 'Đã xoá thời khoá biểu.'); }
   if (a === 'lesson-form') return lessonForm(id, b.dataset.kid);
   if (a === 'time-open') return timeOpen(b.dataset.t);
   if (a === 'time-clear') return timeClear(b.dataset.t);
@@ -475,7 +495,7 @@ document.addEventListener('click', e => {
     if (!crypto?.subtle) return toast('Trình duyệt này không giải mã được. Mở app bằng đường dẫn https.');
     b.disabled = true; b.textContent = 'Đang mở…';
     const mem = $('#seedmem').checked;
-    decryptSeed(pass).then(async ({ json, ver }) => { closeModal(); setSeedMem(mem ? { pass, ver } : null); setSeedChecked(true); await importData(json); confetti(); render(); })
+    decryptSeed(pass).then(({ json, ver }) => { closeModal(); setSeedMem(mem ? { pass, ver } : null); setSeedChecked(true); render(); importSheet(json, true); })
       .catch(e => {
         b.disabled = false; b.textContent = 'Nạp lịch';
         toast(e.code === 'wrong' ? 'Sai mật khẩu. Thử lại nhé.' : e.code === 'missing' ? 'App chưa có lịch gia đình nào được lưu sẵn.' : 'Không nạp được. Kiểm tra mạng rồi thử lại.');
@@ -499,7 +519,7 @@ document.addEventListener('click', e => {
     if (data.kind === 'holiday' && ['lessons', 'both'].includes($('#eoff')?.value)) data.off = $('#eoff').value;
     closeModal(); put('events', id || uid(), data); return toast('Đã lưu mốc.');
   }
-  if (a === 'event-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('events', id); return toast('Đã xoá mốc.'); }
+  if (a === 'event-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('events', id, 'Đã xoá mốc.'); }
   if (a === 'year-add') {
     const kids = [...document.querySelectorAll('#modal input[name=ykid]:checked')].map(x => x.value), miss = missingYear();
     miss.forEach(e => put('events', uid(), { ...e, kids }));
@@ -544,7 +564,7 @@ document.addEventListener('click', e => {
     closeModal(); put('events', xid, data); if (UI.view === 'lich-hoc') setLearn('thi');
     return toast(`Đã lưu lịch thi${daysTo(from) > 0 ? `, còn ${daysTo(from)} ngày` : ''}.`);
   }
-  if (a === 'exam-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('events', id); return toast('Đã xoá lịch thi.'); }
+  if (a === 'exam-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('events', id, 'Đã xoá lịch thi.'); }
   if (a === 'exam-step') {
     const x = S.events[id]; if (!x || x.kind !== 'exam') return;
     const plan = examPlan(x), i = Number(b.dataset.i); if (!plan[i]) return;
@@ -563,7 +583,7 @@ document.addEventListener('click', e => {
   }
   if (a === 'fun-need') return funNeedForm(b.dataset.kid, b.dataset.chore, b.dataset.d);
   if (a === 'who-fill') { const i = $('#' + b.dataset.t); if (i) i.value = b.dataset.v; return; }
-  if (a === 'lesson-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('lessons', id); return toast('Đã xoá buổi học thêm.'); }
+  if (a === 'lesson-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('lessons', id, 'Đã xoá buổi học thêm.'); }
   if (a === 'km-open') { closeModal(); const ks = kidsList(); UI.km = { on: true, kid: ks.length === 1 ? ks[0].id : null }; UI.kmTab = 'today'; return render(); }
   if (a === 'km-kid') { UI.kmTin = false; UI.km.kid = b.dataset.kid || null; UI.kmTab = 'today'; UI.kmDate = null; return render(); }
   if (a === 'sheet-open') { UI.sheet = true; return render(); }
@@ -618,7 +638,7 @@ document.addEventListener('click', e => {
     closeModal(); put('goals', id || uid(), { ...(old || {}), kid, name, icon, price, order: old ? (old.order ?? 0) : Date.now(), done: !!old?.done });
     UI.acctKid = kid; return toast('Đã lưu mục tiêu.');
   }
-  if (a === 'goal-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('goals', id); return toast('Đã xoá mục tiêu.'); }
+  if (a === 'goal-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('goals', id, 'Đã xoá mục tiêu.'); }
   if (a === 'goal-up') {
     const g = S.goals[id]; if (!g) return;
     const list = goalsOf(g.kid), i = list.findIndex(x => x.id === id); if (i <= 0) return;
@@ -626,19 +646,27 @@ document.addEventListener('click', e => {
     return;
   }
   if (a === 'goal-buy') {
-    const g = S.goals[id]; if (!g) return;
+    const g = S.goals[id]; if (!g || g.done) return;
     const p = Number(g.price) || 0, bal = balance(g.kid); if (bal < p) return toast(`Còn thiếu ${money(p - bal)}.`);
     if (!armed(b, `Bấm lần nữa: trừ ${money(p)}`)) return;
-    put('ledger', uid(), { kid: g.kid, amount: -p, kind: 'spend', note: `Mua ${g.name} (mục tiêu tiết kiệm)`, icon: g.icon || '🎁', at: new Date().toISOString() });
-    put('goals', id, { ...g, done: true, doneAt: key(today()) });
-    confetti(); return toast(`${kidName(g.kid)} đã đạt mục tiêu “${g.name}”! 🎉`);
+    const lid = uid();
+    confetti(); return lamXong([{ col: 'ledger', id: lid, data: { kid: g.kid, amount: -p, kind: 'spend', note: goalNote(g), icon: g.icon || '🎁', at: new Date().toISOString() } },
+      { col: 'goals', id, data: { ...g, done: true, doneAt: key(today()), lid } }], `${kidName(g.kid)} đã đạt mục tiêu “${g.name}”! 🎉`, `Đã hoàn tác. ${kidName(g.kid)} vẫn còn ${money(bal)}.`);
+  }
+  // Mục trong nhóm Đã đạt: đưa về đang để dành (huỷ luôn khoản mua) hoặc xoá khỏi danh sách.
+  if (a === 'goal-done') return goalDoneSheet(id);
+  if (a === 'goal-back' || a === 'goal-drop') {
+    const g = S.goals[id]; closeModal(); if (!g?.done) return;
+    if (a === 'goal-drop') return xoa('goals', id, `Đã xoá “${g.name}” khỏi danh sách Đã đạt.`);
+    const paid = goalPaid(g); return lamXong([...(paid ? [{ col: 'ledger', id: paid, data: null }] : []), goalReopen(id)], `“${g.name}” lại là mục tiêu đang để dành.`);
   }
   if (a === 'num-step') { const i = $('#' + b.dataset.t), min = b.dataset.min != null ? Number(b.dataset.min) : 1, max = b.dataset.max != null ? Number(b.dataset.max) : Infinity; i.value = Math.min(max, Math.max(min, Math.round(((Number(i.value) || 0) + Number(b.dataset.n)) * 100) / 100)); return; }
   if (a === 'acct-go') { UI.acctKid = b.dataset.kid; UI.histAll = false; return; }
-  if (a === 'hist-all') { UI.histAll = true; return render(); }
+  if (a === 'hist-all') { UI.histAll = (Number(UI.histAll) || 0) + 1; return render(); }
   if (a === 'pend-all') { UI.pendAll = !UI.pendAll; return render(); }
   if (a === 'ico-toggle') { const pk = $('#modal .ico-pick'), open = pk.hidden; pk.hidden = !open; b.setAttribute('aria-expanded', open); if (open) pk.querySelector('input:checked')?.focus({ preventScroll: true }); return; }
   if (a === 'export') return exportBackup();
+  if (a === 'import-go') return importGo(addsAgain);
   // Đóng bong bóng gợi ý: con trỏ sang dòng mà bong bóng đang chỉ vào.
   if (a === 'tip-x') { const g = b.closest('.goi-y'), to = g.nextElementSibling?.querySelector('.item'); tipClose(b.dataset.id); g.remove(); to?.focus({ preventScroll: true }); return; }
   if (a === 'copy-invite') return copyLink(inviteLink(), 'Link mời người nhà', 'Đã sao chép link mời.');
@@ -701,17 +729,11 @@ document.addEventListener('click', e => {
     if (photoEdit.out !== undefined) { if (photoEdit.out) data.photo = photoEdit.out; else delete data.photo; }
     closeModal(); put('kids', id || uid(), data); return toast(old ? 'Đã lưu.' : `Đã thêm ${name}.`);
   }
-  if (a === 'kid-del') {
-    if (!armed(b, 'Bấm lần nữa để xoá')) return;
-    closeModal(); del('kids', id);
-    if (S.timetables[id]) del('timetables', id);
-    for (const l of Object.entries(S.lessons || {})) if (l[1].kid === id) del('lessons', l[0]);
-    for (const [tid, t] of Object.entries(S.tasks || {})) if (t.kid === id) del('tasks', tid);
-    for (const [gid, g] of Object.entries(S.goals || {})) if (g.kid === id) del('goals', gid);
-    for (const [pid, c] of Object.entries(S.paid || {})) if ((pid.startsWith('lop-') || pid.startsWith('xin-')) && c.kid === id) del('paid', pid);
-    for (const [eid, ev] of Object.entries(S.events || {})) if ((ev.kids || []).includes(id)) put('events', eid, { ...ev, kids: ev.kids.filter(x => x !== id) });
-    for (const c of choresList()) if ((c.kids || []).includes(id)) { const { id: cid, ...rest } = c; put('chores', cid, { ...rest, kids: rest.kids.filter(x => x !== id) }); }
-    return toast('Đã xoá.');
+  if (a === 'kid-del') return kidDelSheet(id);
+  if (a === 'kid-del-ok') {
+    const k = S.kids[id]; if (!k) return closeModal();
+    const undo = soErase(classesOf(id).map(c => c.code), kidDelOps(id)); if (!undo) return;
+    closeModal(); return toast(`Đã xoá ${k.name}.`, () => { undo(); toast(`Đã hoàn tác, ${k.name} vẫn như trước.`); });
   }
   if (a === 'chore-save') {
     const name = $('#cname').value.trim(); if (!name) { $('#cname').focus(); return toast('Nhập tên việc nhé.'); }
@@ -743,7 +765,7 @@ document.addEventListener('click', e => {
     closeModal(); put('chores', id || uid(), data);
     return toast('Đã lưu việc.');
   }
-  if (a === 'chore-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('chores', id); return toast('Đã xoá việc.'); }
+  if (a === 'chore-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('chores', id, 'Đã xoá việc.'); }
   if (a === 'price-save') {
     const name = $('#pname').value.trim(); if (!name) { $('#pname').focus(); return toast('Nhập tên nhé.'); }
     const kind = PRICE_KINDS.some(x => x[0] === $('#pkind').value) ? $('#pkind').value : 'penalty';
@@ -756,7 +778,7 @@ document.addEventListener('click', e => {
     closeModal(); put('rewards', id || uid(), data);
     return toast('Đã lưu.');
   }
-  if (a === 'price-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); del('rewards', id); return toast('Đã xoá.'); }
+  if (a === 'price-del') { if (!armed(b, 'Bấm lần nữa để xoá')) return; closeModal(); return xoa('rewards', id, 'Đã xoá mục này.'); }
   if (a === 'acct-preset' || a === 'acct-custom') {
     const kid = radioVal('akid') || (S.kids[UI.acctKid] ? UI.acctKid : kidsList()[0]?.id); if (!kid || !S.kids[kid]) return;
     UI.acctKid = kid;
@@ -783,7 +805,7 @@ document.addEventListener('click', e => {
         if (left < mins) return toast(left ? `Hôm nay ${who} chỉ còn mua được ${durTxt(left)} ${r.name} (mỗi ngày tối đa ${durTxt(FEE_DAY_MAX)}).` : `Hôm nay ${who} đã mua đủ ${durTxt(FEE_DAY_MAX)} ${r.name} rồi.`);
         e = { amount: -buyCost(r, mins), kind: 'fee', note: `${r.name} ${durTxt(mins)}`, qty: Math.round(mins / 60 * 100) / 100, rid: id, mins };
       } else {
-        if (bal < p) return toast(`${who} còn thiếu ${money(p - bal)} để đổi “${r.name}”.`);
+        if (p && bal < p) return toast(`${who} còn thiếu ${money(p - bal)} để đổi “${r.name}”.`);
         e = { amount: p ? -p : 0, kind: 'reward', note: r.name };
         if (r.skip) {
           if (!b.dataset.go) return skipForm(id, kid);
@@ -855,7 +877,7 @@ document.addEventListener('click', e => {
     closeModal(); put('paid', old ? old.id : 'xin-' + uid(), x);
     return toast(c ? 'Đã gửi. Bố duyệt thì việc này mới đổi nhé.' : 'Đã gửi. Bố duyệt thì việc này mới có trong lịch của con nhé.');
   }
-  if (a === 'fun-cancel') { const x = S.paid[id]; if (!String(id).startsWith('xin-') || !x || !armed(b, 'Chắc chưa?')) return; closeModal(); del('paid', id); return toast('Đã huỷ yêu cầu.'); }
+  if (a === 'fun-cancel') { const x = S.paid[id]; if (!String(id).startsWith('xin-') || !x || !armed(b, 'Chắc chưa?')) return; closeModal(); return xoa('paid', id, 'Đã huỷ yêu cầu.'); }
   if (a === 'fun-ok' || a === 'fun-no') {
     const x = funAsks().find(y => y.id === id); if (!x) return;
     const { id: _, ...raw } = x, who = kidName(x.kid);
@@ -887,7 +909,7 @@ document.addEventListener('click', e => {
     closeModal(); put('paid', old ? old.id : 'xin-' + uid(), x);
     return toast(`Đã gửi. Bố duyệt thì “${name}” mới có trong lịch của con nhé.`);
   }
-  if (a === 'extra-cancel') { const x = S.paid[id]; if (!String(id).startsWith('xin-') || x?.xin !== 'extra' || !armed(b, 'Chắc chưa?')) return; closeModal(); del('paid', id); return toast('Đã huỷ yêu cầu.'); }
+  if (a === 'extra-cancel') { const x = S.paid[id]; if (!String(id).startsWith('xin-') || x?.xin !== 'extra' || !armed(b, 'Chắc chưa?')) return; closeModal(); return xoa('paid', id, 'Đã huỷ yêu cầu.'); }
   if (a === 'extra-review') return extraReview(id);
   if (a === 'extra-ok' || a === 'extra-no') {
     const x = extraAsks().find(y => y.id === id); if (!x) return closeModal();
@@ -919,7 +941,7 @@ document.addEventListener('click', e => {
     closeModal(); put('paid', lateId(dk, kid, cid), { xin: 'tick', kid, chore: cid, d: dk, at: new Date().toISOString(), ...(read ? { read } : {}) });
     return toast(`Đã gửi. Bố duyệt thì “${c.name}” ngày ${dm(d)} mới được tính.`);
   }
-  if (a === 'late-cancel') { const x = S.paid[id]; if (x?.xin !== 'tick' || !armed(b, 'Bấm lần nữa để huỷ')) return; del('paid', id); return toast('Đã huỷ yêu cầu.'); }
+  if (a === 'late-cancel') { const x = S.paid[id]; if (x?.xin !== 'tick' || !armed(b, 'Bấm lần nữa để huỷ')) return; return xoa('paid', id, 'Đã huỷ yêu cầu.'); }
   if (a === 'late-ok' || a === 'late-no') {
     const x = lateAsks().find(y => y.id === id); if (!x) return;
     const { id: _, ...raw } = x, who = kidName(x.kid), c = S.chores[x.chore], d = parse(x.d), again = () => { put('paid', id, raw); toast('Đã hoàn tác, mục này lại chờ duyệt.'); };
@@ -950,7 +972,7 @@ document.addEventListener('click', e => {
     confetti();
     return toast(`Đã duyệt: cộng ${money(vnd)} cho ${who} (${note}). Còn ${money(bal + vnd)}.`, () => { put('ledger', id, l); toast('Đã hoàn tác, mục này lại chờ duyệt.'); });
   }
-  if (a === 'merit-cancel') { const l = S.ledger[id]; if (!l?.pending || !armed(b, 'Chắc chưa?')) return; del('ledger', id); return toast('Đã huỷ mục này.'); }
+  if (a === 'merit-cancel') { const l = S.ledger[id]; if (!l?.pending || !armed(b, 'Chắc chưa?')) return; return xoa('ledger', id, 'Đã huỷ mục này.'); }
   if (a === 'merit-ok' || a === 'merit-no') {
     const l = S.ledger[id]; if (!l?.pending) return;
     const who = kidName(l.kid), vnd = Math.max(0, Math.round(Number(l.ask) || 0)), back = () => { put('ledger', id, l); toast('Đã hoàn tác, mục này lại chờ duyệt.'); };
@@ -960,7 +982,12 @@ document.addEventListener('click', e => {
     confetti();
     return toast(`Đã duyệt: cộng ${money(vnd)} cho ${who} (${l.note}). Còn ${money(bal + vnd)}.`, back);
   }
-  if (a === 'ledger-undo') { if (!armed(b, 'Chắc chưa?')) return; del('ledger', id); return toast('Đã huỷ mục này.'); }
+  if (a === 'ledger-undo') {
+    if (!S.ledger[id] || !armed(b, 'Chắc chưa?')) return;
+    // Huỷ khoản mua một mục tiêu: mục tiêu đó lại đang để dành.
+    const g = kidsList().flatMap(k => goalsOf(k.id, true)).find(x => goalPaid(x) === id);
+    return g ? lamXong([{ col: 'ledger', id, data: null }, goalReopen(g.id)], `Đã huỷ mục này, “${g.name}” lại là mục tiêu đang để dành.`) : xoa('ledger', id, 'Đã huỷ mục này.');
+  }
 });
 
 // ---------- ô chọn, ô gõ ----------
@@ -998,7 +1025,9 @@ document.addEventListener('change', e => {
   if (e.target.id === 'tdue') $('#tdue-v').textContent = dueText(e.target.value);
   if (e.target.id === 'lwhere') { const g = $('#modal .lgo'); if (g) g.hidden = e.target.value !== 'out'; }
   if ((e.target.id === 'tsat' || e.target.id === 'tlunch' || e.target.name === 'tday') && tkbDraft && !$('#modal').hidden) tkbForm(tkbDraft.kid, { ...readTkbForm(), keep: true });
-  if (e.target.id === 'import-file' && e.target.files[0]) importBackup(e.target.files[0]);
+  // Đọc xong thì bỏ file khỏi ô, để chọn lại đúng file đó vẫn được.
+  if (e.target.id === 'import-file' && e.target.files[0]) { importBackup(e.target.files[0]); e.target.value = ''; }
+  { const g = e.target.closest('#modal [data-im]'); if (g) importPick(g.dataset.im, e.target.checked); }
   if (e.target.id === 'att-file' && e.target.files.length) attAdd(e.target.files);
   if (e.target.id === 'sub-file' && e.target.files.length) subAdd(e.target.dataset.tid, e.target.files);
   if (e.target.id === 'kphoto' && e.target.files[0]) photoLoad(e.target.files[0]);
@@ -1051,6 +1080,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('#modal').hidden) dismissModal();
   if (e.key === 'Enter' && e.target.id === 'seedpass') $('#modal [data-act="seed-load"]')?.click();
   if (e.key === 'Enter' && e.target.id === 'pin') $('#modal [data-act="pin-ok"]')?.click();
+  if (e.key === 'Enter' && e.target.id === 'pinma') $('#modal [data-act="pin-ma-ok"]')?.click();
 });
 
 // Giữ nút để thoát chế độ cho bé
