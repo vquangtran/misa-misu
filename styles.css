@@ -27,7 +27,7 @@
   --paper:#F2F2F7; --surface:#FFFFFF; --surface-2:#F2F2F7; --fill:rgba(120,120,128,.12); --fill-2:rgba(120,120,128,.22);
   --fill-soft:rgba(120,120,128,.08);
   --line:rgba(60,60,67,.2); --hair:.5px; --ring:#C7C7CC; --chev:#C4C4C7;
-  --ink:#1C1C1E; --label:#000000; --app-ico:#FFFFFF; --muted:#6A6A6F;
+  --ink:#1C1C1E; --label:#000000; --app-ico:#FFFFFF; --muted:#6A6A6F; --ef-ico:#7F7F7F; --ef-ico2:#8A8A8D; --ef-val:#737378;
   --blue:#007AFF; --accent:#0071EC; --accent-ink:#0069D9; --accent-soft:#E6F2FF; --on-accent:#FFFFFF;
   --star:#FFB800; --star-line:#D99A00; --star-soft:#FFF4D1; --star-ink:#8A5A00;
   --good:#1D7C35; --good-fill:#34C759; --good-deep:#1F8238; --good-soft:#E3F7E8;
@@ -49,7 +49,7 @@
   --paper:#000000; --surface:#1C1C1E; --surface-2:#2C2C2E; --fill:rgba(120,120,128,.24); --fill-2:rgba(120,120,128,.36);
   --fill-soft:rgba(120,120,128,.18);
   --line:rgba(120,120,128,.36); --ring:#5A5A5E; --chev:#5A5A5E;
-  --ink:#FFFFFF; --label:#FFFFFF; --app-ico:#48484A; --muted:#9D9DA4;
+  --ink:#FFFFFF; --label:#FFFFFF; --app-ico:#48484A; --muted:#9D9DA4; --ef-ico:#98989F; --ef-ico2:#98989F; --ef-val:#9D9DA4;
   --blue:#0A84FF; --accent:#0974DF; --accent-ink:#409CFF; --accent-soft:#14293F; --on-accent:#FFFFFF;
   --star:#FFC933; --star-line:#FFC933; --star-soft:#332B14; --star-ink:#FFD866;
   --good:#30D158; --good-fill:#30D158; --good-deep:#1F8238; --good-soft:#183322;
@@ -66,7 +66,7 @@
   --paper:#000000; --surface:#1C1C1E; --surface-2:#2C2C2E; --fill:rgba(120,120,128,.24); --fill-2:rgba(120,120,128,.36);
   --fill-soft:rgba(120,120,128,.18);
   --line:rgba(120,120,128,.36); --ring:#5A5A5E; --chev:#5A5A5E;
-  --ink:#FFFFFF; --label:#FFFFFF; --app-ico:#48484A; --muted:#9D9DA4;
+  --ink:#FFFFFF; --label:#FFFFFF; --app-ico:#48484A; --muted:#9D9DA4; --ef-ico:#98989F; --ef-ico2:#98989F; --ef-val:#9D9DA4;
   --blue:#0A84FF; --accent:#0974DF; --accent-ink:#409CFF; --accent-soft:#14293F; --on-accent:#FFFFFF;
   --star:#FFC933; --star-line:#FFC933; --star-soft:#332B14; --star-ink:#FFD866;
   --good:#30D158; --good-fill:#30D158; --good-deep:#1F8238; --good-soft:#183322;
@@ -82,10 +82,10 @@
 
 /* Máy bật Tăng tương phản: chữ, màu có nghĩa và đường kẻ đậm hẳn lên */
 @media (prefers-contrast:more){
-  :root{--line:rgba(60,60,67,.5); --hair:1px; --ring:#6C6C70; --chev:#6C6C70; --ink:#000000; --muted:#48484A; --blue:#0055C4; --accent:#0055C4; --accent-ink:#004BB0; --good:#165F29; --good-fill:#1F8238; --bad:#B00012; --bad-fill:#D70015; --star-line:#8A5A00}
+  :root{--line:rgba(60,60,67,.5); --hair:1px; --ring:#6C6C70; --chev:#6C6C70; --ink:#000000; --muted:#48484A; --ef-ico:#48484A; --ef-ico2:#48484A; --ef-val:#48484A; --blue:#0055C4; --accent:#0055C4; --accent-ink:#004BB0; --good:#165F29; --good-fill:#1F8238; --bad:#B00012; --bad-fill:#D70015; --star-line:#8A5A00}
 }
 @media (prefers-contrast:more) and (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--line:rgba(235,235,245,.5); --hair:1px; --ring:#AEAEB2; --chev:#AEAEB2; --ink:#FFFFFF; --label:#FFFFFF; --app-ico:#48484A; --muted:#C7C7CC; --blue:#70B8FF; --accent:#0060C2; --accent-ink:#7ABDFF; --good:#5EE380; --good-fill:#30D158; --bad:#FF8A84; --bad-fill:#FF6961; --star-line:#FFC933}
+  :root:not([data-theme="light"]){--line:rgba(235,235,245,.5); --hair:1px; --ring:#AEAEB2; --chev:#AEAEB2; --ink:#FFFFFF; --label:#FFFFFF; --app-ico:#48484A; --muted:#C7C7CC; --ef-ico:#C7C7CC; --ef-ico2:#C7C7CC; --ef-val:#C7C7CC; --blue:#70B8FF; --accent:#0060C2; --accent-ink:#7ABDFF; --good:#5EE380; --good-fill:#30D158; --bad:#FF8A84; --bad-fill:#FF6961; --star-line:#FFC933}
 }
 @media (prefers-reduced-transparency:reduce){
   :root{--glass:var(--surface)!important; --glass-bar:var(--paper)!important}
@@ -1192,6 +1192,57 @@ button.big-item.fun.locked{cursor:pointer}
 .fg .row{gap:10px 6px}
 .fg .btn.sm{border:0;box-shadow:none;background:var(--fill);border-radius:999px;font-weight:400}
 .fg .btn.sm:active:not([disabled]){transform:none;opacity:.55}
+/* Thẻ form kiểu Lịch của iOS (TK-APP-11), dùng ở form buổi học thêm và bài tập (.ef-w, theo Lời nhắc, TK-APP-12: cột chữ lùi thêm 4): tên nhóm trên thẻ, icon nét ở đầu dòng, giá trị là chữ xám có mũi tên lên xuống, ô nhập nằm thẳng trên dòng. */
+.dialog:has(>.ef) .ft{min-height:55px}
+.dialog:has(>.ef) .ft-input{font-size:1.375rem}
+.fg.ef{--pill:color-mix(in srgb,var(--label) 8.6%,transparent);padding:0 20px 0 21px}
+.ef .fr{position:relative;min-height:52.5px;padding:0}
+.ef .fr.col{padding:14px 0}
+.fg.ef{--tx:39.5px;--ix:-4.2px;--ic:var(--ef-ico)}
+.fg.ef-w{--tx:43.5px;--ix:-1.5px;--ic:var(--ef-ico2)}
+.ef .fr.ei-r{min-height:54px;padding-left:var(--tx)}
+.ef .fr.in{min-height:44px}
+.ef .fr+.fr,.ef .tr+.fr{border-top:0}
+.ef .fr+.fr::before,.ef .tr+.fr::before{content:"";position:absolute;top:0;left:-5px;right:-4px;height:var(--hair);background:color-mix(in srgb,var(--label) 22%,transparent)}
+.ef .fr+.fr.ei-r::before,.ef .fr+.fr:has(>.ei-r)::before,.ef .fr:has(>.ei-r)+.fr::before{left:var(--tx);right:0;height:1px;background:color-mix(in srgb,var(--label) 9.3%,transparent)}
+.ef .fl label,.ef .fl .lbl{font-size:1.0625rem;color:var(--label)}
+.ef .pillin{margin-right:-4px;min-width:78px;padding:0 11px;border:4px solid transparent;background-clip:padding-box;font-size:1.0625rem}
+.ef .pillin.txt,.fg.ef .input:not(.ft-input){min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:1.0625rem;color:var(--label)}
+.ef .pillin.txt{text-align:right}
+.ef .pillin.txt::-webkit-calendar-picker-indicator{display:none!important}
+.fg.ef .input:not(.ft-input):focus,.ef .pillin.txt:focus{box-shadow:none;outline:none}
+.ef .input::placeholder,.ef .pillin::placeholder{color:var(--ef-val);opacity:1}
+.ef .pillsel{padding:0 17px 0 0;border-radius:0;background-color:transparent;color:var(--ef-val);font-size:1.0625rem;text-align:right;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 13' fill='none' stroke='%238A8A8D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m.9 4.3L4.5.8l3.6 3.5M.9 8.7l3.6 3.5 3.6-3.5'/%3E%3C/svg%3E");background-size:9px 13px;background-position:right 2px center}
+.ef .fr:has(>.ei-r){padding:5px 0 14px;gap:4px}
+.ef .fr:has(>.ei-r)>.row{padding-left:var(--tx)}
+.ef .row .btn.sm{padding:3px 12px}
+.ei{position:absolute;left:var(--ix);top:0;bottom:0;width:30px;display:grid;place-items:center;color:var(--ic)}
+.ei svg{overflow:visible}
+.ef-h{margin:18px 21px -3.5px;font-size:1.0625rem;font-weight:600;line-height:22px;color:var(--muted)}
+.ef-f{margin:-6px 21px 0;font-size:0.8125rem;line-height:18px;color:var(--muted)}
+.dialog>.lgo{gap:14px}
+/* Tên bài và ghi chú chung một thẻ */
+.dialog:has(>.ef) .f-note{padding:0 21px}
+.dialog:has(>.ef) .f-note .ft{min-height:58px;padding-top:14px}
+.dialog:has(>.ef) .f-note .ft-input{font-size:1.75rem}
+.dialog:has(>.ef) .f-note .ft-input.long{font-size:1.375rem}
+.fg.f-note textarea.input{display:block;min-height:50px;margin:5px 0 1px;padding:10px 0 16px;border-radius:0;background:none;font-size:1.0625rem;line-height:24px;resize:none;field-sizing:content}
+.fg.f-note textarea.input:focus{box-shadow:none;outline:none}
+.f-note textarea::placeholder{color:var(--ef-val);opacity:1}
+/* Ngày nộp: giá trị nằm dưới tên dòng, bấm cả dòng để chọn ngày */
+.ef .fr.due-r{min-height:66px}
+.due-r .fl{gap:0}
+.due-v{font-size:0.875rem;line-height:19px;color:var(--accent-ink)}
+.due-r input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:1rem;cursor:pointer}
+.due-r input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.due-r:focus-within{outline:3px solid var(--accent);outline-offset:-1px;border-radius:12px}
+.ef .fr.subj-f:has(>.ei-r){gap:8px}
+.ef .fr.subj-f:has(>.ei-r)>.row{padding-left:0}
+.ef .subj-f .row{gap:8px 6px}
+.ef .subj-f>.fs{margin-top:4px}
+.fg.ef .step-r textarea.input:not(.ft-input){min-height:100px;padding:14px 0;line-height:24px;resize:none;field-sizing:content}
+.ef .step-r .ei{align-content:start;top:19.5px}
 .fg.f-pad{padding:14px;display:flex;flex-direction:column;gap:10px}
 .fg.lgo{gap:0}
 .fg>.list{padding:2px 0}

@@ -7,7 +7,7 @@ import { eventsList, eventsOf, eventTitle, holidayOn, kidName, kidsList, lessonM
 import { addBtn, ava, barCount, blankAdd, editBtn, kidChip, kidTabs, lessonIcon, mini, noKids, pillBar, plusBtn, secHead, secIsOpen, subjDot, subjTint,
   suggest } from './giao-dien.js';
 import { timeRow } from './chon-gio.js';
-import { formFoot, frow, kidRow, openModal, pillSel, radioVal, titleCard, toggle } from './form.js';
+import { FORM_ICO, formFoot, frow, kidRow, openModal, pillSel, radioVal, titleCard, toggle } from './form.js';
 import { quizBtn, quizLast, quizRef, quizWeak } from './luyen-thi.js';
 import { classesList, classesSection, classTasks, hwState, linkList, noteLinks, soPage } from './so-hoc.js';
 
@@ -690,20 +690,22 @@ export function lessonForm(id, kidPre) {
   openModal(`<h2>${l ? 'Sửa buổi học thêm' : 'Thêm buổi học thêm'}</h2>
   ${titleCard('lname', l?.name, 'Học gì?', { attr: 'list="lesson-list"' })}
   <datalist id="lesson-list">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-  <div class="fg">
+  <div class="fg ef">
     ${kidRow('Con', 'lkid', 'radio', [kid])}
     <div class="fr col"><div class="fl"><span class="lbl">${l ? 'Ngày' : 'Những ngày'}</span>${l ? '' : '<span class="fs">Các ngày học cùng giờ. Mỗi ngày một giờ hoặc một người đưa đón khác nhau thì thêm từng ngày một.</span>'}</div>
       <div class="seg days7">${WEEK_ORDER.map(d => `<label><input type="${l ? 'radio' : 'checkbox'}" name="lday" value="${d}" ${d === day ? 'checked' : ''}><span>${WDS[d]}</span></label>`).join('')}</div></div>
     ${timeRow('Từ', 'ls', l?.s || '17:30', { to: 'le' })}
     ${timeRow('Đến', 'le', l?.e || '19:30')}
   </div>
-  <div class="fg">
-    ${frow('Đi lại', pillSel('lwhere', [['', 'Chưa ghi'], ['home', 'Học tại nhà'], ['out', 'Phải đưa đón']], where), { id: 'lwhere', sub: 'Học tại nhà: học ngay ở nhà con đang ở hôm đó' })}
-    ${frow('Học ở đâu', `<input id="lat" class="input" list="place-list" maxlength="30" value="${esc(placeName(l?.at))}" placeholder="Ví dụ: 6th Element, CLB bóng rổ">`, { id: 'lat', cls: 'col' })}
+  <h3 class="ef-h">Địa điểm</h3>
+  <div class="fg ef">
+    <div class="fr ei-r"><span class="ei">${FORM_ICO.at}</span><input id="lat" class="input" list="place-list" maxlength="30" value="${esc(placeName(l?.at))}" placeholder="Học ở đâu, ví dụ CLB bóng rổ" aria-label="Học ở đâu"></div>
+    ${frow('Đi lại', pillSel('lwhere', [['', 'Chưa ghi'], ['home', 'Học tại nhà'], ['out', 'Phải đưa đón']], where), { id: 'lwhere', ic: 'car' })}
     <datalist id="place-list">${placeNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
   </div>
-  <div class="fg lgo" ${where === 'out' ? '' : 'hidden'}>${[['lgo', 'Ai đưa đi', l?.go], ['lback', 'Ai đón về', l?.back]].map(([fid, lbl, v]) => `<div class="fr col">${frow(lbl, `<input id="${fid}" class="pillin txt" list="who-list" maxlength="20" value="${esc(v || '')}" placeholder="Bố, Grab…">`, { id: fid, cls: 'in' })}
+  <p class="ef-f">Học tại nhà: học ngay ở nhà con đang ở hôm đó.</p>
+  <div class="lgo" ${where === 'out' ? '' : 'hidden'}><h3 class="ef-h">Đưa đón</h3><div class="fg ef">${[['lgo', 'Ai đưa đi', l?.go, 'go'], ['lback', 'Ai đón về', l?.back, 'home']].map(([fid, lbl, v, ic]) => `<div class="fr col">${frow(lbl, `<input id="${fid}" class="pillin txt" list="who-list" maxlength="20" value="${esc(v || '')}" placeholder="Bố, Grab…">`, { id: fid, cls: 'in', ic })}
     <div class="row">${whoNames().map(w => `<button class="btn quiet sm" data-act="who-fill" data-t="${fid}" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`).join('')}
-    <datalist id="who-list">${whoNames().map(w => `<option value="${esc(w)}">`).join('')}</datalist></div>
+    <datalist id="who-list">${whoNames().map(w => `<option value="${esc(w)}">`).join('')}</datalist></div></div>
   ${formFoot(l ? 'lesson-del' : '', id, 'lesson-save')}`);
 }
